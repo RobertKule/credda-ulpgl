@@ -61,7 +61,7 @@ export default function StatsSection({ data }: StatsSectionProps) {
 
   return (
     <section className="
-  relative py-10 lg:py-14 mx-4 lg:mx-8 my-6
+  relative py-6 lg:py-8 mx-4 lg:mx-8 my-4
   rounded-md overflow-hidden
   bg-background/60 backdrop-blur-xl
   border border-border/10
@@ -127,12 +127,12 @@ export default function StatsSection({ data }: StatsSectionProps) {
       <div className="container mx-auto px-6 lg:px-12 relative z-10">
 
         {/* HEADER */}
-        <div className="max-w-3xl mb-16 lg:mb-20 text-center lg:text-left">
+        <div className="max-w-3xl mb-6 lg:mb-8 text-center lg:text-left">
           <motion.p
             initial={{ opacity: 0, y: 15 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="text-[11px] font-bold tracking-[0.3em] uppercase text-primary mb-4"
+            className="text-[11px] font-bold tracking-[0.3em] uppercase text-primary mb-2"
           >
             {t("badge") || "Impact & Excellence"}
           </motion.p>
@@ -144,8 +144,8 @@ export default function StatsSection({ data }: StatsSectionProps) {
             transition={{ delay: 0.1 }}
             className="text-2xl md:text-3xl lg:text-4xl font-serif font-black leading-tight text-foreground"
           >
-            {t("titleLine1") || "L'impact du CREDDA"} <br />
-            {t("titleLine2") || "en chiffres"}
+            {t("titleLine1") || "L'impact du CREDDA"}{" "}
+            <span className="text-primary">{t("titleLine2") || "en chiffres"}</span>
           </motion.h2>
         </div>
 
@@ -176,7 +176,7 @@ export default function StatsSection({ data }: StatsSectionProps) {
                 return (
                   <span
                     aria-hidden
-                    className="mb-3 w-9 h-9 rounded-md bg-primary/10 border border-primary/20 flex items-center justify-center text-primary transition-colors duration-300 group-hover:bg-primary group-hover:text-primary-foreground"
+                    className="mb-2 w-8 h-8 rounded-md bg-primary/10 border border-primary/20 flex items-center justify-center text-primary transition-colors duration-300 group-hover:bg-primary group-hover:text-primary-foreground"
                   >
                     <Icon className="w-4 h-4" />
                   </span>
@@ -205,12 +205,6 @@ export default function StatsSection({ data }: StatsSectionProps) {
                 {stat.label}
               </p>
 
-              {/* underline */}
-              <div className="
-    mt-3 w-8 h-[2px] bg-primary/30
-    transition-all duration-300 ease-out
-    group-hover:w-16 group-hover:bg-primary
-  " />
             </motion.div>
           ))}
 
