@@ -15,5 +15,5 @@ export const transporter = nodemailer.createTransport({
 });
 
 export const getMailSender = () => {
-  return process.env.BREVO_FROM_EMAIL || "contact@credda-ulpgl.org";
+  return process.env.BREVO_FROM_EMAIL || "creddaulpgl@gmail.com";
 };
