@@ -684,7 +684,10 @@
       },
       "button1": "See all",
       "button2": "Propose a document"
-    }
+    },
+    "badge": "Open Archive",
+    "title": "Digital Library",
+    "subtitle": "Browse CREDDA's research, clinical reports and scientific publications."
   },
   "PublicationDetailPage": {
     "back": "Back to library",

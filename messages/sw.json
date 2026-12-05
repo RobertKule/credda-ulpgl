@@ -682,7 +682,10 @@
       },
       "button1": "Ona yote",
       "button2": "Pendekeza nyaraka"
-    }
+    },
+    "badge": "Hifadhi Huria",
+    "title": "Maktaba ya Kidijitali",
+    "subtitle": "Pata tafiti, ripoti za kliniki na machapisho ya kisayansi ya CREDDA."
   },
   "PublicationDetailPage": {
     "back": "Rudi kwenye maktaba",

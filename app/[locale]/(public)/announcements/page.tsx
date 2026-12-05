@@ -23,6 +23,11 @@ interface AnnouncementRow {
   translations: AnnouncementTranslation[] | null;
 }
 
+/** Une annonce est expiree si sa date de fin est passee. */
+function isExpired(expiresAt: string | null): boolean {
+  return expiresAt ? new Date(expiresAt).getTime() < Date.now() : false;
+}
+
 export async function generateMetadata({
   params,
 }: {
@@ -77,8 +82,6 @@ export default async function AnnouncementsPage({
     .map((a) => ({ ...a, body: a.translations?.[0] }))
     .filter((a) => a.body?.content);
 
-  const now = Date.now();
-
   const priorityStyle = (p: string | null) => {
     switch ((p || "INFO").toUpperCase()) {
       case "CRITICAL":
@@ -100,7 +103,7 @@ export default async function AnnouncementsPage({
             <ul className="space-y-5">
               {items.map((a) => {
                 const { label, Icon, cls } = priorityStyle(a.priority);
-                const expired = a.expiresAt ? new Date(a.expiresAt).getTime() < now : false;
+                const expired = isExpired(a.expiresAt);
                 const live = a.isActive && !expired;
                 return (
                   <li

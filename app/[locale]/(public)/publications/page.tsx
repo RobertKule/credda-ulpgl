@@ -1,10 +1,9 @@
 import { mapArticleToEditorial, mapPublicationToEditorial } from "@/lib/data-transformers";
 import type { Metadata } from "next";
 import { localePageMetadata } from "@/lib/page-metadata";
+import { getTranslations } from "next-intl/server";
 import { sql } from "@/lib/db";
 import PublicationExplorer from "@/components/about/PublicationExplorer";
-import WordReveal from "@/components/about/WordReveal";
-import { m as motion } from "framer-motion";
 import { EditorialItem } from "@/types/editorial";
 import EditorialPageHero from "@/components/shared/EditorialPageHero";
 
@@ -54,7 +53,8 @@ export default async function PublicationsPage({
   params: Promise<{ locale: string }> 
 }) {
   const { locale } = await params;
-  
+  const t = await getTranslations("PublicationsPage");
+
   // FETCH ARTICLES & CATEGORIES IN PARALLEL
   const [articlesData, categoriesData] = await Promise.all([
     sql`
@@ -93,9 +93,9 @@ export default async function PublicationsPage({
     <main className="min-h-screen bg-background selection:bg-primary selection:text-primary-foreground overflow-x-hidden">
       {/* HERO SECTION - Premium Editorial */}
       <EditorialPageHero
-        title="Bibliothèque Numérique" 
-        subtitle="Accédez aux recherches, rapports cliniques et publications scientifiques du centre de recherche CREDDA."
-        badge="Digital Open Archive"
+        title={t("title")}
+        subtitle={t("subtitle")}
+        badge={t("badge")}
       />
 
       {/* EXPLORER SECTION */}

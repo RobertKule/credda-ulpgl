@@ -86,6 +86,13 @@ export default async function PublicationDetailPage({
     url: string;
     title: string | null;
   }
+  interface RecentArticle {
+    id: string;
+    slug: string | null;
+    mainImage: string | null;
+    createdAt: string;
+    translations: { title: string }[] | null;
+  }
   type PublicationSqlResult = ArticleWithTranslations & {
     category_translations: CategoryTranslation[];
     medias: Media[];
@@ -112,7 +119,7 @@ export default async function PublicationDetailPage({
     `.catch(() => [])
   ]);
 
-  const article = (articleResult as any[])?.[0] as PublicationSqlResult;
+  const article = (articleResult as unknown as PublicationSqlResult[])?.[0];
   if (!article) notFound();
 
   const content = article.translations?.[0];
@@ -241,7 +248,7 @@ export default async function PublicationDetailPage({
         <section className="py-12 border-b border-border/30">
           <div className="container mx-auto px-6 max-w-4xl">
             <div className="relative pl-6 border-l-2 border-primary/30">
-              <span className="absolute -left-3 -top-2 text-4xl font-serif text-primary/15 select-none leading-none">"</span>
+              <span className="absolute -left-3 -top-2 text-4xl font-serif text-primary/15 select-none leading-none">&ldquo;</span>
               <p className="text-base md:text-lg text-foreground/80 font-serif italic leading-relaxed">
                 {content.excerpt}
               </p>
@@ -278,7 +285,7 @@ export default async function PublicationDetailPage({
                     <BookOpen size={16} /> Articles récents
                   </h4>
                   <div className="space-y-6">
-                    {(recentArticlesRaw as any[]).map((recentArticle) => {
+                    {(recentArticlesRaw as unknown as RecentArticle[]).map((recentArticle) => {
                       const recentContent = recentArticle.translations?.[0];
                       if (!recentContent) return null;
 
@@ -310,7 +317,7 @@ export default async function PublicationDetailPage({
                         </Link>
                       );
                     })}
-                    {(!recentArticlesRaw || (recentArticlesRaw as any[]).length === 0) && (
+                    {(!recentArticlesRaw || (recentArticlesRaw as unknown as RecentArticle[]).length === 0) && (
                       <p className="text-sm text-muted-foreground italic">Aucun article récent.</p>
                     )}
                   </div>

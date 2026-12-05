@@ -518,7 +518,10 @@
       },
       "button1": "Voir tout",
       "button2": "Proposer un document"
-    }
+    },
+    "badge": "Archive ouverte",
+    "title": "Bibliothèque Numérique",
+    "subtitle": "Accédez aux recherches, rapports cliniques et publications scientifiques du CREDDA."
   },
   "PublicationDetailPage": {
     "back": "Retour à la bibliothèque",
