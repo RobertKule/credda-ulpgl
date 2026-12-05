@@ -27,7 +27,19 @@
       "item2": "Mobile clinic scheduled in Kalehe on March 25",
       "item3": "Strengthened partnership with Oxford University",
       "item4": "2025 Democracy Report now available"
-    }
+    },
+    "more": "More",
+    "skipToContent": "Skip to main content",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "lightMode": "Light mode",
+    "darkMode": "Dark mode",
+    "institutionalLogin": "Institutional sign-in",
+    "logout": "Sign out",
+    "myProfile": "My profile",
+    "user": "User",
+    "changeTheme": "Change theme",
+    "changeLanguage": "Change language"
   },
   "HomePage": {
     "hero": {
@@ -44,7 +56,7 @@
       "subtitle_credda": "Join thousands of researchers and development actors worldwide by accessing resources designed for modern minds.",
       "subtitle_ulpgl": "The Free University of the Great Lakes Countries, a pillar of academic excellence in the DRC.",
       "institutional_description": "CREDDA is an interdisciplinary research center of excellence established by the Free University of the Great Lakes Countries (ULPGL).",
-      "discover": "Discover our research",
+      "discover": "Discover our publications",
       "carousel": [
         {
           "text": "CREDDA produces high-level research to transform African institutions and promote excellence.",
@@ -61,7 +73,12 @@
           "number": "2000+",
           "label": "Assisted Beneficiaries"
         }
-      ]
+      ],
+      "slide_alt": "CREDDA photograph, view {index} of {total}",
+      "prev_slide": "Previous image",
+      "next_slide": "Next image",
+      "pause_slides": "Pause the slideshow",
+      "play_slides": "Resume the slideshow"
     },
     "stats": {
       "badge": "Impact & Excellence",
@@ -81,10 +98,10 @@
       "description_p2": "Affiliated with ULPGL-Goma, we combine academic expertise and field action to promote equitable and sustainable justice across the continent."
     },
     "research": {
-      "badge": "OUR RESEARCH",
+      "badge": "OUR PUBLICATIONS",
       "badge_insight": "— Uncover Key Insights",
       "title": "Featured Research",
-      "title_insight": "Let's Check Our <span>Research</span>",
+      "title_insight": "Explore our <span>Publications</span>",
       "subtitle": "& Scientific Publications",
       "description": "Explore our latest scientific contributions and legal investigations across the African continent.",
       "cta": "Access Full Archive",
@@ -462,10 +479,22 @@
     "impact": {
       "title": "Key Figures",
       "stats": [
-        { "id": "partners", "label": "Global Partners" },
-        { "id": "articles", "label": "Articles & Analyses" },
-        { "id": "cases", "label": "Clinical Cases Handled" },
-        { "id": "researchers", "label": "Researchers & Experts" }
+        {
+          "id": "partners",
+          "label": "Global Partners"
+        },
+        {
+          "id": "articles",
+          "label": "Articles & Analyses"
+        },
+        {
+          "id": "cases",
+          "label": "Clinical Cases Handled"
+        },
+        {
+          "id": "researchers",
+          "label": "Researchers & Experts"
+        }
       ]
     },
     "vision": {
@@ -1109,7 +1138,7 @@
         "line2": "Goma, North Kivu, DRC."
       },
       "phone": "+243 812 345 678",
-      "email": "creddaulpgl2008@gmail.com",
+      "email": "creddaulpgl@gmail.com",
       "website": "https://credda.ulpgl.net"
     },
     "bottom": {

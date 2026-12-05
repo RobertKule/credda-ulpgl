@@ -69,7 +69,7 @@ export default function FAQSection() {
               <GSAPReveal key={idx} direction="up" delay={idx * 0.08}>
                 <div
                   className={`
-                    group relative rounded-2xl
+                    group relative rounded-md
                     border transition-all duration-300
                     ${isOpen
                       ? "bg-card border-primary/20 shadow-lg shadow-black/5"
@@ -80,7 +80,11 @@ export default function FAQSection() {
 
                   {/* QUESTION */}
                   <button
+                    type="button"
                     onClick={() => setOpenIndex(isOpen ? null : idx)}
+                    aria-expanded={isOpen}
+                    aria-controls={`faq-reponse-${idx}`}
+                    id={`faq-question-${idx}`}
                     className="
                       w-full flex items-center justify-between
                       px-6 md:px-8 py-6 md:py-7
@@ -113,6 +117,9 @@ export default function FAQSection() {
                   <AnimatePresence>
                     {isOpen && (
                       <motion.div
+                        id={`faq-reponse-${idx}`}
+                        role="region"
+                        aria-labelledby={`faq-question-${idx}`}
                         initial={{ height: 0, opacity: 0 }}
                         animate={{ height: "auto", opacity: 1 }}
                         exit={{ height: 0, opacity: 0 }}

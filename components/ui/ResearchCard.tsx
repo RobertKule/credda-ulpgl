@@ -50,11 +50,11 @@ export default function ResearchCard({ article, delay = 0 }: ResearchCardProps) 
                     </div>
                 )}
 
-                <h3 className="relative z-10 text-xl md:text-2xl font-fraunces font-bold text-foreground mb-4 line-clamp-2 group-hover:text-primary transition-colors duration-500">
+                <h3 className="relative z-10 text-xl md:text-2xl font-bold text-foreground mb-4 line-clamp-2 group-hover:text-primary transition-colors duration-500">
                     {title}
                 </h3>
 
-                <p className="relative z-10 text-muted-foreground mb-8 line-clamp-3 text-sm md:text-base font-outfit font-light leading-relaxed opacity-80">
+                <p className="relative z-10 text-muted-foreground mb-8 line-clamp-3 text-sm md:text-base font-light leading-relaxed opacity-80">
                     {excerpt}
                 </p>
 

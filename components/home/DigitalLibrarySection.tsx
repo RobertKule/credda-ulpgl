@@ -34,8 +34,8 @@ export default function DigitalLibrarySection() {
                         </div>
                     </div>
                     <div className="relative w-full md:w-1/2 aspect-square max-w-md">
-                        <div className="absolute inset-0 bg-gradient-to-tr from-[#C9A84C]/20 to-emerald/5 rounded-[40px] rotate-6 transform group-hover:rotate-12 transition-all duration-700" />
-                        <div className="absolute inset-0 bg-white rounded-[40px] shadow-2xl p-6 transform -rotate-3 transition-all duration-700 hover:rotate-0 flex flex-col items-center justify-center border border-slate-100 overflow-hidden">
+                        <div className="absolute inset-0 bg-gradient-to-tr from-[#C9A84C]/20 to-emerald/5 rounded-md rotate-6 transform group-hover:rotate-12 transition-all duration-700" />
+                        <div className="absolute inset-0 bg-white rounded-md shadow-2xl p-6 transform -rotate-3 transition-all duration-700 hover:rotate-0 flex flex-col items-center justify-center border border-slate-100 overflow-hidden">
                             <Image src="/images/gallery/ppppppppp.png" alt="Bibliothèque CREDDA" width={300} height={300} className="object-cover opacity-80" />
                             <div className="absolute inset-0 bg-blue-900/10 mix-blend-multiply" />
                         </div>

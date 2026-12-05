@@ -40,7 +40,7 @@ export default function StandardGlobalCTA({
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
-          className="max-w-4xl mx-auto bg-background/90 dark:bg-background/80 backdrop-blur-xl border border-border/50 p-8 lg:p-14 rounded-2xl text-center shadow-2xl"
+          className="max-w-4xl mx-auto bg-background/90 dark:bg-background/80 backdrop-blur-xl border border-border/50 p-8 lg:p-14 rounded-md text-center shadow-2xl"
         >
           <span className="text-[10px] font-black uppercase tracking-[0.4em] text-primary mb-4 inline-block">
             Collaboration &amp; Contact

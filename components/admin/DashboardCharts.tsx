@@ -40,7 +40,7 @@ export default function DashboardCharts({ areaData, pieData }: DashboardChartsPr
           </div>
           <div className="flex items-center gap-6">
             <div className="flex items-center gap-2">
-              <div className="w-3 h-3 bg-primary rounded-md shadow-[0_0_8px_rgba(var(--primary-rgb),0.3)]" />
+              <div className="w-3 h-3 bg-primary rounded-md shadow-sm shadow-primary/30" />
               <span className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">Recherche</span>
             </div>
             <div className="flex items-center gap-2">

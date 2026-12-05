@@ -191,7 +191,7 @@ export default async function MemberDetailPage({ params }: Props) {
                        {content.expertise.split(',').map((exp: string, i: number) => {
                          if (!exp.trim()) return null;
                          return (
-                           <Badge key={i} variant="outline" className="border-border px-3 py-1 font-outfit text-[9px] uppercase tracking-wider text-muted-foreground hover:bg-primary hover:text-white transition-colors cursor-default">
+                           <Badge key={i} variant="outline" className="border-border px-3 py-1 text-[9px] uppercase tracking-wider text-muted-foreground hover:bg-primary hover:text-white transition-colors cursor-default">
                              {exp.trim()}
                            </Badge>
                          );
@@ -209,10 +209,10 @@ export default async function MemberDetailPage({ params }: Props) {
         <section className="lg:col-span-8 space-y-16">
           <ScrollReveal direction="right">
              <div className="space-y-4 mb-12">
-                <span className="text-primary font-outfit font-black uppercase tracking-[0.4em] text-[11px] block animate-pulse">
+                <span className="text-primary font-black uppercase tracking-[0.4em] text-[11px] block animate-pulse">
                    CREDDA Researcher
                 </span>
-                <h1 className="text-5xl md:text-7xl font-fraunces font-black text-foreground leading-[1.05]">
+                <h1 className="text-5xl md:text-7xl font-black text-foreground leading-[1.05]">
                    {member.name}
                 </h1>
                 <p className="text-2xl font-serif italic text-muted-foreground/60 max-w-2xl">
@@ -226,7 +226,7 @@ export default async function MemberDetailPage({ params }: Props) {
                 <h3 className="text-sm font-black uppercase tracking-[0.3em] text-foreground border-l-4 border-primary pl-6 mb-8">
                    {t('detail.biographyTitle')}
                 </h3>
-                <div className="text-lg font-outfit font-light leading-relaxed text-justify">
+                <div className="text-lg font-light leading-relaxed text-justify">
                    {content.bio ? (
                      <ArticleMarkdown content={content.bio} />
                    ) : (

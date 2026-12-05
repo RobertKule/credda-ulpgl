@@ -45,7 +45,7 @@ export default function PiliersSection() {
 
       {/* Content wrapped in a frosted sub-section with margins */}
       <div className={`${SECTION_PAD} relative z-10`}>
-        <div className="bg-background/90 dark:bg-background/85 backdrop-blur-sm rounded-2xl px-8 py-12 md:px-12 md:py-16 shadow-xl border border-border/30">
+        <div className="bg-background/90 dark:bg-background/85 backdrop-blur-sm rounded-tl-md rounded-br-md rounded-tr-[3rem] rounded-bl-[3rem] px-8 py-12 md:px-12 md:py-16 shadow-xl border border-border/30">
 
         <div className="text-center mb-16">
             <motion.div
@@ -87,7 +87,8 @@ export default function PiliersSection() {
                 viewport={{ once: true }}
                 transition={{ duration: 0.7, delay: i * 0.1, ease: EASE }}
                 whileHover={{ y: -8, transition: { duration: 0.3, ease: EASE } }}
-                className={`group relative flex flex-col p-8 bg-card/40 dark:bg-card/30 backdrop-blur-md border border-border/50 rounded-xl
+                className={`group relative flex flex-col p-8 bg-card/40 dark:bg-card/30 backdrop-blur-md border border-border/50
+                           rounded-tl-md rounded-br-md rounded-tr-[2rem] rounded-bl-[2rem]
                            ${colors.border}
                            hover:shadow-[0_24px_48px_-12px_rgba(0,0,0,0.12)] dark:hover:shadow-[0_24px_48px_-12px_rgba(0,0,0,0.3)]
                            hover:bg-card/70
@@ -102,7 +103,7 @@ export default function PiliersSection() {
                   whileInView={{ opacity: 1 }}
                   viewport={{ once: true }}
                   transition={{ delay: i * 0.1 + 0.4 }}
-                  className="absolute top-5 right-5 text-[10px] font-mono font-black tracking-[0.3em] text-foreground/8"
+                  className="absolute top-5 right-5 text-[11px] font-mono font-black tracking-[0.3em] text-foreground/20"
                 >
                   0{i + 1}
                 </motion.span>
@@ -110,7 +111,7 @@ export default function PiliersSection() {
                 {/* Icon — centered */}
                 <div className="flex flex-col items-center text-center">
                   <div
-                    className={`w-16 h-16 rounded-2xl flex items-center justify-center mb-5 transition-all duration-500 will-change-transform
+                    className={`w-16 h-16 rounded-tl-md rounded-br-md rounded-tr-[1.25rem] rounded-bl-[1.25rem] flex items-center justify-center mb-5 transition-all duration-500 will-change-transform
                                 ${colors.bg} ${colors.text} ${colors.hover}`}
                   >
                     <Icon className="w-7 h-7" />

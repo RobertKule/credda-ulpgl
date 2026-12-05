@@ -157,7 +157,16 @@ export default function GalleryGrid({
               return (
               <motion.div
                 key={img.id}
+                role="button"
+                tabIndex={0}
+                aria-label={img.title || "Galerie CREDDA"}
                 onClick={() => setSelectedMediaIndex(globalIdx)}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter" || e.key === " ") {
+                    e.preventDefault();
+                    setSelectedMediaIndex(globalIdx);
+                  }
+                }}
                 initial={{ opacity: 0, scale: 0.95 }}
                 animate={{ opacity: 1, scale: 1 }}
                 transition={{
@@ -171,8 +180,9 @@ export default function GalleryGrid({
                   boxShadow: "0 24px 56px -8px rgba(0,0,0,0.3)",
                   transition: { duration: 0.3 },
                 }}
-                className="group relative aspect-[4/3] rounded-2xl overflow-hidden cursor-pointer
-                           border border-border/20 dark:border-border/10 bg-card"
+                className="group relative aspect-[4/3] rounded-md overflow-hidden cursor-pointer
+                           border border-border/20 dark:border-border/10 bg-card
+                           focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
               >
                 {isVideo ? (
                   <div className="w-full h-full bg-gradient-to-br from-violet-950 via-slate-900 to-zinc-900 flex items-center justify-center">
@@ -228,7 +238,7 @@ export default function GalleryGrid({
 
                 {/* Indicators (Small) */}
                 {isAlbum && (
-                  <div className="absolute top-3 right-3 z-10 px-2 py-1 rounded-lg bg-black/60 backdrop-blur-md flex items-center gap-1.5 text-white border border-white/10 group-hover:opacity-0 transition-all duration-500">
+                  <div className="absolute top-3 right-3 z-10 px-2 py-1 rounded-md bg-black/60 backdrop-blur-md flex items-center gap-1.5 text-white border border-white/10 group-hover:opacity-0 transition-all duration-500">
                     <Images size={12} />
                     <span className="text-[9px] font-bold">{img.files?.length}</span>
                   </div>

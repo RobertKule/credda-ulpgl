@@ -119,13 +119,13 @@ export default function AnnouncementBell({ announcements }: { announcements: Ann
                 transition={{ type: "spring", damping: 25, stiffness: 300 }}
                 className="fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-[301] w-full max-w-md p-4 pointer-events-none"
               >
-                <div className="bg-white dark:bg-zinc-950 rounded-3xl shadow-2xl border border-border/50 overflow-hidden pointer-events-auto">
+                <div className="bg-white dark:bg-zinc-950 rounded-md shadow-2xl border border-border/50 overflow-hidden pointer-events-auto">
                   {/* Modal Header */}
                   <div className={cn("p-5 bg-gradient-to-r text-white relative overflow-hidden", config.bg)}>
                     <div className="absolute inset-0 opacity-10 bg-[radial-gradient(circle_at_30%_50%,white,transparent)]" />
                     <div className="relative flex items-center justify-between">
                       <div className="flex items-center gap-3">
-                        <div className="w-9 h-9 rounded-xl bg-white/20 flex items-center justify-center backdrop-blur-sm">
+                        <div className="w-9 h-9 rounded-md bg-white/20 flex items-center justify-center backdrop-blur-sm">
                           <Icon size={18} />
                         </div>
                         <div>
@@ -204,13 +204,13 @@ export default function AnnouncementBell({ announcements }: { announcements: Ann
                     <div className="px-6 pb-6 flex gap-3">
                       <button
                         onClick={prev}
-                        className="flex-1 flex items-center justify-center gap-2 py-2.5 rounded-xl border border-border/60 text-xs font-bold text-muted-foreground hover:text-foreground hover:border-border transition-all"
+                        className="flex-1 flex items-center justify-center gap-2 py-2.5 rounded-md border border-border/60 text-xs font-bold text-muted-foreground hover:text-foreground hover:border-border transition-all"
                       >
                         <ChevronLeft size={14} /> Précédente
                       </button>
                       <button
                         onClick={next}
-                        className="flex-1 flex items-center justify-center gap-2 py-2.5 rounded-xl bg-primary text-primary-foreground text-xs font-bold hover:opacity-90 transition-all"
+                        className="flex-1 flex items-center justify-center gap-2 py-2.5 rounded-md bg-primary text-primary-foreground text-xs font-bold hover:opacity-90 transition-all"
                       >
                         Suivante <ChevronRight size={14} />
                       </button>
@@ -222,7 +222,7 @@ export default function AnnouncementBell({ announcements }: { announcements: Ann
                     <div className="px-6 pb-6">
                       <button
                         onClick={() => setIsOpen(false)}
-                        className="w-full py-2.5 rounded-xl bg-primary text-primary-foreground text-xs font-bold hover:opacity-90 transition-all"
+                        className="w-full py-2.5 rounded-md bg-primary text-primary-foreground text-xs font-bold hover:opacity-90 transition-all"
                       >
                         Compris
                       </button>

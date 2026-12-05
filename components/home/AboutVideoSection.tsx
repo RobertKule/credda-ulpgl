@@ -7,7 +7,9 @@ import { ArrowRight, Play, Pause, Volume2, VolumeX } from "lucide-react";
 import { Link } from "@/navigation";
 
 export default function AboutVideoSection() {
-  const [isPlaying, setIsPlaying] = useState(true);
+  // La video pesait 12,6 Mo et se lancait automatiquement a l'arrivee sur la
+  // page d'accueil. Elle reste en place et lisible, a la demande.
+  const [isPlaying, setIsPlaying] = useState(false);
   const [isMuted, setIsMuted] = useState(true);
   const [isHovered, setIsHovered] = useState(false);
   const [mounted, setMounted] = useState(false);
@@ -51,7 +53,7 @@ export default function AboutVideoSection() {
   return (
     <section 
       ref={sectionRef}
-      className="relative md:h-[150vh] h-auto bg-background flex flex-col items-center py-12 md:py-0"
+      className="relative md:h-[110vh] h-auto bg-background flex flex-col items-center py-12 md:py-0"
     >
       {/* MOBILE HEADER (Always Visible on mobile, Hidden on desktop absolute overlay) */}
       <div className="md:hidden w-full px-6 text-center mb-8 space-y-4">
@@ -81,10 +83,10 @@ export default function AboutVideoSection() {
           {/* STATIC OVERRIDE FOR MOBILE (No transform scaling) */}
           <video 
             ref={videoRef}
-            autoPlay 
             loop 
             muted={isMuted}
             playsInline
+            preload="metadata"
             className={`w-full h-full object-contain transition-transform duration-1000 ${isHovered ? 'md:scale-105' : 'scale-100'}`}
           >
             <source src="/video/hero-bg.mp4" type="video/mp4" />
@@ -141,7 +143,7 @@ export default function AboutVideoSection() {
         <div className="relative md:absolute md:bottom-12 w-full z-40 flex justify-center px-6 mt-6 md:mt-0">
           <motion.div 
             style={mounted ? { opacity: contentOpacity } : { opacity: 1 }}
-            className="flex flex-wrap items-center justify-center gap-3 md:gap-8 bg-card/60 md:bg-slate-950/40 backdrop-blur-2xl px-4 py-3 md:px-8 md:py-4 rounded-xl md:rounded-sm border border-border md:border-white/10"
+            className="flex flex-wrap items-center justify-center gap-3 md:gap-8 bg-card/60 md:bg-slate-950/40 backdrop-blur-2xl px-4 py-3 md:px-8 md:py-4 rounded-md md:rounded-md border border-border md:border-white/10"
           >
             {/* MUTE TOGGLE */}
             <button 
@@ -158,7 +160,7 @@ export default function AboutVideoSection() {
             {/* READ MORE BUTTON */}
             <Link 
               href="/about" 
-              className="group flex items-center gap-2 md:gap-4 bg-primary text-white border-none py-2 px-4 md:py-3 md:px-8 rounded-lg md:rounded-sm hover:translate-y-[-2px] transition-all duration-300 whitespace-nowrap shadow-lg shadow-primary/20"
+              className="group flex items-center gap-2 md:gap-4 bg-primary text-white border-none py-2 px-4 md:py-3 md:px-8 rounded-md md:rounded-md hover:translate-y-[-2px] transition-all duration-300 whitespace-nowrap shadow-lg shadow-primary/20"
             >
               <span className="text-[9px] md:text-[10px] font-black uppercase tracking-widest">
                 {t('research.read_more')}

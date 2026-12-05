@@ -25,7 +25,19 @@
       "item2": "Kliniki inayotembea imepangwa Kalehe mnamo Machi 25",
       "item3": "Ushirikiano umeimarishwa na Chuo Kikuu cha Oxford",
       "item4": "Ripoti ya 2025 juu ya demokrasia inapatikana"
-    }
+    },
+    "more": "Zaidi",
+    "skipToContent": "Nenda kwa maudhui makuu",
+    "openMenu": "Fungua menyu",
+    "closeMenu": "Funga menyu",
+    "lightMode": "Hali ya mwanga",
+    "darkMode": "Hali ya giza",
+    "institutionalLogin": "Ingia kama taasisi",
+    "logout": "Toka",
+    "myProfile": "Wasifu wangu",
+    "user": "Mtumiaji",
+    "changeTheme": "Badilisha mandhari",
+    "changeLanguage": "Badilisha lugha"
   },
   "HomePage": {
     "hero": {
@@ -42,7 +54,7 @@
       "subtitle_credda": "Jiunge na maelfu ya watafiti na watendaji wa maendeleo duniani kote kwa kupata rasilimali zilizoundwa kwa akili za kisasa.",
       "subtitle_ulpgl": "Chuo Kikuu Huria cha Nchi za Maziwa Makuu, nguzo ya ubora wa kitaaluma katika RDC.",
       "institutional_description": "CREDDA ni kituo cha utafiti cha taaluma mbalimbali cha ubora kilichoundwa na Chuo Kikuu Huria cha Nchi za Maziwa Makuu (ULPGL).",
-      "discover": "Gundua tafiti zetu",
+      "discover": "Gundua machapisho yetu",
       "carousel": [
         {
           "text": "CREDDA inazalisha utafiti wa hali ya juu ili kubadilisha taasisi za Afrika na kukuza ubora.",
@@ -59,7 +71,12 @@
           "number": "2000+",
           "label": "Wanufaika waliosaidiwa"
         }
-      ]
+      ],
+      "slide_alt": "Picha ya CREDDA, mwonekano {index} kati ya {total}",
+      "prev_slide": "Picha iliyotangulia",
+      "next_slide": "Picha inayofuata",
+      "pause_slides": "Simamisha mzunguko",
+      "play_slides": "Endelea mzunguko"
     },
     "stats": {
       "badge": "Athari na Ubora",
@@ -79,10 +96,10 @@
       "description_p2": "Inashirikiana na ULPGL-Goma, tunachanganya utaalamu wa kiakademia na hatua nyanjani ili kukuza haki ya usawa na endelevu barani kote."
     },
     "research": {
-      "badge": "Maabara ya Ubunifu",
+      "badge": "MACHAPISHO YETU",
       "badge_insight": "— Gundua Maarifa Muhimu",
       "title": "Machapisho Yetu",
-      "title_insight": "Tuangalie <span>Utafiti</span> wetu",
+      "title_insight": "Chunguza <span>Machapisho</span> yetu",
       "subtitle": "& Machapisho ya Kisayansi",
       "description": "Gundua michango yetu ya hivi punde ya kisayansi na uchunguzi wa kisheria barani Afrika.",
       "cta": "Fikia Kumbukumbu Kamili",
@@ -460,10 +477,22 @@
     "impact": {
       "title": "Takwimu Muhimu",
       "stats": [
-        { "id": "partners", "label": "Washirika wa Kimataifa" },
-        { "id": "articles", "label": "Makala na Uchambuzi" },
-        { "id": "cases", "label": "Kesi za Kliniki Zilizoshughulikiwa" },
-        { "id": "researchers", "label": "Watafiti na Wataalamu" }
+        {
+          "id": "partners",
+          "label": "Washirika wa Kimataifa"
+        },
+        {
+          "id": "articles",
+          "label": "Makala na Uchambuzi"
+        },
+        {
+          "id": "cases",
+          "label": "Kesi za Kliniki Zilizoshughulikiwa"
+        },
+        {
+          "id": "researchers",
+          "label": "Watafiti na Wataalamu"
+        }
       ]
     },
     "vision": {
@@ -1158,7 +1187,7 @@
         "line2": "Goma, Kivu Kaskazini, RDC."
       },
       "phone": "+243 812 345 678",
-      "email": "creddaulpgl2008@gmail.com",
+      "email": "creddaulpgl@gmail.com",
       "website": "https://credda.ulpgl.net"
     },
     "bottom": {

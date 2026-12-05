@@ -100,7 +100,7 @@ export function ModernMarkdownEditor({
           </TabsContent>
 
           <TabsContent value="preview" className="mt-0 outline-none flex-1 overflow-auto bg-muted/[0.02]">
-            <div className="p-10 prose prose-slate dark:prose-invert max-w-none prose-headings:font-fraunces prose-headings:font-black prose-headings:text-primary prose-a:text-primary prose-p:leading-relaxed prose-lg animate-in fade-in duration-500">
+            <div className="p-10 prose prose-slate dark:prose-invert max-w-none prose-headings:font-black prose-headings:text-primary prose-a:text-primary prose-p:leading-relaxed prose-lg animate-in fade-in duration-500">
               <ReactMarkdown remarkPlugins={[remarkGfm]}>
                 {value || "*Aucun contenu à prévisualiser*"}
               </ReactMarkdown>

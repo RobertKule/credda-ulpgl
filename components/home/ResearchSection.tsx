@@ -58,7 +58,7 @@ export default function ResearchSection({ articles = [] }: { articles: ResearchA
                         <FormattedHTML
                             html={t.raw('research.title')}
                             as="h3"
-                            className="text-5xl md:text-7xl lg:text-8xl font-fraunces font-black text-foreground leading-[0.95] tracking-tighter"
+                            className="text-5xl md:text-7xl lg:text-8xl font-black text-foreground leading-[0.95] tracking-tighter"
                         />
                         
                         <p className="text-lg lg:text-xl text-muted-foreground font-light max-w-xl leading-relaxed">
@@ -114,7 +114,7 @@ export default function ResearchSection({ articles = [] }: { articles: ResearchA
 
                             {/* CONTENT AREA */}
                             <div className="p-8 lg:p-10 flex flex-col flex-1 min-h-[280px]">
-                                <h4 className="text-xl lg:text-2xl font-fraunces font-bold text-foreground mb-4 leading-tight group-hover:text-primary transition-colors duration-500 line-clamp-3">
+                                <h4 className="text-xl lg:text-2xl font-bold text-foreground mb-4 leading-tight group-hover:text-primary transition-colors duration-500 line-clamp-3">
                                     {article?.translations?.[0]?.title || "Titre de recherche"}
                                 </h4>
 

@@ -18,7 +18,6 @@ const FAQSection = dynamic(() => import("@/components/home/FAQSection"));
 const CtaSection = dynamic(() => import("@/components/home/CtaSection"));
 
 const Hero = dynamic(() => import("@/components/home/Hero"), {
-  ssr: false,
   loading: () => <HeroSkeleton />,
 });
 
@@ -50,35 +49,36 @@ export default function HomeClient({
 
         {/* 1. HERO + PARTENAIRES (Accroche + Confiance) */}
         <section className="relative z-20">
-          <Hero testimonials={testimonials} team={team} />
+          <Hero />
           <div className="w-full">
             <PartnerSection partners={partners} />
           </div>
         </section>
 
         {/* 2. CHIFFRES CLÉS / IMPACT */}
-        <div className="relative z-30 bg-gradient-to-b from-primary/5 via-background/10 to-transparent dark:from-primary/10 dark:via-background/5 dark:to-transparent border-y border-primary/20 dark:border-primary/10 backdrop-blur-md overflow-hidden">
+        <div className="relative z-30 bg-gradient-to-b from-primary/5 via-background/10 to-transparent dark:from-primary/10 dark:via-background/5 dark:to-transparent border-y border-primary/20 dark:border-primary/10 backdrop-blur-sm overflow-hidden">
           <div className="absolute inset-0 opacity-[0.04] pointer-events-none">
             <div className="w-full h-full bg-[radial-gradient(circle_at_1px_1px,_rgba(0,0,0,0.08)_1px,_transparent_0)] bg-[size:24px_24px]" />
           </div>
+          {/* Chiffres reels uniquement. Les anciens replis (150+, 15, 120+)
+              s'affichaient des que la base renvoyait zero : StatsSection ecarte
+              desormais toute valeur nulle et ne se rend pas si rien ne reste. */}
           <StatsSection
             data={[
-              { label: t("stats.years"), value: new Date().getFullYear() - 2008, suffix: "" },
-              { label: t("stats.pubs"), value: dbStats?.totalResources || 150, suffix: "+" },
-              { label: t("stats.partners"), value: (partners ?? []).length || 15, suffix: "" },
-              { label: t("stats.cases"), value: dbStats?.clinicalCases || 120, suffix: "+" },
+              { id: "years" as const, label: t("stats.years"), value: new Date().getFullYear() - 2008, suffix: "" },
+              { id: "pubs" as const, label: t("stats.pubs"), value: dbStats?.totalResources ?? 0, suffix: "+" },
+              { id: "partners" as const, label: t("stats.partners"), value: (partners ?? []).length, suffix: "" },
+              { id: "cases" as const, label: t("stats.cases"), value: dbStats?.clinicalCases ?? 0, suffix: "+" },
             ]}
           />
         </div>
 
-        
-
-        {/* 4. NOS 4 PILIERS D'ACTION */}
+        {/* 3. NOS 4 PILIERS D'ACTION */}
         <section className="relative z-20">
           <PiliersSection />
         </section>
 
-        {/* 5. PUBLICATIONS & TRAVAUX DE RECHERCHE */}
+        {/* 4. PUBLICATIONS & TRAVAUX DE RECHERCHE */}
         <section
           id="publications"
           className="relative z-20 w-full py-20 lg:py-28 bg-background/80 dark:bg-background/70 backdrop-blur-sm border-y border-border dark:border-border/15"
@@ -86,17 +86,17 @@ export default function HomeClient({
           <FeaturedResearch research={featuredResearch} />
         </section>
 
-        {/* 6. IMMERSION VIDÉO / CLINIQUE DE DROIT */}
+        {/* 5. IMMERSION VIDÉO / CLINIQUE DE DROIT */}
         <section className="relative z-20 bg-card/60 dark:bg-card/50 backdrop-blur-md border-b border-border dark:border-border/15">
           <AboutVideoSection />
         </section>
 
-        {/* 7. GALERIE D'IMAGES DU TERRAIN */}
+        {/* 6. GALERIE D'IMAGES DU TERRAIN */}
         <div className="relative z-20 bg-muted/40 dark:bg-muted/20 backdrop-blur-sm border-b border-border dark:border-border/15">
           <GalleryGrid images={galleryImages.slice(0, 10)} totalCount={totalGalleryImages} />
         </div>
 
-        {/* 8. HISTOIRE & PARCOURS (en TIMELINE) */}
+        {/* 7. HISTOIRE & PARCOURS (en TIMELINE) */}
         <section
           id="history"
           className="relative z-20 py-20 lg:py-32 bg-primary/[0.04] dark:bg-primary/[0.08] border-b border-primary/30 dark:border-primary/15 backdrop-blur-sm"
@@ -106,14 +106,14 @@ export default function HomeClient({
           </div>
         </section>
 
-        {/* 9. NOTRE ÉQUIPE */}
+        {/* 8. NOTRE ÉQUIPE */}
         <section id="team" className="relative z-20 bg-background border-b border-border dark:border-border/15 p-4 lg:p-10">
           <div className={SECTION_PAD}>
             <TeamSection team={team} />
           </div>
         </section>
 
-        {/* 10. TÉMOIGNAGES */}
+        {/* 9. TÉMOIGNAGES */}
         <section
           id="testimonials"
           className="relative z-20 bg-card/50 dark:bg-card/30 backdrop-blur-md border-b border-border dark:border-border/15"
@@ -121,7 +121,7 @@ export default function HomeClient({
           <TestimonialSection testimonials={testimonials} />
         </section>
 
-        {/* 11. FAQ SECTION */}
+        {/* 10. FAQ SECTION */}
         <section
           id="faq"
           className="relative z-20 py-20 lg:py-32 bg-background/90 dark:bg-background/80 backdrop-blur-sm border-b border-border dark:border-border/15"
@@ -131,22 +131,13 @@ export default function HomeClient({
           </div>
         </section>
 
-        {/* 12. CTA FINAL */}
+        {/* 11. CTA FINAL */}
         <CtaSection />
 
       </main>
 
-      <style jsx global>{`
-        @keyframes infinite-scroll {
-          from { transform: translateX(0); }
-          to { transform: translateX(-50%); }
-        }
-        .animate-infinite-scroll {
-          display: flex;
-          width: max-content;
-          animation: infinite-scroll 40s linear infinite;
-        }
-      `}</style>
+      {/* L'animation du bandeau partenaires est definie dans PartnerSection,
+          ou le decalage correspond a la liste reellement triplee. */}
     </div>
   );
 }

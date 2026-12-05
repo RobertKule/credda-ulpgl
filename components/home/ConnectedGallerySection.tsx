@@ -83,11 +83,11 @@ export default function ConnectedGallerySection({ images, totalCount = 0 }: { im
                         initial={{ y: 50, opacity: 0 }}
                         animate={{ y: 0, opacity: 1 }}
                         transition={{ delay: 1.2, duration: 0.8 }}
-                        className="flex flex-col md:flex-row items-center justify-between gap-8 p-8 rounded-[2.5rem] bg-white/5 backdrop-blur-3xl border border-white/10 shadow-[0_32px_64px_-16px_rgba(0,0,0,0.5)]"
+                        className="flex flex-col md:flex-row items-center justify-between gap-8 p-8 rounded-md bg-white/5 backdrop-blur-3xl border border-white/10 shadow-[0_32px_64px_-16px_rgba(0,0,0,0.5)]"
                     >
                         {/* Stats Block */}
                         <div className="flex items-center gap-6">
-                            <div className="w-16 h-16 rounded-3xl bg-white/10 flex items-center justify-center text-primary shadow-xl">
+                            <div className="w-16 h-16 rounded-md bg-white/10 flex items-center justify-center text-primary shadow-xl">
                                 <span className="sr-only">Images</span>
                                 <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-images"><path d="M18 22H4a2 2 0 0 1-2-2V6"/><path d="m22 13-1.296-1.296a2.41 2.41 0 0 0-3.408 0L11 18"/><circle cx="12" cy="8" r="2"/><rect width="16" height="16" x="6" y="2" rx="2"/></svg>
                             </div>
@@ -107,7 +107,7 @@ export default function ConnectedGallerySection({ images, totalCount = 0 }: { im
                         {/* CTA Button */}
                         <Link 
                             href="/media-center"
-                            className="w-full md:w-auto px-12 py-6 bg-white text-[#0A192F] text-xs font-black uppercase tracking-widest hover:bg-primary hover:text-white transition-all duration-500 rounded-2xl flex items-center justify-center gap-4 group shadow-xl hover:-translate-y-1"
+                            className="w-full md:w-auto px-12 py-6 bg-white text-[#0A192F] text-xs font-black uppercase tracking-widest hover:bg-primary hover:text-white transition-all duration-500 rounded-md flex items-center justify-center gap-4 group shadow-xl hover:-translate-y-1"
                         >
                             <span>{t('Gallery.cta_view_all') || "Aller voir la galerie"}</span>
                             <div className="w-8 h-8 rounded-full bg-[#0A192F]/5 group-hover:bg-white/20 flex items-center justify-center transition-colors">
