@@ -127,11 +127,11 @@ export default function Hero() {
         animate={{ opacity: 1, y: 0 }}
         style={waveMask}
         className="relative z-10 w-full self-end bg-background/85 backdrop-blur-2xl
-                   rounded-tl-[3.5rem] rounded-bl-[3.5rem]
-                   lg:absolute lg:bottom-0 lg:right-0 lg:w-[40rem] xl:w-[46rem]
+                   rounded-tl-[3.5rem]
+                   lg:absolute lg:bottom-0 lg:right-0 lg:w-[30rem] xl:w-[34rem]
                    pointer-events-auto group/card"
       >
-        <div className="relative z-10 px-8 md:px-12 pb-6 md:pb-7 pt-14 md:pt-16">
+        <div className="relative z-10 px-7 md:px-9 pb-6 md:pb-7 pt-14 md:pt-16">
           {/* ETIQUETTE */}
           <div className="inline-flex items-center gap-2 bg-primary/15 px-3 py-1 md:px-4 md:py-1.5 rounded-full border border-primary/30 mb-3 md:mb-4">
             <span className="w-1.5 h-1.5 rounded-full bg-primary" />
@@ -141,7 +141,7 @@ export default function Hero() {
           </div>
 
           {/* TITRE */}
-          <h1 className="font-serif text-2xl md:text-3xl lg:text-[2.1rem] font-black leading-[1.12] text-foreground mb-2 md:mb-3">
+          <h1 className="font-serif text-2xl md:text-[1.75rem] lg:text-[1.9rem] font-black leading-[1.12] text-foreground mb-2 md:mb-3">
             <span>{t("hero.title_prefix")}</span>{" "}
             {/*
               Le mot invisible reserve la place du plus long de la liste :

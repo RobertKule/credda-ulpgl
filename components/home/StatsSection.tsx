@@ -127,7 +127,7 @@ export default function StatsSection({ data }: StatsSectionProps) {
       <div className="container mx-auto px-6 lg:px-12 relative z-10">
 
         {/* HEADER */}
-        <div className="max-w-3xl mb-6 lg:mb-8 text-center lg:text-left">
+        <div className="max-w-3xl mx-auto mb-6 lg:mb-8 text-center">
           <motion.p
             initial={{ opacity: 0, y: 15 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -150,7 +150,7 @@ export default function StatsSection({ data }: StatsSectionProps) {
         </div>
 
         {/* STATS GRID */}
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 lg:gap-6">
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 lg:gap-6 items-stretch">
 
           {stats.map((stat, idx) => (
             <motion.div
@@ -160,8 +160,8 @@ export default function StatsSection({ data }: StatsSectionProps) {
               viewport={{ once: true }}
               transition={{ delay: 0.15 + idx * 0.1 }}
               className="
-    group relative flex flex-col items-center lg:items-start
-    text-center lg:text-left
+    group relative flex h-full flex-col items-center justify-center
+    text-center
     p-4 rounded-md
     border border-transparent
     transition-all duration-300 ease-out
@@ -198,7 +198,7 @@ export default function StatsSection({ data }: StatsSectionProps) {
               {/* LABEL */}
               <p className="
     text-[11px] font-semibold uppercase tracking-wide
-    text-muted-foreground max-w-[160px] leading-snug
+    text-muted-foreground mx-auto max-w-[170px] leading-snug
     transition-colors duration-300
     group-hover:text-foreground
   ">
