@@ -1,0 +1,1636 @@
+{
+  "ErrorPage": {
+    "title": "Une Erreur <italic>Scientifique</italic> est survenue",
+    "description": "Nos systèmes ont rencontré une interruption inattendue. L'équipe technique du CREDDA a été alertée.",
+    "retry": "Tenter une récupération",
+    "home": "Retour au Portail",
+    "reported": "Signalement automatique",
+    "system": "CREDDA CORE"
+  },
+  "Navigation": {
+    "home": "Accueil",
+    "publications": "Publications",
+    "mediaCenter": "Media Center",
+    "announcements": "Annonces",
+    "about": "L'Institution",
+    "events": "Événements",
+    "gallery": "Galerie",
+    "team": "L'Équipe",
+    "contact": "Contact",
+    "login": "Se connecter",
+    "dashboard": "Dashboard",
+    "research": "Domaine de recherche",
+    "ticker": {
+      "item1": "Nouvelle publication sur la justice climatique en RDC",
+      "item2": "Clinique mobile prévue à Kalehe le 25 mars",
+      "item3": "Partenariat renforcé avec l'Université d'Oxford",
+      "item4": "Rapport 2025 sur la démocratie disponible"
+    }
+  },
+  "HomePage": {
+    "hero": {
+      "badge": "#1 Recherche & Excellence 2025",
+      "title_prefix": "Propulser le Changement avec",
+      "title_carousel": [
+        "le Savoir Africain",
+        "l'Excellence",
+        "l'Innovation",
+        "le Développement",
+        "la Justice"
+      ],
+      "subtitle": "Rejoignez des milliers de chercheurs et acteurs du développement à travers le monde en accédant aux ressources conçues pour les esprits modernes.",
+      "subtitle_credda": "Rejoignez des milliers de chercheurs et acteurs du développement à travers le monde en accédant aux ressources conçues pour les esprits modernes.",
+      "subtitle_ulpgl": "L'Université Libre des Pays des Grands Lacs, pilier de l'excellence académique et de la recherche en RDC.",
+      "institutional_description": "Le CREDDA est un centre de recherche d'excellence interdisciplinaire issu de l'Université Libre des Pays des Grands Lacs (ULPGL).",
+      "discover": "Découvrir nos recherches",
+      "carousel": [
+        {
+          "text": "Le CREDDA produit une recherche de haut niveau pour transformer les institutions africaines et promouvoir l'excellence.",
+          "number": "5000+",
+          "label": "Publications Scientifiques"
+        },
+        {
+          "text": "Depuis 16 ans, nous bâtissons un héritage académique d'excellence au cœur de la région des Grands Lacs.",
+          "number": "16",
+          "label": "Années d'Expertise"
+        },
+        {
+          "text": "Notre clinique juridique assure une protection environnementale et un accès à la justice pour les plus vulnérables.",
+          "number": "2000+",
+          "label": "Bénéficiaires Assistés"
+        }
+      ]
+    },
+    "stats": {
+      "badge": "Impact & Excellence",
+      "titleLine1": "L'impact du CREDDA",
+      "titleLine2": "en chiffres",
+      "years": "Années d'expertise",
+      "pubs": "Publications Scientifiques",
+      "partners": "Partenaires Internationaux",
+      "cases": "Bénéficiaires de la Clinique",
+      "articles": "Articles de Recherche",
+      "members": "Membres de l'Équipe"
+    },
+    "research": {
+      "badge": "NOTRE RECHERCHE",
+      "badge_insight": "— Découvrez des Perspectives Clés",
+      "title": "Recherche Vedette",
+      "title_insight": "Explorez notre <span>Recherche</span>",
+      "subtitle": "& Publications Scientifiques",
+      "description": "Explorez nos dernières contributions scientifiques et investigations juridiques à travers le continent africain.",
+      "cta": "Accéder aux Archives Complètes",
+      "cta_view_all": "Explorer toute la recherche",
+      "cta_insight": "Voir tous les aperçus",
+      "read_more": "Lire plus",
+      "journal": "Étude de Cas",
+      "lab": "Labo CREDDA"
+    },
+    "clinical": {
+      "badge": "Impact & Justice",
+      "title": "La Clinique",
+      "subtitle": "de Droit du CREDDA",
+      "description": "Un pont entre la théorie juridique et l'action sociale, offrant une assistance directe aux plus vulnérables.",
+      "cta": "Demander une assistance",
+      "impact": "Impact Direct",
+      "families": "{count}+ Familles Accompagnées",
+      "actions": {
+        "land": {
+          "title": "Droits Fonciers",
+          "desc": "Sécurisation des terres et médiation de conflits communautaires."
+        },
+        "mobile": {
+          "title": "Justice Mobile",
+          "desc": "Accès au droit dans les zones reculées de la région."
+        }
+      }
+    },
+    "team": {
+      "title": "Notre équipe",
+      "title_main": "Notre Équipe",
+      "title_sub": "D'Excellence",
+      "subtitle": "L'Équipe de Recherche",
+      "badge": "CORPS ACADÉMIQUE",
+      "description": "Une équipe d'experts dévoués à la recherche et à l'excellence.",
+      "read_more": "Aller voir l'équipe",
+      "prev": "Précédent",
+      "next": "Suivant"
+    },
+    "testimonials": {
+      "badge": "TÉMOIGNAGES",
+      "title_center": "Ils nous font confiance",
+      "title_main": "Ce que nos partenaires",
+      "title_sub": "disent de nous",
+      "play_video": "Lire la vidéo",
+      "subtitle_center": "Nos partenaires et chercheurs viennent de divers horizons académiques et industriels mondiaux.",
+      "prev": "Précédent",
+      "next": "Suivant",
+      "items": [
+        {
+          "name": "David MICHAEL PEYTON",
+          "role": "Candidat au PhD, Université Northwestern",
+          "text": "Je n'aurais pas pu rêver de meilleurs partenaires de recherche que le corps professoral et le personnel du CREDDA-ULPGL. Ils ont non seulement pu soutenir plusieurs types de collecte de données, mais ont également offert des opportunités de rétroaction de la part d'universitaires congolais.",
+          "image": "/images/testimonials/Peyton.webp"
+        },
+        {
+          "name": "Heather LYNNE ZIMMERMAN",
+          "role": "Étudiante en Master, London School of Economics (LSE)",
+          "text": "Cher Professeur Kennedy Kihangi, merci beaucoup de m'avoir accueillie si généreusement dans la communauté ! Je suis reconnaissante pour les idées et les commentaires offerts sur mes recherches. J'ai hâte de revenir à Goma.",
+          "image": "/images/testimonials/heather.webp"
+        },
+        {
+          "name": "Britta Sjöstedt",
+          "role": "Candidate au PhD, Université de Lund",
+          "text": "Le CREDDA est un partenaire inestimable en RDC. Leur expertise sur le terrain et la rigueur de leur recherche académique sont exceptionnelles.",
+          "image": "/images/testimonials/britta.webp"
+        }
+      ]
+    },
+    "library": {
+      "badge": "Ressources",
+      "title": "Bibliothèque <span>Numérique</span>",
+      "description": "Découvrez nos derniers rapports de recherche, analyses juridiques et études de cas.",
+      "cta": "Explorer les archives",
+      "stats": {
+        "publications": "Rapports d'Archive",
+        "clinical": "Cas Cliniques",
+        "research": "Études Scientifiques",
+        "total": "Total des Ressources"
+      }
+    },
+    "partners": {
+      "title": "Réseau Global de Partenaires",
+      "items": [
+        "Amnesty.webp",
+        "McCain.webp",
+        "Northwestern.webp",
+        "TWB.webp",
+        "worldbank.webp",
+        "Ceni.webp",
+        "Monusco.webp",
+        "Oxford.webp",
+        "Uhaki.webp",
+        "Harvard.webp",
+        "Morehouse.webp",
+        "PNUD.webp",
+        "ulpgl.webp"
+      ]
+    },
+    "Gallery": {
+      "badge": "MÉDIATHÈQUE",
+      "title": "Notre",
+      "description": "Découvrez nos dernières avancées et analyses juridiques sur le terrain à travers nos contenus multimédias.",
+      "cta": "Exploration complète",
+      "load_more": "Charger plus",
+      "total_images": "Images dans la médiathèque",
+      "cta_view_all": "Voir toute la galerie",
+      "modal": {
+        "close": "Fermer",
+        "prev": "Précédent",
+        "next": "Suivant"
+      },
+      "title_highlight": "Galerie Institutionnelle"
+    },
+    "intro_subtitle": "Recherche & Excellence",
+    "about_caption": "Penser l'État de Droit.",
+    "video": {
+      "badge": "Présentation Vidéo",
+      "title": "Découvrez <primary>l'Impact</primary> du CREDDA",
+      "title_alt": "<line1>EXCELLENCE</line1> <line2>ACADÉMIQUE</line2>",
+      "description": "Plongez au cœur de nos initiatives à travers cette présentation. Nous œuvrons pour l'excellence académique et l'innovation sociale en République Démocratique du Congo.",
+      "since": "Depuis",
+      "institution": "Institution",
+      "watch": "Regarder l'introduction"
+    },
+    "faq": {
+      "title": "Questions Fréquentes",
+      "subtitle": "Tout ce que vous devez savoir sur le CREDDA, nos recherches et nos services cliniques.",
+      "items": [
+        {
+          "q": "Qu'est-ce que le CREDDA ?",
+          "a": "Le CREDDA (Centre de Recherche sur la Démocratie et le Développement en Afrique) est une institution d'excellence interdisciplinaire dédiée à l'analyse des défis juridiques et sociaux, affiliée à l'ULPGL-Goma."
+        },
+        {
+          "q": "Comment bénéficier de la clinique juridique ?",
+          "a": "Notre clinique offre une assistance gratuite aux populations vulnérables. Vous pouvez nous contacter directement via notre formulaire ou vous présenter à nos permanences au Campus Salomon."
+        },
+        {
+          "q": "Comment puis-je accéder aux publications ?",
+          "a": "La majorité de nos publications scientifiques et rapports cliniques sont disponibles en libre accès (Open Access) dans notre bibliothèque numérique sur ce site."
+        },
+        {
+          "q": "Proposez-vous des collaborations de recherche ?",
+          "a": "Oui, le CREDDA collabore avec de nombreuses universités internationales (Oxford, Northwestern, LSE, etc.). Contactez notre secrétariat scientifique pour toute proposition."
+        }
+      ]
+    },
+    "Timeline": {
+      "badge": "Notre Parcours",
+      "title": "Historique & Évolution",
+      "items": {
+        "2008": {
+          "title": "Création du centre",
+          "description": "Fondation du Centre de Recherche et d’Études pour le Développement (CREDDA) avec pour vision de promouvoir la recherche académique en Afrique."
+        },
+        "2012": {
+          "title": "Structuration académique",
+          "description": "Renforcement des axes de recherche et mise en place des premiers programmes scientifiques structurés."
+        },
+        "2016": {
+          "title": "Expansion des activités",
+          "description": "Extension des domaines de recherche et intégration de projets interdisciplinaires avec des partenaires régionaux."
+        },
+        "2020": {
+          "title": "Digitalisation du centre",
+          "description": "Introduction des outils numériques dans la recherche et archivage digital complet des publications."
+        },
+        "2023": {
+          "title": "Transformation moderne",
+          "description": "Modernisation de l’infrastructure de recherche et structuration vers une plateforme digitale."
+        },
+        "2026": {
+          "title": "CREDDA ULPGL (Actuel)",
+          "description": "Lancement de la plateforme unifiée, digitalisation complète des services et vision internationale."
+        }
+      }
+    },
+    "piliers": {
+      "badge": "NOS SERVICES",
+      "title": "4 Piliers d'Action",
+      "subtitle": "Le CREDDA déploie son expertise à travers quatre services fondamentaux pour la recherche et le développement en Afrique.",
+      "items": [
+        {
+          "title": "Conception, gestion et coordination de projets",
+          "desc": "De l'idéation à l'implémentation, nous pilotons des projets de recherche et de développement à fort impact.",
+          "icon": "FolderKanban"
+        },
+        {
+          "title": "Étude, collecte, analyse et traitement des données",
+          "desc": "Expertise rigoureuse en recherche empirique, enquêtes de terrain et analyse quantitative et qualitative des données.",
+          "icon": "BarChart3"
+        },
+        {
+          "title": "Conférences, séminaires et formations",
+          "desc": "Organisation d'événements scientifiques et de programmes de renforcement des capacités pour les acteurs de terrain.",
+          "icon": "GraduationCap"
+        },
+        {
+          "title": "Partenariat, réseautage et networking",
+          "desc": "Construction et animation d'un réseau international d'universités, d'ONG et d'institutions partenaires.",
+          "icon": "Network"
+        }
+      ]
+    },
+    "cta": {
+      "badge": "REJOIGNEZ-NOUS",
+      "title": "Bâtissons le <span>Futur</span> Ensemble.",
+      "collaboration": "Explorez nos opportunités de collaboration académique et institutionnelle.",
+      "partner": "Devenir Partenaire",
+      "about": "Découvrir le CREDDA"
+    }
+  },
+  "metadata": {
+    "home": {
+      "title": "CREDDA-ULPGL | Recherche & Justice environnementale",
+      "description": "Centre de recherche et clinique juridique à Goma — démocratie, développement durable et accès à la justice en RDC."
+    },
+    "about": {
+      "title": "À propos | CREDDA-ULPGL",
+      "description": "Institution d'excellence affiliée à l'ULPGL-Goma."
+    },
+    "team": {
+      "title": "Équipe | CREDDA-ULPGL",
+      "description": "Chercheurs et cliniciens du CREDDA."
+    },
+    "research": {
+      "title": "Recherche | CREDDA-ULPGL",
+      "description": "Travaux sur la gouvernance, la démocratie et le développement durable."
+    },
+    "programmes": {
+      "title": "Programmes | CREDDA-ULPGL",
+      "description": "Domaines d'intervention du Centre et de la CDE."
+    },
+    "publications": {
+      "title": "Publications | CREDDA-ULPGL",
+      "description": "Articles et rapports du CREDDA."
+    },
+    "events": {
+      "title": "Événements | CREDDA-ULPGL",
+      "description": "Agenda des conférences et ateliers."
+    },
+    "gallery": {
+      "title": "Galerie | CREDDA-ULPGL",
+      "description": "Photothèque du CREDDA en action."
+    },
+    "contact": {
+      "title": "Contact | CREDDA-ULPGL",
+      "description": "Écrire au CREDDA-ULPGL à Goma."
+    }
+  },
+  "loading": {
+    "label": "Chargement"
+  },
+  "NotFound": {
+    "badge": "Erreur",
+    "title": "Page introuvable",
+    "description": "La ressource que vous recherchez n'existe pas ou a été déplacée.",
+    "explore": "Liens utiles",
+    "home": "Accueil",
+    "research": "Recherche",
+    "clinical": "Clinique",
+    "team": "Équipe",
+    "publications": "Publications",
+    "events": "Événements",
+    "gallery": "Galerie",
+    "back": "Retour",
+    "contact": "Contact",
+    "help": "Besoin d'aide ?"
+  },
+  "ResearchPage": {
+    "header": {
+      "badge": "Production Scientifique",
+      "title": "Recherche <span>&</span> Analyses.",
+      "description": "Découvrez nos travaux sur la gouvernance, la démocratie et le développement durable en Afrique, produits par nos chercheurs et partenaires internationaux."
+    },
+    "filters": {
+      "all": "Tous les travaux",
+      "count": "{count} document | {count} documents",
+      "available": "disponibles"
+    },
+    "article": {
+      "badge": "Recherche",
+      "paper": "CREDDA Paper",
+      "authors": "Équipe de recherche CREDDA",
+      "readMore": "Accéder au rapport complet",
+      "readingTime": "Lecture : {time} min",
+      "pdf": "Version PDF",
+      "noExcerpt": "Aucun résumé disponible",
+      "noTitle": "Titre non disponible"
+    },
+    "empty": {
+      "title": "Archives en cours de numérisation",
+      "description": "Nos équipes sont actuellement en train d'intégrer les derniers rapports. Veuillez revenir bientôt pour voir nos dernières avancées.",
+      "subscribe": "S'abonner aux alertes",
+      "backHome": "Retour à l'accueil"
+    },
+    "cta": {
+      "title": "Bibliothèque Physique",
+      "description": "Le CREDDA dispose également d'un centre de documentation ouvert aux chercheurs sur le campus de l'ULPGL à Goma.",
+      "button": "Prendre rendez-vous"
+    }
+  },
+  "ResearchDetailPage": {
+    "back": "Retour à la recherche",
+    "ref": "REF",
+    "authors": "Équipe CREDDA",
+    "readingTime": "Lecture {time} min",
+    "excerpt": {
+      "title": "Résumé"
+    },
+    "actions": {
+      "share": "Partager",
+      "copied": "Copié !",
+      "save": "Sauvegarder",
+      "saved": "Sauvegardé"
+    },
+    "metadata": {
+      "category": "Recherche",
+      "notFound": {
+        "title": "Article non trouvé",
+        "description": "L'article que vous recherchez n'existe pas ou a été déplacé."
+      }
+    }
+  },
+  "ClinicalPage": {
+    "header": {
+      "badge": "Clinique & Terrain",
+      "title": "La Justice par <span>l'Action Scientifique</span>.",
+      "description": "La Clinique Juridique et Environnementale du CREDDA accompagne les communautés dans la défense de leurs droits et la préservation de la biodiversité."
+    },
+    "values": [
+      {
+        "title": "Aide Juridique",
+        "desc": "Médiation et assistance aux vulnérables."
+      },
+      {
+        "title": "Justice Environnementale",
+        "desc": "Protection des écosystèmes du Bassin du Congo."
+      },
+      {
+        "title": "Expertise de Terrain",
+        "desc": "Présence active dans les zones de conflits fonciers."
+      }
+    ],
+    "article": {
+      "badge": "Action Clinique",
+      "readMore": "Voir le rapport clinique",
+      "noExcerpt": "Aucun résumé disponible",
+      "noTitle": "Titre non disponible"
+    },
+    "empty": {
+      "title": "Archives cliniques en cours de mise à jour",
+      "description": "Nos équipes de terrain finalisent les rapports d'intervention. Veuillez revenir bientôt pour consulter nos dernières actions juridiques.",
+      "button": "Retour à l'accueil"
+    },
+    "cta": {
+      "title": "Besoin d'aide juridique ou foncière ?",
+      "description": "Le CREDDA met son expertise au service des communautés locales. Nos experts reçoivent vos demandes chaque semaine.",
+      "button1": "Soumettre un cas clinique",
+      "button2": "Contact d'urgence"
+    }
+  },
+  "ClinicalDetailPage": {
+    "back": "Retour aux actions cliniques",
+    "location": "Nord-Kivu, RDC",
+    "certified": "Rapport Certifié",
+    "attachments": "Pièces jointes & médias",
+    "download": "Télécharger la pièce jointe",
+    "gallery": "Preuves de terrain",
+    "notFound": {
+      "title": "Action clinique non trouvée",
+      "description": "L'action clinique que vous recherchez n'existe pas ou a été déplacée."
+    }
+  },
+  "PublicationsPage": {
+    "header": {
+      "badge": "Open Archive",
+      "title": "Bibliothèque <span>Numérique</span>",
+      "description": "Publications scientifiques, rapports cliniques et études de cas en libre accès",
+      "stats": {
+        "publications": "Publications",
+        "years": "Années",
+        "researchers": "Chercheurs",
+        "downloads": "Téléchargements"
+      }
+    },
+    "filters": {
+      "all": "Tous",
+      "domain": {
+        "research": "Recherche",
+        "clinical": "Clinique"
+      },
+      "reset": "Réinitialiser les filtres",
+      "results": "{count} publication trouvée | {count} publications trouvées",
+      "filteredBy": {
+        "year": "année {year}",
+        "domain": " • {domain}"
+      }
+    },
+    "article": {
+      "badge": {
+        "research": "Recherche",
+        "clinical": "Clinique"
+      },
+      "authors": "Chercheur Principal",
+      "affiliation": "CREDDA - ULPGL Hub",
+      "readingTime": "Lecture : {time} min",
+      "views": "{count} vues",
+      "doi": "DOI: {doi}",
+      "pdf": "PDF",
+      "details": "Détails",
+      "noDescription": "Description non disponible",
+      "noTitle": "Titre non disponible"
+    },
+    "empty": {
+      "title": "Aucune publication trouvée",
+      "description": {
+        "yearDomain": "Aucune publication de {domain} pour l'année {year}",
+        "year": "Aucune publication disponible pour l'année {year}",
+        "domain": "Aucune publication de {domain} disponible",
+        "default": "Aucune publication disponible pour le moment"
+      },
+      "button1": "Voir tout",
+      "button2": "Proposer un document"
+    }
+  },
+  "PublicationDetailPage": {
+    "back": "Retour à la bibliothèque",
+    "badge": {
+      "research": "RESEARCH PAPER",
+      "clinical": "CLINICAL PAPER"
+    },
+    "actions": {
+      "download": "Télécharger le PDF",
+      "cite": "Citer"
+    },
+    "metadata": {
+      "publication": "Publié en {year}",
+      "openAccess": "Open Access",
+      "authors": "Chercheur Principal",
+      "affiliation": "Affiliation"
+    },
+    "abstract": "Résumé",
+    "tags": {
+      "democracy": "#Démocratie",
+      "drc": "#RDC",
+      "governance": "#Gouvernance"
+    },
+    "recommendations": {
+      "title": "Lectures Recommandées",
+      "subtitle": "Publications Similaires",
+      "cta": "Explorer la bibliothèque",
+      "read": "Consulter"
+    },
+    "citation": {
+      "title": "Référence Bibliographique",
+      "copy": "Copier la référence",
+      "copied": "Copié !",
+      "format": "{authors} ({year}). « {title} ». CREDDA-ULPGL Scientific Repository."
+    },
+    "notFound": {
+      "title": "Publication non trouvée",
+      "description": "La publication que vous recherchez n'existe pas ou a été déplacée."
+    },
+    "hub": {
+      "title": "CREDDA Research Hub",
+      "description": "Cette publication fait partie de la collection permanente du centre de recherche interdisciplinaire de l'ULPGL.",
+      "link": "Plus d'infos"
+    }
+  },
+  "TeamPage": {
+    "header": {
+      "badge": "Conseil Académique",
+      "title": "Nos <span>Chercheurs</span> & Experts.",
+      "description": "Une équipe pluridisciplinaire engagée pour la production de savoir critique et l'excellence scientifique en Afrique."
+    },
+    "empty": {
+      "title": "Annuaire en cours de mise à jour",
+      "description": "L'annuaire de nos chercheurs est actuellement en cours d'actualisation. Veuillez revenir bientôt."
+    },
+    "contact": {
+      "email": "Contacter par email",
+      "linkedin": "Profil LinkedIn"
+    },
+    "detail": {
+      "backToTeam": "Retour à l'équipe",
+      "contactTitle": "Coordonnées de Contact",
+      "expertiseTitle": "Domaines d'Expertise",
+      "biographyTitle": "Biographie & Parcours"
+    }
+  },
+  "SearchPage": {
+    "header": {
+      "badge": "Moteur de recherche",
+      "title": "Résultats pour : <span>\"{query}\"</span>",
+      "results": "Nous avons trouvé {count} correspondances dans la base de données du CREDDA."
+    },
+    "sections": {
+      "articles": "Travaux et Analyses",
+      "publications": "Publications PDF",
+      "members": "Membres de l'Équipe"
+    },
+    "empty": {
+      "title": "Aucun résultat trouvé",
+      "description": "Vérifiez l'orthographe ou essayez avec des termes plus génériques."
+    },
+    "highlight": {
+      "authors": "Auteurs : "
+    }
+  },
+  "ContactPage": {
+    "header": {
+      "badge": "CREDDA · Contact Institutionnel",
+      "title": "Entrons en <span>Conversation</span>.",
+      "description": "Le CREDDA est ouvert aux partenariats académiques, consultations juridiques, collaborations scientifiques et échanges institutionnels. Discutons de vos projets."
+    },
+    "info": {
+      "title": "Informations Rapides",
+      "items": {
+        "address": {
+          "title": "Adresse",
+          "value": "Campus Salomon, Avenue de la Corniche, Himbi, Goma"
+        },
+        "phone": {
+          "title": "Téléphone",
+          "value": "+243 812 345 678"
+        },
+        "email": {
+          "title": "Email Officiel",
+          "value": "contact@credda-ulpgl.org"
+        },
+        "hours": {
+          "title": "Heures d'Ouverture",
+          "value": "Lun - Ven : 08:30 - 16:30"
+        }
+      }
+    },
+    "form": {
+      "title": "Formulaire de Contact",
+      "secure": "PROTOCOLE SÉCURISÉ",
+      "fields": {
+        "name": {
+          "label": "Nom Complet",
+          "placeholder": "Pr. / Dr. / Nom"
+        },
+        "email": {
+          "label": "Email Institutionnel",
+          "placeholder": "adresse@institution.org"
+        },
+        "subject": {
+          "label": "Objet du Contact",
+          "placeholder": "Ex: Proposition de partenariat"
+        },
+        "requestType": {
+          "label": "Type de demande",
+          "placeholder": "Sélectionnez...",
+          "options": {
+            "collaboration": "Collaboration",
+            "research": "Recherche",
+            "clinic": "Clinique Juridique",
+            "publication": "Publication",
+            "event": "Événement",
+            "other": "Autre"
+          }
+        },
+        "message": {
+          "label": "Détails de votre Requête",
+          "placeholder": "Expliquez-nous votre besoin..."
+        }
+      },
+      "submit": "Envoyer au CREDDA",
+      "submitting": "Envoi en cours...",
+      "success": {
+        "title": "Message Envoyé.",
+        "description": "Votre requête a été transmise. Nous vous répondrons dans les plus brefs délais.",
+        "button": "Nouveau message"
+      }
+    },
+    "map": {
+      "title": "Nous Trouver",
+      "description": "Notre centre est situé au cœur de la ville de Goma, sur le Campus Salomon de l'ULPGL, au bord du Lac Kivu."
+    },
+    "cta": {
+      "title": "Construisons une recherche qui transforme la <span>société</span>.",
+      "button": "Écrire au CREDDA"
+    }
+  },
+  "RequestAccessPage": {
+    "header": {
+      "title": "Demande d'accès",
+      "subtitle": "Portail Institutionnel"
+    },
+    "stepper": {
+      "step1": "Bienvenue",
+      "step2": "Informations",
+      "step3": "Sécurité",
+      "step4": "Révision"
+    },
+    "step_welcome": {
+      "title": "Demande d'accès",
+      "subtitle": "Bienvenue dans l'espace institutionnel du CREDDA-ULPGL",
+      "description": "Votre demande de compte sera analysée et validée par notre administration.",
+      "continue": "Continuer"
+    },
+    "step_personal": {
+      "title": "Informations Personnelles",
+      "fullName": "Nom complet",
+      "fullNamePlaceholder": "Entrez votre nom",
+      "email": "Adresse Email",
+      "emailPlaceholder": "nom@exemple.com",
+      "phone": "Téléphone",
+      "phonePlaceholder": "+243 9...",
+      "roleLabel": "Rôle demandé",
+      "roles": {
+        "researcher": "Chercheur",
+        "student": "Étudiant",
+        "admin": "Administration",
+        "partner": "Partenaire",
+        "clinic": "Clinique Juridique",
+        "guest": "Invité"
+      },
+      "continue": "Étape Suivante",
+      "validation_error": "Veuillez remplir tous les champs requis."
+    },
+    "step_security": {
+      "title": "Sécurité",
+      "password": "Mot de passe",
+      "passwordPlaceholder": "Saisissez un mot de passe fort",
+      "confirmPassword": "Confirmer le mot de passe",
+      "confirmPasswordPlaceholder": "Retapez le mot de passe",
+      "strength": "Force du mot de passe",
+      "strength_weak": "Faible",
+      "strength_medium": "Moyen",
+      "strength_strong": "Fort",
+      "password_mismatch": "Les mots de passe ne correspondent pas",
+      "continue": "Étape Suivante",
+      "back": "Retour",
+      "validation_error": "Le mot de passe doit contenir au moins 8 caractères et correspondre."
+    },
+    "step_review": {
+      "title": "Vérification",
+      "disclaimer": "Veuillez vérifier vos informations avant de soumettre.",
+      "terms": "Je confirme que les informations fournies sont exactes.",
+      "submit": "Valider ma demande",
+      "back": "Retour",
+      "submitting": "Validation en cours..."
+    },
+    "success": {
+      "title": "Demande envoyée",
+      "text1": "Nous avons bien reçu votre demande d'accès.",
+      "text2": "Notre équipe analysera vos informations avant validation de votre compte.",
+      "text3": "Une réponse vous sera envoyée par email pour confirmer votre inscription.",
+      "back": "Retour à l'accueil"
+    },
+    "errors": {
+      "title": "Erreur",
+      "retry": "Réessayer"
+    }
+  },
+  "LoginPage": {
+    "header": {
+      "back": "RETOUR AU SITE",
+      "title": "CREDDA",
+      "subtitle": "SYSTÈME HARMONISÉ D'ADMINISTRATION"
+    },
+    "fields": {
+      "email_label": "Identifiant Institutionnel",
+      "email_placeholder": "nom@ulpgl.ac.cd",
+      "password_label": "Clé d'Accès Sécurisée",
+      "password_placeholder": "••••••••",
+      "show_password": "Voir",
+      "hide_password": "Cacher",
+      "remember_me": "Mémoriser l'accès",
+      "forgot_link": "Oubliée ?"
+    },
+    "submit": {
+      "label": "Initialiser la session",
+      "sending": "Initialisation..."
+    },
+    "footer": {
+      "university": "ULPGL GOMA",
+      "copyright": "CREDDA © {year}",
+      "secure_access": "Accès Chiffré",
+      "data_protection": "Données Protégées",
+      "institution": "Institution Académique"
+    },
+    "forgot_view": {
+      "back": "RETOUR AU LOGIN",
+      "title": "RÉCUPÉRATION",
+      "description": "Saisissez votre email pour recevoir les instructions de réinitialisation.",
+      "submit": "Envoyer les instructions"
+    },
+    "modal": {
+      "welcome": "Bienvenue",
+      "denied": "Accès Refusé",
+      "retry": "Réessayer",
+      "reset_success": "Si cet email existe, un lien de réinitialisation a été envoyé.",
+      "success_msg": "Authentification réussie. Redirection en cours..."
+    },
+    "errors": {
+      "invalid": "Identifiants invalides",
+      "connection": "Erreur de connexion"
+    },
+    "visual": {
+      "badge": "Accès Institutionnel Sécurisé",
+      "title": "L'Excellence au Service de la <span>Recherche</span> et du Développement.",
+      "description": "Connectez-vous à la plateforme d'administration harmonisée du CREDDA pour gérer vos travaux, publications et cliniques juridiques.",
+      "slogan": "Research Excellence"
+    },
+    "form_header": {
+      "login_title": "Connexion",
+      "forgot_title": "Récupération",
+      "login_subtitle": "Accédez à votre espace institutionnel",
+      "forgot_subtitle": "Identifiant Institutionnel Requis"
+    },
+    "navigation": {
+      "exit": "QUITTER",
+      "back_to_portal": "Retour au portail public",
+      "create_account": "Créer un compte",
+      "request_access": "Demander un accès institutionnel",
+      "request_access_desc": "Professionnel ou Chercheur ?"
+    },
+    "success_modal": {
+      "title": "Accès Accordé",
+      "message": "Vérification de vos accès... Vous allez être redirigé vers votre tableau de bord."
+    },
+    "error_modal": {
+      "title": "Échec d'Accès"
+    }
+  },
+  "RegisterPage": {
+    "left": {
+      "badge": "Rejoindre le CREDDA",
+      "title": "Devenez acteur de la <span>Recherche</span>.",
+      "description": "Créez votre compte pour accéder aux ressources exclusives, contribuer aux travaux scientifiques ou suivre vos cas cliniques.",
+      "footer": "Inscription sécurisée et vérifiée"
+    },
+    "right": {
+      "back": "Retour",
+      "logo": "CREDDA<span>.ULPGL</span>",
+      "title": "Créer un compte",
+      "subtitle": "Suivez les étapes pour rejoindre notre réseau.",
+      "steps": {
+        "account": "Compte",
+        "profile": "Profil",
+        "details": "Détails"
+      },
+      "fields": {
+        "email": {
+          "label": "Email Professionnel",
+          "placeholder": "votre@email.com"
+        },
+        "password": {
+          "label": "Mot de passe",
+          "placeholder": "••••••••"
+        },
+        "confirmPassword": {
+          "label": "Confirmer",
+          "placeholder": "••••••••"
+        },
+        "name": {
+          "label": "Nom Complet",
+          "placeholder": "Pr. / Dr. / Nom"
+        },
+        "phone": {
+          "label": "Téléphone",
+          "placeholder": "+243..."
+        },
+        "organization": {
+          "label": "Organisation / Université",
+          "placeholder": "Ex: ULPGL Goma"
+        },
+        "requestedRole": {
+          "label": "Rôle Souhaité",
+          "placeholder": "Chercheur, Éditeur, Clinicien..."
+        },
+        "bio": {
+          "label": "Bio / Motivation",
+          "placeholder": "Décrivez brièvement votre parcours ou intérêt..."
+        }
+      },
+      "submit": "Terminer l'inscription",
+      "next": "Étape suivante",
+      "prev": "Précédent",
+      "submitting": "Traitement...",
+      "success": {
+        "title": "Demande Envoyée !",
+        "description": "Votre compte a été créé avec succès. Il est actuellement <strong>en attente d'approbation</strong> par l'administration du CREDDA. Vous recevrez un email dès validation.",
+        "button": "Retour à l'accueil"
+      },
+      "errors": {
+        "passwordsDontMatch": "Les mots de passe ne correspondent pas",
+        "missingFields": "Veuillez remplir tous les champs obligatoires",
+        "emailExists": "Cet email est déjà utilisé",
+        "generic": "Une erreur est survenue lors de l'inscription"
+      }
+    }
+  },
+  "ProfilePage": {
+    "title": "Mon Profil",
+    "subtitle": "Gérez vos informations personnelles et votre biographie scientifique.",
+    "fields": {
+      "name": "Nom Complet",
+      "email": "Email",
+      "phone": "Téléphone",
+      "organization": "Organisation / Université",
+      "bio": "Bio / Motivation",
+      "image": "Lien de la photo"
+    },
+    "actions": {
+      "save": "Enregistrer les modifications",
+      "upload": "Changer la photo",
+      "saving": "Enregistrement..."
+    },
+    "success": "Profil mis à jour avec succès !",
+    "error": "Erreur lors de la mise à jour du profil."
+  },
+  "SecurityPage": {
+    "title": "Sécurité",
+    "subtitle": "Protégez votre compte en changeant votre mot de passe.",
+    "fields": {
+      "current": "Mot de passe actuel",
+      "new": "Nouveau mot de passe",
+      "confirm": "Confirmer le nouveau mot de passe"
+    },
+    "actions": {
+      "update": "Mettre à jour le mot de passe",
+      "updating": "Mise à jour..."
+    },
+    "success": "Mot de passe modifié avec succès !",
+    "error": "Erreur lors du changement de mot de passe.",
+    "errors": {
+      "wrongCurrent": "Le mot de passe actuel est incorrect",
+      "dontMatch": "Les nouveaux mots de passe ne correspondent pas"
+    }
+  },
+  "Footer": {
+    "identity": {
+      "badge": "Research & Impact Hub",
+      "description": "Institution d'excellence de l'Université Libre des Pays des Grands Lacs dédiée à la recherche scientifique et à la pratique clinique du droit."
+    },
+    "expertise": {
+      "title": "Domaines d'Expertise",
+      "items": [
+        "Conflits armés et ressources naturelles",
+        "Justice, environnement et changements climatiques",
+        "Paix, sécurité et bonne gouvernance"
+      ]
+    },
+    "resources": {
+      "title": "Ressources Académiques",
+      "items": [
+        {
+          "label": "Notre Histoire",
+          "href": "/about"
+        },
+        {
+          "label": "Bibliothèque des Rapports",
+          "href": "/publications"
+        },
+        {
+          "label": "Équipe de Recherche",
+          "href": "/team"
+        },
+        {
+          "label": "Collaboration Scientifique",
+          "href": "/contact"
+        }
+      ],
+      "admin": "Espace Administration"
+    },
+    "contact": {
+      "title": "Secrétariat Goma",
+      "address": {
+        "line1": "Campus ULPGL, Quartier Himbi,",
+        "line2": "Goma, Nord-Kivu, RDC."
+      },
+      "phone": "+243 812 345 678",
+      "email": "creddaulpgl2008@gmail.com",
+      "website": "https://credda.ulpgl.net"
+    },
+    "bottom": {
+      "copyright": "© {year} CREDDA-ULPGL. Tous droits réservés.",
+      "legal": "Mentions Légales",
+      "privacy": "Confidentialité",
+      "system": "Système Opérationnel",
+      "affiliation": "AFFILIÉ À L'UNIVERSITÉ ULPGL"
+    }
+  },
+  "GalleryPage": {
+    "back": "Retour à l'accueil",
+    "badge": "Photothèque",
+    "title": "Galerie <span>Institutionnelle</span>",
+    "description": "Plongez au cœur des activités du CREDDA à travers une sélection de clichés capturant nos recherches, nos travaux cliniques et nos collaborations.",
+    "stats": {
+      "total": "Images",
+      "categories": "Catégories",
+      "featured": "En Vedette"
+    },
+    "filters": {
+      "all": "Toutes"
+    },
+    "results": "Image {count} sur {total}",
+    "featured": "À la une",
+    "download": "Télécharger",
+    "share": "Partager",
+    "like": "Aimer",
+    "liked": "Déjà aimé",
+    "empty": {
+      "title": "La galerie s'enrichit",
+      "description": "Nos équipes préparent une sélection de photos. Revenez bientôt pour découvrir nos activités en images."
+    }
+  },
+  "CDEPage": {
+    "header": {
+      "badge": "Programme Spécial CDE",
+      "title": "Clinique de <span>Droit Environnemental</span>",
+      "description": "Une institution d'excellence au sein du CREDDA-ULPGL dédiée à la protection de l'environnement et des droits des communautés locales."
+    },
+    "intro": {
+      "title": "Contexte et Justification",
+      "text": "Le lancement de la Clinique de Droit Environnemental (CDE) répond au besoin impérieux d'apporter des solutions pratiques pour la justice sociale et l’accès à la justice, un droit constitutionnel reconnu aux peuples autochtones pygmées et aux communautés locales en RDC."
+    },
+    "mission": {
+      "title": "Notre Mission",
+      "items": [
+        "Conseil et orientation juridique pour les justiciables",
+        "Rédaction d’actes juridiques simples (plaintes, requêtes)",
+        "Médiation et conciliation communautaire",
+        "Assistance juridique sous supervision",
+        "Cliniques mobiles et campagnes de sensibilisation au droit"
+      ]
+    },
+    "strategic_axes": {
+      "title": "Axes Stratégiques",
+      "axes": [
+        {
+          "title": "Renforcement des Capacités",
+          "desc": "Formation des étudiants, magistrats et leaders communautaires."
+        },
+        {
+          "title": "Contentieux d'Intérêt Public",
+          "desc": "Décourager les développements nuisibles et la pollution."
+        },
+        {
+          "title": "Plaidoyer",
+          "desc": "Influencer les lois environnementales et les politiques publiques."
+        },
+        {
+          "title": "Aide Juridique Gratuite",
+          "desc": "Services gracieux pour les populations vulnérables."
+        }
+      ]
+    },
+    "cta": {
+      "title": "Signaler une injustice environnementale",
+      "description": "Vous êtes victime de pollution, de conflit foncier ou de déforestation ? Nous pouvons vous aider.",
+      "button": "Soumettre mon cas"
+    }
+  },
+  "Track": {
+    "badge": "Portail de Suivi Sécurisé",
+    "title": "Suivez Votre Dossier.",
+    "description": "Entrez votre numéro de téléphone enregistré pour accéder à votre statut et suivre la progression de votre dossier juridique.",
+    "placeholder": "Numéro de téléphone (+243...)",
+    "submit": "Accéder au Registre",
+    "results_title": "Dossiers Enregistrés",
+    "last_update": "Dernière Mise à jour",
+    "no_records": "Aucun Dossier Trouvé",
+    "no_records_desc": "Nous n'avons trouvé aucun cas clinique associé à ce numéro de téléphone. Veuillez vérifier le numéro ou contacter notre bureau.",
+    "confidentiality_title": "Confidentialité",
+    "confidentiality_desc": "Vos données sont protégées par le secret judiciaire. L'accès est restreint aux bénéficiaires enregistrés.",
+    "authority_title": "Autorité Légale",
+    "authority_desc": "Les statuts sont mis à jour en temps réel par nos experts juridiques après chaque étape procédurale."
+  },
+  "Search": {
+    "placeholder": "Chercher un rapport, un expert ou un article...",
+    "min_chars": "Saisissez au moins 2 caractères",
+    "sections": {
+      "articles": "Travaux & Analyses",
+      "publications": "Bibliothèque PDF"
+    },
+    "footer_hint": "Appuyez sur Entrée pour voir tout",
+    "esc_hint": "pour fermer"
+  },
+  "PublicationsHero": {
+    "latest": "Dernière Publication",
+    "readingTime": "{time} MIN DE LECTURE",
+    "access": "Accéder au Journal Complet",
+    "preview": "Aperçu PDF"
+  },
+  "ClinicalMap": {
+    "badge": "Accès Géographique",
+    "title": "Présence sur le Terrain",
+    "description": "Le CREDDA déploie ses experts au plus près des communautés. Nos cliniques fixes et mobiles couvrent les points stratégiques de la région des Grands Lacs.",
+    "loading": "Chargement des données géographiques...",
+    "mobile": "Clinique Mobile",
+    "fixed": "Centre Fixe"
+  },
+  "Navbar": {
+    "institution": "L'Institution",
+    "expertise": "Expertises",
+    "research": "Axes de Recherche",
+    "clinical": "Clinique Juridique",
+    "library": "Bibliothèque",
+    "researchers": "Chercheurs",
+    "gallery": "Galerie",
+    "contact": "Contact",
+    "portal": "Portail",
+    "consult": "Consulter le département",
+    "search": "Rechercher"
+  },
+  "PrivacyPage": {
+    "header": {
+      "badge": "Protection des données",
+      "title": "Politique de <span>Confidentialité</span>",
+      "description": "Le CREDDA-ULPGL s'engage à protéger vos informations personnelles conformément aux standards éthiques et académiques."
+    },
+    "sections": [
+      {
+        "title": "Données Collectées",
+        "content": "Nous collectons les données fournies via nos formulaires (contact, inscription, suivi clinique) : nom, email, téléphone, et affiliation institutionnelle."
+      },
+      {
+        "title": "Finalités du Traitement",
+        "content": "Vos données sont utilisées pour le suivi des cas de la clinique juridique, la diffusion de nos publications et la gestion de notre réseau de chercheurs."
+      },
+      {
+        "title": "Sécurité & Conservation",
+        "content": "Les données sont cryptées et stockées sur des serveurs sécurisés. L'accès est strictement restreint au secrétariat scientifique."
+      },
+      {
+        "title": "Vos Droits",
+        "content": "Vous disposez d'un droit d'accès, de rectification et d'effacement de vos données sur simple demande à privacy@credda-ulpgl.org."
+      }
+    ],
+    "footer": {
+      "title": "Besoin de plus d'informations ?",
+      "description": "Pour toute question concernant notre politique de confidentialité ou pour exercer vos droits, n'hésitez pas à nous contacter.",
+      "cta": "Écrire au secrétariat"
+    }
+  },
+  "LegalPage": {
+    "header": {
+      "badge": "Informations Officielles",
+      "title": "Mentions <span>Légales</span>",
+      "description": "Informations juridiques relatives à l'institution et aux conditions d'utilisation du site."
+    },
+    "sections": [
+      {
+        "title": "Éditeur du Site",
+        "content": "Centre de Recherche sur la Démocratie et le Développement en Afrique (CREDDA-ULPGL), une institution académique de l'Université Libre des Pays des Grands Lacs (ULPGL-Goma)."
+      },
+      {
+        "title": "Direction",
+        "content": "Directeur de la Publication : Prof. Dr. Kennedy Kihangi Bindu, Directeur du CREDDA."
+      },
+      {
+        "title": "Siège Social",
+        "content": "Campus Salomon, Avenue de la Corniche, Q. Himbi, Goma, Nord-Kivu, République Démocratique du Congo."
+      },
+      {
+        "title": "Propriété Intellectuelle",
+        "content": "Tous les rapports, articles et contenus multimédias sont la propriété exclusive du CREDDA-ULPGL, sauf mention contraire. Toute reproduction est soumise à autorisation préalable."
+      }
+    ]
+  },
+  "AdminDashboard": {
+    "home": {
+      "title": "Administration",
+      "subtitle": "Gestion de la plateforme CREDDA",
+      "kpis": {
+        "publications": "Total Publications",
+        "publications_trend": "+12% ce mois",
+        "cases": "Cas Cliniques Actifs",
+        "cases_trend": "Litiges environnementaux",
+        "members": "Membres de l'Équipe",
+        "members_trend": "Chercheurs actifs",
+        "media": "Médiathèque",
+        "media_trend": "Photos & vidéos stockées"
+      },
+      "quick_actions": {
+        "title": "Actions Rapides",
+        "new_publication": "Nouvelle Publication",
+        "new_case": "Créer un Cas Clinique",
+        "add_media": "Ajouter un Média",
+        "invite_researcher": "Inviter un Chercheur"
+      },
+      "analytics": {
+        "publications_evolution": "Évolution des Publications & Recherches",
+        "cases_distribution": "Répartition des Cas Cliniques",
+        "cases_statuses": {
+          "pending": "En attente",
+          "in_progress": "En cours",
+          "resolved": "Résolus"
+        },
+        "cases_total": "Total Cas",
+        "no_data": "Pas assez de données pour afficher le graphique"
+      },
+      "activity": {
+        "title": "Activité Récente",
+        "empty": "Aucune activité récente.",
+        "you": "Vous"
+      }
+    },
+    "overview": {
+      "badge": "Système Opérationnel",
+      "db": "• Database: Neon PostgreSQL",
+      "title": "Dashboard <italic>Overview.</italic>",
+      "subtitle": "Gestion du savoir pour la région {locale} • {date}",
+      "viewSite": "Voir le site",
+      "newContent": "Nouveau Contenu"
+    },
+    "stats": {
+      "articles": {
+        "label": "Articles Scientifiques",
+        "sub": "{count} en ligne"
+      },
+      "publications": {
+        "label": "Bibliothèque PDF",
+        "sub": "Rapports archivés"
+      },
+      "members": {
+        "label": "Corps de Recherche",
+        "sub": "Experts & Staff"
+      },
+      "messages": {
+        "label": "Requêtes Contact",
+        "sub": "Messages non lus"
+      }
+    },
+    "recentContent": {
+      "title": "Travaux Récents",
+      "manage": "Gérer tout",
+      "untitled": "Sans titre",
+      "general": "Général",
+      "modified": "Modifié le {date}",
+      "search": {
+        "placeholder": "Rechercher un article, un membre ou une donnée...",
+        "results": "Résultats de recherche",
+        "searching": "Recherche en cours...",
+        "noResults": "Aucun résultat trouvé pour \"{query}\"",
+        "shortcut": "Rechercher"
+      },
+      "ui": {
+        "theme": "Changer le thème",
+        "language": "Changer de langue",
+        "notifications": "Notifications",
+        "profile": "Profil Utilisateur"
+      },
+      "sidebar": {
+        "main": "Principal",
+        "dashboard": "Dashboard",
+        "articles": "Articles",
+        "programs": "Programmes",
+        "gallery": "Galerie",
+        "team": "Équipe",
+        "clinical": "Cas Cliniques",
+        "resources": "Ressources",
+        "sessions": "Itinérances",
+        "messages": "Messages",
+        "announcements": "Annonces",
+        "users": "Accès",
+        "profile": "Mon Profil",
+        "active": "Actif",
+        "logout": "Déconnexion"
+      },
+      "form": {
+        "save": "Enregistrer",
+        "saving": "Enregistrement...",
+        "cancel": "Annuler",
+        "delete": "Supprimer",
+        "edit": "Modifier",
+        "create": "Créer",
+        "search": "Rechercher...",
+        "noResults": "Aucun résultat trouvé",
+        "optional": "(Optionnel)",
+        "required": "Requis"
+      },
+      "ErrorPage": {
+        "title": "Une erreur {italic} inattendue {/italic} est survenue.",
+        "description": "Nous avons rencontré un problème technique lors du traitement de cette page. Notre équipe a été notifiée.",
+        "retry": "Réessayer",
+        "home": "Retour à l'accueil",
+        "reported": "Erreur signalée",
+        "system": "Erreur Système"
+      }
+    }
+  },
+  "AdminProfile": {
+    "header": {
+      "badge": "Gestion de Compte",
+      "title": "Mon <italic>Profil</italic>",
+      "subtitle": "\"L'intégrité de vos données est la fondation de notre sécurité institutionnelle.\"",
+      "protected": "Protégé par Auth.js"
+    },
+    "card": {
+      "certified": "Compte Certifié",
+      "securityTitle": "Sécurité de Session",
+      "securityDesc": "Votre session admin est protégée par un protocole SSL. Si vous remarquez une activité suspecte, changez immédiatement votre mot de passe et déconnectez-vous."
+    },
+    "personal": {
+      "title": "Informations Personnelles",
+      "name": "Nom complet",
+      "email": "Email professionnel",
+      "phone": "Téléphone de liaison",
+      "bio": "Biographie Courte",
+      "bioPlaceholder": "Expertise, titres académiques...",
+      "save": "Enregistrer les modifications"
+    },
+    "security": {
+      "title": "Sécurité & Accès",
+      "currentPassword": "Mot de passe actuel",
+      "newPassword": "Nouveau mot de passe",
+      "confirmPassword": "Confirmer le nouveau",
+      "submit": "Réinitialiser les Clés d'Accès"
+    },
+    "preferences": {
+      "title": "Préférences",
+      "language": "Langue préférée",
+      "languageLabel": "Choisir la langue"
+    },
+    "messages": {
+      "loadingProfile": "Mise à jour de votre profil...",
+      "successProfile": "Profil mis à jour avec succès",
+      "loadingPassword": "Sécurisation de votre nouveau mot de passe...",
+      "successPassword": "Mot de passe modifié",
+      "errorUpdate": "Une erreur est survenue",
+      "errorConn": "Erreur de connexion",
+      "errorMatch": "Les mots de passe ne correspondent pas"
+    },
+    "welcome": {
+      "morning": "Bonjour",
+      "afternoon": "Bon après-midi",
+      "evening": "Bonsoir"
+    }
+  },
+  "Profile": {
+    "header": {
+      "subtitle": "\"L'intégrité de vos données est la fondation de notre sécurité institutionnelle.\"",
+      "protected": "Protégé par Auth.js"
+    },
+    "card": {
+      "certified": "Compte Certifié",
+      "securityTitle": "Sécurité de Session",
+      "securityDesc": "Votre session admin est protégée par un protocole SSL. Si vous remarquez une activité suspecte, changez immédiatement votre mot de passe et déconnectez-vous."
+    },
+    "tabs": {
+      "personal": "Informations Personnelles",
+      "security": "Sécurité du Compte",
+      "preferences": "Préférences"
+    },
+    "personal": {
+      "name": "Nom complet",
+      "email": "Email professionnel",
+      "phone": "Téléphone de liaison",
+      "bio": "Biographie Courte",
+      "bioPlaceholder": "Expertise, titres académiques..."
+    },
+    "security": {
+      "currentPassword": "Mot de passe actuel",
+      "newPassword": "Nouveau mot de passe",
+      "confirmPassword": "Confirmer le nouveau"
+    },
+    "preferences": {
+      "title": "Préférences",
+      "language": "Langue préférée"
+    },
+    "buttons": {
+      "save": "Enregistrer les modifications"
+    },
+    "messages": {
+      "loading": "Enregistrement...",
+      "successProfile": "Profil mis à jour avec succès",
+      "successPassword": "Mot de passe modifié",
+      "errorUpdate": "Une erreur est survenue",
+      "errorConn": "Erreur de connexion",
+      "errorMatch": "Les mots de passe ne correspondent pas"
+    },
+    "welcome": {
+      "morning": "Bonjour",
+      "afternoon": "Bon après-midi",
+      "evening": "Bonsoir"
+    }
+  },
+  "MessagesInbox": {
+    "title": "Messages",
+    "search": {
+      "placeholder": "Rechercher un message..."
+    },
+    "filters": {
+      "all": "Tous",
+      "unread": "Non lus",
+      "archived": "Archivés",
+      "yesterday": "Hier"
+    },
+    "empty": {
+      "noMessages": "Aucun message disponible",
+      "title": "Sélectionnez un message",
+      "description": "Cliquez sur un message de la liste pour le lire"
+    },
+    "actions": {
+      "markRead": "Marquer comme lu",
+      "markUnread": "Marquer comme non lu",
+      "archive": "Archiver",
+      "reply": "Répondre"
+    },
+    "messages": {
+      "archived": "Message archivé",
+      "replied": "Réponse envoyée",
+      "emptyReply": "Veuillez écrire votre réponse d'abord"
+    },
+    "reply": {
+      "title": "Répondre à ce message",
+      "placeholder": "Écrivez votre réponse ici...",
+      "cancel": "Annuler",
+      "send": "Envoyer"
+    }
+  },
+  "AdminUsers": {
+    "new": {
+      "title": "Créer un Administrateur",
+      "subtitle": "Ce compte aura accès à toute la gestion du site.",
+      "name": "Nom Complet",
+      "email": "Email Professionnel",
+      "password": "Mot de passe provisoire",
+      "submit": "Générer l'accès"
+    }
+  },
+  "AboutPage": {
+    "hero": {
+      "badge": "FONDÉ EN 2008 • EXCELLENCE ACADÉMIQUE",
+      "title": "Penser le <italic>Droit</italic>, Bâtir l'Avenir.",
+      "subtitle": "Le CREDDA est l'épicentre de la recherche juridique en RDC, fusionnant rigueur scientifique et engagement social.",
+      "breadcrumb": "Institution > À Propos"
+    },
+    "story": {
+      "badge": "Notre Genèse",
+      "title": "Une Histoire Écrite par la Recherche et l'Action.",
+      "p1": "Tout commence en 2008, au cœur d'une région marquée par l'instabilité et les conflits récurrents : les Grands Lacs Africains. Le CREDDA est né d'une conviction profonde : la nécessité absolue d'une réflexion endogène, scientifique et rigoureuse pour comprendre et résoudre les crises locales.",
+      "p2": "À l'Université Libre des Pays des Grands Lacs (ULPGL-Goma), une poignée de chercheurs visionnaires ont décidé de sortir des amphithéâtres pour affronter la réalité du terrain. À travers notre clinique juridique, ils ont bâti un pont entre l'académie et la société, transformant le savoir théorique en action sociale directe.",
+      "p3": "Aujourd'hui, le CREDDA ne se contente plus d'analyser. Il agit. De l'assistance juridique gratuite aux plus vulnérables jusqu'à la protection acharnée de l'environnement face au changement climatique, notre centre est devenu le fer de lance de la justice environnementale et de la bonne gouvernance en RDC.",
+      "image_label": "Héritage & Excellence",
+      "highlights": {
+        "title": "Notre Impact en Chiffres",
+        "items": [
+          "Production scientifique certifiée internationalement",
+          "Aide juridique gratuite pour les vulnérables",
+          "Observatoire de la démocratie dans les Grands Lacs",
+          "Expertise unique en foncier et environnement"
+        ]
+      }
+    },
+    "mission": {
+      "badge": "Thématiques Principales",
+      "title": "Un impact ancré dans la science.",
+      "desc": "Nous articulons notre recherche autour de trois thématiques fondamentales pour répondre aux défis du continent.",
+      "cards": {
+        "research": {
+          "title": "Conflits armés & ressources naturelles",
+          "desc": "Au cœur de l'Afrique des Grands Lacs, l'exploitation illicite des ressources naturelles finance et perpétue des conflits armés dévastateurs. Le CREDDA mène des recherches empiriques pour analyser ces dynamiques complexes, documenter les violations des droits humains qui en découlent, et proposer des cadres de gouvernance transparents favorisant la traçabilité et l'équité, afin de briser le cycle de la violence liée aux minerais de sang."
+        },
+        "innovation": {
+          "title": "Justice, environnement & climat",
+          "desc": "Face à l'urgence climatique et à la dégradation alarmante des écosystèmes du bassin du Congo, le CREDDA se positionne comme un bouclier juridique. Par le biais de notre Clinique de Droit de l'Environnement, nous défendons les droits fondamentaux des communautés locales et des peuples autochtones, tout en menant un plaidoyer rigoureux pour une transition écologique juste et une responsabilisation face aux crimes environnementaux."
+        },
+        "impact": {
+          "title": "Paix, sécurité & gouvernance",
+          "desc": "La stabilité régionale dépend d'institutions démocratiques solides et d'une sécurité humaine garantie. Nos chercheurs déconstruisent les racines de l'instabilité politique et institutionnelle. Nous œuvrons pour le renforcement de l'État de droit, la promotion d'une gouvernance participative et la résolution pacifique des différends, posant ainsi les jalons d'une paix durable et d'un développement inclusif dans la région."
+        }
+      }
+    },
+    "history": {
+      "badge": "Notre Parcours",
+      "title": "Un parcours de rigueur et d'engagement.",
+      "timeline": [
+        {
+          "year": "2008",
+          "title": "Création du Centre",
+          "desc": "Fondation du Centre de Recherche et d’Études pour le Développement (CREDDA) avec pour vision de promouvoir la recherche académique en Afrique."
+        },
+        {
+          "year": "2012",
+          "title": "Structuration académique",
+          "desc": "Renforcement des axes de recherche et mise en place des premiers programmes scientifiques structurés."
+        },
+        {
+          "year": "2016",
+          "title": "Expansion des activités",
+          "desc": "Extension des domaines de recherche et intégration de projets interdisciplinaires avec des partenaires régionaux."
+        },
+        {
+          "year": "2020",
+          "title": "Digitalisation du centre",
+          "desc": "Introduction des outils numériques dans la recherche et archivage digital complet des publications."
+        },
+        {
+          "year": "2023",
+          "title": "Transformation moderne",
+          "desc": "Modernisation de l’infrastructure de recherche et structuration vers une plateforme digitale."
+        },
+        {
+          "year": "2026",
+          "title": "CREDDA ULPGL",
+          "desc": "Lancement de la plateforme unifiée, digitalisation complète des services et vision internationale."
+        }
+      ]
+    },
+    "values": {
+      "badge": "Nos Valeurs",
+      "title": "Les principes qui guident notre action.",
+      "items": {
+        "excellence": {
+          "title": "Excellence",
+          "desc": "La rigueur scientifique comme standard absolu."
+        },
+        "ethics": {
+          "title": "Éthique",
+          "desc": "Une intégrité totale dans toutes nos recherches."
+        },
+        "independence": {
+          "title": "Indépendance",
+          "desc": "Une liberté académique au service de la vérité."
+        },
+        "impact": {
+          "title": "Impact",
+          "desc": "Une science utile pour la transformation sociale."
+        },
+        "vision": {
+          "title": "Vision Africaine",
+          "desc": "Porter haut l'intelligence du continent."
+        }
+      }
+    },
+    "impact": {
+      "title": "Chiffres Clés",
+      "stats": [
+        { "id": "partners", "label": "Partenaires Institutionnels" },
+        { "id": "articles", "label": "Articles & Analyses" },
+        { "id": "cases", "label": "Cas Cliniques Traités" },
+        { "id": "researchers", "label": "Chercheurs & Experts" }
+      ]
+    },
+    "vision": {
+      "title": "Bâtir l'Intelligence Africaine Moderne.",
+      "text": "Le CREDDA ne se contente pas d'observer les changements du monde ; nous préparons les esprits à les anticiper. Notre vision est celle d'une Afrique capable de produire sa propre science pour résoudre ses propres défis, dans un dialogue permanent avec le monde."
+    },
+    "cde": {
+      "badge": "Clinique de Droit de l'Environnement",
+      "title": "4 Axes Stratégiques",
+      "subtitle": "Afférée au CREDDA-ULPGL, la CDE déploie ses compétences à travers quatre axes pour une justice environnementale durable.",
+      "axes": [
+        {
+          "title": "Droits environnementaux",
+          "desc": "Défense et promotion des droits fondamentaux liés à l'environnement pour les communautés locales et peuples autochtones."
+        },
+        {
+          "title": "Justice climatique et environnementale",
+          "desc": "Contentieux stratégique et plaidoyer pour une équité face aux impacts des changements climatiques en RDC."
+        },
+        {
+          "title": "Droits fonciers et accès aux ressources naturelles",
+          "desc": "Assistance juridique pour la sécurisation des terres et la protection de l'accès équitable aux ressources naturelles."
+        },
+        {
+          "title": "Lutte contre la pollution et la dégradation de l'environnement",
+          "desc": "Actions légales et sensibilisation contre la pollution industrielle, minière et agricole qui menacent les écosystèmes."
+        }
+      ]
+    },
+    "cta": {
+      "title": "Rejoignez une nouvelle génération de chercheurs et d’acteurs du changement.",
+      "button": "Devenir Partenaire"
+    }
+  },
+  "ProgrammesPage": {
+    "header": {
+      "badge": "Expertise & Action",
+      "title": "Domaines d'Intervention",
+      "description": "La Clinique de Droit Environnemental (CDE) du CREDDA déploie ses compétences à travers sept axes stratégiques pour une justice sociale et durable."
+    }
+  },
+  "EventsPage": {
+    "header": {
+      "badge": "Agenda Scientifique",
+      "title": "Événements & Conférences",
+      "description": "Participez à nos symposiums, ateliers cliniques et présentations de rapports annuels pour rester au cœur de l'innovation juridique."
+    },
+    "upcoming": "À Venir",
+    "archives": "Archives",
+    "no_events": "Aucun événement prévu prochainement"
+  },
+  "GlobalCTA": {
+    "badge": "Rejoignez le Mouvement",
+    "title": "Construire l'avenir par la <span>Science</span>.",
+    "partner": "Devenir Partenaire",
+    "about": "Le Projet CREDDA",
+    "mission": "Lire notre Mission",
+    "collaboration": "Collaborer avec les meilleurs au monde",
+    "portal": "Portail Chercheur"
+  },
+  "MediaCenter": {
+    "hero": {
+      "badge": "Multimédia",
+      "title": "Galerie & Événements",
+      "subtitle": "Un voyage visuel à travers l'impact du CREDDA en RDC et à l'international.",
+      "stats": {
+        "events": "Événements Documentés",
+        "media": "Contenus Multimédias",
+        "videos": "Reportages Vidéo"
+      }
+    },
+    "filters": {
+      "all": "Tout",
+      "events": "Événements",
+      "videos": "Vidéos",
+      "gallery": "Galerie"
+    },
+    "explorer": {
+      "itemsPerPage": "Afficher :",
+      "back": "Retour à la Galerie",
+      "events_title": "Événements Académiques",
+      "videos_title": "Reportages Vidéo",
+      "gallery_title": "Galerie Institutionnelle",
+      "narrative_events": "Plus de {count} événements académiques et activités scientifiques documentés.",
+      "narrative_videos": "{count} reportages et documentaires sur l'impact du CREDDA.",
+      "narrative_gallery": "Une archive visuelle vivante des activités du CREDDA."
+    },
+    "eventCard": {
+      "viewMore": "Voir les détails",
+      "location": "Lieu",
+      "organizer": "Organisé par"
+    },
+    "modal": {
+      "next": "Suivant",
+      "prev": "Précédent",
+      "close": "Fermer",
+      "info": "Détails de l'image"
+    },
+    "Dashboard": {
+      "dashboard_title": "Tableau de Bord",
+      "welcome_message": "Bienvenue sur l'espace d'administration CREDDA-ULPGL.",
+      "stats": {
+        "articles": "Articles",
+        "publications": "Publications",
+        "clinical_cases": "Dossiers Cliniques",
+        "audit_logs": "Actions Audit"
+      },
+      "recent_activity": "Activité Récente",
+      "infrastructure": "Infrastructure",
+      "stable": "Stable",
+      "connected": "Connecté",
+      "access_gallery": "Accéder à la Galerie",
+      "no_activity": "Aucune activité récente enregistrée."
+    }
+  }
+}

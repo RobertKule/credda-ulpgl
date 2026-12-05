@@ -1,0 +1,1664 @@
+{
+  "ErrorPage": {
+    "title": "Hitilafu ya <italic>Kisayansi</italic> Imetokea",
+    "description": "Mifumo yetu imekumbwa na usumbufu usiotarajiwa. Timu ya ufundi ya CREDDA imearifiwa.",
+    "retry": "Jaribu tena",
+    "home": "Rudi Nyumbani",
+    "reported": "Imearifiwa kiotomatiki",
+    "system": "CREDDA CORE"
+  },
+  "Navigation": {
+    "home": "Nyumbani",
+    "publications": "Machapisho",
+    "mediaCenter": "Media Center",
+    "announcements": "Matangazo",
+    "about": "Taasisi",
+    "events": "Matukio",
+    "gallery": "Nyumba ya Sanaa",
+    "team": "Timu",
+    "contact": "Wasiliana",
+    "login": "Ingia",
+    "dashboard": "Dashboard",
+    "research": "Utafiti",
+    "ticker": {
+      "item1": "Machapisho mpya juu ya haki ya hali ya hewa katika RDC",
+      "item2": "Kliniki inayotembea imepangwa Kalehe mnamo Machi 25",
+      "item3": "Ushirikiano umeimarishwa na Chuo Kikuu cha Oxford",
+      "item4": "Ripoti ya 2025 juu ya demokrasia inapatikana"
+    }
+  },
+  "HomePage": {
+    "hero": {
+      "badge": "#1 Utafiti na Ubora 2025",
+      "title_prefix": "Kuendesha Mabadiliko kwa",
+      "title_carousel": [
+        "Maarifa ya Afrika",
+        "Ubora",
+        "Ubunifu",
+        "Maendeleo",
+        "Haki"
+      ],
+      "subtitle": "Jiunge na maelfu ya watafiti na watendaji wa maendeleo duniani kote kwa kupata rasilimali zilizoundwa kwa akili za kisasa.",
+      "subtitle_credda": "Jiunge na maelfu ya watafiti na watendaji wa maendeleo duniani kote kwa kupata rasilimali zilizoundwa kwa akili za kisasa.",
+      "subtitle_ulpgl": "Chuo Kikuu Huria cha Nchi za Maziwa Makuu, nguzo ya ubora wa kitaaluma katika RDC.",
+      "institutional_description": "CREDDA ni kituo cha utafiti cha taaluma mbalimbali cha ubora kilichoundwa na Chuo Kikuu Huria cha Nchi za Maziwa Makuu (ULPGL).",
+      "discover": "Gundua tafiti zetu",
+      "carousel": [
+        {
+          "text": "CREDDA inazalisha utafiti wa hali ya juu ili kubadilisha taasisi za Afrika na kukuza ubora.",
+          "number": "5000+",
+          "label": "Machapisho ya Kisayansi"
+        },
+        {
+          "text": "Kwa miaka 16, tumekuwa tukijenga urithi wa kitalaamu wa ubora katikati mwa eneo la Maziwa Makuu.",
+          "number": "16",
+          "label": "Miaka ya Utaalamu"
+        },
+        {
+          "text": "Kliniki yetu ya kisheria inahakikisha ulinzi wa mazingira na upatikanaji wa haki kwa watu walio hatarini zaidi.",
+          "number": "2000+",
+          "label": "Wanufaika waliosaidiwa"
+        }
+      ]
+    },
+    "stats": {
+      "badge": "Athari na Ubora",
+      "titleLine1": "Athari za CREDDA",
+      "titleLine2": "katika takwimu",
+      "years": "Miaka ya uzoefu",
+      "pubs": "Machapisho ya Kisayansi",
+      "partners": "Washirika wa Kimataifa",
+      "cases": "Wafaidika wa Kliniki",
+      "articles": "Makala ya Utafiti",
+      "members": "Wanachama wa Timu"
+    },
+    "about": {
+      "badge": "Urithi wa Kiakademia",
+      "title": "Kufafanua Mustakabali wa <span>Utafiti wa Kisheria</span>",
+      "description_p1": "Kituo cha Utafiti juu ya Demokrasia na Maendeleo barani Afrika (CREDDA) ni taasisi ya ubora iliyojitolea kwa uchambuzi wa kina wa changamoto za kisheria na kijamii.",
+      "description_p2": "Inashirikiana na ULPGL-Goma, tunachanganya utaalamu wa kiakademia na hatua nyanjani ili kukuza haki ya usawa na endelevu barani kote."
+    },
+    "research": {
+      "badge": "Maabara ya Ubunifu",
+      "badge_insight": "— Gundua Maarifa Muhimu",
+      "title": "Machapisho Yetu",
+      "title_insight": "Tuangalie <span>Utafiti</span> wetu",
+      "subtitle": "& Machapisho ya Kisayansi",
+      "description": "Gundua michango yetu ya hivi punde ya kisayansi na uchunguzi wa kisheria barani Afrika.",
+      "cta": "Fikia Kumbukumbu Kamili",
+      "cta_view_all": "Gundua utafiti wote",
+      "cta_insight": "Tazama Maarifa Yote",
+      "lab": "Labu ya CREDDA",
+      "journal": "Majonali ya CREDDA",
+      "read_more": "Soma makala"
+    },
+    "clinical": {
+      "badge": "Athari na Haki",
+      "title": "Kliniki ya Sheria",
+      "subtitle": "ya CREDDA",
+      "description": "Daraja kati ya nadharia ya kisheria na hatua za kijamii, kutoa msaada wa moja kwa moja kwa walio hatarini zaidi.",
+      "cta": "Omba msaada wa kisheria",
+      "impact": "Athari ya Moja kwa Moja",
+      "families": "{count}+ Familia Zilizosaidiwa",
+      "actions": {
+        "land": {
+          "title": "Haki za Ardhi",
+          "desc": "Kulinda ardhi na kusuluhisha migogoro ya jamii."
+        },
+        "mobile": {
+          "title": "Haki Inayotembea",
+          "desc": "Upatikanaji wa sheria katika maeneo ya mbali ya mkoa."
+        }
+      }
+    },
+    "team": {
+      "title": "Timu yetu",
+      "title_main": "Timu Yetu",
+      "title_sub": "ya Ubora",
+      "subtitle": "Timu ya Utafiti",
+      "badge": "KIDOKEZO CHA KIAKADEMIA",
+      "description": "Timu ya wataalamu waliojitolea kwa utafiti na ubora.",
+      "read_more": "Tazama timu",
+      "prev": "Iliyopita",
+      "next": "Inayofuata"
+    },
+    "testimonials": {
+      "badge": "Imani ya Kimataifa",
+      "title_center": "Wanatuaamini",
+      "title_main": "Wanachosema",
+      "title_sub": "Kuhusu Sisi",
+      "play_video": "Cheza Video",
+      "subtitle_center": "Sikiliza kutoka kwa watafiti na washirika duniani kote kuhusu uzoefu wao na CREDDA-ULPGL.",
+      "prev": "Iliyopita",
+      "next": "Inayofuata",
+      "items": [
+        {
+          "name": "David MICHAEL PEYTON",
+          "role": "Mgombea wa PhD, Chuo Kikuu cha Northwestern",
+          "text": "Singeweza kuota washirika bora wa utafiti kuliko kitivo na wafanyakazi wa CREDDA-ULPGL. Sio tu kwamba waliweza kusaidia aina kadhaa za ukusanyaji wa data, lakini pia walitoa fursa za maoni kutoka kwa wasomi wa Kikongo.",
+          "image": "/images/testimonials/Peyton.webp"
+        },
+        {
+          "name": "Heather LYNNE ZIMMERMAN",
+          "role": "Mwanafunzi wa Master, Shule ya Uchumi ya London (LSE)",
+          "text": "Mpendwa Profesa Kennedy Kihangi, asante sana kwa kunikaribisha kwa ukarimu mkubwa katika jamii! Nashukuru kwa mawazo na maoni yaliyotolewa kwenye utafiti wangu. Natazamia kurudi Goma.",
+          "image": "/images/testimonials/heather.webp"
+        },
+        {
+          "name": "Britta Sjöstedt",
+          "role": "Mgombea wa PhD, Chuo Kikuu cha Lund",
+          "text": "Nilitembelea ULPGL mnamo 2015 kufanya utafiti wa udaktari wangu. Profesa Kennedy KIHANGI BINDU alikuwa mwenyeji mzuri ambaye alisaidia kuwasiliana na watafiti na mashirika mengine.",
+          "image": "/images/testimonials/britta.webp"
+        }
+      ]
+    },
+    "library": {
+      "badge": "Rasilimali",
+      "title": "Maktaba ya <span>Kidijitali</span>",
+      "description": "Gundua ripoti zetu za mwisho za utafiti, uchambuzi wa kisheria na utafiti wa kesi.",
+      "cta": "Gundua kumbukumbu",
+      "stats": {
+        "publications": "Ripoti za Kumbukumbu",
+        "clinical": "Kesi za Kliniki",
+        "research": "Utafiti wa Kisayansi",
+        "total": "Jumla ya Rasilimali"
+      }
+    },
+    "partners": {
+      "title": "Mtandao wa Washirika wa Kimataifa",
+      "items": [
+        "Amnesty.webp",
+        "McCain.webp",
+        "Northwestern.webp",
+        "TWB.webp",
+        "worldbank.webp",
+        "Ceni.webp",
+        "Monusco.webp",
+        "Oxford.webp",
+        "Uhaki.webp",
+        "Harvard.webp",
+        "Morehouse.webp",
+        "PNUD.webp",
+        "ulpgl.webp"
+      ]
+    },
+    "Gallery": {
+      "badge": "KATIKA PICHA",
+      "title": "Nyumba ya",
+      "description": "Gundua maendeleo yetu ya hivi punde ya kisheria na uchambuzi wa nyanjani kupitia maudhui yetu ya media titika.",
+      "cta": "Uchunguzi kamili",
+      "load_more": "Pakia zaidi",
+      "total_images": "Picha katika maktaba ya media",
+      "cta_view_all": "Tazama nyumba kamili",
+      "modal": {
+        "close": "Funga",
+        "prev": "Iliyopita",
+        "next": "Inayofuata"
+      },
+      "title_highlight": "Sanaa ya CREDDA"
+    },
+    "intro_subtitle": "Utafiti na Ubora",
+    "about_caption": "Kufikiria Utawala wa Sheria.",
+    "video": {
+      "badge": "Uwakilishi wa Video",
+      "title": "Gundua <primary>Athari</primary> ya CREDDA",
+      "title_alt": "<line1>UBORA WA</line1> <line2>KIAKADEMIA</line2>",
+      "description": "Zama ndani ya mipango yetu kupitia uwakilishi huu. Tunafanya kazi kwa ustadi wa kitaaluma na uvumbuzi wa kijamii katika Jamhuri ya Kidemokrasia ya Kongo.",
+      "since": "Tangu",
+      "institution": "Taasisi",
+      "watch": "Tazama utangulizi"
+    },
+    "faq": {
+      "title": "Maswali Yanayoulizwa Mara kwa Mara",
+      "subtitle": "Kila kitu unachohitaji kujua kuhusu CREDDA, utafiti wetu na huduma zetu za kliniki.",
+      "items": [
+        {
+          "q": "CREDDA ni nini?",
+          "a": "CREDDA (Kituo cha Utafiti juu ya Demokrasia na Maendeleo barani Afrika) ni taasisi ya ubora ya taaluma mbalimbali iliyojitolea kwa uchambuzi wa changamoto za kisheria na kijamii, inayoshirikiana na ULPGL-Goma."
+        },
+        {
+          "q": "Ninawezaje kufaidika na kliniki ya kisheria?",
+          "a": "Kliniki yetu inatoa msaada wa bure kwa watu walio hatarini. Unaweza kuwasiliana nasi moja kwa moja kupitia fomu yetu au kutembelea ofisi zetu katika Kampasi ya Salomon."
+        },
+        {
+          "q": "Ninawezaje kupata machapisho?",
+          "a": "Mengi ya machapisho yetu ya kisayansi na ripoti za kliniki zinapatikana kwa ufikiaji huru (Open Access) katika maktaba yetu ya kidijitali kwenye tovuti hii."
+        },
+        {
+          "q": "Je, unatoa ushirikiano wa utafiti?",
+          "a": "Ndiyo, CREDDA inashirikiana na vyuo vikuu vingi vya kimataifa (Oxford, Northwestern, LSE, n.k.). Wasiliana na sekretarieti yetu ya kisayansi kwa pendekezo lolote."
+        }
+      ]
+    },
+    "Timeline": {
+      "badge": "Safari Yetu",
+      "title": "Historia na Maendeleo",
+      "items": {
+        "2008": {
+          "title": "Kuanzishwa kwa Kituo",
+          "description": "Msingi wa Kituo cha Utafiti na Masomo ya Maendeleo (CREDDA)."
+        },
+        "2012": {
+          "title": "Muundo wa Kiakademia",
+          "description": "Kuimarisha nyanja za utafiti na kuanzisha programu za kwanza za kisayansi."
+        },
+        "2016": {
+          "title": "Upanuzi wa Shughuli",
+          "description": "Upanuzi wa nyanja za utafiti na ushirikiano wa miradi ya fani mbalimbali."
+        },
+        "2020": {
+          "title": "Kidijitali Kituoni",
+          "description": "Kuanzishwa kwa zana za kidijitali katika utafiti na uhifadhi kamili wa machapisho."
+        },
+        "2023": {
+          "title": "Mageuzi ya Kisasa",
+          "description": "Kuboresha miundombinu ya utafiti na kuunda jukwaa la kidijitali."
+        },
+        "2026": {
+          "title": "CREDDA ULPGL (Sasa)",
+          "description": "Uzinduzi wa jukwaa moja, huduma kamilifu za kidijitali na maono ya kimataifa."
+        }
+      }
+    },
+    "piliers": {
+      "badge": "HUDUMA ZETU",
+      "title": "Nguzo 4 za Hatua",
+      "subtitle": "CREDDA inatekeleza utaalamu wake kupitia huduma nne za msingi kwa utafiti na maendeleo barani Afrika.",
+      "items": [
+        {
+          "title": "Ubunifu, Usimamizi na Uratibu wa Miradi",
+          "desc": "Kutoka wazo hadi utekelezaji, tunaongoza miradi ya utafiti na maendeleo yenye athari kubwa.",
+          "icon": "FolderKanban"
+        },
+        {
+          "title": "Utafiti, Ukusanyaji, Uchambuzi na Usindikaji wa Data",
+          "desc": "Utaalamu mkali katika utafiti wa kimajaribio, tafiti za uwanjani na uchambuzi wa data.",
+          "icon": "BarChart3"
+        },
+        {
+          "title": "Mikutano, Semina na Mafunzo",
+          "desc": "Kupanga matukio ya kisayansi na programu za kuimarisha uwezo kwa wadau wa uwanjani.",
+          "icon": "GraduationCap"
+        },
+        {
+          "title": "Ushirikiano na Mtandao",
+          "desc": "Kujenga na kuhuisha mtandao wa kimataifa wa vyuo vikuu, NGO na taasisi washirika.",
+          "icon": "Network"
+        }
+      ]
+    },
+    "cta": {
+      "badge": "JIUNGE NASI",
+      "title": "Wacha Kujenga <span>Mustakabali</span> Pamoja.",
+      "collaboration": "Gundua fursa zetu za ushirikiano wa kitaaluma na kitaasisi.",
+      "partner": "Kuwa Mshirika",
+      "about": "Gundua CREDDA"
+    }
+  },
+  "metadata": {
+    "home": {
+      "title": "CREDDA-ULPGL | Utafiti na Haki ya Mazingira",
+      "description": "Kituo cha utafiti na kliniki ya kisheria huko Goma — demokrasia, maendeleo endelevu na upatikanaji wa haki nchini RDC."
+    },
+    "about": {
+      "title": "Kuhusu | CREDDA-ULPGL",
+      "description": "Taasisi ya ubora inayoshirikiana na ULPGL-Goma."
+    },
+    "team": {
+      "title": "Timu | CREDDA-ULPGL",
+      "description": "Watafiti na wataalamu wa CREDDA."
+    },
+    "research": {
+      "title": "Utafiti | CREDDA-ULPGL",
+      "description": "Kazi juu ya utawala, demokrasia na maendeleo endelevu."
+    },
+    "programmes": {
+      "title": "Mipango | CREDDA-ULPGL",
+      "description": "Nyanja za kuingilia kati za Kituo na CDE."
+    },
+    "publications": {
+      "title": "Machapisho | CREDDA-ULPGL",
+      "description": "Makala na ripoti za CREDDA."
+    },
+    "events": {
+      "title": "Matukio | CREDDA-ULPGL",
+      "description": "Ajenda za mikutano na warsha."
+    },
+    "gallery": {
+      "title": "Nyumba ya Sanaa | CREDDA-ULPGL",
+      "description": "Picha za CREDDA katika hatua."
+    },
+    "contact": {
+      "title": "Wasiliana | CREDDA-ULPGL",
+      "description": "Andika kwa CREDDA-ULPGL huko Goma."
+    }
+  },
+  "loading": {
+    "label": "Inapakia"
+  },
+  "NotFound": {
+    "badge": "Hitilafu",
+    "title": "Ukurasa haujapatikana",
+    "description": "Rasilimali unayotafuta haipo au imehamishwa.",
+    "explore": "Viungo muhimu",
+    "home": "Nyumbani",
+    "research": "Utafiti",
+    "clinical": "Kliniki",
+    "team": "Timu",
+    "publications": "Machapisho",
+    "events": "Matukio",
+    "gallery": "Nyumba ya Sanaa",
+    "back": "Kurudi",
+    "contact": "Wasiliana",
+    "help": "Unahitaji msaada?"
+  },
+  "AboutPage": {
+    "hero": {
+      "badge": "ILIANZISHWA MNAMO 2008 • UBORA WA KIAKADEMIA",
+      "title": "Fikiria <italic>Sheria</italic>, Jenga Mustakabali.",
+      "subtitle": "CREDDA ni kitovu cha utafiti wa kisheria katika RDC, ikiunganisha ukali wa kisayansi na ahadi ya kijamii.",
+      "breadcrumb": "Taasisi > Kuhusu"
+    },
+    "story": {
+      "badge": "Mwanzo Wetu",
+      "title": "Historia Iliyoandikwa kwa Utafiti na Vitendo.",
+      "p1": "Yote yalianza mwaka wa 2008, katika kitovu cha mkoa uliokumbwa na ukosefu wa utulivu na migogoro ya mara kwa mara: Maziwa Makuu ya Afrika. CREDDA ilizaliwa kutokana na imani thabiti: hitaji kamili la tafakari ya ndani, ya kisayansi, na kali ili kuelewa na kutatua migogoro ya ndani.",
+      "p2": "Katika Chuo Kikuu Huria cha Nchi za Maziwa Makuu (ULPGL-Goma), kundi la watafiti wenye maono waliamua kuondoka kwenye kumbi za mihadhara ili kukabiliana na ukweli uwanjani. Walijenga daraja kati ya wasomi na jamii, wakibadilisha ujuzi wa kinadharia kuwa nguvu kwa hatua za kijamii.",
+      "p3": "Leo, CREDDA haichambui tu. Inachukua hatua. Kutoka kwa kutoa msaada wa kisheria bure kwa jamii zilizo hatarini hadi kulinda mazingira kwa nguvu dhidi ya mabadiliko ya tabianchi, kituo chetu kimekuwa kiongozi wa haki ya mazingira na utawala bora nchini RDC.",
+      "image_label": "Urithi na Ubora",
+      "highlights": {
+        "title": "Athari Zetu katika Takwimu",
+        "items": [
+          "Uzalishaji wa kisayansi uliothibitishwa kimataifa",
+          "Msaada wa kisheria wa bure kwa walio hatarini",
+          "Uchunguzi wa demokrasia katika Maziwa Makuu",
+          "Utaalamu wa kipekee katika ardhi na mazingira"
+        ]
+      }
+    },
+    "mission": {
+      "badge": "Mission Yetu",
+      "title": "Athari iliyozikwa katika sayansi.",
+      "desc": "Tunapitisha utaalamu wetu kupitia nguzo tatu za kimsingi ili kubadilisha changamoto kuwa fursa.",
+      "cards": {
+        "research": {
+          "title": "Migogoro ya silaha na rasilimali za asili",
+          "desc": "Katikati mwa Maziwa Makuu ya Afrika, unyonyaji haramu wa rasilimali za asili unafadhili na kuendeleza migogoro ya silaha yenye uharibifu. CREDDA inafanya utafiti wa kimajaribio kuchambua mienendo hii tata, kunakili ukiukwaji wa haki za binadamu unaotokana nayo, na kupendekeza mifumo ya utawala uwazi inayokuza ufuatiliaji na usawa, ili kuvunja mzunguko wa vurugu zinazohusishwa na madini ya migogoro."
+        },
+        "innovation": {
+          "title": "Haki, mazingira na mabadiliko ya hali ya hewa",
+          "desc": "Kukabiliana na dharura ya hali ya hewa na uharibifu wa kutisha wa mifumo ikolojia ya Bonde la Kongo, CREDDA inajiweka kama ngao ya kisheria. Kupitia Kliniki yetu ya Sheria ya Mazingira, tunatetea haki za msingi za jamii za mitaa na watu wa asili, huku tukitetea kwa uthabiti mpito wa haki wa kiikolojia na uwajibikaji kwa uhalifu wa mazingira."
+        },
+        "impact": {
+          "title": "Amani, usalama na utawala bora",
+          "desc": "Utulivu wa kikanda unategemea taasisi dhabiti za kidemokrasia na usalama wa uhakika wa binadamu. Watafiti wetu wanachambua mizizi ya ukosefu wa utulivu wa kisiasa na kitaasisi. Tunafanya kazi kuimarisha utawala wa sheria, kukuza utawala shirikishi na kutatua migogoro kwa amani, na hivyo kuweka msingi wa amani ya kudumu na maendeleo jumuishi katika kanda."
+        }
+      }
+    },
+    "history": {
+      "badge": "Safari Yetu",
+      "title": "Safari ya ukamilifu na kujitolea.",
+      "timeline": [
+        {
+          "year": "2008",
+          "title": "Kuanzishwa kwa Kituo",
+          "desc": "Msingi wa Kituo cha Utafiti na Masomo ya Maendeleo (CREDDA) kwa maono ya kukuza utafiti wa kitaaluma barani Afrika."
+        },
+        {
+          "year": "2012",
+          "title": "Muundo wa Kiakademia",
+          "desc": "Kuimarisha nyanja za utafiti na kuanzisha programu za kwanza za kisayansi zilizopangwa."
+        },
+        {
+          "year": "2016",
+          "title": "Upanuzi wa Shughuli",
+          "desc": "Upanuzi wa maeneo ya utafiti na ushirikiano wa miradi ya taaluma mbalimbali na washirika wa kikanda."
+        },
+        {
+          "year": "2020",
+          "title": "Digitalization ya Kituo",
+          "desc": "Utangulizi wa zana za kidijitali katika utafiti na uhifadhi kamili wa kidijitali wa machapisho."
+        },
+        {
+          "year": "2023",
+          "title": "Mabadiliko ya Kisasa",
+          "desc": "Uboreshaji wa miundombinu ya utafiti na upangaji kuelekea jukwaa la kidijitali."
+        },
+        {
+          "year": "2026",
+          "title": "CREDDA ULPGL",
+          "desc": "Uzinduzi wa jukwaa lililounganishwa, digitalization kamili ya huduma na maono ya kimataifa."
+        }
+      ]
+    },
+    "values": {
+      "badge": "Maadili Yetu",
+      "title": "Kanuni zinazoongoza hatua zetu.",
+      "items": {
+        "excellence": {
+          "title": "Ubora",
+          "desc": "Ukamilifu wa kisayansi kama kiwango cha juu."
+        },
+        "ethics": {
+          "title": "Maadili",
+          "desc": "Uadilifu kamili katika utafiti wetu wote."
+        },
+        "independence": {
+          "title": "Uhuru",
+          "desc": "Uhuru wa kitaaluma katika huduma ya ukweli."
+        },
+        "impact": {
+          "title": "Athari",
+          "desc": "Sayansi yenye manufaa kwa mabadiliko ya kijamii."
+        },
+        "vision": {
+          "title": "Maono ya Afrika",
+          "desc": "Kuinua akili ya bara hili."
+        }
+      }
+    },
+    "impact": {
+      "title": "Takwimu Muhimu",
+      "stats": [
+        { "id": "partners", "label": "Washirika wa Kimataifa" },
+        { "id": "articles", "label": "Makala na Uchambuzi" },
+        { "id": "cases", "label": "Kesi za Kliniki Zilizoshughulikiwa" },
+        { "id": "researchers", "label": "Watafiti na Wataalamu" }
+      ]
+    },
+    "vision": {
+      "title": "Kujenga Akili ya Kisasa ya Afrika.",
+      "text": "CREDDA haitazami tu mabadiliko ya ulimwengu; tunatayarisha akili kuyatarajia. Maono yetu ni bara la Afrika linaloweza kuzalisha sayansi yake yenyewe kutatua changamoto zake yenyewe, katika mazungumzo ya kudumu na ulimwengu."
+    },
+    "cde": {
+      "badge": "Kliniki ya Sheria ya Mazingira",
+      "title": "Mihimili 4 ya Kimkakati",
+      "subtitle": "Ikishirikiana na CREDDA-ULPGL, CDE inatekeleza ujuzi wake kupitia mihimili mine kwa haki endelevu ya mazingira.",
+      "axes": [
+        {
+          "title": "Haki za Mazingira",
+          "desc": "Utetezi na kukuza haki za msingi zinazohusiana na mazingira kwa jamii za mitaa na watu wa asili."
+        },
+        {
+          "title": "Haki ya Hali ya Hewa na Mazingira",
+          "desc": "Madai ya kimkakati na utetezi wa usawa mbele ya athari za mabadiliko ya hali ya hewa nchini RDC."
+        },
+        {
+          "title": "Haki za Ardhi na Upatikanaji wa Rasilimali za Asili",
+          "desc": "Msaada wa kisheria kwa usalama wa ardhi na ulinzi wa upatikanaji sawa wa rasilimali za asili."
+        },
+        {
+          "title": "Kupambana na Uchafuzi na Uharibifu wa Mazingira",
+          "desc": "Hatua za kisheria na kampeni za uhamasishaji dhidi ya uchafuzi wa viwanda, migodi na kilimo."
+        }
+      ]
+    },
+    "cta": {
+      "title": "Jiunge na kizazi kipya cha watafiti na watendaji wa mabadiliko.",
+      "button": "Kuwa Mshirika"
+    }
+  },
+  "ResearchPage": {
+    "header": {
+      "badge": "Uzalishaji wa Kisayansi",
+      "title": "Utafiti <span>&</span> Uchambuzi.",
+      "description": "Gundua kazi zetu juu ya utawala, demokrasia na maendeleo endelevu barani Afrika, zinazozalishwa na watafiti wetu na washirika wa kimataifa."
+    },
+    "filters": {
+      "all": "Kazi zote",
+      "count": "nyaraka {count} | nyaraka {count}",
+      "available": "zinapatikana"
+    },
+    "article": {
+      "badge": "Utafiti",
+      "paper": "CREDDA Paper",
+      "authors": "Timu ya utafiti ya CREDDA",
+      "readMore": "Pata ripoti kamili",
+      "readingTime": "Kusoma: dkk {time}",
+      "pdf": "Toleo la PDF",
+      "noExcerpt": "Hakuna muhtasari unaopatikana",
+      "noTitle": "Kichwa hakipatikani"
+    },
+    "empty": {
+      "title": "Kumbukumbu zinapakiwa kidijitali",
+      "description": "Timu zetu kwa sasa zinaunganisha ripoti za hivi karibuni. Tafadhali rudi hivi karibuni kuona maendeleo yetu ya hivi karibuni.",
+      "subscribe": "Jisajili kwa arifa",
+      "backHome": "Rudi nyumbani"
+    },
+    "cta": {
+      "title": "Maktaba ya Kimwili",
+      "description": "CREDDA pia ina kituo cha nyaraka kilicho wazi kwa watafiti kwenye kampasi ya ULPGL huko Goma.",
+      "button": "Pata miadi"
+    }
+  },
+  "ResearchDetailPage": {
+    "back": "Rudi kwenye utafiti",
+    "ref": "REF",
+    "authors": "Timu ya CREDDA",
+    "readingTime": "Kusoma dkk {time}",
+    "excerpt": {
+      "title": "Muhtasari"
+    },
+    "actions": {
+      "share": "Shiriki",
+      "copied": "Imenakiliwa!",
+      "save": "Hifadhi",
+      "saved": "Imehifadhiwa"
+    },
+    "metadata": {
+      "category": "Utafiti",
+      "notFound": {
+        "title": "Makala hayajapatikana",
+        "description": "Makala unayotafuta haipo au imehamishwa."
+      }
+    }
+  },
+  "ClinicalPage": {
+    "header": {
+      "badge": "Kliniki & Nyanjani",
+      "title": "Haki kupitia <span>Hatua za Kisayansi</span>.",
+      "description": "Kliniki ya Sheria na Mazingira ya CREDDA inaandamana na jamii katika utetezi wa haki zao na uhifadhi wa bioanuwai."
+    },
+    "values": [
+      {
+        "title": "Msaada wa Kisheria",
+        "desc": "Upatanishi na msaada kwa walio hatarini."
+      },
+      {
+        "title": "Haki ya Mazingira",
+        "desc": "Ulinzi wa mifumo ya ikolojia ya Bonde la Kongo."
+      },
+      {
+        "title": "Utaalamu wa Nyanjani",
+        "desc": "Uwepo wa dhati katika maeneo ya migogoro ya ardhi."
+      }
+    ],
+    "article": {
+      "badge": "Hatua ya Kliniki",
+      "readMore": "Angalia ripoti ya kliniki",
+      "noExcerpt": "Hakuna muhtasari unaopatikana",
+      "noTitle": "Kichwa hakipatikani"
+    },
+    "empty": {
+      "title": "Kumbukumbu za kliniki zinasasishwa",
+      "description": "Timu zetu za nyanjani zinakamilisha ripoti za uingiliaji kati. Tafadhali rudi hivi karibuni ili kushauriana na hatua zetu za hivi karibuni za kisheria.",
+      "button": "Rudi nyumbani"
+    },
+    "cta": {
+      "title": "Unahitaji msaada wa kisheria au ardhi?",
+      "description": "CREDDA inaweka utaalamu wake kwa huduma ya jamii za mitaa. Wataalamu wetu wanapokea maombi yako kila wiki.",
+      "button1": "Wasilisha kesi ya kliniki",
+      "button2": "Mawasiliano ya dharura"
+    }
+  },
+  "ClinicalDetailPage": {
+    "back": "Rudi kwenye hatua za kliniki",
+    "location": "Kivu Kaskazini, RDC",
+    "certified": "Ripoti Iliyothibitishwa",
+    "attachments": "Viambatisho & vyombo vya habari",
+    "download": "Pakua kiambatisho",
+    "gallery": "Ushahidi wa nyanjani",
+    "notFound": {
+      "title": "Hatua ya kliniki haijapatikana",
+      "description": "Hatua ya kliniki unayotafuta haipo au imehamishwa."
+    }
+  },
+  "PublicationsPage": {
+    "header": {
+      "badge": "Open Archive",
+      "title": "Maktaba ya <span>Kidijitali</span>",
+      "description": "Machapisho ya kisayansi, ripoti za kliniki na utafiti wa kesi katika ufikiaji huru",
+      "stats": {
+        "publications": "Machapisho",
+        "years": "Miaka",
+        "researchers": "Watafiti",
+        "downloads": "Upakuaji"
+      }
+    },
+    "filters": {
+      "all": "Yote",
+      "domain": {
+        "research": "Utafiti",
+        "clinical": "Kliniki"
+      },
+      "reset": "Weka upya vichujio",
+      "results": "chapisho {count} limepatikana | machapisho {count} yamepatikana",
+      "filteredBy": {
+        "year": "mwaka {year}",
+        "domain": " • {domain}"
+      }
+    },
+    "article": {
+      "badge": {
+        "research": "Utafiti",
+        "clinical": "Kliniki"
+      },
+      "authors": "Mtafiti Mkuu",
+      "affiliation": "CREDDA - ULPGL Hub",
+      "readingTime": "Kusoma: dkk {time}",
+      "views": "mitazamo {count}",
+      "doi": "DOI: {doi}",
+      "pdf": "PDF",
+      "details": "Maelezo",
+      "noDescription": "Maelezo hayapatikani",
+      "noTitle": "Kichwa hakipatikani"
+    },
+    "empty": {
+      "title": "Hakuna chapisho lililopatikana",
+      "description": {
+        "yearDomain": "Hakuna chapisho la {domain} kwa mwaka {year}",
+        "year": "Hakuna chapisho linalopatikana kwa mwaka {year}",
+        "domain": "Hakuna chapisho la {domain} linalopatikana",
+        "default": "Hakuna chapisho linalopatikana kwa sasa"
+      },
+      "button1": "Ona yote",
+      "button2": "Pendekeza nyaraka"
+    }
+  },
+  "PublicationDetailPage": {
+    "back": "Rudi kwenye maktaba",
+    "badge": {
+      "research": "RESEARCH PAPER",
+      "clinical": "CLINICAL PAPER"
+    },
+    "actions": {
+      "download": "Pakua PDF",
+      "cite": "Nukuu"
+    },
+    "metadata": {
+      "publication": "Ilichapishwa mnamo {year}",
+      "openAccess": "Open Access",
+      "authors": "Mtafiti Mkuu",
+      "affiliation": "Ushirika"
+    },
+    "abstract": "Muhtasari",
+    "tags": {
+      "democracy": "#Demokrasia",
+      "drc": "#RDC",
+      "governance": "#Utawala"
+    },
+    "recommendations": {
+      "title": "Masomo Yanayopendekezwa",
+      "subtitle": "Machapisho Yanayofanana",
+      "cta": "Gundua maktaba",
+      "read": "Consult"
+    },
+    "citation": {
+      "title": "Rejea ya Bibliografia",
+      "copy": "Nakili rejea",
+      "copied": "Imenakiliwa!",
+      "format": "{authors} ({year}). « {title} ». CREDDA-ULPGL Scientific Repository."
+    },
+    "notFound": {
+      "title": "Chapisho halijapatikana",
+      "description": "Chapisho unayotafuta haipo au imehamishwa."
+    },
+    "hub": {
+      "title": "Kituo cha Utafiti cha CREDDA",
+      "description": "Chapisho hili ni sehemu ya mkusanyiko wa kudumu wa kituo cha utafiti cha taaluma mbalimbali cha ULPGL.",
+      "link": "Maelezo zaidi"
+    }
+  },
+  "TeamPage": {
+    "header": {
+      "badge": "Baraza la Kiakademia",
+      "title": "Watafiti wetu <span>&</span> Wataalamu.",
+      "description": "Timu ya taaluma mbalimbali iliyojitolea kwa uzalishaji wa maarifa muhimu na ubora wa kisayansi barani Afrika."
+    },
+    "empty": {
+      "title": "Saraka inasasishwa",
+      "description": "Saraka ya watafiti wetu kwa sasa inasasishwa. Tafadhali rudi hivi karibuni."
+    },
+    "contact": {
+      "email": "Wasiliana kwa email",
+      "linkedin": "Wasifu wa LinkedIn"
+    },
+    "detail": {
+      "backToTeam": "Rudi kwenye timu",
+      "contactTitle": "Maelezo ya Mawasiliano",
+      "expertiseTitle": "Maeneo ya Utaalamu",
+      "biographyTitle": "Wasifu na Kazi"
+    }
+  },
+  "SearchPage": {
+    "header": {
+      "badge": "Injini ya utafuta",
+      "title": "Matokeo ya : <span>\"{query}\"</span>",
+      "results": "Tumepata mechi {count} katika hifadhidata ya CREDDA."
+    },
+    "sections": {
+      "articles": "Kazi na Uchambuzi",
+      "publications": "Machapisho ya PDF",
+      "members": "Wajumbe wa Timu"
+    },
+    "empty": {
+      "title": "Hakuna matokeo yaliyopatikana",
+      "description": "Angalia tahajia au jaribu kwa maneno ya jumla zaidi."
+    },
+    "highlight": {
+      "authors": "Waandishi : "
+    }
+  },
+  "ContactPage": {
+    "header": {
+      "badge": "CREDDA · Mawasiliano ya Taasisi",
+      "title": "Wacha Tuanze <span>Mazungumzo</span>.",
+      "description": "CREDDA iko wazi kwa ushirikiano wa kitaaluma, mashauriano ya kisheria, ushirikiano wa kisayansi na mabadilishano ya taasisi. Tufanye majadiliano juu ya miradi yako."
+    },
+    "info": {
+      "title": "Taarifa za Haraka",
+      "items": {
+        "address": {
+          "title": "Anwani",
+          "value": "Campus Salomon, Avenue de la Corniche, Himbi, Goma"
+        },
+        "phone": {
+          "title": "Simu",
+          "value": "+243 812 345 678"
+        },
+        "email": {
+          "title": "Barua pepe Rasmi",
+          "value": "contact@credda-ulpgl.org"
+        },
+        "hours": {
+          "title": "Saa za Kazi",
+          "value": "Jumatatu - Ijumaa: 08:30 - 16:30"
+        }
+      }
+    },
+    "form": {
+      "title": "Fomu ya Mawasiliano",
+      "secure": "PROTOKALI SALAMA",
+      "fields": {
+        "name": {
+          "label": "Jina Kamili",
+          "placeholder": "Pr. / Dr. / Jina"
+        },
+        "email": {
+          "label": "Barua pepe ya Taasisi",
+          "placeholder": "anwani@taasisi.org"
+        },
+        "subject": {
+          "label": "Mada",
+          "placeholder": "Mfano: Pendekezo la ushirikiano"
+        },
+        "requestType": {
+          "label": "Aina ya Ombi",
+          "placeholder": "Chagua...",
+          "options": {
+            "collaboration": "Ushirikiano",
+            "research": "Utafiti",
+            "clinic": "Kliniki ya Kisheria",
+            "publication": "Uchapishaji",
+            "event": "Tukio",
+            "other": "Nyingine"
+          }
+        },
+        "message": {
+          "label": "Maelezo ya Ombi Lako",
+          "placeholder": "Eleza uhitaji wako..."
+        }
+      },
+      "submit": "Tuma kwa CREDDA",
+      "submitting": "Inatuma...",
+      "success": {
+        "title": "Ujumbe Umetumwa.",
+        "description": "Ombi lako limewasilishwa. Tutajibu haraka iwezekanavyo.",
+        "button": "Ujumbe mpya"
+      }
+    },
+    "map": {
+      "title": "Tupate",
+      "description": "Kituo chetu kiko mjini Goma, kwenye Campus Salomon ya ULPGL, kando ya Ziwa Kivu."
+    },
+    "cta": {
+      "title": "Wacha tujenge utafiti ambao utabadilisha <span>jamii</span>.",
+      "button": "Andikia CREDDA"
+    }
+  },
+  "RequestAccessPage": {
+    "header": {
+      "title": "Ombi la Ufikiaji",
+      "subtitle": "Portal ya Taasisi"
+    },
+    "stepper": {
+      "step1": "Karibu",
+      "step2": "Taarifa",
+      "step3": "Usalama",
+      "step4": "Mapitio"
+    },
+    "step_welcome": {
+      "title": "Ombi la Ufikiaji",
+      "subtitle": "Karibu kwenye nafasi ya kitaasisi ya CREDDA-ULPGL",
+      "description": "Ombi lako la akaunti litachanganuliwa na kuidhinishwa na utawala.",
+      "continue": "Endelea"
+    },
+    "step_personal": {
+      "title": "Taarifa Binafsi",
+      "fullName": "Jina Kamili",
+      "fullNamePlaceholder": "Ingiza jina lako",
+      "email": "Barua pepe",
+      "emailPlaceholder": "jina@ulpgl.ac.cd",
+      "phone": "Nambari ya Simu",
+      "phonePlaceholder": "+243 9...",
+      "roleLabel": "Aina ya Ufikiaji",
+      "roles": {
+        "researcher": "Mtafiti",
+        "student": "Mwanafunzi",
+        "admin": "Utawala",
+        "partner": "Mshirika",
+        "clinic": "Kliniki ya Kisheria",
+        "guest": "Mgeni"
+      },
+      "continue": "Hatua Inayofuata",
+      "validation_error": "Jaza shamba zote zinazohitajika."
+    },
+    "step_security": {
+      "title": "Usalama",
+      "password": "Nenosiri",
+      "passwordPlaceholder": "Ingiza nenosiri jipya",
+      "confirmPassword": "Thibitisha Nenosiri",
+      "confirmPasswordPlaceholder": "Ingiza nenosiri tena",
+      "strength": "Nguvu ya Nenosiri",
+      "strength_weak": "Dhaifu",
+      "strength_medium": "Wastani",
+      "strength_strong": "Nguvu",
+      "password_mismatch": "Nenosiri hazifanani",
+      "continue": "Hatua Inayofuata",
+      "back": "Rudi",
+      "validation_error": "Nenosiri lazima iwe angalau herufi 8 na zifanane."
+    },
+    "step_review": {
+      "title": "Mapitio",
+      "disclaimer": "Tafadhali kagua taarifa zako.",
+      "terms": "Ninathibitisha kuwa taarifa zilizotolewa ni sahihi.",
+      "submit": "Kamilisha Ombi",
+      "back": "Rudi",
+      "submitting": "Inawasilisha..."
+    },
+    "success": {
+      "title": "Ombi Limetumwa",
+      "text1": "Tumepokea ombi lako la ufikiaji kikamilifu.",
+      "text2": "Timu yetu itachanganua taarifa zako.",
+      "text3": "Majibu yatatumwa kwako kupitia barua pepe.",
+      "back": "Rudi Nyumbani"
+    },
+    "errors": {
+      "title": "Hitilafu",
+      "retry": "Jaribu tena"
+    }
+  },
+  "LoginPage": {
+    "header": {
+      "back": "RUDI KWENYE TOVUTI",
+      "title": "CREDDA",
+      "subtitle": "MFUMO ULIOREKEBISHWA WA UTAWALA"
+    },
+    "fields": {
+      "email_label": "Utambulisho wa Kitaasisi",
+      "email_placeholder": "jina@ulpgl.ac.cd",
+      "password_label": "Ufunguo wa Ufikiaji Salama",
+      "password_placeholder": "••••••••",
+      "show_password": "Onyesha",
+      "hide_password": "Ficha",
+      "remember_me": "Kumbuka ufikiaji",
+      "forgot_link": "Imesahaulika?"
+    },
+    "submit": {
+      "label": "Anzisha kikao",
+      "sending": "Inaanza..."
+    },
+    "footer": {
+      "university": "ULPGL GOMA",
+      "copyright": "CREDDA © {year}",
+      "secure_access": "Ufikiaji Uliosimbwa",
+      "data_protection": "Data Iliyolindwa",
+      "institution": "Taasisi ya Kiakademia"
+    },
+    "forgot_view": {
+      "back": "RUDI KWENYE LOGIN",
+      "title": "UKUREJESHAJI",
+      "description": "Ingiza email yako ili kupokea maelekezo ya kuweka upya.",
+      "submit": "Tuma maelekezo"
+    },
+    "modal": {
+      "welcome": "Karibu",
+      "denied": "Ufikiaji Umekataliwa",
+      "retry": "Jaribu tena",
+      "reset_success": "Ikiwa email hii ipo, kiungo cha kuweka upya kimetumwa.",
+      "success_msg": "Uthibitishaji umefanikiwa. Uelekezaji upya unaendelea..."
+    },
+    "errors": {
+      "invalid": "Utambulisho usio sahihi",
+      "connection": "Hitilafu ya unganisho"
+    },
+    "visual": {
+      "badge": "Ufikiaji wa Kitaasisi Salama",
+      "title": "Ubora katika Huduma ya <span>Utafiti</span> na Maendeleo.",
+      "description": "Ingia kwenye jukwaa la utawala lililolinganishwa la CREDDA ili kudhibiti kazi zako, machapisho na kliniki za kisheria.",
+      "slogan": "Research Excellence"
+    },
+    "form_header": {
+      "login_title": "Ingia",
+      "forgot_title": "Urejeshaji",
+      "login_subtitle": "Fikia nafasi yako ya kitaasisi",
+      "forgot_subtitle": "Kitambulisho cha Kitaasisi Kinahitajika"
+    },
+    "navigation": {
+      "exit": "ONDOKA",
+      "back_to_portal": "Rudi kwenye portal ya umma",
+      "create_account": "Fungua akaunti",
+      "request_access": "Omba ufikiaji wa kitaasisi",
+      "request_access_desc": "Mtaalamu au Mtafiti?"
+    },
+    "success_modal": {
+      "title": "Ufikiaji Umekubaliwa",
+      "message": "Kuhakiki ufikiaji wako... Utatafsiriwa kwenye dashibodi yako."
+    },
+    "error_modal": {
+      "title": "Ufikiaji Umekataliwa"
+    }
+  },
+  "AdminDashboard": {
+    "home": {
+      "title": "Utawala",
+      "subtitle": "Usimamizi wa jukwaa la CREDDA",
+      "kpis": {
+        "publications": "Jumla ya Machapisho",
+        "publications_trend": "+12% mwezi huu",
+        "cases": "Kesi za Kliniki Amilifu",
+        "cases_trend": "Migogoro ya mazingira",
+        "members": "Wanachama wa Timu",
+        "members_trend": "Watafiti amilifu",
+        "media": "Maktaba ya Vyombo vya Habari",
+        "media_trend": "Picha na video zilizohifadhiwa"
+      },
+      "quick_actions": {
+        "title": "Hatua za Haraka",
+        "new_publication": "Chapisho Jipya",
+        "new_case": "Unda Kesi ya Kliniki",
+        "add_media": "Ongeza Picha/Video",
+        "invite_researcher": "Alika Mtafiti"
+      },
+      "analytics": {
+        "publications_evolution": "Mwenendo wa Machapisho & Utafiti",
+        "cases_distribution": "Mgawanyo wa Kesi za Kliniki",
+        "cases_statuses": {
+          "pending": "Zinazosubiri",
+          "in_progress": "Zinaendelea",
+          "resolved": "Zilizotatuliwa"
+        },
+        "cases_total": "Jumla ya Kesi",
+        "no_data": "Hakuna data ya kutosha kuonyesha chati"
+      },
+      "activity": {
+        "title": "Shughuli za Hivi Karibuni",
+        "empty": "Hakuna shughuli za hivi karibuni.",
+        "you": "Wewe"
+      }
+    },
+    "overview": {
+      "badge": "Mfumo wa Uendeshaji",
+      "db": "• Database: Neon PostgreSQL",
+      "title": "Muhtasari wa <italic>Dashboard.</italic>",
+      "subtitle": "Usimamizi wa maarifa kwa eneo {locale} • {date}",
+      "viewSite": "Angalia tovuti",
+      "newContent": "Maudhui Mpya"
+    },
+    "stats": {
+      "articles": {
+        "label": "Makala ya Kisayansi",
+        "sub": "{count} mtandaoni"
+      },
+      "publications": {
+        "label": "Maktaba ya PDF",
+        "sub": "Ripoti zilizohifadhiwa"
+      },
+      "members": {
+        "label": "Mwili wa Utafiti",
+        "sub": "Wataalam na Watumishi"
+      },
+      "messages": {
+        "label": "Maombi ya Mawasiliano",
+        "sub": "Ujumbe ambao haujasomwa"
+      }
+    },
+    "recentContent": {
+      "title": "Kazi za Karibuni",
+      "manage": "Dhibiti yote",
+      "untitled": "Bila kichwa",
+      "general": "Jumla",
+      "modified": "Ilibadilishwa mnamo {date}",
+      "published": "Mtandaoni",
+      "draft": "Rasimu",
+      "empty": "Hakuna maudhui yaliyopo.",
+      "viewAll": "Ona yote"
+    },
+    "recentMessages": {
+      "title": "Dawati Kuu",
+      "unread": "{count} Ujumbe mpya unaongoja",
+      "consult": "Ona zaidi",
+      "viewAll": "Ona yote",
+      "empty": "Hakuna ujumbe mpya."
+    },
+    "health": {
+      "title": "Uadilifu wa Mfumo",
+      "storage": "Hifadhi ya PDF",
+      "normal": "Kawaida",
+      "latency": "Latency ya API",
+      "desc": "85% ya rasilimali zimetafsiriwa"
+    },
+    "footer": {
+      "node": "Nodi: {version} • Prisma 6 • Neon Serverless",
+      "sync": "Sasisho la mwisho: {time}"
+    },
+    "sidebar": {
+      "main": "Kuu",
+      "dashboard": "Dashibodi",
+      "articles": "Makala",
+      "programs": "Programu",
+      "gallery": "Picha",
+      "team": "Timu",
+      "clinical": "Kliniki",
+      "resources": "Rasilimali",
+      "sessions": "Misheni za Nje",
+      "messages": "Ujumbe",
+      "announcements": "Matangazo",
+      "users": "Udhibiti",
+      "profile": "Wasifu Wangu",
+      "active": "Inafanya kazi",
+      "logout": "Ondoka"
+    },
+    "search": {
+      "placeholder": "Tafuta makala, wanachama au data...",
+      "results": "Matokeo ya Utafutaji",
+      "searching": "Inatafuta...",
+      "noResults": "Hakuna matokeo yaliyopatikana kwa \"{query}\"",
+      "shortcut": "Tafuta"
+    },
+    "ui": {
+      "theme": "Badilisha mandhari",
+      "language": "Badilisha lugha",
+      "notifications": "Arifa",
+      "profile": "Wasifu wa Mtumiaji"
+    },
+    "form": {
+      "save": "Hifadhi",
+      "saving": "Inahifadhi...",
+      "cancel": "Ghairi",
+      "delete": "Futa",
+      "edit": "Hariri",
+      "create": "Unda",
+      "search": "Tafuta...",
+      "noResults": "Hakuna matokeo yaliyopatikana",
+      "optional": "(Hiari)",
+      "required": "Lazima"
+    },
+    "ErrorPage": {
+      "title": "Hitilafu {italic} isiyotarajiwa {/italic} imetokea.",
+      "description": "Tumepata tatizo la kuufundi wakati wa kuchakata ukurasa huu. Timu yetu imeelezwa.",
+      "retry": "Jaribu tena",
+      "home": "Rudi Nyumbani",
+      "reported": "Hitilafu Imeripotiwa",
+      "system": "Hitilafu ya Mfumo"
+    }
+  },
+  "Navbar": {
+    "institution": "Taasisi",
+    "expertise": "Utaalamu",
+    "research": "Nyanja za Utafiti",
+    "clinical": "Kliniki ya Sheria",
+    "library": "Maktaba ya Kidijitali",
+    "researchers": "Watafiti",
+    "gallery": "Nyumba ya Sanaa",
+    "contact": "Wasiliana",
+    "portal": "Portal",
+    "consult": "Wasiliana na Idara",
+    "search": "Tafuta"
+  },
+  "Footer": {
+    "identity": {
+      "badge": "Utafiti na Kituo cha Athari",
+      "description": "Taasisi ya ubora ya Chuo Kikuu Huria cha Nchi za Maziwa Makuu iliyojitolea kwa utafiti wa kisayansi na mazoezi ya kisheria ya kliniki."
+    },
+    "expertise": {
+      "title": "Nyanja za Utaalamu",
+      "items": [
+        "Migogoro ya silaha na rasilimali za asili",
+        "Haki, mazingira na mabadiliko ya hali ya hewa",
+        "Amani, usalama na utawala bora"
+      ]
+    },
+    "resources": {
+      "title": "Rasilimali za Kiakademia",
+      "items": [
+        {
+          "label": "Historia Yetu",
+          "href": "/about"
+        },
+        {
+          "label": "Maktaba ya Ripoti",
+          "href": "/publications"
+        },
+        {
+          "label": "Timu ya Utafiti",
+          "href": "/team"
+        },
+        {
+          "label": "Ushirikiano wa Kisayansi",
+          "href": "/contact"
+        }
+      ],
+      "admin": "Eneo la Utawala"
+    },
+    "contact": {
+      "title": "Sekretarieti ya Goma",
+      "address": {
+        "line1": "Kampasi ya ULPGL, Quartier Himbi,",
+        "line2": "Goma, Kivu Kaskazini, RDC."
+      },
+      "phone": "+243 812 345 678",
+      "email": "creddaulpgl2008@gmail.com",
+      "website": "https://credda.ulpgl.net"
+    },
+    "bottom": {
+      "copyright": "© {year} CREDDA-ULPGL. Haki zote zimehifadhiwa.",
+      "legal": "Taarifa za Kisheria",
+      "privacy": "Sera ya Faragha",
+      "system": "Mfumo wa Kitaasisi Mtandaoni",
+      "affiliation": "INASHIRIKIANA NA CHUO KIKUU CHA ULPGL"
+    }
+  },
+  "GalleryPage": {
+    "back": "Rudi Nyumbani",
+    "badge": "Photothèque",
+    "title": "Nyumba ya Sanaa ya <span>Kitaasisi</span>",
+    "description": "Ingia ndani ya shughuli za CREDDA kupitia uteuzi wa picha zinazonasa utafiti wetu, kazi ya kliniki na ushirikiano.",
+    "stats": {
+      "total": "Picha",
+      "categories": "Jamii",
+      "featured": "Zilizochaguliwa"
+    },
+    "filters": {
+      "all": "Zote"
+    },
+    "results": "Picha {count} kati ya {total}",
+    "featured": "Iliyoangaziwa",
+    "download": "Pakua",
+    "share": "Shiriki",
+    "like": "Penda",
+    "liked": "Imependwa",
+    "empty": {
+      "title": "Uboreshaji wa nyumba ya sanaa",
+      "description": "Timu zetu zinaandaa uteuzi wa picha. Rudi hivi karibuni kugundua shughuli zetu katika picha."
+    }
+  },
+  "CDEPage": {
+    "header": {
+      "badge": "Mpango Maalum wa CDE",
+      "title": "Kliniki ya <span>Sheria ya Mazingira</span>",
+      "description": "Taasisi ya ubora ndani ya CREDDA-ULPGL iliyojitolea kwa ulinzi wa mazingira na haki za jamii za mitaa."
+    },
+    "intro": {
+      "title": "Muktadha na Uhalali",
+      "text": "Uzinduzi wa Kliniki ya Sheria ya Mazingira (CDE) unajibu hitaji la haraka la kutoa suluhisho la vitendo kwa haki ya kijamii na upatikanaji wa haki, haki ya kikatiba inayotambuliwa kwa watu wa asili wa pygmy na jamii za mitaa nchini RDC."
+    },
+    "mission": {
+      "title": "Mission Yetu",
+      "items": [
+        "Ushauri wa kisheria na mwongozo kwa wadau",
+        "Kuandaa nyaraka rahisi za kisheria (malalamiko, maombi)",
+        "Upatanishi wa jamii na upatanisho",
+        "Msaada wa kisheria chini ya usimamizi",
+        "Kliniki zinazotembea na kampeni za uhamasishaji wa kisheria"
+      ]
+    },
+    "strategic_axes": {
+      "title": "Mhimili wa Kimkakati",
+      "axes": [
+        {
+          "title": "Kuimarisha Uwezo",
+          "desc": "Kufundisha wanafunzi, majaji na viongozi wa jamii."
+        },
+        {
+          "title": "Madai ya Maslahi ya Umma",
+          "desc": "Kukatisha tamaa maendeleo yenye madhara na uchafuzi."
+        },
+        {
+          "title": "Utetezi",
+          "desc": "Kushawishi sheria za mazingira na sera za umma."
+        },
+        {
+          "title": "Msaada wa Bure wa Kisheria",
+          "desc": "Huduma za bure kwa idadi ya watu walio hatarini."
+        }
+      ]
+    },
+    "cta": {
+      "title": "Ripoti dhuluma ya mazingira",
+      "description": "Je, wewe ni mwathirika wa uchafuzi wa mazingira, mgogoro wa ardhi au ukataji miti? Tunaweza kukusaidia.",
+      "button": "Wasilisha kesi yangu"
+    }
+  },
+  "Track": {
+    "badge": "Portal ya Kufuatilia kwa Usalama",
+    "title": "Fuatilia Kesi Yako.",
+    "description": "Ingiza namba yako ya simu iliyosajiliwa ili kupata hali yako na kufuata maendeleo ya usajili wako wa kisheria.",
+    "placeholder": "Ingiza namba ya simu (+243...)",
+    "submit": "Pata Usajili",
+    "results_title": "Rekodi za Usajili",
+    "last_update": "Sasisho la Mwisho",
+    "no_records": "Hakuna Rekodi Zilizopatikana",
+    "no_records_desc": "Hatukuweza kupata kesi zozote za kliniki zinazohusiana na namba hii ya simu. Tafadhali kagua namba au wasiliana na ofisi yetu.",
+    "confidentiality_title": "Siri",
+    "confidentiality_desc": "Data yako inalindwa na siri ya mahakama. Ufikiaji umezuiwa kwa wanufaika waliosajiliwa pekee.",
+    "authority_title": "Mamlaka ya Kisheria",
+    "authority_desc": "Hali zinasasishwa kwa wakati halisi na wataalam wetu wa kisheria baada ya kila hatua ya utaratibu."
+  },
+  "Search": {
+    "placeholder": "Tafuta ripoti, mtafiti au makala...",
+    "min_chars": "Ingiza angalau herufi 2",
+    "sections": {
+      "articles": "Utafiti na Uchambuzi",
+      "publications": "Maktaba ya PDF"
+    },
+    "footer_hint": "Bonyeza Enter kuona matokeo yote",
+    "esc_hint": "kufunga"
+  },
+  "PublicationsHero": {
+    "latest": "Chapisho la Hivi Karibuni",
+    "readingTime": "DKK {time} ZA KUSOMA",
+    "access": "Pata Jarida Kamili",
+    "preview": "Onyesho la PDF"
+  },
+  "ClinicalMap": {
+    "badge": "Ufikiaji wa Kijiografia",
+    "title": "Uwepo Nyanjani",
+    "description": "CREDDA inapeleka wataalam wake karibu iwezekanavyo na jamii. Kliniki zetu za kudumu na zinazotembea zinawafunika pointi za kimkakati katika eneo la Maziwa Makuu.",
+    "loading": "Inapakia Data ya Kijiografia...",
+    "mobile": "Kliniki Inayotembea",
+    "fixed": "Kituo cha Kudumu"
+  },
+  "PrivacyPage": {
+    "header": {
+      "badge": "Ulinzi wa Data",
+      "title": "Sera ya <span>Faragha</span>",
+      "description": "CREDDA-ULPGL imejitolea kulinda habari yako ya kibinafsi kulingana na viwango vya maadili na kiakademia."
+    },
+    "sections": [
+      {
+        "title": "Data Inayokusanywa",
+        "content": "Tunakusanya data iliyotolewa kupitia fomu zetu (mawasiliano, usajili, ufuatiliaji wa kliniki): jina, email, simu, na uhusiano wa kitaasisi."
+      },
+      {
+        "title": "Madhumuni ya Uchakataji",
+        "content": "Data yako inatumiwa kwa kufuatilia kesi za kliniki ya kisheria, kusambaza machapisho yetu, na kusimamia mtandao wetu wa watafiti."
+      },
+      {
+        "title": "Usalama na Uhifadhi",
+        "content": "Data imesimbwa na kuhifadhiwa kwenye seva salama. Ufikiaji umezuiwa madhubuti kwa sekretarieti ya kisayansi."
+      },
+      {
+        "title": "Haki Zako",
+        "content": "Una haki ya kupata, kurekebisha na kufuta data yako kwa ombi rahisi kwa privacy@credda-ulpgl.org."
+      }
+    ],
+    "footer": {
+      "title": "Unahitaji habari zaidi?",
+      "description": "Kwa maswali yoyote kuhusu sera yetu ya faragha au kutumia haki zako, tafadhali usisite kuwasiliana nasi.",
+      "cta": "Andika kwa sekretarieti"
+    }
+  },
+  "AdminProfile": {
+    "header": {
+      "badge": "Usimamizi wa Akaunti",
+      "title": "Wasifu <italic>Wangu</italic>",
+      "subtitle": "\"Uadilifu wa data yako ndio msingi wa usalama wa taasisi yetu.\"",
+      "protected": "Inalindwa na Auth.js"
+    },
+    "card": {
+      "certified": "Akaunti Iliyothibitishwa",
+      "securityTitle": "Usalama wa Kipindi",
+      "securityDesc": "Kipindi chako cha admin kinalindwa na itifaki ya SSL. Ukiona shughuli yoyote ya kutiliwa shaka, badilisha neno lako la siri mara moja na uondoke."
+    },
+    "personal": {
+      "title": "Habari za Kibinafsi",
+      "name": "Jina Kamili",
+      "email": "Barua pepe ya Kitaalamu",
+      "phone": "Simu ya Mawasiliano",
+      "bio": "Wasifu Mfupi",
+      "bioPlaceholder": "Utaalamu, vyeo vya kitaaluma...",
+      "save": "Hifadhi Mabadiliko"
+    },
+    "security": {
+      "title": "Usalama na Ufikiaji",
+      "currentPassword": "Neno la siri la sasa",
+      "newPassword": "Neno la siri jipya",
+      "confirmPassword": "Thibitisha jipya",
+      "submit": "Weka upya Funguo za Ufikiaji"
+    },
+    "preferences": {
+      "title": "Mapendeleo",
+      "language": "Lugha iliyopendelewa",
+      "languageLabel": "Chagua lugha"
+    },
+    "messages": {
+      "loadingProfile": "Tunatayarisha wasifu wako...",
+      "successProfile": "Wasifu umesasishwa kikamilifu",
+      "loadingPassword": "Tunaimarisha neno lako la siri jipya...",
+      "successPassword": "Neno la siri limebadilishwa",
+      "errorUpdate": "Hitilafu imetokea",
+      "errorConn": "Hitilafu ya unganisho",
+      "errorMatch": "Maneno ya siri hayalingani"
+    },
+    "welcome": {
+      "morning": "Habari za asubuhi",
+      "afternoon": "Habari za mchana",
+      "evening": "Habari za jioni"
+    }
+  },
+  "Profile": {
+    "header": {
+      "subtitle": "\"Uadilifu wa data yako ndio msingi wa usalama wa taasisi yetu.\"",
+      "protected": "Inalindwa na Auth.js"
+    },
+    "card": {
+      "certified": "Akaunti Iliyothibitishwa",
+      "securityTitle": "Usalama wa Kipindi",
+      "securityDesc": "Kipindi chako cha admin kinalindwa na itifaki ya SSL. Ukiona shughuli yoyote ya kutiliwa shaka, badilisha neno lako la siri mara moja na uondoke."
+    },
+    "tabs": {
+      "personal": "Maelezo ya Kibinafsi",
+      "security": "Usalama wa Akaunti",
+      "preferences": "Mapendeleo"
+    },
+    "personal": {
+      "name": "Jina Kamili",
+      "email": "Barua pepe ya Kitaalamu",
+      "phone": "Simu ya Mawasiliano",
+      "bio": "Wasifu Mfupi",
+      "bioPlaceholder": "Utaalamu, vyeo vya kitaaluma..."
+    },
+    "security": {
+      "currentPassword": "Neno la siri la sasa",
+      "newPassword": "Neno la siri jipya",
+      "confirmPassword": "Thibitisha jipya"
+    },
+    "preferences": {
+      "title": "Mapendeleo",
+      "language": "Lugha iliyopendelewa"
+    },
+    "buttons": {
+      "save": "Hifadhi Mabadiliko"
+    },
+    "messages": {
+      "loading": "Inahifadhi...",
+      "successProfile": "Wasifu umesasishwa kikamilifu",
+      "successPassword": "Neno la siri limebadilishwa",
+      "errorUpdate": "Hitilafu imetokea",
+      "errorConn": "Hitilafu ya unganisho",
+      "errorMatch": "Maneno ya siri hayalingani"
+    },
+    "welcome": {
+      "morning": "Habari za asubuhi",
+      "afternoon": "Habari za mchana",
+      "evening": "Habari za jioni"
+    }
+  },
+  "MessagesInbox": {
+    "title": "Ujumbe",
+    "search": {
+      "placeholder": "Tafuta ujumbe..."
+    },
+    "filters": {
+      "all": "Yote",
+      "unread": "Bado",
+      "archived": "Ilivyohifadhiwa",
+      "yesterday": "Jana"
+    },
+    "empty": {
+      "noMessages": "Hakuna ujumbe ulionao",
+      "title": "Chagua ujumbe",
+      "description": "Bonyeza kwenye ujumbe kutoka kwenye orodha ili kuusoma"
+    },
+    "actions": {
+      "markRead": "Weka kama imesomwa",
+      "markUnread": "Weka kama bado",
+      "archive": "Hifadhi",
+      "reply": "Jibu"
+    },
+    "messages": {
+      "archived": "Ujumbe umehifadhiwa",
+      "replied": "Jibu limepelekwa",
+      "emptyReply": "Andika jibu lako kwanza"
+    },
+    "reply": {
+      "title": "Jibu ujumbe huu",
+      "placeholder": "Andika jibu lako hapa...",
+      "cancel": "Ghairi",
+      "send": "Tuma"
+    }
+  },
+  "RegisterPage": {
+    "left": {
+      "badge": "Rejoindre le CREDDA",
+      "title": "Devenez acteur de la <span>Recherche</span>.",
+      "description": "Créez votre compte pour accéder aux ressources exclusives, contribuer aux travaux scientifiques ou suivre vos cas cliniques.",
+      "footer": "Inscription sécurisée et vérifiée"
+    },
+    "right": {
+      "back": "Retour",
+      "logo": "CREDDA<span>.ULPGL</span>",
+      "title": "Créer un compte",
+      "subtitle": "Suivez les étapes pour rejoindre notre réseau.",
+      "steps": {
+        "account": "Compte",
+        "profile": "Profil",
+        "details": "Détails"
+      },
+      "fields": {
+        "email": {
+          "label": "Email Professionnel",
+          "placeholder": "votre@email.com"
+        },
+        "password": {
+          "label": "Mot de passe",
+          "placeholder": "••••••••"
+        },
+        "confirmPassword": {
+          "label": "Confirmer",
+          "placeholder": "••••••••"
+        },
+        "name": {
+          "label": "Nom Complet",
+          "placeholder": "Pr. / Dr. / Nom"
+        },
+        "phone": {
+          "label": "Téléphone",
+          "placeholder": "+243..."
+        },
+        "organization": {
+          "label": "Organisation / Université",
+          "placeholder": "Ex: ULPGL Goma"
+        },
+        "requestedRole": {
+          "label": "Rôle Souhaité",
+          "placeholder": "Chercheur, Éditeur, Clinicien..."
+        },
+        "bio": {
+          "label": "Bio / Motivation",
+          "placeholder": "Décrivez brièvement votre parcours ou intérêt..."
+        }
+      },
+      "submit": "Terminer l'inscription",
+      "next": "Étape suivante",
+      "prev": "Précédent",
+      "submitting": "Traitement...",
+      "success": {
+        "title": "Demande Envoyée !",
+        "description": "Votre compte a été créé avec succès. Il est actuellement <strong>en attente d'approbation</strong> par l'administration du CREDDA. Vous recevrez un email dès validation.",
+        "button": "Retour à l'accueil"
+      },
+      "errors": {
+        "passwordsDontMatch": "Les mots de passe ne correspondent pas",
+        "missingFields": "Veuillez remplir tous les champs obligatoires",
+        "emailExists": "Cet email est déjà utilisé",
+        "generic": "Une erreur est survenue lors de l'inscription"
+      }
+    }
+  },
+  "ProfilePage": {
+    "title": "Mon Profil",
+    "subtitle": "Gérez vos informations personnelles et votre biographie scientifique.",
+    "fields": {
+      "name": "Nom Complet",
+      "email": "Email",
+      "phone": "Téléphone",
+      "organization": "Organisation / Université",
+      "bio": "Bio / Motivation",
+      "image": "Lien de la photo"
+    },
+    "actions": {
+      "save": "Enregistrer les modifications",
+      "upload": "Changer la photo",
+      "saving": "Enregistrement..."
+    },
+    "success": "Profil mis à jour avec succès !",
+    "error": "Erreur lors de la mise à jour du profil."
+  },
+  "SecurityPage": {
+    "title": "Sécurité",
+    "subtitle": "Protégez votre compte en changeant votre mot de passe.",
+    "fields": {
+      "current": "Mot de passe actuel",
+      "new": "Nouveau mot de passe",
+      "confirm": "Confirmer le nouveau mot de passe"
+    },
+    "actions": {
+      "update": "Mettre à jour le mot de passe",
+      "updating": "Mise à jour..."
+    },
+    "success": "Mot de passe modifié avec succès !",
+    "error": "Erreur lors du changement de mot de passe.",
+    "errors": {
+      "wrongCurrent": "Le mot de passe actuel est incorrect",
+      "dontMatch": "Les nouveaux mots de passe ne correspondent pas"
+    }
+  },
+  "LegalPage": {
+    "header": {
+      "badge": "Informations Officielles",
+      "title": "Mentions <span>Légales</span>",
+      "description": "Informations juridiques relatives à l'institution et aux conditions d'utilisation du site."
+    },
+    "sections": [
+      {
+        "title": "Éditeur du Site",
+        "content": "Centre de Recherche sur la Démocratie et le Développement en Afrique (CREDDA-ULPGL), une institution académique de l'Université Libre des Pays des Grands Lacs (ULPGL-Goma)."
+      },
+      {
+        "title": "Direction",
+        "content": "Directeur de la Publication : Prof. Dr. Kennedy Kihangi Bindu, Directeur du CREDDA."
+      },
+      {
+        "title": "Siège Social",
+        "content": "Campus Salomon, Avenue de la Corniche, Q. Himbi, Goma, Nord-Kivu, République Démocratique du Congo."
+      },
+      {
+        "title": "Propriété Intellectuelle",
+        "content": "Tous les rapports, articles et contenus multimédias sont la propriété exclusive du CREDDA-ULPGL, sauf mention contraire. Toute reproduction est soumise à autorisation préalable."
+      }
+    ]
+  },
+  "AdminUsers": {
+    "new": {
+      "title": "Unda Msimamizi",
+      "subtitle": "Akaunti hii itakuwa na ufikiaji kamili wa usimamizi wa tovuti.",
+      "name": "Jina Kamili",
+      "email": "Barua pepe ya Kitaalamu",
+      "password": "Neno la siri la muda",
+      "submit": "Tengeneza Ufikiaji"
+    }
+  },
+  "ProgrammesPage": {
+    "header": {
+      "badge": "Utaalamu na Vitendo",
+      "title": "Maeneo ya Kimkakati",
+      "description": "Kliniki ya Sheria ya Mazingira (CDE) ya CREDDA inatumia utaalamu wake kupitia shoka saba za kimkakati kwa ajili ya haki ya kijamii na endelevu."
+    }
+  },
+  "EventsPage": {
+    "header": {
+      "badge": "Ajenda ya Kisayansi",
+      "title": "Matukio na Mikutano",
+      "description": "Shiriki katika kongamano zetu, warsha za kliniki na wasilisho za ripoti za kila mwaka ili kusalia katika moyo wa uvumbuzi wa kisheria."
+    },
+    "upcoming": "Yanayokuja",
+    "archives": "Kumbukumbu",
+    "no_events": "Hakuna matukio yanayokuja yaliyopangwa"
+  },
+  "GlobalCTA": {
+    "badge": "Jiunge na Harakati",
+    "title": "Kujenga mustakabali kupitia <span>Sayansi</span>.",
+    "partner": "Kuwa Mshirika",
+    "about": "Mradi wa CREDDA",
+    "mission": "Soma Mission yetu",
+    "collaboration": "Shirikiana na walio bora duniani",
+    "portal": "Lango la Mtafiti"
+  },
+  "MediaCenter": {
+    "hero": {
+      "badge": "Multimédia",
+      "title": "Galerie & Matukio",
+      "subtitle": "Safari ya picha kupitia athari za CREDDA katika RDC na kimataifa.",
+      "stats": {
+        "events": "Matukio Yaliyoandikwa",
+        "media": "Maudhui ya Multimédia",
+        "videos": "Ripoti za Video"
+      }
+    },
+    "filters": {
+      "all": "Vyote",
+      "events": "Matukio",
+      "videos": "Video",
+      "gallery": "Galerie"
+    },
+    "explorer": {
+      "itemsPerPage": "Onyesha:",
+      "back": "Rudi kwenye Galerie",
+      "events_title": "Matukio ya Kitaaluma",
+      "videos_title": "Ripoti za Video",
+      "gallery_title": "Galerie ya Kitaasisi",
+      "narrative_events": "Zaidi ya {count} matukio ya kitaaluma na shughuli za kisayansi zilizoandikwa.",
+      "narrative_videos": "{count} ripoti na makala kuhusu athari za CREDDA.",
+      "narrative_gallery": "Kumbukumbu ya picha ya shughuli za CREDDA."
+    },
+    "eventCard": {
+      "viewMore": "Angalia maelezo",
+      "location": "Mahali",
+      "organizer": "Iliyoandaliwa na"
+    },
+    "modal": {
+      "next": "Inayofuata",
+      "prev": "Iliyotangulia",
+      "close": "Funga",
+      "info": "Maelezo ya Picha"
+    },
+    "Dashboard": {
+      "dashboard_title": "Dashibodi",
+      "welcome_message": "Karibu kwenye eneo la utawala la CREDDA-ULPGL.",
+      "stats": {
+        "articles": "Makala",
+        "publications": "Machapisho",
+        "clinical_cases": "Kesi za Kliniki",
+        "audit_logs": "Hatua za Ukaguzi"
+      },
+      "recent_activity": "Shughuli za hivi karibuni",
+      "infrastructure": "Miundombinu",
+      "stable": "Thabiti",
+      "connected": "Imeunganishwa",
+      "access_gallery": "Fungua Matunzio",
+      "no_activity": "Hakuna shughuli ya hivi karibuni iliyorekodiwa."
+    }
+  }
+}

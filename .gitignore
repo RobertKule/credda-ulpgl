@@ -1,0 +1,43 @@
+# Dépendances
+/node_modules
+/.pnp
+.pnp.*
+.yarn/*
+
+# Build Next.js
+/.next/
+/out/
+/build
+next-env.d.ts
+tsconfig.tsbuildinfo
+
+# Tests & couverture
+/coverage
+/playwright-report
+/test-results
+/blob-report
+/playwright/.cache
+
+# Environnement & secrets
+.env
+.env*.local
+.env.production
+/certs
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Divers
+.DS_Store
+*.pem
+.vercel
+.idea
+.vscode
+
+# Bases locales et archives internes
+*.db
+*.sqlite
+/_interne/
