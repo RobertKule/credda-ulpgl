@@ -61,7 +61,12 @@
           "number": "2000+",
           "label": "Assisted Beneficiaries"
         }
-      ]
+      ],
+      "slide_alt": "CREDDA photograph, view {index} of {total}",
+      "prev_slide": "Previous image",
+      "next_slide": "Next image",
+      "pause_slides": "Pause the slideshow",
+      "play_slides": "Resume the slideshow"
     },
     "stats": {
       "badge": "Impact & Excellence",
@@ -462,10 +467,22 @@
     "impact": {
       "title": "Key Figures",
       "stats": [
-        { "id": "partners", "label": "Global Partners" },
-        { "id": "articles", "label": "Articles & Analyses" },
-        { "id": "cases", "label": "Clinical Cases Handled" },
-        { "id": "researchers", "label": "Researchers & Experts" }
+        {
+          "id": "partners",
+          "label": "Global Partners"
+        },
+        {
+          "id": "articles",
+          "label": "Articles & Analyses"
+        },
+        {
+          "id": "cases",
+          "label": "Clinical Cases Handled"
+        },
+        {
+          "id": "researchers",
+          "label": "Researchers & Experts"
+        }
       ]
     },
     "vision": {

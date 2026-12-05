@@ -59,7 +59,12 @@
           "number": "2000+",
           "label": "Wanufaika waliosaidiwa"
         }
-      ]
+      ],
+      "slide_alt": "Picha ya CREDDA, mwonekano {index} kati ya {total}",
+      "prev_slide": "Picha iliyotangulia",
+      "next_slide": "Picha inayofuata",
+      "pause_slides": "Simamisha mzunguko",
+      "play_slides": "Endelea mzunguko"
     },
     "stats": {
       "badge": "Athari na Ubora",
@@ -460,10 +465,22 @@
     "impact": {
       "title": "Takwimu Muhimu",
       "stats": [
-        { "id": "partners", "label": "Washirika wa Kimataifa" },
-        { "id": "articles", "label": "Makala na Uchambuzi" },
-        { "id": "cases", "label": "Kesi za Kliniki Zilizoshughulikiwa" },
-        { "id": "researchers", "label": "Watafiti na Wataalamu" }
+        {
+          "id": "partners",
+          "label": "Washirika wa Kimataifa"
+        },
+        {
+          "id": "articles",
+          "label": "Makala na Uchambuzi"
+        },
+        {
+          "id": "cases",
+          "label": "Kesi za Kliniki Zilizoshughulikiwa"
+        },
+        {
+          "id": "researchers",
+          "label": "Watafiti na Wataalamu"
+        }
       ]
     },
     "vision": {

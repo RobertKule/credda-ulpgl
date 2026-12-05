@@ -18,7 +18,6 @@ const FAQSection = dynamic(() => import("@/components/home/FAQSection"));
 const CtaSection = dynamic(() => import("@/components/home/CtaSection"));
 
 const Hero = dynamic(() => import("@/components/home/Hero"), {
-  ssr: false,
   loading: () => <HeroSkeleton />,
 });
 
@@ -50,7 +49,7 @@ export default function HomeClient({
 
         {/* 1. HERO + PARTENAIRES (Accroche + Confiance) */}
         <section className="relative z-20">
-          <Hero testimonials={testimonials} team={team} />
+          <Hero />
           <div className="w-full">
             <PartnerSection partners={partners} />
           </div>

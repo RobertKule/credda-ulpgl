@@ -59,7 +59,12 @@
           "number": "2000+",
           "label": "Bénéficiaires Assistés"
         }
-      ]
+      ],
+      "slide_alt": "Photographie du CREDDA, vue {index} sur {total}",
+      "prev_slide": "Image précédente",
+      "next_slide": "Image suivante",
+      "pause_slides": "Mettre le défilement en pause",
+      "play_slides": "Reprendre le défilement"
     },
     "stats": {
       "badge": "Impact & Excellence",
@@ -1514,10 +1519,22 @@
     "impact": {
       "title": "Chiffres Clés",
       "stats": [
-        { "id": "partners", "label": "Partenaires Institutionnels" },
-        { "id": "articles", "label": "Articles & Analyses" },
-        { "id": "cases", "label": "Cas Cliniques Traités" },
-        { "id": "researchers", "label": "Chercheurs & Experts" }
+        {
+          "id": "partners",
+          "label": "Partenaires Institutionnels"
+        },
+        {
+          "id": "articles",
+          "label": "Articles & Analyses"
+        },
+        {
+          "id": "cases",
+          "label": "Cas Cliniques Traités"
+        },
+        {
+          "id": "researchers",
+          "label": "Chercheurs & Experts"
+        }
       ]
     },
     "vision": {
