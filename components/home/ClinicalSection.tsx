@@ -33,7 +33,7 @@ export default function ClinicalSection() {
 
         <GSAPReveal direction="up" delay={0}>
           <div className="relative mb-12">
-            <h2 className="text-6xl md:text-8xl lg:text-[110px] font-fraunces font-black leading-[0.85] tracking-tighter text-foreground relative z-10">
+            <h2 className="text-6xl md:text-8xl lg:text-[110px] font-black leading-[0.85] tracking-tighter text-foreground relative z-10">
               {t('clinical.title')} <br />
               <span className="text-primary italic font-light mt-4">{t('clinical.subtitle')}</span>
             </h2>
@@ -92,7 +92,7 @@ export default function ClinicalSection() {
                 <span className="text-[10px] font-black uppercase tracking-[0.3em] text-[#0D1645] dark:text-white mb-1">
                   {t('clinical.impact')}
                 </span>
-                <span className="text-xl font-fraunces font-black text-primary leading-none">
+                <span className="text-xl font-black text-primary leading-none">
                   {t('clinical.families', { count: 2400 })}
                 </span>
               </div>

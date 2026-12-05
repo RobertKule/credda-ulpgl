@@ -200,7 +200,7 @@ export default function Hero({
               <div className="flex gap-3">
                 <Link
                   href="/publications"
-                  className="flex-1 bg-primary text-white px-4 py-2.5 rounded-xl text-sm font-bold hover:bg-primary/90 hover:shadow-[0_0_20px_rgba(var(--primary),0.4)] transition-all flex items-center justify-center gap-2"
+                  className="flex-1 bg-primary text-white px-4 py-2.5 rounded-xl text-sm font-bold hover:bg-primary/90 hover:shadow-lg hover:shadow-primary/30 transition-all flex items-center justify-center gap-2"
                 >
                   {t("hero.discover")}
                   <ArrowUpRight className="w-4 h-4 shrink-0" />

@@ -23,9 +23,9 @@ export default function ClinicalImpactSection() {
                     <FormattedHTML
                         html={t.raw('clinical.title')}
                         as="h3"
-                        className="text-3xl sm:text-4xl lg:text-5xl font-fraunces font-black leading-tight tracking-tighter"
+                        className="text-3xl sm:text-4xl lg:text-5xl font-black leading-tight tracking-tighter"
                     />
-                    <p className="text-base lg:text-lg text-emerald-100/70 font-outfit font-light leading-relaxed max-w-xl">
+                    <p className="text-base lg:text-lg text-emerald-100/70 font-light leading-relaxed max-w-xl">
                         {t('clinical.description')}
                     </p>
                     <div className="grid sm:grid-cols-2 gap-4">
@@ -37,7 +37,7 @@ export default function ClinicalImpactSection() {
                                 <item.icon className="text-emerald-400" size={20} />
                                 <div>
                                     <h4 className="font-bold text-[10px] uppercase tracking-[0.2em] text-emerald-100">{t(`clinical.actions.${item.key}.title`)}</h4>
-                                    <p className="text-[11px] text-emerald-100/50 mt-2 font-outfit leading-relaxed">{t(`clinical.actions.${item.key}.desc`)}</p>
+                                    <p className="text-[11px] text-emerald-100/50 mt-2 leading-relaxed">{t(`clinical.actions.${item.key}.desc`)}</p>
                                 </div>
                             </div>
                         ))}

@@ -122,7 +122,7 @@ export default function HeroCarousel() {
               className={cn(
                 "h-1.5 rounded-full transition-all duration-700",
                 currentIndex === index
-                  ? "w-8 bg-primary shadow-[0_0_12px_rgba(var(--primary),0.5)]"
+                  ? "w-8 bg-primary shadow-md shadow-primary/40"
                   : "w-2 bg-white/80 group-hover:bg-white"
               )}
             />

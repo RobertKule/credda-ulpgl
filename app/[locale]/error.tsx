@@ -42,13 +42,13 @@ export default function Error({
               <AlertTriangle className="text-primary" size={32} />
             </div>
 
-            <h1 className="text-4xl md:text-5xl font-fraunces font-black tracking-tighter text-foreground mb-6">
+            <h1 className="text-4xl md:text-5xl font-black tracking-tighter text-foreground mb-6">
               {t.rich('title', {
                 italic: (chunks) => <span className="text-primary italic font-light">{chunks}</span>
               })}
             </h1>
             
-            <p className="text-muted-foreground text-lg font-outfit font-light mb-12 max-w-md leading-relaxed">
+            <p className="text-muted-foreground text-lg font-light mb-12 max-w-md leading-relaxed">
               {t('description')}
             </p>
 

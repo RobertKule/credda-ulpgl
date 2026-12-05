@@ -41,3 +41,6 @@ yarn-error.log*
 *.db
 *.sqlite
 /_interne/
+
+# Fichier de regles pour agents, regenere par next dev / next build
+AGENTS.md

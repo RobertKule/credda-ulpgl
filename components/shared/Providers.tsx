@@ -4,7 +4,7 @@ import { SessionProvider } from "next-auth/react";
 import { NextIntlClientProvider } from "next-intl";
 import SmoothScroll from "./SmoothScroll";
 import { ThemeProvider } from "./ThemeProvider";
-import { LazyMotion, domMax } from "framer-motion";
+import { LazyMotion, MotionConfig, domMax } from "framer-motion";
 
 export default function Providers({ 
   children, 
@@ -21,7 +21,9 @@ export default function Providers({
         <NextIntlClientProvider locale={locale} messages={messages} timeZone="Africa/Lubumbashi">
           <SmoothScroll>
             <LazyMotion features={domMax}>
-              {children}
+              <MotionConfig reducedMotion="user">
+                {children}
+              </MotionConfig>
             </LazyMotion>
           </SmoothScroll>
         </NextIntlClientProvider>
