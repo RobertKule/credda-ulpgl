@@ -8,10 +8,6 @@ import path from "path";
 
 import { getTranslations } from "next-intl/server";
 
-// La page etait entierement dynamique : onze requetes SQL a chaque visite.
-// Cinq minutes de cache suffisent pour des compteurs et des contenus publies.
-export const revalidate = 300;
-
 export async function generateMetadata({
   params
 }: {

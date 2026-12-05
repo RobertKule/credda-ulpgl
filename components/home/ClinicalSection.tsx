@@ -47,11 +47,11 @@ export default function ClinicalSection() {
 
         {/* HORIZONTAL ACTION BAR (Minimalist Style) */}
         <GSAPReveal direction="up" delay={0}>
-          <div className="bg-secondary rounded-3xl md:rounded-full p-2 md:pl-10 md:pr-3 md:py-3 flex flex-col md:flex-row items-stretch md:items-center gap-6 md:gap-0 shadow-[0_40px_100px_rgba(0,0,0,0.12)] dark:shadow-[0_40px_100px_rgba(0,0,0,0.5)] w-full max-w-5xl border border-slate-100 dark:border-white/10 transition-all">
+          <div className="bg-secondary rounded-md md:rounded-full p-2 md:pl-10 md:pr-3 md:py-3 flex flex-col md:flex-row items-stretch md:items-center gap-6 md:gap-0 shadow-[0_40px_100px_rgba(0,0,0,0.12)] dark:shadow-[0_40px_100px_rgba(0,0,0,0.5)] w-full max-w-5xl border border-slate-100 dark:border-white/10 transition-all">
             
             {/* Field 1: Land Rights */}
             <div className="flex-1 flex items-center gap-5 py-4 md:py-0 px-6 md:px-0 group/item cursor-pointer">
-              <div className="w-14 h-14 rounded-2xl bg-slate-50 dark:bg-white/5 flex items-center justify-center text-primary shrink-0 transition-all group-hover/item:bg-primary group-hover/item:text-white group-hover/item:scale-110">
+              <div className="w-14 h-14 rounded-md bg-slate-50 dark:bg-white/5 flex items-center justify-center text-primary shrink-0 transition-all group-hover/item:bg-primary group-hover/item:text-white group-hover/item:scale-110">
                 <Gavel size={26} strokeWidth={1.5} />
               </div>
               <div className="flex flex-col text-left">
@@ -68,7 +68,7 @@ export default function ClinicalSection() {
 
             {/* Field 2: Mobile Justice */}
             <div className="flex-1 flex items-center gap-5 py-4 md:py-0 px-6 md:px-0 group/item cursor-pointer">
-              <div className="w-14 h-14 rounded-2xl bg-slate-50 dark:bg-white/5 flex items-center justify-center text-primary shrink-0 transition-all group-hover/item:bg-primary group-hover/item:text-white group-hover/item:scale-110">
+              <div className="w-14 h-14 rounded-md bg-slate-50 dark:bg-white/5 flex items-center justify-center text-primary shrink-0 transition-all group-hover/item:bg-primary group-hover/item:text-white group-hover/item:scale-110">
                 <Scale size={26} strokeWidth={1.5} />
               </div>
               <div className="flex flex-col text-left">
@@ -85,7 +85,7 @@ export default function ClinicalSection() {
 
             {/* Field 3: Impact Stat */}
             <div className="flex-1 flex items-center gap-5 py-4 md:py-0 px-6 md:px-0">
-              <div className="w-14 h-14 rounded-2xl bg-primary/10 dark:bg-primary/20 flex items-center justify-center text-primary shrink-0">
+              <div className="w-14 h-14 rounded-md bg-primary/10 dark:bg-primary/20 flex items-center justify-center text-primary shrink-0">
                 <ShieldCheck size={28} strokeWidth={1.5} />
               </div>
               <div className="flex flex-col text-left pr-6">
@@ -101,7 +101,7 @@ export default function ClinicalSection() {
             {/* Final Action Button */}
             <Link 
               href="/publications" 
-              className="bg-primary hover:bg-[#B4934B] text-primary-foreground px-12 py-5 rounded-2xl md:rounded-full font-black uppercase tracking-[0.3em] text-[11px] transition-all hover:scale-[1.02] flex items-center justify-center gap-4 shadow-xl shadow-primary/20"
+              className="bg-primary hover:bg-[#B4934B] text-primary-foreground px-12 py-5 rounded-md md:rounded-full font-black uppercase tracking-[0.3em] text-[11px] transition-all hover:scale-[1.02] flex items-center justify-center gap-4 shadow-xl shadow-primary/20"
             >
               <span>{t('clinical.cta')}</span>
               <ArrowRight size={20} className="group-hover:translate-x-1 transition-transform" />

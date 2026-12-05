@@ -69,7 +69,7 @@ export default function FAQSection() {
               <GSAPReveal key={idx} direction="up" delay={idx * 0.08}>
                 <div
                   className={`
-                    group relative rounded-2xl
+                    group relative rounded-md
                     border transition-all duration-300
                     ${isOpen
                       ? "bg-card border-primary/20 shadow-lg shadow-black/5"

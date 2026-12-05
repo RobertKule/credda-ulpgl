@@ -48,7 +48,7 @@ export default function TeamSection({ team }: { team: TeamMember[] }) {
         <GSAPReveal direction="left" delay={0.4}>
           <Link
             href="/team"
-            className="group flex items-center gap-4 px-8 py-4 bg-primary text-primary-foreground rounded-xl font-bold transition-all duration-500 hover:scale-105 shadow-lg shadow-primary/20"
+            className="group flex items-center gap-4 px-8 py-4 bg-primary text-primary-foreground rounded-md font-bold transition-all duration-500 hover:scale-105 shadow-lg shadow-primary/20"
           >
             <span className="text-xs uppercase tracking-widest">
               {t('team.read_more') || "Aller voir l'équipe"}
@@ -65,7 +65,7 @@ export default function TeamSection({ team }: { team: TeamMember[] }) {
             <div className="relative group flex flex-col md:block">
               {/* Text Card (Behind/Left on Desktop, Below Image on Mobile) */}
               <Link href={`/team/${member.slug}`} className="order-2 md:order-1 block">
-                <div className="bg-card text-card-foreground p-6 pt-16 md:pt-10 pb-8 md:pb-10 rounded-2xl shadow-xl border border-border/5 md:pr-32 transition-all duration-500 group-hover:border-primary/20">
+                <div className="bg-card text-card-foreground p-6 pt-16 md:pt-10 pb-8 md:pb-10 rounded-md shadow-xl border border-border/5 md:pr-32 transition-all duration-500 group-hover:border-primary/20">
                   <h3 className="font-serif font-black text-2xl leading-tight mb-2 group-hover:text-primary transition-colors">
                     {member.name}
                   </h3>
@@ -85,7 +85,7 @@ export default function TeamSection({ team }: { team: TeamMember[] }) {
               </Link>
 
               {/* Portrait (Floating Right on Desktop, Top on Mobile) */}
-              <div className="relative md:absolute order-1 md:order-2 -mb-12 md:mb-0 md:-top-10 md:-right-4 w-full md:w-36 h-64 md:h-52 lg:w-40 lg:h-56 rounded-2xl overflow-hidden shadow-2xl border-4 border-background transition-all duration-700 md:group-hover:-translate-y-2 md:group-hover:scale-105 z-10 mx-auto max-w-[200px] md:max-w-none">
+              <div className="relative md:absolute order-1 md:order-2 -mb-12 md:mb-0 md:-top-10 md:-right-4 w-full md:w-36 h-64 md:h-52 lg:w-40 lg:h-56 rounded-md overflow-hidden shadow-2xl border-4 border-background transition-all duration-700 md:group-hover:-translate-y-2 md:group-hover:scale-105 z-10 mx-auto max-w-[200px] md:max-w-none">
                 <Image
                   src={member.image || "/images/director3.webp"}
                   alt={member.name}

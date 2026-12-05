@@ -30,9 +30,9 @@ export default function PersistentGlobeBackground() {
         <motion.div
           animate={{ y: [0, -15, 0] }}
           transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
-          className="bg-white/5 backdrop-blur-xl border border-white/10 p-4 rounded-2xl shadow-2xl flex items-center gap-4 transition-transform hover:scale-105"
+          className="bg-white/5 backdrop-blur-xl border border-white/10 p-4 rounded-md shadow-2xl flex items-center gap-4 transition-transform hover:scale-105"
         >
-          <div className="w-10 h-10 bg-[#E1F247]/20 rounded-xl flex items-center justify-center text-[#E1F247]">
+          <div className="w-10 h-10 bg-[#E1F247]/20 rounded-md flex items-center justify-center text-[#E1F247]">
             <BookOpen size={20} />
           </div>
           <div>
@@ -46,9 +46,9 @@ export default function PersistentGlobeBackground() {
         <motion.div
           animate={{ y: [0, 15, 0] }}
           transition={{ duration: 5, repeat: Infinity, ease: "easeInOut", delay: 1 }}
-          className="bg-white/5 backdrop-blur-xl border border-white/10 p-4 rounded-2xl shadow-2xl flex items-center gap-4 transition-transform hover:scale-105"
+          className="bg-white/5 backdrop-blur-xl border border-white/10 p-4 rounded-md shadow-2xl flex items-center gap-4 transition-transform hover:scale-105"
         >
-          <div className="w-10 h-10 bg-[#E1F247]/20 rounded-xl flex items-center justify-center text-[#E1F247]">
+          <div className="w-10 h-10 bg-[#E1F247]/20 rounded-md flex items-center justify-center text-[#E1F247]">
             <ShieldCheck size={20} />
           </div>
           <div>
@@ -62,9 +62,9 @@ export default function PersistentGlobeBackground() {
         <motion.div
           animate={{ y: [0, -10, 0] }}
           transition={{ duration: 6, repeat: Infinity, ease: "easeInOut", delay: 2 }}
-          className="bg-white/5 backdrop-blur-xl border border-white/10 p-4 rounded-2xl shadow-2xl flex items-center gap-4 transition-transform hover:scale-105"
+          className="bg-white/5 backdrop-blur-xl border border-white/10 p-4 rounded-md shadow-2xl flex items-center gap-4 transition-transform hover:scale-105"
         >
-          <div className="w-10 h-10 bg-[#E1F247]/20 rounded-xl flex items-center justify-center text-[#E1F247]">
+          <div className="w-10 h-10 bg-[#E1F247]/20 rounded-md flex items-center justify-center text-[#E1F247]">
             <Award size={20} />
           </div>
           <div>

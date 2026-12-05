@@ -22,7 +22,7 @@ export default function HeroSkeleton() {
         <div className="flex flex-col lg:flex-row items-start lg:items-end justify-between w-full h-full gap-8 lg:gap-12">
           
           {/* BOTTOM LEFT LOGO SKELETON */}
-          <div className="flex items-center gap-4 bg-white/5 p-3 md:p-4 rounded-2xl border border-white/10 animate-pulse">
+          <div className="flex items-center gap-4 bg-white/5 p-3 md:p-4 rounded-md border border-white/10 animate-pulse">
             <div className="w-12 h-12 rounded-full bg-white/10" />
             <div className="w-[1px] h-8 bg-white/10" />
             <div className="w-12 h-12 rounded-full bg-white/10" />
@@ -33,13 +33,13 @@ export default function HeroSkeleton() {
           </div>
 
           {/* BOTTOM RIGHT BOX SKELETON */}
-          <div className="w-full lg:max-w-xl bg-white/5 p-6 md:p-10 rounded-2xl border border-white/5 animate-pulse">
+          <div className="w-full lg:max-w-xl bg-white/5 p-6 md:p-10 rounded-md border border-white/5 animate-pulse">
             {/* BADGE SKELETON */}
             <div className="w-32 h-4 bg-primary/20 rounded-full mb-6" />
 
             {/* TITLE SKELETON */}
-            <div className="w-full h-10 bg-white/10 rounded-xl mb-4" />
-            <div className="w-3/4 h-10 bg-white/10 rounded-xl mb-6" />
+            <div className="w-full h-10 bg-white/10 rounded-md mb-4" />
+            <div className="w-3/4 h-10 bg-white/10 rounded-md mb-6" />
 
             {/* SUBTITLE SKELETON */}
             <div className="w-full h-4 bg-white/5 rounded-full mb-2" />
@@ -47,8 +47,8 @@ export default function HeroSkeleton() {
 
             {/* CTA SKELETON */}
             <div className="flex gap-4">
-              <div className="w-40 h-14 bg-primary/20 rounded-2xl" />
-              <div className="w-40 h-14 bg-white/10 rounded-2xl" />
+              <div className="w-40 h-14 bg-primary/20 rounded-md" />
+              <div className="w-40 h-14 bg-white/10 rounded-md" />
             </div>
           </div>
         </div>

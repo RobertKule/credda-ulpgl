@@ -14,7 +14,7 @@ export default function ClinicalImpactSection() {
     return (
         <section className="py-16 sm:py-20 lg:py-24 xl:py-28 bg-[#062c24] text-white overflow-hidden">
             <div className="container mx-auto px-4 sm:px-6 grid lg:grid-cols-2 gap-8 sm:gap-12 lg:gap-16 xl:gap-20 items-center">
-                <div className="relative aspect-video border-[4px] sm:border-[8px] lg:border-[12px] border-white/5 shadow-3xl overflow-hidden group order-2 lg:order-1 rounded-[2.5rem]">
+                <div className="relative aspect-video border-[4px] sm:border-[8px] lg:border-[12px] border-white/5 shadow-3xl overflow-hidden group order-2 lg:order-1 rounded-md">
                     <Image src="/images/director3.webp" alt="Impact Terrain" fill className="object-cover grayscale group-hover:grayscale-0 transition-all duration-[2000ms] group-hover:scale-110" />
                     <div className="absolute inset-0 bg-emerald-900/20" />
                 </div>
@@ -33,7 +33,7 @@ export default function ClinicalImpactSection() {
                             { key: 'legal', icon: ShieldCheck },
                             { key: 'land', icon: MapPin }
                         ].map((item, i) => (
-                            <div key={i} className="flex flex-col gap-4 p-6 bg-white/5 backdrop-blur-md border border-white/10 rounded-[1.5rem] hover:bg-white/10 transition-colors duration-500">
+                            <div key={i} className="flex flex-col gap-4 p-6 bg-white/5 backdrop-blur-md border border-white/10 rounded-md hover:bg-white/10 transition-colors duration-500">
                                 <item.icon className="text-emerald-400" size={20} />
                                 <div>
                                     <h4 className="font-bold text-[10px] uppercase tracking-[0.2em] text-emerald-100">{t(`clinical.actions.${item.key}.title`)}</h4>

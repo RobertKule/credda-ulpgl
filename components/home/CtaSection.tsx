@@ -50,7 +50,7 @@ export default function CtaSection() {
                     transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
                     className="
                         max-w-3xl w-full
-                        rounded-2xl
+                        rounded-md
                         p-10 md:p-14
 
                         bg-background
@@ -102,7 +102,7 @@ export default function CtaSection() {
                                 bg-primary text-white
                                 font-black uppercase text-[10px] md:text-[11px]
                                 tracking-[0.25em]
-                                rounded-lg
+                                rounded-md
 
                                 transition-all duration-300
                                 hover:scale-[1.03]
@@ -121,7 +121,7 @@ export default function CtaSection() {
                             className="
                                 flex-1
                                 px-8 py-4 md:py-5
-                                rounded-lg
+                                rounded-md
 
                                 bg-muted/40 dark:bg-white/5
                                 border border-border/20

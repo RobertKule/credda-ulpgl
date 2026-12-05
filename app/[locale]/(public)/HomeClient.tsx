@@ -56,7 +56,7 @@ export default function HomeClient({
         </section>
 
         {/* 2. CHIFFRES CLÉS / IMPACT */}
-        <div className="relative z-30 bg-gradient-to-b from-primary/5 via-background/10 to-transparent dark:from-primary/10 dark:via-background/5 dark:to-transparent border-y border-primary/20 dark:border-primary/10 backdrop-blur-md overflow-hidden">
+        <div className="relative z-30 bg-gradient-to-b from-primary/5 via-background/10 to-transparent dark:from-primary/10 dark:via-background/5 dark:to-transparent border-y border-primary/20 dark:border-primary/10 backdrop-blur-sm overflow-hidden">
           <div className="absolute inset-0 opacity-[0.04] pointer-events-none">
             <div className="w-full h-full bg-[radial-gradient(circle_at_1px_1px,_rgba(0,0,0,0.08)_1px,_transparent_0)] bg-[size:24px_24px]" />
           </div>
@@ -65,10 +65,10 @@ export default function HomeClient({
               desormais toute valeur nulle et ne se rend pas si rien ne reste. */}
           <StatsSection
             data={[
-              { label: t("stats.years"), value: new Date().getFullYear() - 2008, suffix: "" },
-              { label: t("stats.pubs"), value: dbStats?.totalResources ?? 0, suffix: "+" },
-              { label: t("stats.partners"), value: (partners ?? []).length, suffix: "" },
-              { label: t("stats.cases"), value: dbStats?.clinicalCases ?? 0, suffix: "+" },
+              { id: "years" as const, label: t("stats.years"), value: new Date().getFullYear() - 2008, suffix: "" },
+              { id: "pubs" as const, label: t("stats.pubs"), value: dbStats?.totalResources ?? 0, suffix: "+" },
+              { id: "partners" as const, label: t("stats.partners"), value: (partners ?? []).length, suffix: "" },
+              { id: "cases" as const, label: t("stats.cases"), value: dbStats?.clinicalCases ?? 0, suffix: "+" },
             ]}
           />
         </div>

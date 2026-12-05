@@ -143,7 +143,7 @@ export default function AboutVideoSection() {
         <div className="relative md:absolute md:bottom-12 w-full z-40 flex justify-center px-6 mt-6 md:mt-0">
           <motion.div 
             style={mounted ? { opacity: contentOpacity } : { opacity: 1 }}
-            className="flex flex-wrap items-center justify-center gap-3 md:gap-8 bg-card/60 md:bg-slate-950/40 backdrop-blur-2xl px-4 py-3 md:px-8 md:py-4 rounded-xl md:rounded-sm border border-border md:border-white/10"
+            className="flex flex-wrap items-center justify-center gap-3 md:gap-8 bg-card/60 md:bg-slate-950/40 backdrop-blur-2xl px-4 py-3 md:px-8 md:py-4 rounded-md md:rounded-md border border-border md:border-white/10"
           >
             {/* MUTE TOGGLE */}
             <button 
@@ -160,7 +160,7 @@ export default function AboutVideoSection() {
             {/* READ MORE BUTTON */}
             <Link 
               href="/about" 
-              className="group flex items-center gap-2 md:gap-4 bg-primary text-white border-none py-2 px-4 md:py-3 md:px-8 rounded-lg md:rounded-sm hover:translate-y-[-2px] transition-all duration-300 whitespace-nowrap shadow-lg shadow-primary/20"
+              className="group flex items-center gap-2 md:gap-4 bg-primary text-white border-none py-2 px-4 md:py-3 md:px-8 rounded-md md:rounded-md hover:translate-y-[-2px] transition-all duration-300 whitespace-nowrap shadow-lg shadow-primary/20"
             >
               <span className="text-[9px] md:text-[10px] font-black uppercase tracking-widest">
                 {t('research.read_more')}

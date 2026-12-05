@@ -3,9 +3,21 @@
 import { m as motion, useMotionValue, useTransform, animate, useInView } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
+import { Landmark, BookOpen, Globe2, Scale, BarChart3 } from "lucide-react";
 import { useTheme } from "@/components/shared/ThemeProvider";
 
+/** Une icone par indicateur, plutot qu'un chiffre seul. */
+const STAT_ICONS = {
+  years: Landmark,
+  pubs: BookOpen,
+  partners: Globe2,
+  cases: Scale,
+} as const;
+
+export type StatId = keyof typeof STAT_ICONS;
+
 interface StatItem {
+  id?: StatId;
   label: string;
   value: number;
   suffix?: string;
@@ -49,14 +61,14 @@ export default function StatsSection({ data }: StatsSectionProps) {
 
   return (
     <section className="
-  relative py-20 lg:py-28 mx-4 lg:mx-16 my-10
-  rounded-3xl overflow-hidden
+  relative py-10 lg:py-14 mx-4 lg:mx-8 my-6
+  rounded-md overflow-hidden
   bg-background/60 backdrop-blur-xl
   border border-border/10
   shadow-[0_20px_80px_-30px_rgba(0,0,0,0.25)]
 ">
      {/* BACKGROUND SVG */}
-<div className="absolute right-[-15%] top-[-20%] w-[900px] h-[900px] opacity-[0.05] pointer-events-none">  
+<div className="absolute right-[-10%] top-[-30%] w-[420px] h-[420px] opacity-[0.05] pointer-events-none" aria-hidden>  
   <svg viewBox="0 0 100 100" className="w-full h-full animate-pulse">
     
     {/* cercle principal */}
@@ -130,7 +142,7 @@ export default function StatsSection({ data }: StatsSectionProps) {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ delay: 0.1 }}
-            className="text-3xl md:text-5xl lg:text-6xl font-serif font-black leading-tight text-foreground"
+            className="text-2xl md:text-3xl lg:text-4xl font-serif font-black leading-tight text-foreground"
           >
             {t("titleLine1") || "L'impact du CREDDA"} <br />
             {t("titleLine2") || "en chiffres"}
@@ -138,7 +150,7 @@ export default function StatsSection({ data }: StatsSectionProps) {
         </div>
 
         {/* STATS GRID */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 lg:gap-14">
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 lg:gap-6">
 
           {stats.map((stat, idx) => (
             <motion.div
@@ -150,24 +162,34 @@ export default function StatsSection({ data }: StatsSectionProps) {
               className="
     group relative flex flex-col items-center lg:items-start
     text-center lg:text-left
-    p-6 rounded-2xl
+    p-4 rounded-md
     border border-transparent
     transition-all duration-300 ease-out
     hover:bg-muted/40
-    hover:-translate-y-2
+    hover:-translate-y-1
     hover:border-primary/20
-    hover:shadow-lg hover:shadow-black/5
   "
             >
-              {/* NUMBER */}
+              {/* ICONE */}
+              {(() => {
+                const Icon = stat.id ? STAT_ICONS[stat.id] : BarChart3;
+                return (
+                  <span
+                    aria-hidden
+                    className="mb-3 w-9 h-9 rounded-md bg-primary/10 border border-primary/20 flex items-center justify-center text-primary transition-colors duration-300 group-hover:bg-primary group-hover:text-primary-foreground"
+                  >
+                    <Icon className="w-4 h-4" />
+                  </span>
+                );
+              })()}
+
+              {/* NOMBRE */}
               <div
                 className="
-      text-5xl lg:text-6xl font-serif font-black tracking-tight
-      text-foreground tabular-nums mb-2
-      transition-all duration-300
-      group-hover:scale-[1.03]
+      text-3xl lg:text-4xl font-serif font-black tracking-tight
+      text-foreground tabular-nums mb-1
+      transition-colors duration-300
       group-hover:text-primary
-      drop-shadow-sm
     "
               >
                 <CountUp value={stat.value} suffix={stat.suffix} />
@@ -175,8 +197,8 @@ export default function StatsSection({ data }: StatsSectionProps) {
 
               {/* LABEL */}
               <p className="
-    text-[11px] font-semibold uppercase tracking-widest
-    text-muted-foreground max-w-[180px] leading-relaxed
+    text-[11px] font-semibold uppercase tracking-wide
+    text-muted-foreground max-w-[160px] leading-snug
     transition-colors duration-300
     group-hover:text-foreground
   ">
@@ -185,7 +207,7 @@ export default function StatsSection({ data }: StatsSectionProps) {
 
               {/* underline */}
               <div className="
-    mt-4 w-10 h-[2px] bg-primary/30
+    mt-3 w-8 h-[2px] bg-primary/30
     transition-all duration-300 ease-out
     group-hover:w-16 group-hover:bg-primary
   " />

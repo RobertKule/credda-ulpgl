@@ -170,12 +170,12 @@ export default function Navbar({ announcements = [] }: { announcements?: Announc
                             transition={{ duration: 0.2 }}
                             className="absolute top-full left-1/2 -translate-x-1/2 pt-4 w-52"
                         >
-                            <div role="menu" className="bg-popover/90 dark:bg-card/95 backdrop-blur-3xl rounded-2xl border border-border/50 shadow-2xl p-2 flex flex-col gap-1">
+                            <div role="menu" className="bg-popover/90 dark:bg-card/95 backdrop-blur-3xl rounded-md border border-border/50 shadow-2xl p-2 flex flex-col gap-1">
                                 {secondaryLinks.map((link) => (
                                     <Link
                                         key={link.href}
                                         href={link.href}
-                                        className="px-4 py-2.5 rounded-xl text-[12px] font-semibold text-foreground/80 hover:text-primary hover:bg-primary/5 transition-all text-center"
+                                        className="px-4 py-2.5 rounded-md text-[12px] font-semibold text-foreground/80 hover:text-primary hover:bg-primary/5 transition-all text-center"
                                     >
                                         {link.label}
                                     </Link>
@@ -217,13 +217,13 @@ export default function Navbar({ announcements = [] }: { announcements?: Announc
                             transition={{ duration: 0.2 }}
                             className="absolute top-full right-0 pt-4 w-40"
                         >
-                            <div role="menu" className="bg-popover/90 dark:bg-card/95 backdrop-blur-3xl rounded-2xl border border-border/50 shadow-2xl p-2 flex flex-col gap-1">
+                            <div role="menu" className="bg-popover/90 dark:bg-card/95 backdrop-blur-3xl rounded-md border border-border/50 shadow-2xl p-2 flex flex-col gap-1">
                                 {languages.map((l) => (
                                     <Link
                                         key={l.code}
                                         href={pathname}
                                         locale={l.code}
-                                        className={`flex items-center gap-3 px-4 py-2.5 rounded-xl text-[11px] font-bold transition-all ${
+                                        className={`flex items-center gap-3 px-4 py-2.5 rounded-md text-[11px] font-bold transition-all ${
                                             locale === l.code 
                                             ? "bg-primary text-white" 
                                             : "text-foreground/70 hover:bg-primary/5 hover:text-primary"
@@ -286,26 +286,26 @@ export default function Navbar({ announcements = [] }: { announcements?: Announc
                         animate={{ opacity: 1, y: 0, scale: 1 }}
                         exit={{ opacity: 0, y: 10, scale: 0.95 }}
                         transition={{ duration: 0.15 }}
-                        className="absolute top-full right-0 mt-3 w-56 bg-popover/95 backdrop-blur-3xl border border-border/50 rounded-2xl shadow-2xl p-2 z-50 flex flex-col gap-1"
+                        className="absolute top-full right-0 mt-3 w-56 bg-popover/95 backdrop-blur-3xl border border-border/50 rounded-md shadow-2xl p-2 z-50 flex flex-col gap-1"
                       >
                         <Link 
                           href="/admin" 
                           onClick={() => setIsProfileOpen(false)}
-                          className="flex items-center gap-3 px-3 py-2.5 rounded-xl text-[13px] font-semibold text-foreground/80 hover:text-primary hover:bg-primary/5 transition-colors"
+                          className="flex items-center gap-3 px-3 py-2.5 rounded-md text-[13px] font-semibold text-foreground/80 hover:text-primary hover:bg-primary/5 transition-colors"
                         >
                           <LayoutDashboard size={16} /> {t("dashboard")}
                         </Link>
                         <Link 
                           href="/admin/profile" 
                           onClick={() => setIsProfileOpen(false)}
-                          className="flex items-center gap-3 px-3 py-2.5 rounded-xl text-[13px] font-semibold text-foreground/80 hover:text-primary hover:bg-primary/5 transition-colors"
+                          className="flex items-center gap-3 px-3 py-2.5 rounded-md text-[13px] font-semibold text-foreground/80 hover:text-primary hover:bg-primary/5 transition-colors"
                         >
                           <UserCircle size={16} /> {t("myProfile")}
                         </Link>
                         <div className="h-px w-full bg-border/20 my-1" />
                         <button 
                           onClick={() => { setIsProfileOpen(false); signOut({ callbackUrl: `/${locale}/login` }); }}
-                          className="flex items-center gap-3 px-3 py-2.5 rounded-xl text-[13px] font-semibold text-red-600 hover:bg-red-500/10 transition-colors w-full text-left"
+                          className="flex items-center gap-3 px-3 py-2.5 rounded-md text-[13px] font-semibold text-red-600 hover:bg-red-500/10 transition-colors w-full text-left"
                         >
                           <LogOut size={16} /> {t("logout")}
                         </button>
@@ -424,7 +424,7 @@ export default function Navbar({ announcements = [] }: { announcements?: Announc
                <Link
                 href={session ? "/admin" : "/login"}
                 onClick={() => setIsOpen(false)}
-                className="w-full h-16 bg-primary text-white rounded-2xl flex items-center justify-center gap-4 font-black text-lg shadow-xl shadow-primary/20 transition-transform active:scale-95"
+                className="w-full h-16 bg-primary text-white rounded-md flex items-center justify-center gap-4 font-black text-lg shadow-xl shadow-primary/20 transition-transform active:scale-95"
               >
                 {session ? t("dashboard") : t("institutionalLogin")}
                 <ArrowRight size={24} />

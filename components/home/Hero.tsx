@@ -102,7 +102,7 @@ export default function Hero() {
           animate={{ opacity: 1, x: 0 }}
           className="flex items-center gap-6 pointer-events-auto scale-90 sm:scale-100 origin-left"
         >
-          <div className="flex items-center gap-3 md:gap-4 bg-background/85 backdrop-blur-xl p-3 md:p-4 rounded-2xl border border-border/60 shadow-lg">
+          <div className="flex items-center gap-3 md:gap-4 bg-background/85 backdrop-blur-xl p-3 md:p-4 rounded-md border border-border/60 shadow-lg">
             <div className="relative w-10 h-10 md:w-12 md:h-12">
               <Image src="/logocredda.png" alt="CREDDA" fill sizes="48px" className="object-contain" />
             </div>
@@ -127,6 +127,7 @@ export default function Hero() {
         animate={{ opacity: 1, y: 0 }}
         style={waveMask}
         className="relative z-10 w-full self-end bg-background/85 backdrop-blur-2xl
+                   rounded-tl-md rounded-bl-md
                    lg:absolute lg:bottom-0 lg:right-0 lg:w-[25rem] xl:w-[28rem]
                    pointer-events-auto group/card"
       >
@@ -175,7 +176,7 @@ export default function Hero() {
           <div className="flex flex-col sm:flex-row gap-3">
             <Link
               href="/publications"
-              className="flex-1 bg-primary text-primary-foreground px-4 py-2.5 rounded-xl text-[13px] font-bold hover:bg-primary/90 hover:shadow-lg hover:shadow-primary/30 transition-all flex items-center justify-center gap-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+              className="flex-1 bg-primary text-primary-foreground px-4 py-2.5 rounded-md text-[13px] font-bold hover:bg-primary/90 hover:shadow-lg hover:shadow-primary/30 transition-all flex items-center justify-center gap-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
             >
               {t("hero.discover")}
               <ArrowUpRight className="w-4 h-4 shrink-0" />
@@ -183,7 +184,7 @@ export default function Hero() {
 
             <Link
               href="/about"
-              className="flex-1 bg-muted hover:bg-muted/80 text-foreground px-4 py-2.5 rounded-xl text-[13px] font-bold border border-border transition-all flex items-center justify-center focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+              className="flex-1 bg-muted hover:bg-muted/80 text-foreground px-4 py-2.5 rounded-md text-[13px] font-bold border border-border transition-all flex items-center justify-center focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
             >
               {t("cta.about")}
             </Link>
