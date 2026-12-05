@@ -518,7 +518,10 @@
       },
       "button1": "Voir tout",
       "button2": "Proposer un document"
-    }
+    },
+    "badge": "Archive ouverte",
+    "title": "Bibliothèque Numérique",
+    "subtitle": "Accédez aux recherches, rapports cliniques et publications scientifiques du CREDDA."
   },
   "PublicationDetailPage": {
     "back": "Retour à la bibliothèque",
@@ -623,7 +626,7 @@
         },
         "email": {
           "title": "Email Officiel",
-          "value": "contact@credda-ulpgl.org"
+          "value": "creddaulpgl@gmail.com"
         },
         "hours": {
           "title": "Heures d'Ouverture",
@@ -1661,5 +1664,32 @@
       "access_gallery": "Accéder à la Galerie",
       "no_activity": "Aucune activité récente enregistrée."
     }
+  },
+  "AnnouncementsPage": {
+    "badge": "Communications",
+    "title": "Annonces & Alertes",
+    "subtitle": "Restez informés des dernières actualités institutionnelles du CREDDA.",
+    "empty": "Aucune annonce publiée pour le moment.",
+    "emptyHint": "Les communications institutionnelles apparaîtront ici dès leur publication.",
+    "active": "En cours",
+    "archived": "Archivée",
+    "expired": "Expirée",
+    "priorityINFO": "Information",
+    "priorityWARNING": "Important",
+    "priorityCRITICAL": "Urgent",
+    "publishedOn": "Publiée le",
+    "expiresOn": "Jusqu'au"
+  },
+  "Share": {
+    "label": "Partager",
+    "copy": "Copier le lien",
+    "copied": "Lien copié",
+    "native": "Partager…",
+    "whatsapp": "Partager sur WhatsApp",
+    "facebook": "Partager sur Facebook",
+    "linkedin": "Partager sur LinkedIn",
+    "x": "Partager sur X",
+    "telegram": "Partager sur Telegram",
+    "email": "Partager par courriel"
   }
 }

@@ -684,7 +684,10 @@
       },
       "button1": "See all",
       "button2": "Propose a document"
-    }
+    },
+    "badge": "Open Archive",
+    "title": "Digital Library",
+    "subtitle": "Browse CREDDA's research, clinical reports and scientific publications."
   },
   "PublicationDetailPage": {
     "back": "Back to library",
@@ -789,7 +792,7 @@
         },
         "email": {
           "title": "Official Email",
-          "value": "contact@credda-ulpgl.org"
+          "value": "creddaulpgl@gmail.com"
         },
         "hours": {
           "title": "Opening Hours",
@@ -1691,5 +1694,32 @@
       "access_gallery": "Access Gallery",
       "no_activity": "No recent activity recorded."
     }
+  },
+  "AnnouncementsPage": {
+    "badge": "Communications",
+    "title": "Announcements & Alerts",
+    "subtitle": "Stay informed of CREDDA's latest institutional news.",
+    "empty": "No announcement published yet.",
+    "emptyHint": "Institutional communications will appear here once published.",
+    "active": "Active",
+    "archived": "Archived",
+    "expired": "Expired",
+    "priorityINFO": "Information",
+    "priorityWARNING": "Important",
+    "priorityCRITICAL": "Urgent",
+    "publishedOn": "Published on",
+    "expiresOn": "Until"
+  },
+  "Share": {
+    "label": "Share",
+    "copy": "Copy link",
+    "copied": "Link copied",
+    "native": "Share…",
+    "whatsapp": "Share on WhatsApp",
+    "facebook": "Share on Facebook",
+    "linkedin": "Share on LinkedIn",
+    "x": "Share on X",
+    "telegram": "Share on Telegram",
+    "email": "Share by email"
   }
 }

@@ -1,14 +1,16 @@
 // app/[locale]/publications/[slug]/page.tsx
 import { sql } from "@/lib/db";
 import { notFound } from "next/navigation";
-import { Calendar, User, ArrowLeft, Download, Clock, BookOpen, Tag, FileText } from "lucide-react";
+import { Calendar, ArrowLeft, Download, Clock, BookOpen, FileText } from "lucide-react";
 import Link from "next/link";
 import { Metadata } from "next";
 import { ArticleWithTranslations } from "@/types/content";
 import WordReveal from "@/components/about/WordReveal";
 import { getTranslations } from "next-intl/server";
-import ShareButton from "@/components/ui/ShareButton";
+import NextImage from "next/image";
+import ShareButtons from "@/components/public/ShareButtons";
 import ArticleMarkdown from "./ArticleMarkdown";
+import { getSiteUrl, absoluteUrl, FALLBACK_OG_IMAGE } from "@/lib/site-url";
 
 export async function generateMetadata({
   params,
@@ -19,19 +21,44 @@ export async function generateMetadata({
   const t_meta = await getTranslations({ locale, namespace: "metadata.publications" });
 
   try {
+    // La recherche se faisait uniquement sur le slug, alors que la page elle-meme
+    // accepte aussi l'identifiant : une URL par identifiant ne produisait donc
+    // aucune metadonnee propre.
     const [article] = (await sql`
       SELECT a.*, 
         (SELECT json_agg(t) FROM "ArticleTranslation" t WHERE t."articleId" = a.id AND t.language = ${locale}) as translations
       FROM "Article" a
-      WHERE a.slug = ${slug}
+      WHERE a.slug = ${slug} OR a.id = ${slug}
     `) as ArticleWithTranslations[];
 
     if (!article) return { title: t_meta("title") };
     const content = article.translations?.[0];
 
+    const title = content?.title || t_meta("title");
+    const description = content?.excerpt || t_meta("description");
+    const url = `${getSiteUrl()}/${locale}/publications/${article.slug || slug}`;
+    const image = absoluteUrl(article.mainImage) || absoluteUrl(FALLBACK_OG_IMAGE)!;
+
     return {
-      title: `${content?.title || "Recherche"} | CREDDA-ULPGL`,
-      description: content?.excerpt || t_meta("description"),
+      title,
+      description,
+      alternates: { canonical: url },
+      openGraph: {
+        type: "article",
+        siteName: "CREDDA-ULPGL",
+        locale,
+        url,
+        title,
+        description,
+        publishedTime: article.createdAt ? new Date(article.createdAt).toISOString() : undefined,
+        images: [{ url: image, width: 1200, height: 630, alt: title }],
+      },
+      twitter: {
+        card: "summary_large_image",
+        title,
+        description,
+        images: [image],
+      },
     };
   } catch {
     return { title: t_meta("title") };
@@ -59,6 +86,13 @@ export default async function PublicationDetailPage({
     url: string;
     title: string | null;
   }
+  interface RecentArticle {
+    id: string;
+    slug: string | null;
+    mainImage: string | null;
+    createdAt: string;
+    translations: { title: string }[] | null;
+  }
   type PublicationSqlResult = ArticleWithTranslations & {
     category_translations: CategoryTranslation[];
     medias: Media[];
@@ -78,12 +112,14 @@ export default async function PublicationDetailPage({
         (SELECT json_agg(t) FROM "ArticleTranslation" t WHERE t."articleId" = a.id AND t.language = ${locale}) as translations
       FROM "Article" a
       WHERE (a.slug != ${slug} AND a.id != ${slug}) AND a.published = true
-      ORDER BY a."createdAt" DESC
+      ORDER BY
+        (a."categoryId" = (SELECT "categoryId" FROM "Article" WHERE slug = ${slug} OR id = ${slug} LIMIT 1)) DESC,
+        a."createdAt" DESC
       LIMIT 5
     `.catch(() => [])
   ]);
 
-  const article = (articleResult as any[])?.[0] as PublicationSqlResult;
+  const article = (articleResult as unknown as PublicationSqlResult[])?.[0];
   if (!article) notFound();
 
   const content = article.translations?.[0];
@@ -96,6 +132,11 @@ export default async function PublicationDetailPage({
       })
     : "Récent";
   const pdfFile = article.medias?.find((m) => m.type === "DOCUMENT")?.url || "#";
+  // Calcule sur le texte reel, a 200 mots par minute. La page affichait
+  // auparavant « 10 min » en dur, quelle que soit la publication.
+  const wordCount = (content?.content || "").trim().split(/\s+/).filter(Boolean).length;
+  const readingTime = Math.max(1, Math.round(wordCount / 200));
+  const canonicalUrl = `${getSiteUrl()}/${locale}/publications/${article.slug || slug}`;
 
   return (
     <main className="min-h-screen bg-background selection:bg-primary selection:text-primary-foreground">
@@ -120,7 +161,7 @@ export default async function PublicationDetailPage({
             </span>
             <span className="flex items-center gap-1.5 text-[10px] font-bold text-muted-foreground/50 uppercase tracking-widest">
               <Clock size={12} />
-              {t_res("readingTime", { time: 10 })}
+              {t_res("readingTime", { time: readingTime })}
             </span>
           </div>
 
@@ -138,16 +179,6 @@ export default async function PublicationDetailPage({
 
             {/* Auteur / Date / Domaine */}
             <div className="flex flex-wrap items-center gap-6">
-              <div className="flex items-center gap-3">
-                <div className="w-9 h-9 rounded-lg bg-primary/10 border border-primary/20 flex items-center justify-center text-primary">
-                  <User size={16} />
-                </div>
-                <div>
-                  <p className="text-[9px] text-muted-foreground uppercase tracking-widest">{t_ui("metadata.authors")}</p>
-                  <p className="text-xs font-bold text-foreground">Équipe CREDDA</p>
-                </div>
-              </div>
-
               <div className="flex items-center gap-3">
                 <div className="w-9 h-9 rounded-lg bg-muted border border-border/50 flex items-center justify-center text-muted-foreground">
                   <Calendar size={16} />
@@ -184,10 +215,10 @@ export default async function PublicationDetailPage({
                   {t_ui("actions.download")}
                 </a>
               )}
-              <ShareButton
+              <ShareButtons
+                url={canonicalUrl}
                 title={content?.title || ""}
-                label={t_res("actions.share")}
-                copiedLabel={t_res("actions.copied")}
+                description={content?.excerpt || ""}
               />
             </div>
           </div>
@@ -198,11 +229,14 @@ export default async function PublicationDetailPage({
       {article.mainImage && (
         <section className="py-8">
           <div className="container mx-auto px-6 max-w-4xl">
-            <div className="w-full relative rounded-2xl overflow-hidden shadow-xl border border-border/20 bg-muted/10">
-              <img
+            <div className="w-full relative aspect-[16/9] rounded-2xl overflow-hidden shadow-xl border border-border/20 bg-muted/10">
+              <NextImage
                 src={article.mainImage}
-                alt={content?.title || "Image de couverture"}
-                className="w-full h-auto max-h-[600px] object-contain"
+                alt={content?.title || ""}
+                fill
+                priority
+                sizes="(max-width: 896px) 100vw, 896px"
+                className="object-cover"
               />
             </div>
           </div>
@@ -214,7 +248,7 @@ export default async function PublicationDetailPage({
         <section className="py-12 border-b border-border/30">
           <div className="container mx-auto px-6 max-w-4xl">
             <div className="relative pl-6 border-l-2 border-primary/30">
-              <span className="absolute -left-3 -top-2 text-4xl font-serif text-primary/15 select-none leading-none">"</span>
+              <span className="absolute -left-3 -top-2 text-4xl font-serif text-primary/15 select-none leading-none">&ldquo;</span>
               <p className="text-base md:text-lg text-foreground/80 font-serif italic leading-relaxed">
                 {content.excerpt}
               </p>
@@ -241,20 +275,6 @@ export default async function PublicationDetailPage({
                 </div>
               )}
 
-              {/* Tags */}
-              <div className="mt-16 pt-8 border-t border-border/40 flex flex-wrap items-center gap-2">
-                <span className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground/40 flex items-center gap-1.5 mr-2">
-                  <Tag size={12} /> Mots-clés :
-                </span>
-                {["Droit", "Environnement", "RDC"].map((tag) => (
-                  <span
-                    key={tag}
-                    className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground/60 hover:text-primary cursor-pointer transition-colors px-3 py-1 bg-muted/60 rounded-md"
-                  >
-                    #{tag}
-                  </span>
-                ))}
-              </div>
             </div>
 
             {/* Sidebar */}
@@ -265,22 +285,24 @@ export default async function PublicationDetailPage({
                     <BookOpen size={16} /> Articles récents
                   </h4>
                   <div className="space-y-6">
-                    {(recentArticlesRaw as any[]).map((recentArticle) => {
+                    {(recentArticlesRaw as unknown as RecentArticle[]).map((recentArticle) => {
                       const recentContent = recentArticle.translations?.[0];
                       if (!recentContent) return null;
 
                       return (
                         <Link 
                           key={recentArticle.id} 
-                          href={`/${locale}/publications/${recentArticle.id}`}
+                          href={`/${locale}/publications/${recentArticle.slug || recentArticle.id}`}
                           className="group flex gap-4 items-start"
                         >
                           {recentArticle.mainImage && (
-                            <div className="w-20 h-20 shrink-0 rounded-lg overflow-hidden bg-muted border border-border/50">
-                              <img 
-                                src={recentArticle.mainImage} 
-                                alt={recentContent.title}
-                                className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                            <div className="w-20 h-20 shrink-0 relative rounded-lg overflow-hidden bg-muted border border-border/50">
+                              <NextImage
+                                src={recentArticle.mainImage}
+                                alt=""
+                                fill
+                                sizes="80px"
+                                className="object-cover group-hover:scale-105 transition-transform duration-300"
                               />
                             </div>
                           )}
@@ -295,7 +317,7 @@ export default async function PublicationDetailPage({
                         </Link>
                       );
                     })}
-                    {(!recentArticlesRaw || (recentArticlesRaw as any[]).length === 0) && (
+                    {(!recentArticlesRaw || (recentArticlesRaw as unknown as RecentArticle[]).length === 0) && (
                       <p className="text-sm text-muted-foreground italic">Aucun article récent.</p>
                     )}
                   </div>
