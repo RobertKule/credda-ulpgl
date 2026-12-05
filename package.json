@@ -96,5 +96,11 @@
     "ts-node": "^10.9.2",
     "tsx": "^4.22.4",
     "vitest": "^4.1.12"
+  },
+  "allowScripts": {
+    "prisma@6.19.3": true,
+    "@prisma/client@6.19.2": true,
+    "@prisma/engines@6.19.3": true,
+    "unrs-resolver": true
   }
 }
