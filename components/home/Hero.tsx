@@ -127,11 +127,11 @@ export default function Hero() {
         animate={{ opacity: 1, y: 0 }}
         style={waveMask}
         className="relative z-10 w-full self-end bg-background/85 backdrop-blur-2xl
-                   rounded-tl-md rounded-bl-md
-                   lg:absolute lg:bottom-0 lg:right-0 lg:w-[25rem] xl:w-[28rem]
+                   rounded-tl-[3.5rem] rounded-bl-[3.5rem]
+                   lg:absolute lg:bottom-0 lg:right-0 lg:w-[40rem] xl:w-[46rem]
                    pointer-events-auto group/card"
       >
-        <div className="relative z-10 px-5 md:px-7 pb-6 md:pb-7 pt-16 md:pt-[4.5rem]">
+        <div className="relative z-10 px-8 md:px-12 pb-6 md:pb-7 pt-14 md:pt-16">
           {/* ETIQUETTE */}
           <div className="inline-flex items-center gap-2 bg-primary/15 px-3 py-1 md:px-4 md:py-1.5 rounded-full border border-primary/30 mb-3 md:mb-4">
             <span className="w-1.5 h-1.5 rounded-full bg-primary" />
@@ -141,13 +141,13 @@ export default function Hero() {
           </div>
 
           {/* TITRE */}
-          <h1 className="font-serif text-2xl md:text-3xl lg:text-[2rem] font-black leading-[1.15] text-foreground mb-3 md:mb-4">
+          <h1 className="font-serif text-2xl md:text-3xl lg:text-[2.1rem] font-black leading-[1.12] text-foreground mb-2 md:mb-3">
             <span>{t("hero.title_prefix")}</span>{" "}
             {/*
               Le mot invisible reserve la place du plus long de la liste :
               la rotation ne provoque donc aucun deplacement de mise en page.
             */}
-            <span className="text-primary block relative">
+            <span className="text-primary inline-block relative align-top">
               <span aria-hidden className="invisible select-none pointer-events-none whitespace-pre-wrap">
                 {longestWord}
               </span>
@@ -168,15 +168,15 @@ export default function Hero() {
           </h1>
 
           {/* ACCROCHE */}
-          <p className="text-muted-foreground font-medium text-[13px] md:text-sm mb-5 md:mb-6 leading-relaxed">
+          <p className="text-muted-foreground font-medium text-[13px] md:text-sm mb-4 md:mb-5 leading-relaxed max-w-2xl">
             {t("hero.institutional_description")}
           </p>
 
           {/* ACTIONS */}
-          <div className="flex flex-col sm:flex-row gap-3">
+          <div className="flex flex-col sm:flex-row sm:w-fit gap-3">
             <Link
               href="/publications"
-              className="flex-1 bg-primary text-primary-foreground px-4 py-2.5 rounded-md text-[13px] font-bold hover:bg-primary/90 hover:shadow-lg hover:shadow-primary/30 transition-all flex items-center justify-center gap-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+              className="bg-primary text-primary-foreground px-6 py-3 whitespace-nowrap rounded-md text-[13px] font-bold hover:bg-primary/90 hover:shadow-lg hover:shadow-primary/30 transition-all flex items-center justify-center gap-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
             >
               {t("hero.discover")}
               <ArrowUpRight className="w-4 h-4 shrink-0" />
@@ -184,7 +184,7 @@ export default function Hero() {
 
             <Link
               href="/about"
-              className="flex-1 bg-muted hover:bg-muted/80 text-foreground px-4 py-2.5 rounded-md text-[13px] font-bold border border-border transition-all flex items-center justify-center focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+              className="bg-muted hover:bg-muted/80 text-foreground px-6 py-3 whitespace-nowrap rounded-md text-[13px] font-bold border border-border transition-all flex items-center justify-center focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
             >
               {t("cta.about")}
             </Link>

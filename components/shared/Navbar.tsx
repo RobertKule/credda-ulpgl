@@ -9,6 +9,7 @@ import { m as motion, AnimatePresence } from "framer-motion";
 import { useSession, signOut } from "next-auth/react";
 import { useTheme } from "./ThemeProvider";
 import AnnouncementBell from "./AnnouncementBell";
+import { FLAGS } from "./FlagIcons";
 
 interface Announcement {
   id: string;
@@ -91,9 +92,9 @@ export default function Navbar({ announcements = [] }: { announcements?: Announc
   ];
 
   const languages = [
-    { code: "fr", label: "Français", flag: "🇫🇷" },
-    { code: "en", label: "English", flag: "🇬🇧" },
-    { code: "sw", label: "Kiswahili", flag: "🇹🇿" },
+    { code: "fr", label: "Français" },
+    { code: "en", label: "English" },
+    { code: "sw", label: "Kiswahili" },
   ];
 
   const currentLang = languages.find(l => l.code === locale) || languages[0];
@@ -203,7 +204,7 @@ export default function Navbar({ announcements = [] }: { announcements?: Announc
                     aria-label={t("changeLanguage")}
                     className={`flex items-center gap-2 px-3 py-1.5 rounded-full border border-border/20 transition-all duration-500 font-black text-[11px] uppercase focus:outline-none focus-visible:ring-2 focus-visible:ring-primary ${isScrolled ? "bg-muted/40" : "bg-white/5"}`}
                 >
-                    <span className="text-base leading-none">{currentLang.flag}</span>
+                    {(() => { const Flag = FLAGS[currentLang.code]; return Flag ? <Flag className="w-5" title={currentLang.label} /> : null; })()}
                     <span className="text-foreground/80">{currentLang.code}</span>
                     <ChevronDown size={12} className={`transition-transform duration-300 ${isLangOpen ? 'rotate-180' : ''}`} />
                 </button>
@@ -229,7 +230,7 @@ export default function Navbar({ announcements = [] }: { announcements?: Announc
                                             : "text-foreground/70 hover:bg-primary/5 hover:text-primary"
                                         }`}
                                     >
-                                        <span className="text-lg leading-none">{l.flag}</span>
+                                        {(() => { const Flag = FLAGS[l.code]; return Flag ? <Flag className="w-5" title={l.label} /> : null; })()}
                                         <span>{l.label}</span>
                                     </Link>
                                 ))}
@@ -414,8 +415,9 @@ export default function Navbar({ announcements = [] }: { announcements?: Announc
                           locale === l.code ? "bg-primary text-white shadow-md scale-110" : "text-muted-foreground hover:bg-muted"
                         }`}
                         title={l.label}
+                        aria-label={l.label}
                       >
-                        <span className="text-lg">{l.flag}</span>
+                        {(() => { const Flag = FLAGS[l.code]; return Flag ? <Flag className="w-6" title={l.label} /> : null; })()}
                       </Link>
                     ))}
                   </div>
