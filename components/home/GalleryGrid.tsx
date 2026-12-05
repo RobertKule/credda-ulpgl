@@ -157,7 +157,16 @@ export default function GalleryGrid({
               return (
               <motion.div
                 key={img.id}
+                role="button"
+                tabIndex={0}
+                aria-label={img.title || "Galerie CREDDA"}
                 onClick={() => setSelectedMediaIndex(globalIdx)}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter" || e.key === " ") {
+                    e.preventDefault();
+                    setSelectedMediaIndex(globalIdx);
+                  }
+                }}
                 initial={{ opacity: 0, scale: 0.95 }}
                 animate={{ opacity: 1, scale: 1 }}
                 transition={{
@@ -172,7 +181,8 @@ export default function GalleryGrid({
                   transition: { duration: 0.3 },
                 }}
                 className="group relative aspect-[4/3] rounded-2xl overflow-hidden cursor-pointer
-                           border border-border/20 dark:border-border/10 bg-card"
+                           border border-border/20 dark:border-border/10 bg-card
+                           focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
               >
                 {isVideo ? (
                   <div className="w-full h-full bg-gradient-to-br from-violet-950 via-slate-900 to-zinc-900 flex items-center justify-center">

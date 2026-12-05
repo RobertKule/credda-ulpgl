@@ -27,7 +27,19 @@
       "item2": "Mobile clinic scheduled in Kalehe on March 25",
       "item3": "Strengthened partnership with Oxford University",
       "item4": "2025 Democracy Report now available"
-    }
+    },
+    "more": "More",
+    "skipToContent": "Skip to main content",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "lightMode": "Light mode",
+    "darkMode": "Dark mode",
+    "institutionalLogin": "Institutional sign-in",
+    "logout": "Sign out",
+    "myProfile": "My profile",
+    "user": "User",
+    "changeTheme": "Change theme",
+    "changeLanguage": "Change language"
   },
   "HomePage": {
     "hero": {

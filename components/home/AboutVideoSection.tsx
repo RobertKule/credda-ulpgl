@@ -7,7 +7,9 @@ import { ArrowRight, Play, Pause, Volume2, VolumeX } from "lucide-react";
 import { Link } from "@/navigation";
 
 export default function AboutVideoSection() {
-  const [isPlaying, setIsPlaying] = useState(true);
+  // La video pesait 12,6 Mo et se lancait automatiquement a l'arrivee sur la
+  // page d'accueil. Elle reste en place et lisible, a la demande.
+  const [isPlaying, setIsPlaying] = useState(false);
   const [isMuted, setIsMuted] = useState(true);
   const [isHovered, setIsHovered] = useState(false);
   const [mounted, setMounted] = useState(false);
@@ -51,7 +53,7 @@ export default function AboutVideoSection() {
   return (
     <section 
       ref={sectionRef}
-      className="relative md:h-[150vh] h-auto bg-background flex flex-col items-center py-12 md:py-0"
+      className="relative md:h-[110vh] h-auto bg-background flex flex-col items-center py-12 md:py-0"
     >
       {/* MOBILE HEADER (Always Visible on mobile, Hidden on desktop absolute overlay) */}
       <div className="md:hidden w-full px-6 text-center mb-8 space-y-4">
@@ -81,10 +83,10 @@ export default function AboutVideoSection() {
           {/* STATIC OVERRIDE FOR MOBILE (No transform scaling) */}
           <video 
             ref={videoRef}
-            autoPlay 
             loop 
             muted={isMuted}
             playsInline
+            preload="metadata"
             className={`w-full h-full object-contain transition-transform duration-1000 ${isHovered ? 'md:scale-105' : 'scale-100'}`}
           >
             <source src="/video/hero-bg.mp4" type="video/mp4" />

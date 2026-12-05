@@ -25,7 +25,19 @@
       "item2": "Kliniki inayotembea imepangwa Kalehe mnamo Machi 25",
       "item3": "Ushirikiano umeimarishwa na Chuo Kikuu cha Oxford",
       "item4": "Ripoti ya 2025 juu ya demokrasia inapatikana"
-    }
+    },
+    "more": "Zaidi",
+    "skipToContent": "Nenda kwa maudhui makuu",
+    "openMenu": "Fungua menyu",
+    "closeMenu": "Funga menyu",
+    "lightMode": "Hali ya mwanga",
+    "darkMode": "Hali ya giza",
+    "institutionalLogin": "Ingia kama taasisi",
+    "logout": "Toka",
+    "myProfile": "Wasifu wangu",
+    "user": "Mtumiaji",
+    "changeTheme": "Badilisha mandhari",
+    "changeLanguage": "Badilisha lugha"
   },
   "HomePage": {
     "hero": {

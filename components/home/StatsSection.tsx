@@ -39,12 +39,13 @@ const CountUp = ({ value, suffix = "" }: { value: number; suffix?: string }) => 
 export default function StatsSection({ data }: StatsSectionProps) {
   const t = useTranslations("HomePage.stats");
 
-  const stats = data || [
-    { label: t("years"), value: 18, suffix: "" },
-    { label: t("pubs"), value: 7, suffix: "+" },
-    { label: t("partners"), value: 15, suffix: "" },
-    { label: t("cases"), value: 120, suffix: "+" },
-  ];
+  // Aucune valeur de repli : les chiffres affiches viennent uniquement des
+  // donnees reelles. Les anciens defauts 18, 7+, 15 et 120+ s'affichaient des
+  // que la base etait vide ou injoignable, donc des chiffres faux.
+  const stats = (data ?? []).filter((s) => Number.isFinite(s.value) && s.value > 0);
+
+  // Plutot qu'un compteur faux, aucune section.
+  if (stats.length === 0) return null;
 
   return (
     <section className="

@@ -65,7 +65,7 @@ export default function FeaturedResearch({ research }: FeaturedResearchProps) {
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, margin: "-100px" }}
-          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 lg:gap-10"
+          className="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-10"
         >
           {research?.slice(0, 3).map((item, idx) => {
             const categories = item.categories?.map((c: any) => c.translations?.[0]?.name) || ["Investigation"];

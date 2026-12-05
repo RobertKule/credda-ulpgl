@@ -25,7 +25,19 @@
       "item2": "Clinique mobile prévue à Kalehe le 25 mars",
       "item3": "Partenariat renforcé avec l'Université d'Oxford",
       "item4": "Rapport 2025 sur la démocratie disponible"
-    }
+    },
+    "more": "Plus",
+    "skipToContent": "Aller au contenu principal",
+    "openMenu": "Ouvrir le menu",
+    "closeMenu": "Fermer le menu",
+    "lightMode": "Mode clair",
+    "darkMode": "Mode sombre",
+    "institutionalLogin": "Connexion institutionnelle",
+    "logout": "Déconnexion",
+    "myProfile": "Mon profil",
+    "user": "Utilisateur",
+    "changeTheme": "Changer de thème",
+    "changeLanguage": "Changer de langue"
   },
   "HomePage": {
     "hero": {

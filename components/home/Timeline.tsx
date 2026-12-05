@@ -75,7 +75,9 @@ const Timeline = () => {
 
       <div className="relative max-w-6xl mx-auto px-6">
         {/* Vertical Line (Central) */}
-        <div className="absolute left-[31px] md:left-1/2 top-0 bottom-0 w-px bg-gradient-to-b from-transparent via-primary/20 to-transparent transform md:-translate-x-1/2 hidden sm:block" />
+        {/* Le trait etait masque sous 640 px (hidden sm:block) : la frise
+            perdait son element identitaire et devenait une pile de cartes. */}
+        <div className="absolute left-[23px] sm:left-[31px] md:left-1/2 top-0 bottom-0 w-px bg-gradient-to-b from-transparent via-primary/30 to-transparent transform md:-translate-x-1/2" />
 
         <div className="space-y-16">
           {events.map((event, index) => {
@@ -141,6 +143,7 @@ const Timeline = () => {
         <motion.div
            animate={{ y: [0, 10, 0] }}
            transition={{ duration: 2, repeat: Infinity }}
+           aria-hidden
            className="w-1 h-8 bg-gradient-to-b from-primary to-transparent rounded-full"
         />
       </div>

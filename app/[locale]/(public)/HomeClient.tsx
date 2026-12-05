@@ -60,12 +60,15 @@ export default function HomeClient({
           <div className="absolute inset-0 opacity-[0.04] pointer-events-none">
             <div className="w-full h-full bg-[radial-gradient(circle_at_1px_1px,_rgba(0,0,0,0.08)_1px,_transparent_0)] bg-[size:24px_24px]" />
           </div>
+          {/* Chiffres reels uniquement. Les anciens replis (150+, 15, 120+)
+              s'affichaient des que la base renvoyait zero : StatsSection ecarte
+              desormais toute valeur nulle et ne se rend pas si rien ne reste. */}
           <StatsSection
             data={[
               { label: t("stats.years"), value: new Date().getFullYear() - 2008, suffix: "" },
-              { label: t("stats.pubs"), value: dbStats?.totalResources || 150, suffix: "+" },
-              { label: t("stats.partners"), value: (partners ?? []).length || 15, suffix: "" },
-              { label: t("stats.cases"), value: dbStats?.clinicalCases || 120, suffix: "+" },
+              { label: t("stats.pubs"), value: dbStats?.totalResources ?? 0, suffix: "+" },
+              { label: t("stats.partners"), value: (partners ?? []).length, suffix: "" },
+              { label: t("stats.cases"), value: dbStats?.clinicalCases ?? 0, suffix: "+" },
             ]}
           />
         </div>

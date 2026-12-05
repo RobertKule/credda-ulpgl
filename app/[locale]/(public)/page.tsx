@@ -8,6 +8,10 @@ import path from "path";
 
 import { getTranslations } from "next-intl/server";
 
+// La page etait entierement dynamique : onze requetes SQL a chaque visite.
+// Cinq minutes de cache suffisent pour des compteurs et des contenus publies.
+export const revalidate = 300;
+
 export async function generateMetadata({
   params
 }: {
@@ -78,7 +82,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
           (SELECT json_agg(t) FROM "GalleryImageTranslation" t WHERE t."galleryImageId" = gi.id AND t.language = ${locale}) as translations,
           (SELECT json_agg(f) FROM "GalleryImageFile" f WHERE f."galleryImageId" = gi.id) as files
         FROM "GalleryImage" gi
-        ORDER BY gi."createdAt" DESC LIMIT 15
+        ORDER BY gi."createdAt" DESC LIMIT 10
       `,
       // counts
       sql`SELECT count(*) FROM "Article" WHERE published = true`,
