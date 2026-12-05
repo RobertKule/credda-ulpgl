@@ -682,7 +682,10 @@
       },
       "button1": "Ona yote",
       "button2": "Pendekeza nyaraka"
-    }
+    },
+    "badge": "Hifadhi Huria",
+    "title": "Maktaba ya Kidijitali",
+    "subtitle": "Pata tafiti, ripoti za kliniki na machapisho ya kisayansi ya CREDDA."
   },
   "PublicationDetailPage": {
     "back": "Rudi kwenye maktaba",
@@ -787,7 +790,7 @@
         },
         "email": {
           "title": "Barua pepe Rasmi",
-          "value": "contact@credda-ulpgl.org"
+          "value": "creddaulpgl@gmail.com"
         },
         "hours": {
           "title": "Saa za Kazi",
@@ -1689,5 +1692,32 @@
       "access_gallery": "Fungua Matunzio",
       "no_activity": "Hakuna shughuli ya hivi karibuni iliyorekodiwa."
     }
+  },
+  "AnnouncementsPage": {
+    "badge": "Mawasiliano",
+    "title": "Matangazo na Tahadhari",
+    "subtitle": "Pata habari za hivi punde za kitaasisi za CREDDA.",
+    "empty": "Hakuna tangazo lililochapishwa bado.",
+    "emptyHint": "Mawasiliano ya kitaasisi yataonekana hapa yakishachapishwa.",
+    "active": "Inaendelea",
+    "archived": "Imehifadhiwa",
+    "expired": "Imeisha",
+    "priorityINFO": "Taarifa",
+    "priorityWARNING": "Muhimu",
+    "priorityCRITICAL": "Dharura",
+    "publishedOn": "Ilichapishwa",
+    "expiresOn": "Hadi"
+  },
+  "Share": {
+    "label": "Shiriki",
+    "copy": "Nakili kiungo",
+    "copied": "Kiungo kimenakiliwa",
+    "native": "Shiriki…",
+    "whatsapp": "Shiriki kwa WhatsApp",
+    "facebook": "Shiriki kwa Facebook",
+    "linkedin": "Shiriki kwa LinkedIn",
+    "x": "Shiriki kwa X",
+    "telegram": "Shiriki kwa Telegram",
+    "email": "Shiriki kwa barua pepe"
   }
 }

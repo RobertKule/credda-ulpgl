@@ -4,6 +4,41 @@ import Providers from "@/components/shared/Providers";
 import MainLayoutWrapper from "@/components/shared/MainLayoutWrapper";
 import { sql } from "@/lib/db";
 import "../globals.css";
+import type { Metadata } from "next";
+import { getSiteUrl, FALLBACK_OG_IMAGE } from "@/lib/site-url";
+
+/**
+ * Metadonnees par defaut du site.
+ *
+ * `metadataBase` manquait completement : sans elle, toute image Open Graph
+ * declaree par un chemin relatif reste relative dans le HTML, et aucun robot
+ * social ne peut la resoudre. Les pages qui definissent leurs propres
+ * metadonnees, comme le detail d'une publication, surchargent ces valeurs.
+ */
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  return {
+    metadataBase: new URL(getSiteUrl()),
+    title: {
+      default: "CREDDA-ULPGL",
+      template: "%s | CREDDA-ULPGL",
+    },
+    openGraph: {
+      siteName: "CREDDA-ULPGL",
+      type: "website",
+      locale,
+      images: [{ url: FALLBACK_OG_IMAGE, width: 1200, height: 630 }],
+    },
+    twitter: {
+      card: "summary_large_image",
+      images: [FALLBACK_OG_IMAGE],
+    },
+  };
+}
 
 const lora = Lora({
   subsets: ['latin'],
