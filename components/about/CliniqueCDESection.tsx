@@ -39,12 +39,12 @@ export default function CliniqueCDESection() {
           className="text-center mb-14"
         >
           {/* Badge */}
-          <div className="inline-flex items-center gap-3">
-            <div className="w-6 h-px bg-primary" />
-            <span className="text-xs font-black tracking-[0.35em] uppercase text-primary bg-background/60 backdrop-blur-sm px-2 py-0.5 rounded-sm">
+          <div className="inline-flex flex-wrap items-center justify-center gap-3">
+            <div className="hidden sm:block w-8 h-px bg-white/50" />
+            <span className="text-[13px] md:text-sm font-bold tracking-[0.12em] uppercase text-white bg-primary px-4 py-1.5 rounded-full shadow-lg shadow-black/40">
               {t("badge")}
             </span>
-            <div className="w-6 h-px bg-primary" />
+            <div className="hidden sm:block w-8 h-px bg-white/50" />
           </div>
 
           {/* Ligne vide */}
