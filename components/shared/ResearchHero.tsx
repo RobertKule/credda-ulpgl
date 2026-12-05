@@ -63,7 +63,7 @@ export default function ResearchHero({ featuredArticle, locale }: ResearchHeroPr
 
             <Link 
               href={`/publications/${featuredArticle.id}`}
-              className="group relative inline-flex items-center gap-4 px-10 py-5 bg-white text-primary font-heading font-black uppercase tracking-widest text-[10px] overflow-hidden"
+              className="group relative inline-flex items-center gap-4 px-10 py-5 bg-white text-primary font-black uppercase tracking-widest text-[10px] overflow-hidden"
             >
               <span className="relative z-10 flex items-center gap-2">
                 Read Full Paper <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform" />

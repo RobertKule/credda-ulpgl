@@ -92,7 +92,7 @@ export default function SearchModal({ isOpen, onClose, locale }: { isOpen: boole
             role="dialog"
             aria-modal="true"
             aria-label="Search"
-            className="relative w-full max-w-2xl bg-[#111110] border border-white/5 shadow-[0_30px_100px_rgba(0,0,0,0.8)] overflow-hidden rounded-sm"
+            className="relative w-full max-w-2xl bg-[#111110] border border-white/5 shadow-[0_30px_100px_rgba(0,0,0,0.8)] overflow-hidden rounded-md"
           >
             <form onSubmit={handleSearchSubmit} className="flex items-center p-8 border-b border-white/5 bg-[#161614]">
               <Search className="text-[#C9A84C] mr-6" size={24} />
@@ -137,9 +137,9 @@ export default function SearchModal({ isOpen, onClose, locale }: { isOpen: boole
                         {results.articles.map((a) => {
                            const title = a.translations.find((tr) => tr.language === locale)?.title || a.translations[0].title;
                            return (
-                            <Link key={a.id} href={`/publications/${a.id}`} onClick={onClose} className="flex items-center justify-between p-4 hover:bg-white/5 transition-all group rounded-sm">
+                            <Link key={a.id} href={`/publications/${a.id}`} onClick={onClose} className="flex items-center justify-between p-4 hover:bg-white/5 transition-all group rounded-md">
                               <div className="flex items-center gap-4">
-                                <div className="p-2 bg-white/5 rounded-sm">
+                                <div className="p-2 bg-white/5 rounded-md">
                                   <FileText size={16} className="text-[#F5F2EC]/40 group-hover:text-[#C9A84C] transition-colors" />
                                 </div>
                                 <span className="text-base font-light text-[#F5F2EC]/80 group-hover:text-[#F5F2EC]">{title}</span>
@@ -160,9 +160,9 @@ export default function SearchModal({ isOpen, onClose, locale }: { isOpen: boole
                         {results.publications.map((p) => {
                            const title = p.translations.find((tr) => tr.language === locale)?.title || p.translations[0].title;
                            return (
-                            <Link key={p.id} href="/publications" onClick={onClose} className="flex items-center justify-between p-4 hover:bg-white/5 transition-all group rounded-sm">
+                            <Link key={p.id} href="/publications" onClick={onClose} className="flex items-center justify-between p-4 hover:bg-white/5 transition-all group rounded-md">
                               <div className="flex items-center gap-4">
-                                <div className="p-2 bg-white/5 rounded-sm">
+                                <div className="p-2 bg-white/5 rounded-md">
                                   <BookOpen size={16} className="text-[#F5F2EC]/40 group-hover:text-[#C9A84C] transition-colors" />
                                 </div>
                                 <span className="text-base font-light text-[#F5F2EC]/80 group-hover:text-[#F5F2EC]">{title} ({p.year})</span>

@@ -9,6 +9,7 @@ import { m as motion, AnimatePresence } from "framer-motion";
 import { useSession, signOut } from "next-auth/react";
 import { useTheme } from "./ThemeProvider";
 import AnnouncementBell from "./AnnouncementBell";
+import { FLAGS } from "./FlagIcons";
 
 interface Announcement {
   id: string;
@@ -30,32 +31,70 @@ export default function Navbar({ announcements = [] }: { announcements?: Announc
   const { theme, toggleTheme } = useTheme();
 
   useEffect(() => {
+    // Deux seuils distincts : la barre se compacte a 80 px et ne se deploie
+    // qu'en dessous de 40 px. Sans cette hysteresis, un defilement autour de
+    // 80 px faisait basculer la mise en page d'avant en arriere.
+    let raf = 0;
     const handleScroll = () => {
-      setIsScrolled(window.scrollY > 80);
+      if (raf) return;
+      raf = window.requestAnimationFrame(() => {
+        raf = 0;
+        const y = window.scrollY;
+        setIsScrolled((prev) => (prev ? y > 40 : y > 80));
+      });
     };
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
+    handleScroll();
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+      if (raf) window.cancelAnimationFrame(raf);
+    };
   }, []);
 
+  // Fermeture des menus a la touche Echap.
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== "Escape") return;
+      setIsMoreOpen(false);
+      setIsLangOpen(false);
+      setIsProfileOpen(false);
+      setIsOpen(false);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, []);
+
+  // Le defilement de l'arriere-plan etait toujours actif derriere le menu
+  // mobile en plein ecran.
+  useEffect(() => {
+    if (!isOpen) return;
+    const previous = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => { document.body.style.overflow = previous; };
+  }, [isOpen]);
+
   // Primary Links
+  // L'option fallback n'existe pas dans next-intl : le second argument de t()
+  // sert aux valeurs d'interpolation. Ces replis ne produisaient rien.
   const primaryLinks = [
-    { href: "/", label: t("home", { fallback: "Accueil" }) },
-    { href: "/about", label: t("about", { fallback: "L'Institution" }) },
-    { href: "/publications", label: t("publications", { fallback: "Publications" }) },
+    { href: "/", label: t("home") },
+    { href: "/about", label: t("about") },
+    { href: "/publications", label: t("publications") },
+    { href: "/contact", label: t("contact") },
   ];
 
-  // Secondary Links (Dropdown)
+  // Contact a quitte ce menu : une institution qui cherche des partenariats
+  // ne gagne rien a le masquer sous un libelle generique.
   const secondaryLinks = [
-    { href: "/media-center", label: t("mediaCenter", { fallback: "Media Center" }) },
-    { href: "/announcements", label: t("announcements", { fallback: "Annonces" }) },
-    { href: "/team", label: t("team", { fallback: "Équipe" }) },
-    { href: "/contact", label: t("contact", { fallback: "Contact" }) },
+    { href: "/media-center", label: t("mediaCenter") },
+    { href: "/announcements", label: t("announcements") },
+    { href: "/team", label: t("team") },
   ];
 
   const languages = [
-    { code: "fr", label: "Français", flag: "🇫🇷" },
-    { code: "en", label: "English", flag: "🇬🇧" },
-    { code: "sw", label: "Kiswahili", flag: "🇹🇿" },
+    { code: "fr", label: "Français" },
+    { code: "en", label: "English" },
+    { code: "sw", label: "Kiswahili" },
   ];
 
   const currentLang = languages.find(l => l.code === locale) || languages[0];
@@ -113,8 +152,14 @@ export default function Navbar({ announcements = [] }: { announcements?: Announc
                 onMouseEnter={() => setIsMoreOpen(true)}
                 onMouseLeave={() => setIsMoreOpen(false)}
             >
-                <button className="flex items-center gap-1.5 text-[13px] font-bold text-foreground/70 hover:text-foreground transition-all py-1">
-                    Plus <ChevronDown size={14} className={`transition-transform duration-300 ${isMoreOpen ? 'rotate-180' : ''}`} />
+                <button
+                    type="button"
+                    onClick={() => setIsMoreOpen((o) => !o)}
+                    aria-expanded={isMoreOpen}
+                    aria-haspopup="menu"
+                    className="flex items-center gap-1.5 text-[13px] font-bold text-foreground/70 hover:text-foreground transition-all py-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded"
+                >
+                    {t("more")} <ChevronDown size={14} className={`transition-transform duration-300 ${isMoreOpen ? 'rotate-180' : ''}`} />
                 </button>
 
                 <AnimatePresence>
@@ -126,12 +171,12 @@ export default function Navbar({ announcements = [] }: { announcements?: Announc
                             transition={{ duration: 0.2 }}
                             className="absolute top-full left-1/2 -translate-x-1/2 pt-4 w-52"
                         >
-                            <div className="bg-popover/90 dark:bg-card/95 backdrop-blur-3xl rounded-2xl border border-border/50 shadow-2xl p-2 flex flex-col gap-1">
+                            <div role="menu" className="bg-popover/90 dark:bg-card/95 backdrop-blur-3xl rounded-md border border-border/50 shadow-2xl p-2 flex flex-col gap-1">
                                 {secondaryLinks.map((link) => (
                                     <Link
                                         key={link.href}
                                         href={link.href}
-                                        className="px-4 py-2.5 rounded-xl text-[12px] font-semibold text-foreground/80 hover:text-primary hover:bg-primary/5 transition-all text-center"
+                                        className="px-4 py-2.5 rounded-md text-[12px] font-semibold text-foreground/80 hover:text-primary hover:bg-primary/5 transition-all text-center"
                                     >
                                         {link.label}
                                     </Link>
@@ -151,8 +196,15 @@ export default function Navbar({ announcements = [] }: { announcements?: Announc
                 onMouseEnter={() => setIsLangOpen(true)}
                 onMouseLeave={() => setIsLangOpen(false)}
             >
-                <button className={`flex items-center gap-2 px-3 py-1.5 rounded-full border border-border/20 transition-all duration-500 font-black text-[10px] uppercase ${isScrolled ? "bg-muted/40" : "bg-white/5"}`}>
-                    <span className="text-base leading-none">{currentLang.flag}</span>
+                <button
+                    type="button"
+                    onClick={() => setIsLangOpen((o) => !o)}
+                    aria-expanded={isLangOpen}
+                    aria-haspopup="menu"
+                    aria-label={t("changeLanguage")}
+                    className={`flex items-center gap-2 px-3 py-1.5 rounded-full border border-border/20 transition-all duration-500 font-black text-[11px] uppercase focus:outline-none focus-visible:ring-2 focus-visible:ring-primary ${isScrolled ? "bg-muted/40" : "bg-white/5"}`}
+                >
+                    {(() => { const Flag = FLAGS[currentLang.code]; return Flag ? <Flag className="w-5" title={currentLang.label} /> : null; })()}
                     <span className="text-foreground/80">{currentLang.code}</span>
                     <ChevronDown size={12} className={`transition-transform duration-300 ${isLangOpen ? 'rotate-180' : ''}`} />
                 </button>
@@ -166,19 +218,19 @@ export default function Navbar({ announcements = [] }: { announcements?: Announc
                             transition={{ duration: 0.2 }}
                             className="absolute top-full right-0 pt-4 w-40"
                         >
-                            <div className="bg-popover/90 dark:bg-card/95 backdrop-blur-3xl rounded-2xl border border-border/50 shadow-2xl p-2 flex flex-col gap-1">
+                            <div role="menu" className="bg-popover/90 dark:bg-card/95 backdrop-blur-3xl rounded-md border border-border/50 shadow-2xl p-2 flex flex-col gap-1">
                                 {languages.map((l) => (
                                     <Link
                                         key={l.code}
                                         href={pathname}
                                         locale={l.code}
-                                        className={`flex items-center gap-3 px-4 py-2.5 rounded-xl text-[11px] font-bold transition-all ${
+                                        className={`flex items-center gap-3 px-4 py-2.5 rounded-md text-[11px] font-bold transition-all ${
                                             locale === l.code 
                                             ? "bg-primary text-white" 
                                             : "text-foreground/70 hover:bg-primary/5 hover:text-primary"
                                         }`}
                                     >
-                                        <span className="text-lg leading-none">{l.flag}</span>
+                                        {(() => { const Flag = FLAGS[l.code]; return Flag ? <Flag className="w-5" title={l.label} /> : null; })()}
                                         <span>{l.label}</span>
                                     </Link>
                                 ))}
@@ -195,7 +247,7 @@ export default function Navbar({ announcements = [] }: { announcements?: Announc
 
             <button
                 onClick={toggleTheme}
-                aria-label="Changer de thème"
+                aria-label={t("changeTheme")}
                 className="w-8 h-8 flex items-center justify-center rounded-full transition-colors text-muted-foreground hover:text-primary bg-muted/40 border border-border/10"
             >
                 {theme === "dark" ? <Sun size={14} /> : <Moon size={14} />}
@@ -206,19 +258,22 @@ export default function Navbar({ announcements = [] }: { announcements?: Announc
               {session ? (
                 <>
                   <button 
+                    type="button"
                     onClick={() => setIsProfileOpen(!isProfileOpen)}
+                    aria-expanded={isProfileOpen}
+                    aria-haspopup="menu"
                     className={`flex items-center gap-2 transition-all duration-300 rounded-full border border-border/20 p-1 pr-3 ${isScrolled ? "bg-muted/40" : "bg-white/5"} hover:bg-muted/60`}
                   >
                     <div className="w-7 h-7 rounded-full bg-primary flex items-center justify-center text-white font-bold overflow-hidden text-xs">
                       {session.user?.image ? (
-                        <img src={session.user.image} alt="Avatar" className="w-full h-full object-cover" />
+                        <img src={session.user.image} alt="" width={28} height={28} referrerPolicy="no-referrer" className="w-full h-full object-cover" />
                       ) : (
                         session.user?.name?.[0] || "U"
                       )}
                     </div>
                     {!isScrolled && (
                       <div className="text-left hidden xl:block">
-                        <div className="text-[11px] font-bold text-foreground leading-tight truncate max-w-[100px]">{session.user?.name || "Utilisateur"}</div>
+                        <div className="text-[11px] font-bold text-foreground leading-tight truncate max-w-[100px]">{session.user?.name || t("user")}</div>
                         <div className="text-[9px] text-muted-foreground uppercase font-black">{session.user?.role || "USER"}</div>
                       </div>
                     )}
@@ -232,28 +287,28 @@ export default function Navbar({ announcements = [] }: { announcements?: Announc
                         animate={{ opacity: 1, y: 0, scale: 1 }}
                         exit={{ opacity: 0, y: 10, scale: 0.95 }}
                         transition={{ duration: 0.15 }}
-                        className="absolute top-full right-0 mt-3 w-56 bg-popover/95 backdrop-blur-3xl border border-border/50 rounded-2xl shadow-2xl p-2 z-50 flex flex-col gap-1"
+                        className="absolute top-full right-0 mt-3 w-56 bg-popover/95 backdrop-blur-3xl border border-border/50 rounded-md shadow-2xl p-2 z-50 flex flex-col gap-1"
                       >
                         <Link 
                           href="/admin" 
                           onClick={() => setIsProfileOpen(false)}
-                          className="flex items-center gap-3 px-3 py-2.5 rounded-xl text-[13px] font-semibold text-foreground/80 hover:text-primary hover:bg-primary/5 transition-colors"
+                          className="flex items-center gap-3 px-3 py-2.5 rounded-md text-[13px] font-semibold text-foreground/80 hover:text-primary hover:bg-primary/5 transition-colors"
                         >
-                          <LayoutDashboard size={16} /> Tableau de Bord
+                          <LayoutDashboard size={16} /> {t("dashboard")}
                         </Link>
                         <Link 
                           href="/admin/profile" 
                           onClick={() => setIsProfileOpen(false)}
-                          className="flex items-center gap-3 px-3 py-2.5 rounded-xl text-[13px] font-semibold text-foreground/80 hover:text-primary hover:bg-primary/5 transition-colors"
+                          className="flex items-center gap-3 px-3 py-2.5 rounded-md text-[13px] font-semibold text-foreground/80 hover:text-primary hover:bg-primary/5 transition-colors"
                         >
-                          <UserCircle size={16} /> Mon Profil
+                          <UserCircle size={16} /> {t("myProfile")}
                         </Link>
                         <div className="h-px w-full bg-border/20 my-1" />
                         <button 
                           onClick={() => { setIsProfileOpen(false); signOut({ callbackUrl: `/${locale}/login` }); }}
-                          className="flex items-center gap-3 px-3 py-2.5 rounded-xl text-[13px] font-semibold text-red-600 hover:bg-red-500/10 transition-colors w-full text-left"
+                          className="flex items-center gap-3 px-3 py-2.5 rounded-md text-[13px] font-semibold text-red-600 hover:bg-red-500/10 transition-colors w-full text-left"
                         >
-                          <LogOut size={16} /> Déconnexion
+                          <LogOut size={16} /> {t("logout")}
                         </button>
                       </motion.div>
                     )}
@@ -268,7 +323,7 @@ export default function Navbar({ announcements = [] }: { announcements?: Announc
                       : "px-6 py-2.5 rounded-full text-[13px] bg-primary text-white hover:opacity-90 shadow-md"
                   }`}
                 >
-                  {isScrolled ? <ArrowUpRight size={16} /> : "Connexion"}
+                  {isScrolled ? <ArrowUpRight size={16} /> : t("login")}
                 </Link>
               )}
             </div>
@@ -277,7 +332,7 @@ export default function Navbar({ announcements = [] }: { announcements?: Announc
           {/* MOBILE TOGGLE */}
           <button
             onClick={() => setIsOpen(true)}
-            aria-label="Ouvrir le menu"
+            aria-label={t("openMenu")}
             className={`lg:hidden flex items-center justify-center rounded-full transition-all duration-500 ${
               isScrolled ? "w-9 h-9 bg-primary text-white" : "w-10 h-10 bg-muted text-foreground border border-border"
             }`}
@@ -295,6 +350,9 @@ export default function Navbar({ announcements = [] }: { announcements?: Announc
             animate={{ opacity: 1, clipPath: 'circle(150% at top right)' }}
             exit={{ opacity: 0, clipPath: 'circle(0% at top right)' }}
             transition={{ duration: 0.7, ease: [0.19, 1, 0.22, 1] }}
+            role="dialog"
+            aria-modal="true"
+            aria-label={t("openMenu")}
             className="fixed inset-0 z-[200] bg-background/95 backdrop-blur-3xl lg:hidden flex flex-col"
           >
             {/* Mobile Header */}
@@ -302,7 +360,7 @@ export default function Navbar({ announcements = [] }: { announcements?: Announc
                <span className="font-serif font-black text-2xl tracking-tighter text-primary">CREDDA</span>
                <button 
                   onClick={() => setIsOpen(false)}
-                  aria-label="Fermer le menu"
+                  aria-label={t("closeMenu")}
                   className="w-12 h-12 flex items-center justify-center bg-muted rounded-full text-foreground"
                >
                   <X size={24} />
@@ -343,7 +401,7 @@ export default function Navbar({ announcements = [] }: { announcements?: Announc
                     <div className="w-10 h-10 rounded-full bg-card flex items-center justify-center border border-border shadow-sm">
                         {theme === "dark" ? <Sun size={18}/> : <Moon size={18}/>}
                     </div>
-                    {theme === "dark" ? "Mode Clair" : "Mode Sombre"}
+                    {theme === "dark" ? t("lightMode") : t("darkMode")}
                   </button>
 
                   {/* Lang Switch */}
@@ -357,8 +415,9 @@ export default function Navbar({ announcements = [] }: { announcements?: Announc
                           locale === l.code ? "bg-primary text-white shadow-md scale-110" : "text-muted-foreground hover:bg-muted"
                         }`}
                         title={l.label}
+                        aria-label={l.label}
                       >
-                        <span className="text-lg">{l.flag}</span>
+                        {(() => { const Flag = FLAGS[l.code]; return Flag ? <Flag className="w-6" title={l.label} /> : null; })()}
                       </Link>
                     ))}
                   </div>
@@ -367,9 +426,9 @@ export default function Navbar({ announcements = [] }: { announcements?: Announc
                <Link
                 href={session ? "/admin" : "/login"}
                 onClick={() => setIsOpen(false)}
-                className="w-full h-16 bg-primary text-white rounded-2xl flex items-center justify-center gap-4 font-black text-lg shadow-xl shadow-primary/20 transition-transform active:scale-95"
+                className="w-full h-16 bg-primary text-white rounded-md flex items-center justify-center gap-4 font-black text-lg shadow-xl shadow-primary/20 transition-transform active:scale-95"
               >
-                {session ? "Tableau de Bord" : "Connexion Institutionnelle"}
+                {session ? t("dashboard") : t("institutionalLogin")}
                 <ArrowRight size={24} />
               </Link>
             </div>

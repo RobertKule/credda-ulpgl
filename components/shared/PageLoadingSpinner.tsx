@@ -7,7 +7,7 @@ export default function PageLoadingSpinner({ label }: { label?: string }) {
         aria-label={label || "Loading"}
       />
       {label && (
-        <p className="text-[10px] uppercase tracking-[0.35em] text-primary/70 font-outfit">{label}</p>
+        <p className="text-[10px] uppercase tracking-[0.35em] text-primary/70">{label}</p>
       )}
     </div>
   );

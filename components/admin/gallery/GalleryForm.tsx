@@ -160,7 +160,7 @@ export function GalleryForm({ initialData, isEditing = false }: GalleryFormProps
                       <Label className="text-[10px] font-black uppercase tracking-[0.3em] text-muted-foreground/50">Titre de l'image ({l.code})</Label>
                     </div>
                     <Input 
-                      className="text-2xl md:text-3xl font-fraunces font-black border-0 border-b-2 border-border/30 rounded-none px-0 focus-visible:ring-0 focus-visible:border-primary transition-all bg-transparent text-foreground placeholder:text-muted-foreground/10 italic pb-4 h-auto"
+                      className="text-2xl md:text-3xl font-black border-0 border-b-2 border-border/30 rounded-none px-0 focus-visible:ring-0 focus-visible:border-primary transition-all bg-transparent text-foreground placeholder:text-muted-foreground/10 italic pb-4 h-auto"
                       placeholder="Légende artistique de l'image..."
                       value={translations[l.code].title}
                       onChange={(e) => setTranslations({...translations, [l.code]: {...translations[l.code], title: e.target.value}})}

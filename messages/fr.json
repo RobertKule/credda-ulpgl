@@ -25,7 +25,19 @@
       "item2": "Clinique mobile prévue à Kalehe le 25 mars",
       "item3": "Partenariat renforcé avec l'Université d'Oxford",
       "item4": "Rapport 2025 sur la démocratie disponible"
-    }
+    },
+    "more": "Plus",
+    "skipToContent": "Aller au contenu principal",
+    "openMenu": "Ouvrir le menu",
+    "closeMenu": "Fermer le menu",
+    "lightMode": "Mode clair",
+    "darkMode": "Mode sombre",
+    "institutionalLogin": "Connexion institutionnelle",
+    "logout": "Déconnexion",
+    "myProfile": "Mon profil",
+    "user": "Utilisateur",
+    "changeTheme": "Changer de thème",
+    "changeLanguage": "Changer de langue"
   },
   "HomePage": {
     "hero": {
@@ -42,7 +54,7 @@
       "subtitle_credda": "Rejoignez des milliers de chercheurs et acteurs du développement à travers le monde en accédant aux ressources conçues pour les esprits modernes.",
       "subtitle_ulpgl": "L'Université Libre des Pays des Grands Lacs, pilier de l'excellence académique et de la recherche en RDC.",
       "institutional_description": "Le CREDDA est un centre de recherche d'excellence interdisciplinaire issu de l'Université Libre des Pays des Grands Lacs (ULPGL).",
-      "discover": "Découvrir nos recherches",
+      "discover": "Découvrir nos publications",
       "carousel": [
         {
           "text": "Le CREDDA produit une recherche de haut niveau pour transformer les institutions africaines et promouvoir l'excellence.",
@@ -59,7 +71,12 @@
           "number": "2000+",
           "label": "Bénéficiaires Assistés"
         }
-      ]
+      ],
+      "slide_alt": "Photographie du CREDDA, vue {index} sur {total}",
+      "prev_slide": "Image précédente",
+      "next_slide": "Image suivante",
+      "pause_slides": "Mettre le défilement en pause",
+      "play_slides": "Reprendre le défilement"
     },
     "stats": {
       "badge": "Impact & Excellence",
@@ -73,10 +90,10 @@
       "members": "Membres de l'Équipe"
     },
     "research": {
-      "badge": "NOTRE RECHERCHE",
+      "badge": "NOS PUBLICATIONS",
       "badge_insight": "— Découvrez des Perspectives Clés",
       "title": "Recherche Vedette",
-      "title_insight": "Explorez notre <span>Recherche</span>",
+      "title_insight": "Explorez nos <span>Publications</span>",
       "subtitle": "& Publications Scientifiques",
       "description": "Explorez nos dernières contributions scientifiques et investigations juridiques à travers le continent africain.",
       "cta": "Accéder aux Archives Complètes",
@@ -955,7 +972,7 @@
         "line2": "Goma, Nord-Kivu, RDC."
       },
       "phone": "+243 812 345 678",
-      "email": "creddaulpgl2008@gmail.com",
+      "email": "creddaulpgl@gmail.com",
       "website": "https://credda.ulpgl.net"
     },
     "bottom": {
@@ -1514,10 +1531,22 @@
     "impact": {
       "title": "Chiffres Clés",
       "stats": [
-        { "id": "partners", "label": "Partenaires Institutionnels" },
-        { "id": "articles", "label": "Articles & Analyses" },
-        { "id": "cases", "label": "Cas Cliniques Traités" },
-        { "id": "researchers", "label": "Chercheurs & Experts" }
+        {
+          "id": "partners",
+          "label": "Partenaires Institutionnels"
+        },
+        {
+          "id": "articles",
+          "label": "Articles & Analyses"
+        },
+        {
+          "id": "cases",
+          "label": "Cas Cliniques Traités"
+        },
+        {
+          "id": "researchers",
+          "label": "Chercheurs & Experts"
+        }
       ]
     },
     "vision": {

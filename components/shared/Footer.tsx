@@ -21,14 +21,14 @@ export default function Footer() {
           <div className="space-y-10">
             <div className="space-y-6">
               <Link href="/" className="flex flex-col group" aria-label="CREDDA CDE Home">
-                <span className="font-bricolage font-extrabold text-3xl tracking-tighter text-foreground">
+                <span className="font-extrabold text-3xl tracking-tighter text-foreground">
                   CREDDA<span className="text-primary">·</span>CDE
                 </span>
-                <span className="text-[10px] uppercase tracking-[0.4em] font-outfit font-medium text-muted-foreground mt-2">
+                <span className="text-xs uppercase tracking-[0.4em] font-medium text-muted-foreground mt-2">
                   {t('identity.badge')}
                 </span>
               </Link>
-              <p className="text-muted-foreground text-sm leading-relaxed font-outfit font-light max-w-xs">
+              <p className="text-muted-foreground text-sm leading-relaxed font-light max-w-xs">
                 {t('identity.description')}
               </p>
             </div>
@@ -52,7 +52,7 @@ export default function Footer() {
 
           {/* Column 2: Expertise */}
           <div className="space-y-10">
-            <h2 className="text-[11px] font-outfit font-bold uppercase tracking-[0.3em] text-primary">
+            <h2 className="text-[11px] font-bold uppercase tracking-[0.3em] text-primary">
               {t('expertise.title')}
             </h2>
     <ul className="space-y-5">
@@ -69,7 +69,7 @@ export default function Footer() {
 
   {/* Column 3: Resources */}
   <div className="space-y-10">
-    <h2 className="text-[11px] font-outfit font-bold uppercase tracking-[0.3em] text-primary">
+    <h2 className="text-[11px] font-bold uppercase tracking-[0.3em] text-primary">
       {t('resources.title')}
     </h2>
     <ul className="space-y-5 text-sm text-muted-foreground">
@@ -85,7 +85,7 @@ export default function Footer() {
         </li>
       ))}
               <li className="pt-4">
-                <Link href="/login" className="inline-flex items-center gap-2 px-6 py-3 border border-primary/20 text-[10px] font-outfit font-bold uppercase tracking-widest text-primary hover:bg-primary hover:text-primary-foreground transition-all">
+                <Link href="/login" className="inline-flex items-center gap-2 px-6 py-3 border border-primary/20 text-xs font-bold uppercase tracking-widest text-primary hover:bg-primary hover:text-primary-foreground transition-all">
                   {t('resources.admin')}
                 </Link>
               </li>
@@ -94,7 +94,7 @@ export default function Footer() {
 
           {/* Column 4: Contact */}
           <div className="space-y-10">
-            <h2 className="text-[11px] font-outfit font-bold uppercase tracking-[0.3em] text-primary">
+            <h2 className="text-[11px] font-bold uppercase tracking-[0.3em] text-primary">
               {t('contact.title')}
             </h2>
             <div className="space-y-8">
@@ -102,7 +102,7 @@ export default function Footer() {
                 <div className="w-12 h-12 bg-muted flex items-center justify-center shrink-0 group-hover:bg-primary transition-all duration-500">
                   <MapPin size={18} className="text-primary group-hover:text-primary-foreground transition-colors" />
                 </div>
-                <p className="text-sm text-muted-foreground font-outfit font-light leading-relaxed">
+                <p className="text-sm text-muted-foreground font-light leading-relaxed">
                   {t('contact.address.line1')} <br /> {t('contact.address.line2')}
                 </p>
               </div>
@@ -110,7 +110,7 @@ export default function Footer() {
                 <div className="w-12 h-12 bg-muted flex items-center justify-center shrink-0 group-hover:bg-primary transition-all duration-500">
                   <Phone size={18} className="text-primary group-hover:text-primary-foreground transition-colors" />
                 </div>
-                <a href={`tel:${t('contact.phone')}`} className="text-sm text-muted-foreground font-outfit font-light hover:text-foreground transition-colors">
+                <a href={`tel:${t('contact.phone')}`} className="text-sm text-muted-foreground font-light hover:text-foreground transition-colors">
                   {t('contact.phone')}
                 </a>
               </div>
@@ -118,7 +118,7 @@ export default function Footer() {
                 <div className="w-12 h-12 bg-muted flex items-center justify-center shrink-0 group-hover:bg-primary transition-all duration-500">
                   <Mail size={18} className="text-primary group-hover:text-primary-foreground transition-colors" />
                 </div>
-                <a href={`mailto:${t('contact.email')}`} className="text-sm text-muted-foreground font-outfit font-light hover:text-foreground transition-colors">
+                <a href={`mailto:${t('contact.email')}`} className="text-sm text-muted-foreground font-light hover:text-foreground transition-colors">
                   {t('contact.email')}
                 </a>
               </div>
@@ -126,7 +126,7 @@ export default function Footer() {
                 <div className="w-12 h-12 bg-muted flex items-center justify-center shrink-0 group-hover:bg-primary transition-all duration-500">
                   <Globe size={18} className="text-primary group-hover:text-primary-foreground transition-colors" />
                 </div>
-                <a href={t('contact.website')} target="_blank" rel="noopener noreferrer" className="text-sm text-muted-foreground font-outfit font-light hover:text-foreground transition-colors break-all">
+                <a href={t('contact.website')} target="_blank" rel="noopener noreferrer" className="text-sm text-muted-foreground font-light hover:text-foreground transition-colors break-all">
                   {t('contact.website').replace('https://', '')}
                 </a>
               </div>
@@ -137,17 +137,17 @@ export default function Footer() {
         {/* Bottom Bar */}
         <div className="pt-12 border-t border-border flex flex-col lg:flex-row justify-between items-center gap-8">
           <div className="flex flex-col md:flex-row items-center gap-12">
-            <p className="text-[10px] text-muted-foreground uppercase tracking-[0.2em] font-outfit font-medium">
+            <p className="text-xs text-muted-foreground uppercase tracking-[0.2em] font-medium">
               {t('bottom.copyright', { year: currentYear })}
             </p>
-            <div className="flex gap-8 text-[9px] uppercase font-outfit font-bold text-muted-foreground/40 tracking-[0.3em]">
+            <div className="flex gap-8 text-[11px] uppercase font-bold text-muted-foreground/40 tracking-[0.3em]">
               <Link href="/legal" className="hover:text-primary transition-colors">{t('bottom.legal')}</Link>
               <Link href="/privacy" className="hover:text-primary transition-colors">{t('bottom.privacy')}</Link>
             </div>
           </div>
           
           <div className="flex items-center gap-6">
-            <div className="text-[10px] font-outfit font-medium text-muted-foreground/40 uppercase tracking-widest">
+            <div className="text-xs font-medium text-muted-foreground/40 uppercase tracking-widest">
               {t('bottom.affiliation')}
             </div>
           </div>

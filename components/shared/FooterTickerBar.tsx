@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { m as motion, AnimatePresence } from "framer-motion";
 import { Megaphone, X, Info, AlertTriangle, ShieldAlert } from "lucide-react";
 import { clsx, type ClassValue } from "clsx";
@@ -20,6 +20,28 @@ interface Announcement {
 export default function FooterTickerBar({ announcements }: { announcements: Announcement[] }) {
   const [visible, setVisible] = useState(false);
   const active = announcements.filter(Boolean);
+
+  // Vitesse de defilement constante, en pixels par seconde.
+  // Une duree fixe faisait defiler les annonces longues d'autant plus vite ;
+  // la duree est donc calculee a partir de la largeur reellement rendue.
+  const SCROLL_SPEED_PX_PER_SEC = 40;
+  const trackRef = useRef<HTMLDivElement | null>(null);
+  const [duration, setDuration] = useState(60);
+
+  useEffect(() => {
+    const measure = () => {
+      const el = trackRef.current;
+      if (!el) return;
+      // La liste est doublee pour boucler : une boucle parcourt la moitie.
+      const distance = el.scrollWidth / 2;
+      if (distance > 0) {
+        setDuration(Math.max(30, distance / SCROLL_SPEED_PX_PER_SEC));
+      }
+    };
+    measure();
+    window.addEventListener("resize", measure);
+    return () => window.removeEventListener("resize", measure);
+  }, [announcements, visible]);
 
   useEffect(() => {
     if (active.length === 0) return;
@@ -65,14 +87,10 @@ export default function FooterTickerBar({ announcements }: { announcements: Anno
 
             {/* Marquee Ticker */}
             <div className="flex-1 overflow-hidden relative z-10">
-              <motion.div
-                animate={{ x: ["0%", "-50%"] }}
-                transition={{
-                  duration: Math.max(20, active.length * 15),
-                  ease: "linear",
-                  repeat: Infinity,
-                }}
-                className="flex items-center whitespace-nowrap gap-12 text-xs font-semibold w-max px-6"
+              <div
+                ref={trackRef}
+                style={{ animationDuration: `${duration}s` }}
+                className="animate-ticker flex items-center whitespace-nowrap gap-12 text-sm font-semibold w-max px-6"
               >
                 {/* Double the list to support perfect loop */}
                 {[...active, ...active].map((ann, i) => {
@@ -109,7 +127,7 @@ export default function FooterTickerBar({ announcements }: { announcements: Anno
                     </span>
                   );
                 })}
-              </motion.div>
+              </div>
             </div>
 
             {/* Close action */}

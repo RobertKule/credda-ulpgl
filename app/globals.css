@@ -357,3 +357,24 @@
   background: color-mix(in srgb, var(--muted) 40%, transparent);
 }
 
+
+
+/* 6. RESPECT DE LA PREFERENCE SYSTEME DE MOUVEMENT REDUIT
+   Couvre toutes les animations et transitions CSS de la page en une regle.
+   Les animations framer-motion sont couvertes par MotionConfig dans Providers. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .animate-ticker,
+  .animate-infinite-scroll,
+  .animate-pulse-gold,
+  .animate-border-beam {
+    animation: none !important;
+  }
+}

@@ -22,7 +22,7 @@ export default function CtaSection() {
     return (
         <section
             ref={containerRef}
-            className="relative h-screen w-full flex items-center justify-center overflow-hidden bg-background"
+            className="relative min-h-[80vh] lg:min-h-[85vh] w-full flex items-center justify-center overflow-hidden bg-background py-24"
         >
             {/* BACKGROUND IMAGE */}
             <motion.div style={{ scale }} className="absolute inset-0 z-0">
@@ -50,7 +50,7 @@ export default function CtaSection() {
                     transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
                     className="
                         max-w-3xl w-full
-                        rounded-2xl
+                        rounded-md
                         p-10 md:p-14
 
                         bg-background
@@ -67,11 +67,11 @@ export default function CtaSection() {
                 >
                     {/* BADGE */}
                     <motion.p
-                        initial={{ opacity: 0, letterSpacing: "0.2em" }}
-                        whileInView={{ opacity: 1, letterSpacing: "0.45em" }}
+                        initial={{ opacity: 0, y: 8 }}
+                        whileInView={{ opacity: 1, y: 0 }}
                         viewport={{ once: true }}
-                        transition={{ duration: 1 }}
-                        className="text-[10px] md:text-[11px] font-black uppercase text-primary mb-8"
+                        transition={{ duration: 0.6 }}
+                        className="text-[11px] md:text-xs font-black uppercase tracking-[0.35em] text-primary mb-8"
                     >
                         {t('cta.badge') ?? "REJOIGNEZ-NOUS"}
                     </motion.p>
@@ -102,7 +102,7 @@ export default function CtaSection() {
                                 bg-primary text-white
                                 font-black uppercase text-[10px] md:text-[11px]
                                 tracking-[0.25em]
-                                rounded-lg
+                                rounded-md
 
                                 transition-all duration-300
                                 hover:scale-[1.03]
@@ -121,7 +121,7 @@ export default function CtaSection() {
                             className="
                                 flex-1
                                 px-8 py-4 md:py-5
-                                rounded-lg
+                                rounded-md
 
                                 bg-muted/40 dark:bg-white/5
                                 border border-border/20

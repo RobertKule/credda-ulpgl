@@ -75,7 +75,9 @@ const Timeline = () => {
 
       <div className="relative max-w-6xl mx-auto px-6">
         {/* Vertical Line (Central) */}
-        <div className="absolute left-[31px] md:left-1/2 top-0 bottom-0 w-px bg-gradient-to-b from-transparent via-primary/20 to-transparent transform md:-translate-x-1/2 hidden sm:block" />
+        {/* Le trait etait masque sous 640 px (hidden sm:block) : la frise
+            perdait son element identitaire et devenait une pile de cartes. */}
+        <div className="absolute left-[23px] sm:left-[31px] md:left-1/2 top-0 bottom-0 w-px bg-gradient-to-b from-transparent via-primary/30 to-transparent transform md:-translate-x-1/2" />
 
         <div className="space-y-16">
           {events.map((event, index) => {
@@ -93,7 +95,7 @@ const Timeline = () => {
                     initial={{ scale: 0 }}
                     whileInView={{ scale: 1 }}
                     viewport={{ once: true }}
-                    className="w-16 h-16 rounded-2xl bg-background border border-primary/20 shadow-xl flex items-center justify-center group hover:border-primary transition-colors duration-500"
+                    className="w-16 h-16 rounded-md bg-background border border-primary/20 shadow-xl flex items-center justify-center group hover:border-primary transition-colors duration-500"
                   >
                     <Icon className="w-7 h-7 text-primary group-hover:scale-110 transition-transform duration-500" />
                   </motion.div>
@@ -106,7 +108,7 @@ const Timeline = () => {
                     whileInView={{ opacity: 1, x: 0 }}
                     viewport={{ once: true, margin: "-100px" }}
                     transition={{ duration: 0.7, ease: "easeOut" }}
-                    className="p-8 rounded-3xl bg-card border border-border/50 shadow-[0_8px_32px_-12px_rgba(0,0,0,0.08)] dark:shadow-[0_8px_32px_-12px_rgba(0,0,0,0.4)] hover:shadow-[0_12px_48px_-12px_rgba(0,0,0,0.12)] transition-shadow duration-500"
+                    className="p-8 rounded-md bg-card border border-border/50 shadow-[0_8px_32px_-12px_rgba(0,0,0,0.08)] dark:shadow-[0_8px_32px_-12px_rgba(0,0,0,0.4)] hover:shadow-[0_12px_48px_-12px_rgba(0,0,0,0.12)] transition-shadow duration-500"
                   >
                     <span className="inline-block px-4 py-1.5 rounded-full bg-primary/5 text-primary text-sm font-black tracking-widest mb-4">
                       {event.year}
@@ -141,6 +143,7 @@ const Timeline = () => {
         <motion.div
            animate={{ y: [0, 10, 0] }}
            transition={{ duration: 2, repeat: Infinity }}
+           aria-hidden
            className="w-1 h-8 bg-gradient-to-b from-primary to-transparent rounded-full"
         />
       </div>
