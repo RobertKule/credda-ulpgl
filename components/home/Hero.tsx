@@ -96,7 +96,7 @@ export default function Hero() {
       </div>
 
       {/* IDENTITE INSTITUTIONNELLE, ancree en bas a gauche et au-dessus du panneau */}
-      <div className="relative z-20 container mx-auto px-6 w-full flex items-end flex-grow pb-6 lg:pb-14">
+      <div className="relative z-20 container mx-auto px-6 w-full flex items-end flex-grow pb-6 lg:pb-14 pointer-events-none">
         <motion.div
           initial={{ opacity: 0, x: -20 }}
           animate={{ opacity: 1, x: 0 }}
@@ -126,7 +126,7 @@ export default function Hero() {
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         style={waveMask}
-        className="relative z-10 w-full self-end bg-background/85 backdrop-blur-2xl
+        className="relative z-30 w-full self-end bg-background/85 backdrop-blur-2xl
                    rounded-tl-[3.5rem]
                    lg:absolute lg:bottom-0 lg:right-0 lg:w-[30rem] xl:w-[34rem]
                    pointer-events-auto group/card"
@@ -147,11 +147,14 @@ export default function Hero() {
               Le mot invisible reserve la place du plus long de la liste :
               la rotation ne provoque donc aucun deplacement de mise en page.
             */}
-            <span className="text-primary inline-block relative align-top">
-              <span aria-hidden className="invisible select-none pointer-events-none whitespace-pre-wrap">
+            <span className="text-primary inline-grid align-top max-w-full">
+              <span
+                aria-hidden
+                className="invisible select-none pointer-events-none col-start-1 row-start-1 break-words"
+              >
                 {longestWord}
               </span>
-              <span className="absolute inset-0 flex items-start">
+              <span className="col-start-1 row-start-1 break-words">
                 <AnimatePresence mode="wait">
                   <motion.span
                     key={titleWordIndex}
