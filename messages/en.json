@@ -695,7 +695,11 @@
       "count": "{count, plural, =0 {No document} one {# document} other {# documents}}",
       "searchLabel": "Search a publication",
       "searchPlaceholder": "Search a title, a topic, a category…",
-      "clear": "Clear search"
+      "clear": "Clear search",
+      "latest": "Latest",
+      "readMore": "Read the publication",
+      "pause": "Pause the carousel",
+      "play": "Resume the carousel"
     }
   },
   "PublicationDetailPage": {

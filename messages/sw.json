@@ -693,7 +693,11 @@
       "count": "{count, plural, =0 {Hakuna nyaraka} one {nyaraka #} other {nyaraka #}}",
       "searchLabel": "Tafuta chapisho",
       "searchPlaceholder": "Tafuta kichwa, mada au kundi…",
-      "clear": "Futa utafutaji"
+      "clear": "Futa utafutaji",
+      "latest": "Za hivi karibuni",
+      "readMore": "Soma chapisho",
+      "pause": "Simamisha mzunguko",
+      "play": "Endelea na mzunguko"
     }
   },
   "PublicationDetailPage": {

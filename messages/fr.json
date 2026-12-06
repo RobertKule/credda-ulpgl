@@ -529,7 +529,11 @@
       "count": "{count, plural, =0 {Aucun document} one {# document} other {# documents}}",
       "searchLabel": "Rechercher une publication",
       "searchPlaceholder": "Rechercher un titre, un thème, une catégorie…",
-      "clear": "Effacer la recherche"
+      "clear": "Effacer la recherche",
+      "latest": "Les plus récentes",
+      "readMore": "Lire la publication",
+      "pause": "Interrompre le défilement",
+      "play": "Reprendre le défilement"
     }
   },
   "PublicationDetailPage": {

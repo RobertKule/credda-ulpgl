@@ -7,6 +7,7 @@ import Image from "next/image";
 import { Link, useRouter } from "@/navigation";
 import { useTranslations } from "next-intl";
 import PublicationCard from "@/components/ui/PublicationCard";
+import LatestPublicationsCarousel from "@/components/about/LatestPublicationsCarousel";
 import { EditorialItem } from "@/types/editorial";
 
 interface PublicationExplorerProps {
@@ -213,37 +214,7 @@ export default function PublicationExplorer({
           >
             {/* ── Les plus récentes ── */}
             <section className="container mx-auto px-6 lg:px-12 pt-14 lg:pt-20 pb-20 lg:pb-28">
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10 lg:gap-12">
-                {latest.map((doc) => (
-                  <article key={doc.id} className="group flex flex-col">
-                    <Link
-                      href={`/publications/${doc.id}`}
-                      className="flex flex-col focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-4 focus-visible:ring-offset-background rounded-sm"
-                    >
-                      <div className="relative aspect-[4/3] overflow-hidden rounded-md bg-muted/40">
-                        <Image
-                          src={doc.coverImage || FALLBACK_IMAGE}
-                          alt=""
-                          fill
-                          sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                          className="object-cover transition-transform duration-[1200ms] group-hover:scale-105"
-                        />
-                      </div>
-                      <p className="mt-5 text-[11px] font-medium uppercase tracking-[0.12em] text-muted-foreground/70">
-                        {doc.category ? `${doc.category} · ` : ""}{formatDate(doc.createdAt)}
-                      </p>
-                      <h3 className="mt-2 text-xl lg:text-[1.4rem] font-serif font-bold text-foreground leading-snug group-hover:text-primary transition-colors">
-                        {doc.title}
-                      </h3>
-                      {doc.excerpt && (
-                        <p className="mt-3 text-sm text-muted-foreground font-light leading-relaxed line-clamp-3">
-                          {doc.excerpt}
-                        </p>
-                      )}
-                    </Link>
-                  </article>
-                ))}
-              </div>
+              <LatestPublicationsCarousel items={latest} locale={locale} />
             </section>
 
             {/* ── À la une, sur fond sombre ── */}
