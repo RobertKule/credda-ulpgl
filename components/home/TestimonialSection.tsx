@@ -77,40 +77,45 @@ function TestimonialCard({
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
       transition={{ delay: index * 0.1, duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-      className={`group h-full rounded-[2rem] p-2.5 transition-transform duration-500 hover:-translate-y-1.5 ${
+      className={`rounded-[2rem] p-2.5 transition-transform duration-500 hover:-translate-y-1.5 ${
         FRAMES[index % FRAMES.length]
       }`}
     >
-      <div className="flex h-full flex-col overflow-hidden rounded-[1.6rem] bg-card shadow-sm">
-        {/* Portrait, fondu vers le fond de la carte */}
-        <div className="relative aspect-[4/5] w-full overflow-hidden bg-muted/40">
+      {/*
+        Carte carrée. Au repos, le portrait occupe la carte sous forme de
+        cercle et seul le nom l'accompagne. Au survol, le cercle s'ouvre
+        jusqu'aux bords et un dégradé porte le propos tenu. Le même
+        déploiement se produit au focus clavier, faute de quoi le texte
+        serait inatteignable sans souris.
+      */}
+      <div
+        tabIndex={0}
+        className="group/card relative aspect-square overflow-hidden rounded-[1.6rem] bg-card shadow-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+      >
+        {/* Portrait : cercle au repos, carte entière au survol */}
+        <div className="absolute left-1/2 top-[4%] w-[78%] aspect-square -translate-x-1/2 overflow-hidden rounded-full ring-2 ring-primary/15 transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover/card:top-0 group-hover/card:w-full group-hover/card:rounded-[1.6rem] group-hover/card:ring-0 group-focus/card:top-0 group-focus/card:w-full group-focus/card:rounded-[1.6rem] group-focus/card:ring-0">
           <Image
             src={testimonial.image}
             alt={testimonial.name}
             fill
             sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-            className="object-cover object-top transition-transform duration-[1200ms] group-hover:scale-[1.03]"
+            className="object-cover object-top"
           />
-          {/* Dégradé de fusion avec la carte, comme sur un portrait de studio */}
-          <div className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-card via-card/80 to-transparent" />
+          {/* Dégradé de lecture, apparaissant avec l'ouverture du portrait */}
+          <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent opacity-0 transition-opacity duration-500 group-hover/card:opacity-100 group-focus/card:opacity-100" />
         </div>
 
-        {/* Identité et propos */}
-        <figcaption className="flex flex-1 flex-col px-7 pb-8 -mt-10 relative z-10">
-          <p className="text-xl font-serif font-bold text-foreground leading-tight">
+        <figcaption className="absolute inset-x-0 bottom-0 z-10 px-6 pb-6 text-center">
+          <p className="text-lg sm:text-xl font-serif font-bold leading-tight text-foreground transition-colors duration-500 group-hover/card:text-white group-focus/card:text-white">
             {testimonial.name}
           </p>
-          <p className="mt-1 text-sm text-muted-foreground">
+          <p className="mt-0.5 text-xs text-muted-foreground transition-colors duration-500 group-hover/card:text-white/70 group-focus/card:text-white/70">
             {testimonial.role}
           </p>
-          {testimonial.location && (
-            <p className="mt-0.5 text-[11px] uppercase tracking-[0.15em] text-muted-foreground/50">
-              {testimonial.location}
-            </p>
-          )}
 
-          <blockquote className="mt-5 text-sm text-muted-foreground/90 font-light leading-relaxed">
-            {testimonial.text}
+          {/* Le propos tenu */}
+          <blockquote className="mx-auto max-h-0 max-w-xs overflow-hidden text-sm font-light leading-relaxed text-white/85 opacity-0 transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover/card:mt-3 group-hover/card:max-h-44 group-hover/card:opacity-100 group-focus/card:mt-3 group-focus/card:max-h-44 group-focus/card:opacity-100">
+            <span className="line-clamp-6">{testimonial.text}</span>
           </blockquote>
         </figcaption>
       </div>
