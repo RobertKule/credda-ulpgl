@@ -101,9 +101,9 @@ function TestimonialCard({
 
         {/* Ombre de lecture permanente, renforcée à l'ouverture */}
         <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent" />
-        <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/45 to-black/5 opacity-0 transition-opacity duration-500 group-hover/card:opacity-100 group-focus/card:opacity-100" />
+        <div className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/75 to-black/20 opacity-0 transition-opacity duration-500 group-hover/card:opacity-100 group-focus/card:opacity-100" />
 
-        <figcaption className="absolute inset-x-0 bottom-0 z-10 px-6 pb-6">
+        <figcaption className="absolute inset-x-0 bottom-0 z-10 flex max-h-full flex-col justify-end px-6 pb-6 pt-6">
           <p className="text-xl sm:text-2xl font-serif font-bold leading-tight text-white">
             {testimonial.name}
           </p>
@@ -112,8 +112,8 @@ function TestimonialCard({
           </p>
 
           {/* Le propos tenu */}
-          <blockquote className="max-h-0 overflow-hidden text-sm font-light leading-relaxed text-white/85 opacity-0 transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover/card:mt-4 group-hover/card:max-h-48 group-hover/card:opacity-100 group-focus/card:mt-4 group-focus/card:max-h-48 group-focus/card:opacity-100">
-            <span className="line-clamp-6">{testimonial.text}</span>
+          <blockquote className="max-h-0 overflow-y-auto overscroll-contain pr-1 text-[13px] sm:text-sm font-light leading-relaxed text-white/85 opacity-0 transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover/card:mt-4 group-hover/card:max-h-[62%] group-hover/card:opacity-100 group-focus/card:mt-4 group-focus/card:max-h-[62%] group-focus/card:opacity-100">
+            {testimonial.text}
           </blockquote>
         </figcaption>
       </div>
