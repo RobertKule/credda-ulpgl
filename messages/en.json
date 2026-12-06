@@ -548,7 +548,8 @@
       "readingTime": "Reading: {time} min",
       "pdf": "PDF version",
       "noExcerpt": "No abstract available",
-      "noTitle": "Title not available"
+      "noTitle": "Title not available",
+      "readMoreShort": "Read more"
     },
     "empty": {
       "title": "Archives being digitized",
@@ -687,7 +688,19 @@
     },
     "badge": "Open Archive",
     "title": "Digital Library",
-    "subtitle": "Browse CREDDA's research, clinical reports and scientific publications."
+    "subtitle": "Browse CREDDA's research, clinical reports and scientific publications.",
+    "explorer": {
+      "featured": "Featured",
+      "allTitle": "The full collection",
+      "count": "{count, plural, =0 {No document} one {# document} other {# documents}}",
+      "searchLabel": "Search a publication",
+      "searchPlaceholder": "Search a title, a topic, a category…",
+      "clear": "Clear search",
+      "latest": "Latest",
+      "readMore": "Read the publication",
+      "pause": "Pause the carousel",
+      "play": "Resume the carousel"
+    }
   },
   "PublicationDetailPage": {
     "back": "Back to library",
@@ -752,6 +765,9 @@
       "contactTitle": "Contact Coordinates",
       "expertiseTitle": "Expertise Fields",
       "biographyTitle": "Biography & Career"
+    },
+    "stats": {
+      "members": "{count, plural, one {# member} other {# members}}"
     }
   },
   "SearchPage": {
@@ -788,7 +804,7 @@
         },
         "phone": {
           "title": "Phone",
-          "value": "+243 812 345 678"
+          "value": "+243824174956"
         },
         "email": {
           "title": "Official Email",
@@ -840,6 +856,32 @@
         "description": "Your request has been transmitted. We will respond as soon as possible.",
         "button": "New message"
       }
+    },
+    "faq": {
+      "title": "Frequently Asked <span>Questions</span>",
+      "description": "A closer look at the requests we receive most often.",
+      "items": [
+        {
+          "question": "How can I reach CREDDA?",
+          "answer": "Through the form on this page, by email at creddaulpgl@gmail.com, or by phone at +243824174956. The centre is available Monday to Friday, from 08:30 to 16:30."
+        },
+        {
+          "question": "What kinds of requests does the centre handle?",
+          "answer": "Collaborations, research projects, Legal Clinic referrals, publication proposals, event invitations, and any other institutional enquiry. The request type is selected directly in the form."
+        },
+        {
+          "question": "Where is CREDDA located?",
+          "answer": "On the ULPGL Salomon Campus, Avenue de la Corniche, Himbi, Goma, on the shore of Lake Kivu. The map below shows the exact location."
+        },
+        {
+          "question": "How soon will I receive a reply?",
+          "answer": "Every message reaches the centre's team, which replies as soon as possible during opening hours."
+        },
+        {
+          "question": "How do I propose an academic partnership?",
+          "answer": "Select “Collaboration” as the request type, then describe your institution, the purpose of the partnership and the expected outcomes. CREDDA welcomes academic partnerships, legal consultations, scientific collaborations and institutional exchanges."
+        }
+      ]
     },
     "map": {
       "title": "Find Us",
@@ -1140,7 +1182,7 @@
         "line1": "ULPGL Campus, Himbi District,",
         "line2": "Goma, North Kivu, DRC."
       },
-      "phone": "+243 812 345 678",
+      "phone": "+243824174956",
       "email": "creddaulpgl@gmail.com",
       "website": "https://credda.ulpgl.net"
     },
@@ -1676,7 +1718,10 @@
       "next": "Next",
       "prev": "Previous",
       "close": "Close",
-      "info": "Image Details"
+      "info": "Image Details",
+      "copy_link": "Copy link",
+      "link_copied": "Link copied",
+      "share": "Share"
     },
     "Dashboard": {
       "dashboard_title": "Dashboard",

@@ -4,6 +4,8 @@ import { db } from "@/lib/db";
 import { getTranslations } from "next-intl/server";
 import MediaCenterHero from "@/components/media/MediaCenterHero";
 import MediaCenterExplorer from "@/components/media/MediaCenterExplorer";
+import { absoluteUrl, getSiteUrl, FALLBACK_OG_IMAGE } from "@/lib/site-url";
+import { isDirectVideoFile, isImageUrl, getVideoPreviewSource } from "@/lib/media-preview";
 
 interface EventTranslation {
   language: string;
@@ -46,12 +48,71 @@ interface GalleryImage {
   files?: { url: string; fileType: string }[] | null;
 }
 
-export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+export async function generateMetadata({
+  params,
+  searchParams,
+}: {
+  params: Promise<{ locale: string }>;
+  searchParams?: Promise<{ media?: string }>;
+}): Promise<Metadata> {
   const { locale } = await params;
   const t_meta = await getTranslations({ locale, namespace: "MediaCenter.hero" });
+
+  const pageTitle = `${t_meta("title")} | CREDDA-ULPGL`;
+  const pageDescription = t_meta("subtitle");
+  const mediaId = (await searchParams)?.media;
+
+  // Lien profond vers un média : l'aperçu social reprend son titre et son image.
+  if (mediaId) {
+    const item = await db.galleryImage
+      .findUnique({
+        where: { id: mediaId },
+        include: { translations: { where: { language: locale } }, files: true },
+      })
+      .catch(() => null);
+
+    if (item) {
+      const title = item.translations?.[0]?.title || pageTitle;
+      const description = item.translations?.[0]?.description || pageDescription;
+      const url = `${getSiteUrl()}/${locale}/media-center?media=${encodeURIComponent(mediaId)}`;
+      const preview = getVideoPreviewSource({
+        url: item.src,
+        thumbnailUrl: item.src,
+      });
+      const image =
+        absoluteUrl(
+          isImageUrl(item.src)
+            ? item.src
+            : preview.kind === "image"
+              ? preview.src
+              : FALLBACK_OG_IMAGE
+        ) ?? undefined;
+
+      return {
+        title: `${title} | CREDDA-ULPGL`,
+        description,
+        alternates: { canonical: url },
+        openGraph: {
+          title,
+          description,
+          url,
+          type: "article",
+          images: image ? [{ url: image }] : undefined,
+        },
+        twitter: {
+          card: "summary_large_image",
+          title,
+          description,
+          images: image ? [image] : undefined,
+        },
+      };
+    }
+  }
+
   return {
-    title: `${t_meta("title")} | CREDDA-ULPGL`,
-    description: t_meta("subtitle")
+    title: pageTitle,
+    description: pageDescription,
+    alternates: { canonical: `${getSiteUrl()}/${locale}/media-center` },
   };
 }
 
@@ -76,15 +137,25 @@ export default async function MediaCenterPage({ params }: { params: Promise<{ lo
 
   // MAPPING DATA FOR EXPLORER
   const mappedMedia = galleryImages.map(gi => {
-    const isVideo = gi.src?.includes("youtube.com") || gi.src?.includes("youtu.be") || gi.src?.includes("vimeo.com");
+    const isVideo = !!(
+      gi.src?.includes("youtube.com") ||
+      gi.src?.includes("youtu.be") ||
+      gi.src?.includes("vimeo.com") ||
+      isDirectVideoFile(gi.src) ||
+      gi.files?.some((f) => f.fileType === "VIDEO" || isDirectVideoFile(f.url))
+    );
     
     const media: any = {
       id: gi.id,
       title: gi.translations?.[0]?.title || `Média ${gi.category}`,
       type: isVideo ? "VIDEO" : "IMAGE",
       source: "LOCAL",
-      url: (isVideo && gi.files?.[0]?.url) ? gi.files[0].url : gi.src,
-      thumbnailUrl: isVideo ? gi.src : gi.src,
+      url: isVideo
+        ? (isDirectVideoFile(gi.src) ? gi.src : gi.files?.find((f) => isDirectVideoFile(f.url))?.url) ||
+          gi.files?.[0]?.url ||
+          gi.src
+        : gi.src,
+      thumbnailUrl: gi.src,
       category: gi.category || "General",
       createdAt: gi.createdAt ? new Date(gi.createdAt).toISOString() : new Date().toISOString(),
       files: gi.files || []
@@ -93,7 +164,8 @@ export default async function MediaCenterPage({ params }: { params: Promise<{ lo
     if (gi.translations?.[0]?.description) {
       media.description = gi.translations[0].description;
     }
-    if (isVideo) {
+    // Une couverture n'a de sens que si c'est bien une image.
+    if (isVideo && isImageUrl(gi.src)) {
       media.coverImageUrl = gi.src;
     }
 
