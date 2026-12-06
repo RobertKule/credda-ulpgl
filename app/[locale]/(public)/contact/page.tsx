@@ -5,11 +5,9 @@ import ContactForm from "@/components/contact/ContactForm";
 import ContactFaq, { FaqItem } from "@/components/contact/ContactFaq";
 import { ScrollReveal } from "@/components/shared/ScrollReveal";
 
-/* Carte : le repère reste résolu par Google à partir du nom du campus, et le
-   centre est placé légèrement au nord pour que les bâtiments apparaissent dans
-   la moitié basse du cadre plutôt qu'au ras du bord supérieur. */
-const MAP_QUERY = "ULPGL Campus Salomon, Himbi, Goma";
-const MAP_CENTER = "-1.68705,29.21520";
+/* Carte : point exact du centre, donné sous forme de code plus Google.
+   Google le résout lui-même, ce qui évite toute coordonnée approximative. */
+const MAP_QUERY = "85RJ+8X Goma, République démocratique du Congo";
 
 /** Met en valeur le mot placé entre <span> dans les traductions. */
 function accentuate(raw: string, extra = "") {
@@ -159,43 +157,33 @@ export default async function ContactPage({ params }: { params: Promise<{ locale
       {/* ══════════════════════════════════════════════════════════════
           3. NOUS TROUVER — repère géographique
       ══════════════════════════════════════════════════════════════ */}
-      <section className="py-20 lg:py-28 px-5 sm:px-6 bg-background" id="carte">
-        <div className="container mx-auto max-w-7xl">
-          <ScrollReveal>
-            <div className="relative overflow-hidden rounded-tr-[3.5rem] rounded-bl-[3.5rem] rounded-tl-lg rounded-br-lg border border-primary/15 bg-gradient-to-br from-primary/10 via-card/60 to-background px-5 sm:px-8 pt-16 lg:pt-24 pb-0">
-              {/* Trame et halo, langage visuel des autres sections */}
-              <div className="absolute inset-0 bg-[linear-gradient(rgba(0,0,0,0.03)_1px,transparent_1px),linear-gradient(90deg,rgba(0,0,0,0.03)_1px,transparent_1px)] dark:bg-[linear-gradient(rgba(255,255,255,0.02)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.02)_1px,transparent_1px)] bg-[size:60px_60px] opacity-50 pointer-events-none" />
-              <div className="absolute -top-20 left-1/2 -translate-x-1/2 w-[700px] h-[360px] bg-primary/15 blur-[130px] rounded-full pointer-events-none" />
+      <section className="pt-20 lg:pt-28 bg-card/30 border-t border-border/30" id="carte">
+        <div className="container mx-auto px-6 max-w-3xl mb-12 lg:mb-16 flex flex-col items-center text-center gap-5">
+          <h2 className="text-3xl md:text-5xl font-serif font-bold text-foreground leading-[1.12] tracking-tight">
+            Nous <span className="text-primary italic font-normal">Trouver</span>
+          </h2>
+          <p className="text-sm md:text-base text-muted-foreground font-light leading-relaxed">
+            {t('map.description')}
+          </p>
+          <span className="inline-flex items-center gap-2.5 px-5 py-2.5 rounded-full border border-border/50 bg-background/60 backdrop-blur-sm text-xs font-medium text-foreground">
+            <MapPin size={14} className="text-primary shrink-0" aria-hidden />
+            {t('info.items.address.value')}
+          </span>
+        </div>
 
-              <div className="relative z-10 flex flex-col items-center text-center gap-5 max-w-2xl mx-auto">
-                <h2 className="text-3xl md:text-5xl font-serif font-bold text-foreground leading-[1.12] tracking-tight">
-                  Nous <span className="text-primary italic font-normal">Trouver</span>
-                </h2>
-                <p className="text-sm md:text-base text-muted-foreground font-light leading-relaxed">
-                  {t('map.description')}
-                </p>
-                <span className="inline-flex items-center gap-2.5 px-5 py-2.5 rounded-full border border-border/50 bg-background/60 backdrop-blur-sm text-xs font-medium text-foreground">
-                  <MapPin size={14} className="text-primary shrink-0" aria-hidden />
-                  {t('info.items.address.value')}
-                </span>
-              </div>
-
-              {/* Vue satellite, posée au bord inférieur de la carte-panneau */}
-              <div className="relative z-10 mt-12 lg:mt-16 mx-auto w-full max-w-5xl h-[340px] md:h-[440px] lg:h-[520px] rounded-t-2xl overflow-hidden border border-b-0 border-border/50 shadow-2xl shadow-black/20 bg-muted/40">
-                <iframe
-                  title={t('map.title')}
-                  src={`https://maps.google.com/maps?q=${encodeURIComponent(MAP_QUERY)}&ll=${MAP_CENTER}&t=h&z=17&hl=${locale}&output=embed`}
-                  width="100%"
-                  height="100%"
-                  style={{ border: 0 }}
-                  allowFullScreen
-                  loading="lazy"
-                  referrerPolicy="no-referrer-when-downgrade"
-                  className="w-full h-full"
-                />
-              </div>
-            </div>
-          </ScrollReveal>
+        {/* Vue satellite pleine largeur, centrée sur le centre de recherche */}
+        <div className="w-full h-[380px] md:h-[520px] lg:h-[640px] border-y border-border/50 bg-muted/40">
+          <iframe
+            title={t('map.title')}
+            src={`https://maps.google.com/maps?q=${encodeURIComponent(MAP_QUERY)}&t=h&z=18&hl=${locale}&output=embed`}
+            width="100%"
+            height="100%"
+            style={{ border: 0 }}
+            allowFullScreen
+            loading="lazy"
+            referrerPolicy="no-referrer-when-downgrade"
+            className="w-full h-full"
+          />
         </div>
       </section>
 
