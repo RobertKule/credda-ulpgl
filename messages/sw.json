@@ -758,6 +758,9 @@
       "contactTitle": "Maelezo ya Mawasiliano",
       "expertiseTitle": "Maeneo ya Utaalamu",
       "biographyTitle": "Wasifu na Kazi"
+    },
+    "stats": {
+      "members": "{count, plural, one {mwanachama #} other {wanachama #}}"
     }
   },
   "SearchPage": {
@@ -794,7 +797,7 @@
         },
         "phone": {
           "title": "Simu",
-          "value": "+243 812 345 678"
+          "value": "+243824174956"
         },
         "email": {
           "title": "Barua pepe Rasmi",
@@ -853,7 +856,7 @@
       "items": [
         {
           "question": "Nitawasilianaje na CREDDA?",
-          "answer": "Kupitia fomu ya ukurasa huu, kwa barua pepe creddaulpgl@gmail.com, au kwa simu +243 812 345 678. Kituo kinapatikana Jumatatu hadi Ijumaa, saa 08:30 hadi 16:30."
+          "answer": "Kupitia fomu ya ukurasa huu, kwa barua pepe creddaulpgl@gmail.com, au kwa simu +243824174956. Kituo kinapatikana Jumatatu hadi Ijumaa, saa 08:30 hadi 16:30."
         },
         {
           "question": "Kituo hushughulikia maombi ya aina gani?",
@@ -1223,7 +1226,7 @@
         "line1": "Kampasi ya ULPGL, Quartier Himbi,",
         "line2": "Goma, Kivu Kaskazini, RDC."
       },
-      "phone": "+243 812 345 678",
+      "phone": "+243824174956",
       "email": "creddaulpgl@gmail.com",
       "website": "https://credda.ulpgl.net"
     },

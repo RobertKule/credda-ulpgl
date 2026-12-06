@@ -594,6 +594,9 @@
       "contactTitle": "Coordonnées de Contact",
       "expertiseTitle": "Domaines d'Expertise",
       "biographyTitle": "Biographie & Parcours"
+    },
+    "stats": {
+      "members": "{count, plural, one {# membre} other {# membres}}"
     }
   },
   "SearchPage": {
@@ -630,7 +633,7 @@
         },
         "phone": {
           "title": "Téléphone",
-          "value": "+243 812 345 678"
+          "value": "+243824174956"
         },
         "email": {
           "title": "Email Officiel",
@@ -689,7 +692,7 @@
       "items": [
         {
           "question": "Comment contacter le CREDDA ?",
-          "answer": "Par le formulaire de cette page, par courriel à creddaulpgl@gmail.com ou par téléphone au +243 812 345 678. Le centre est joignable du lundi au vendredi, de 08:30 à 16:30."
+          "answer": "Par le formulaire de cette page, par courriel à creddaulpgl@gmail.com ou par téléphone au +243824174956. Le centre est joignable du lundi au vendredi, de 08:30 à 16:30."
         },
         {
           "question": "Quels types de demandes le centre traite-t-il ?",
@@ -1008,7 +1011,7 @@
         "line1": "Campus ULPGL, Quartier Himbi,",
         "line2": "Goma, Nord-Kivu, RDC."
       },
-      "phone": "+243 812 345 678",
+      "phone": "+243824174956",
       "email": "creddaulpgl@gmail.com",
       "website": "https://credda.ulpgl.net"
     },
