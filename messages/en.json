@@ -687,7 +687,15 @@
     },
     "badge": "Open Archive",
     "title": "Digital Library",
-    "subtitle": "Browse CREDDA's research, clinical reports and scientific publications."
+    "subtitle": "Browse CREDDA's research, clinical reports and scientific publications.",
+    "explorer": {
+      "featured": "Featured",
+      "allTitle": "The full collection",
+      "count": "{count, plural, =0 {No document} one {# document} other {# documents}}",
+      "searchLabel": "Search a publication",
+      "searchPlaceholder": "Search a title, a topic, a category…",
+      "clear": "Clear search"
+    }
   },
   "PublicationDetailPage": {
     "back": "Back to library",

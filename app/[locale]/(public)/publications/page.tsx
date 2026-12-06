@@ -1,11 +1,10 @@
-import { mapArticleToEditorial, mapPublicationToEditorial } from "@/lib/data-transformers";
+import { mapArticleToEditorial } from "@/lib/data-transformers";
 import type { Metadata } from "next";
 import { localePageMetadata } from "@/lib/page-metadata";
 import { getTranslations } from "next-intl/server";
 import { sql } from "@/lib/db";
 import PublicationExplorer from "@/components/about/PublicationExplorer";
 import { EditorialItem } from "@/types/editorial";
-import EditorialPageHero from "@/components/shared/EditorialPageHero";
 
 export const dynamic = "force-dynamic";
 
@@ -42,11 +41,6 @@ interface RawArticle {
   publishedAt?: Date;
 }
 
-interface RawCategory {
-  id: string;
-  name: string | null;
-}
-
 export default async function PublicationsPage({ 
   params 
 }: { 
@@ -55,9 +49,8 @@ export default async function PublicationsPage({
   const { locale } = await params;
   const t = await getTranslations("PublicationsPage");
 
-  // FETCH ARTICLES & CATEGORIES IN PARALLEL
-  const [articlesData, categoriesData] = await Promise.all([
-    sql`
+  // FETCH ARTICLES
+  const articlesData = await sql`
       SELECT a.*, 
         (SELECT json_agg(t) FROM "ArticleTranslation" t WHERE t."articleId" = a.id AND t.language = ${locale}) as translations,
         (SELECT ct.name FROM "CategoryTranslation" ct WHERE ct."categoryId" = a."categoryId" AND ct.language = ${locale} LIMIT 1) as "categoryName"
@@ -67,14 +60,7 @@ export default async function PublicationsPage({
         WHERE t."articleId" = a.id AND t.language = ${locale} AND t.status::text = 'PUBLISHED'
       )
       ORDER BY a."createdAt" DESC
-    `.catch(() => []),
-    sql`
-      SELECT c.id, 
-        (SELECT ct.name FROM "CategoryTranslation" ct WHERE ct."categoryId" = c.id AND ct.language = ${locale} LIMIT 1) as name
-      FROM "Category" c
-      ORDER BY name ASC
-    `.catch(() => [])
-  ]);
+  `.catch(() => []);
 
   // Transform data
   const mappedArticles: EditorialItem[] = (articlesData as RawArticle[]).map(mapArticleToEditorial);
@@ -84,30 +70,42 @@ export default async function PublicationsPage({
     b.createdAt.getTime() - a.createdAt.getTime()
   );
 
-  // Clean data
-  const filteredCategories = (categoriesData as RawCategory[])
-    .filter(c => c.name)
-    .map(c => ({ id: c.id, name: c.name as string }));
-
   return (
     <main className="min-h-screen bg-background selection:bg-primary selection:text-primary-foreground overflow-x-hidden">
-      {/* HERO SECTION - Premium Editorial */}
-      <EditorialPageHero
-        title={t("title")}
-        subtitle={t("subtitle")}
-        badge={t("badge")}
-      />
 
-      {/* EXPLORER SECTION */}
-      <section className="py-24 px-6 lg:px-12 bg-background/50">
-        <div className="container mx-auto">
-          <PublicationExplorer
-            initialArticles={allEditorials}
-            categories={filteredCategories}
-            locale={locale}
+      {/* ══════════════════════════════════════════════════════════════
+          EN-TÊTE ÉDITORIAL — titre et intention, sans bandeau générique
+      ══════════════════════════════════════════════════════════════ */}
+      <section className="relative pt-32 lg:pt-44 pb-12 lg:pb-16 overflow-hidden bg-gradient-to-b from-primary/10 via-background to-background dark:from-primary/15">
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_20%_0%,rgba(201,168,76,0.10),transparent_65%)] dark:bg-[radial-gradient(ellipse_at_20%_0%,rgba(201,168,76,0.15),transparent_65%)] pointer-events-none" />
+
+        <div className="container mx-auto px-6 lg:px-12 relative z-10">
+          <h1
+            className="text-4xl md:text-6xl lg:text-7xl font-serif font-bold text-foreground leading-[1.05] tracking-tight max-w-4xl"
+            dangerouslySetInnerHTML={{
+              __html: (t.raw("header.title") as string).replace(
+                "<span>",
+                '<span class="text-primary italic font-normal">'
+              )
+            }}
           />
+
+          <div className="mt-8 flex items-start gap-6 max-w-3xl">
+            <span className="hidden sm:block w-14 h-px bg-foreground/40 mt-3 shrink-0" aria-hidden />
+            <p className="text-base md:text-lg text-muted-foreground font-light leading-relaxed">
+              {t("header.description")}
+            </p>
+          </div>
         </div>
       </section>
+
+      {/* ══════════════════════════════════════════════════════════════
+          PARCOURS PAR CATÉGORIE — tout le fonds, sans pagination
+      ══════════════════════════════════════════════════════════════ */}
+      <PublicationExplorer
+        initialArticles={allEditorials}
+        locale={locale}
+      />
     </main>
   );
 }

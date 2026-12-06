@@ -685,7 +685,15 @@
     },
     "badge": "Hifadhi Huria",
     "title": "Maktaba ya Kidijitali",
-    "subtitle": "Pata tafiti, ripoti za kliniki na machapisho ya kisayansi ya CREDDA."
+    "subtitle": "Pata tafiti, ripoti za kliniki na machapisho ya kisayansi ya CREDDA.",
+    "explorer": {
+      "featured": "Zilizoangaziwa",
+      "allTitle": "Mkusanyiko kamili",
+      "count": "{count, plural, =0 {Hakuna nyaraka} one {nyaraka #} other {nyaraka #}}",
+      "searchLabel": "Tafuta chapisho",
+      "searchPlaceholder": "Tafuta kichwa, mada au kundi…",
+      "clear": "Futa utafutaji"
+    }
   },
   "PublicationDetailPage": {
     "back": "Rudi kwenye maktaba",
