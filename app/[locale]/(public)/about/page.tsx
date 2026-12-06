@@ -35,7 +35,7 @@ export default async function PremiumAboutPage({ params }: { params: Promise<{ l
     db.article.findMany({
       where: { published: true },
       orderBy: { createdAt: 'desc' },
-      take: 2,
+      take: 3,
       include: {
         translations: { where: { language: locale } },
         category: { include: { translations: { where: { language: locale } } } }

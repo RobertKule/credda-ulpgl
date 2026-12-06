@@ -15,7 +15,7 @@ export default function AboutReach({ statsData }: { statsData: Record<string, nu
   const shown = stats.filter((s) => (statsData[s.id] ?? 0) > 0).slice(0, 3);
 
   return (
-    <section className="relative overflow-hidden bg-[#08150E] py-24 lg:py-32 text-white">
+    <section className="relative overflow-hidden py-24 lg:py-32">
       <div className="container mx-auto px-6 relative z-10">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -24,24 +24,24 @@ export default function AboutReach({ statsData }: { statsData: Record<string, nu
           transition={{ duration: 0.8, ease: EASE }}
           className="mx-auto max-w-2xl text-center"
         >
-          <h2 className="font-serif text-3xl md:text-5xl font-bold leading-[1.15] tracking-tight">
+          <h2 className="font-serif text-3xl md:text-5xl font-bold leading-[1.15] tracking-tight text-foreground">
             {t("reach.title")}
           </h2>
-          <p className="mt-5 text-sm md:text-base font-light leading-relaxed text-white/55">
+          <p className="mt-5 text-sm md:text-base font-light leading-relaxed text-muted-foreground">
             {t("reach.desc")}
           </p>
         </motion.div>
 
         <div className="relative mt-16 lg:mt-20">
           {/* Globe en fond, purement décoratif */}
-          <div className="pointer-events-none absolute inset-0 flex items-center justify-center opacity-70" aria-hidden>
-            <div className="w-[min(90vw,620px)]">
+          <div className="pointer-events-none absolute inset-0 flex items-center justify-center" aria-hidden>
+            <div className="w-[min(112vw,980px)] opacity-90">
               <AfricaGlobe />
             </div>
           </div>
 
           {shown.length > 0 && (
-            <dl className="relative grid grid-cols-1 sm:grid-cols-3 gap-10 py-10 lg:py-20">
+            <dl className="relative grid grid-cols-1 sm:grid-cols-3 gap-10 py-16 lg:py-32">
               {shown.map((stat, i) => (
                 <motion.div
                   key={stat.id}
@@ -49,18 +49,15 @@ export default function AboutReach({ statsData }: { statsData: Record<string, nu
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.7, delay: i * 0.1, ease: EASE }}
-                  className={`text-center ${i === 1 ? "sm:-mt-10" : "sm:mt-10"}`}
+                  className={`flex flex-col items-center text-center ${i === 1 ? "sm:-mt-14" : "sm:mt-14"}`}
                 >
-                  <dt className="sr-only">{stat.label}</dt>
-                  <dd>
-                    <span className="block font-serif text-4xl lg:text-5xl font-bold tabular-nums">
-                      {statsData[stat.id]}
-                      <span className="text-primary">+</span>
-                    </span>
-                    <span className="mt-2 block text-[11px] uppercase tracking-[0.2em] text-white/45">
-                      {stat.label}
-                    </span>
+                  <dd className="order-1 font-serif text-4xl lg:text-6xl font-bold tabular-nums text-foreground">
+                    {statsData[stat.id]}
+                    {statsData[stat.id] >= 10 && <span className="text-primary">+</span>}
                   </dd>
+                  <dt className="order-2 mt-2 text-[11px] uppercase tracking-[0.2em] text-muted-foreground/70">
+                    {stat.label}
+                  </dt>
                 </motion.div>
               ))}
             </dl>

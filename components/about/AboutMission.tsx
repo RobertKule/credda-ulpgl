@@ -3,6 +3,7 @@
 import { m as motion } from "framer-motion";
 import { ClipboardList, BarChart3, FolderKanban, Network, GraduationCap } from "lucide-react";
 import { useTranslations } from "next-intl";
+import Image from "next/image";
 import React from "react";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
@@ -13,6 +14,15 @@ interface ExpertiseItem {
   desc: string;
   tools?: string[];
 }
+
+/* Une photographie du centre par domaine d'intervention. */
+const IMAGES: Record<string, string> = {
+  data: "/images/hero/onSiteCredda.jpeg",
+  analysis: "/images/hero/bureauCredda.jpg",
+  projects: "/images/hero/seanceCredda.jpg",
+  network: "/images/about/gouvernement.jpg",
+  youth: "/images/hero/profKenedyWithEtudiant2.jpeg",
+};
 
 /* Un pictogramme par domaine d'intervention réel du centre. */
 const ICONS: Record<string, React.ElementType> = {
@@ -75,12 +85,23 @@ export default function AboutMission() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.7, delay: i * 0.08, ease: EASE }}
-                className="group flex flex-col rounded-2xl border border-border/40 bg-card/40 p-8 transition-colors duration-500 hover:border-primary/30"
+                className="group flex flex-col overflow-hidden rounded-2xl border border-border/40 bg-card/40 transition-colors duration-500 hover:border-primary/30"
               >
-                <span className="mb-6 flex h-12 w-12 items-center justify-center rounded-xl bg-primary/10 text-primary transition-colors duration-500 group-hover:bg-primary group-hover:text-primary-foreground">
-                  <Icon className="h-5 w-5" />
-                </span>
+                {/* Photographie du centre, avec le pictogramme en incrustation */}
+                <div className="relative aspect-[16/10] w-full overflow-hidden bg-muted/40">
+                  <Image
+                    src={IMAGES[item.id] ?? "/images/hero/bureauCredda.jpg"}
+                    alt=""
+                    fill
+                    sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                    className="object-cover transition-transform duration-[1200ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.04]"
+                  />
+                  <span className="absolute bottom-3 left-3 flex h-11 w-11 items-center justify-center rounded-xl bg-background/85 backdrop-blur-md text-primary shadow-lg">
+                    <Icon className="h-5 w-5" />
+                  </span>
+                </div>
 
+                <div className="flex flex-1 flex-col p-7">
                 <h3 className="text-lg lg:text-xl font-serif font-bold leading-snug text-foreground">
                   {item.title}
                 </h3>
@@ -101,6 +122,7 @@ export default function AboutMission() {
                     ))}
                   </ul>
                 )}
+                </div>
               </motion.article>
             );
           })}
@@ -118,13 +140,14 @@ export default function AboutMission() {
             <h3 className="text-[11px] font-black uppercase tracking-[0.3em] text-primary mb-6">
               {t("themes_title")}
             </h3>
-            <ul className="flex flex-wrap gap-2">
+            <ul className="flex flex-wrap gap-2.5">
               {themes.map((theme) => (
-                <li
-                  key={theme}
-                  className="rounded-full bg-muted/50 px-4 py-2 text-[13px] text-foreground/80"
-                >
-                  {theme}
+                <li key={theme}>
+                  {/* Etiquette d'aspect bouton, volontairement inerte :
+                      aucune page ne correspond a une thematique isolee. */}
+                  <span className="inline-flex items-center rounded-full border border-border/60 bg-card px-4 py-2 text-[12px] font-medium text-foreground/80 shadow-sm transition-colors hover:border-primary/40 hover:text-primary cursor-default">
+                    {theme}
+                  </span>
                 </li>
               ))}
             </ul>

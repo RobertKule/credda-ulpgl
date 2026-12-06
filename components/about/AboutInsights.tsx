@@ -25,7 +25,7 @@ export default function AboutInsights({ items }: { items: InsightItem[] }) {
 
   return (
     <section className="py-24 lg:py-32 border-t border-border/30">
-      <div className="container mx-auto px-6">
+      <div className="container mx-auto px-6 max-w-6xl">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -51,26 +51,26 @@ export default function AboutInsights({ items }: { items: InsightItem[] }) {
           </Link>
         </motion.div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-10">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-7 lg:gap-8">
           {items.map((item, i) => (
             <motion.article
               key={item.id}
               initial={{ opacity: 0, y: 28 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.7, delay: i * 0.1, ease: EASE }}
+              transition={{ duration: 0.7, delay: i * 0.08, ease: EASE }}
               className="group"
             >
               <Link
                 href={`/publications/${item.id}`}
                 className="block focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-4 focus-visible:ring-offset-background rounded-2xl"
               >
-                <div className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl bg-muted/40">
+                <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl bg-muted/40">
                   <Image
                     src={item.image || FALLBACK_IMAGE}
                     alt=""
                     fill
-                    sizes="(max-width: 768px) 100vw, 50vw"
+                    sizes="(max-width: 768px) 100vw, 33vw"
                     className="object-cover transition-transform duration-[1200ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.04]"
                   />
                 </div>
@@ -80,7 +80,7 @@ export default function AboutInsights({ items }: { items: InsightItem[] }) {
                     {item.category}
                   </p>
                 )}
-                <h3 className="mt-2 font-serif text-xl lg:text-2xl font-bold leading-snug text-foreground transition-colors group-hover:text-primary">
+                <h3 className="mt-2 font-serif text-lg lg:text-xl font-bold leading-snug text-foreground transition-colors group-hover:text-primary">
                   {item.title}
                 </h3>
                 {item.excerpt && (

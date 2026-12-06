@@ -14,7 +14,7 @@ export default function AboutMarquee() {
   const text = t("marquee");
 
   return (
-    <section className="relative overflow-hidden py-10 lg:py-16 border-y border-border/30">
+    <section className="relative overflow-hidden py-8 lg:py-12 border-y border-border/30">
       <div className="pointer-events-none absolute -left-32 top-1/2 h-64 w-64 -translate-y-1/2 rounded-full bg-primary/20 blur-[90px]" />
 
       <div className="about-marquee flex w-max whitespace-nowrap">
@@ -22,7 +22,7 @@ export default function AboutMarquee() {
           <span
             key={i}
             aria-hidden={i > 0}
-            className="px-8 font-serif text-[9vw] lg:text-[6vw] font-bold leading-none tracking-tight text-foreground/90"
+            className="px-8 font-serif text-[6vw] md:text-[4vw] lg:text-[2.6vw] font-bold leading-[1.2] tracking-tight text-foreground"
           >
             {text}
           </span>
