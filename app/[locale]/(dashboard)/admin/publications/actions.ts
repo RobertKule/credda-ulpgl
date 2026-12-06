@@ -29,6 +29,8 @@ export interface PublicationFormData {
   status: ContentStatus;       // "PUBLISHED" | "DRAFT"
   imageUrl?: string;
   pdfUrl?: string;
+  /** Date de publication choisie dans l'administration (AAAA-MM-JJ). */
+  publishedAt?: string | null;
 }
 
 // ─── Helpers ─────────────────────────────────────────────────────────────────
@@ -77,6 +79,7 @@ export async function createArticleAction(data: PublicationFormData) {
       mainImage: data.imageUrl ?? null,
       videoUrl: data.pdfUrl ?? null,
       categoryId: category.id,
+      publishedAt: data.publishedAt ? new Date(data.publishedAt) : null,
       translations: {
         create: [
           {
@@ -125,6 +128,8 @@ export async function updateArticleAction(
       mainImage: data.imageUrl ?? undefined,
       videoUrl: data.pdfUrl ?? undefined,
       categoryId: category.id,
+      // Champ vide : on revient a la date de creation comme date affichee.
+      publishedAt: data.publishedAt ? new Date(data.publishedAt) : null,
     },
   });
 

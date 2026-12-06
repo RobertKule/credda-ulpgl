@@ -252,32 +252,7 @@
     "Timeline": {
       "badge": "Our Journey",
       "title": "History & Evolution",
-      "items": {
-        "2008": {
-          "title": "Center Creation",
-          "description": "Foundation of the Center for Research and Studies for Development (CREDDA)."
-        },
-        "2012": {
-          "title": "Academic Structuring",
-          "description": "Strengthening research areas and establishing early structured scientific programs."
-        },
-        "2016": {
-          "title": "Activity Expansion",
-          "description": "Extension of research fields and integration of interdisciplinary projects."
-        },
-        "2020": {
-          "title": "Digitalization",
-          "description": "Introduction of digital tools in research and full digital archiving of publications."
-        },
-        "2023": {
-          "title": "Modern Transformation",
-          "description": "Modernization of research infrastructure and structuring towards a digital platform."
-        },
-        "2026": {
-          "title": "CREDDA ULPGL (Now)",
-          "description": "Launch of the unified platform, full digitalization of services and global research vision."
-        }
-      }
+      "latest": "Most recent milestone"
     },
     "piliers": {
       "badge": "OUR SERVICES",
@@ -381,9 +356,9 @@
     "story": {
       "badge": "Our Genesis",
       "title": "A History Written by Research and Action.",
-      "p1": "It all began in 2008, in the heart of a region marked by instability and recurring conflicts: the African Great Lakes. CREDDA was born from a profound conviction: the absolute necessity for an endogenous, scientific, and rigorous reflection to understand and resolve local crises.",
-      "p2": "At the Free University of the Great Lakes Countries (ULPGL-Goma), a handful of visionary researchers decided to leave the lecture halls to face the reality on the ground. They built a bridge between academia and society, transforming theoretical knowledge into a powerful lever for social action.",
-      "p3": "Today, CREDDA no longer merely analyzes. It acts. From providing free legal assistance to vulnerable communities to fiercely protecting the environment against climate change, our center has become the spearhead of environmental justice and good governance in the DRC.",
+      "p1": "Launched in 2008 at the Free University of the Great Lakes Countries in Goma, CREDDA has built a research agenda that keeps meeting its partners' needs. Universities, international organisations, civil society organisations, youth and women's networks, courts and tribunals, and democracy-support institutions all rely on its support to sharpen their working strategies.",
+      "p2": "The centre runs projects covering study and data collection, analysis and processing, as well as design, delivery, monitoring and evaluation. It also organises seminars and conferences, professional training and youth mentoring, in a regional context marked by armed conflict, population movements, health crises and institutional fragility.",
+      "p3": "CREDDA has thus become a bridge between the population and public and private institutions, providing reliable, verifiable data that informs public policy and international partners' programmes, for the benefit of displaced people, people living with disabilities and disadvantaged communities — always within strict professional, ethical and deontological standards.",
       "image_label": "Legacy & Excellence",
       "highlights": {
         "title": "Our Impact in Numbers",
@@ -396,57 +371,110 @@
       }
     },
     "mission": {
-      "badge": "Our Mission",
-      "title": "Impact Rooted in Science.",
-      "desc": "We channel our expertise through three fundamental axes to transform challenges into opportunities.",
-      "cards": {
-        "research": {
-          "title": "Armed conflicts & natural resources",
-          "desc": "At the heart of the African Great Lakes, the illicit exploitation of natural resources finances and perpetuates devastating armed conflicts. CREDDA conducts empirical research to analyze these complex dynamics, document resulting human rights violations, and propose transparent governance frameworks promoting traceability and equity, to break the cycle of violence linked to conflict minerals."
+      "badge": "Our expertise",
+      "title": "Five areas of work.",
+      "desc": "Sound theory must be grounded in practice from the field. CREDDA stands out for its flexibility and its ability to adapt to volatile contexts such as those of the Great Lakes region.",
+      "items": [
+        {
+          "id": "data",
+          "title": "Data collection and opinion surveys",
+          "desc": "Data collected with public and private institutions, used by companies, non-governmental organisations, United Nations agencies, universities and state bodies."
         },
-        "innovation": {
-          "title": "Justice, environment & climate",
-          "desc": "Faced with the climate emergency and the alarming degradation of the Congo Basin ecosystems, CREDDA positions itself as a legal shield. Through our Environmental Law Clinic, we defend the fundamental rights of local communities and indigenous peoples, while rigorously advocating for a just ecological transition and accountability for environmental crimes."
+        {
+          "id": "analysis",
+          "title": "Data analysis and processing",
+          "desc": "A qualified multidisciplinary team equipped for qualitative and quantitative analysis, mapping and reporting.",
+          "tools": [
+            "KoboCollect",
+            "ODK Collect",
+            "Epi Info",
+            "Stata",
+            "SPSS",
+            "R",
+            "Tableau",
+            "NVivo",
+            "Power BI",
+            "ArcGIS",
+            "EViews",
+            "SAS"
+          ]
         },
-        "impact": {
-          "title": "Peace, security & governance",
-          "desc": "Regional stability depends on solid democratic institutions and guaranteed human security. Our researchers deconstruct the roots of political and institutional instability. We work to strengthen the rule of law, promote participatory governance, and peacefully resolve disputes, thereby laying the groundwork for lasting peace and inclusive development in the region."
+        {
+          "id": "projects",
+          "title": "Project management and administration",
+          "desc": "From technical and financial design through monitoring and evaluation — baseline study, midterm assessment, endline study — to feasibility studies, environmental and social impact studies and support for public consultations."
+        },
+        {
+          "id": "network",
+          "title": "Partnership, networking and conferences",
+          "desc": "A network supporting seminars, conferences, community and policy dialogues, institutional diagnostics and meetings with figures from many sectors of society."
+        },
+        {
+          "id": "youth",
+          "title": "Youth mentoring",
+          "desc": "The Young Leaders Nursery programme, PEJELE, prepares the next generation through a school of responsible citizenship and mentoring by role models."
         }
-      }
+      ],
+      "themes_title": "Themes covered",
+      "themes": [
+        "Peace and security",
+        "Justice",
+        "Social cohesion",
+        "Sexual violence",
+        "Food security",
+        "Poverty",
+        "Disarmament, demobilisation and stabilisation",
+        "Corporate social responsibility",
+        "Cross-border trade",
+        "Population movements",
+        "Elections",
+        "Good governance",
+        "Access to basic social services"
+      ]
     },
     "history": {
-      "badge": "Our Journey",
-      "title": "A journey of rigor and commitment.",
+      "badge": "Our journey",
+      "title": "A record of rigour and commitment.",
       "timeline": [
         {
           "year": "2008",
-          "title": "Center Creation",
-          "desc": "Foundation of the Center for Research and Studies for Development (CREDDA) with a vision to promote academic research in Africa."
+          "title": "The centre is launched",
+          "desc": "CREDDA is created at the Free University of the Great Lakes Countries in Goma, with a research agenda serving universities, civil society and public institutions."
         },
         {
           "year": "2012",
-          "title": "Academic Structuring",
-          "desc": "Strengthening research axes and establishing the first structured scientific programs."
+          "title": "Justice and sexual violence",
+          "desc": "Impact study of the Gender and Justice project with Heal Africa, and the start of judicial monitoring of sexual violence and crimes against peace, carried on until 2022."
+        },
+        {
+          "year": "2013",
+          "title": "First opinion surveys",
+          "desc": "Data collection on peacebuilding and reconstruction in the DRC with the Harvard Humanitarian Initiative and UNDP, in North Kivu, South Kivu and Ituri."
+        },
+        {
+          "year": "2015",
+          "title": "Training and advocacy",
+          "desc": "Mock trial “Stop Torture” with Amnesty International, and training of judges and lawyers in electoral litigation with the Independent National Electoral Commission."
         },
         {
           "year": "2016",
-          "title": "Expansion of Activities",
-          "desc": "Extension of research areas and integration of interdisciplinary projects with regional partners."
+          "title": "Beyond the Kivus",
+          "desc": "Baseline study of the democratic institutions support project for UNDP in Kwilu, Kasai Oriental and Tshopo provinces, and refresher training for judicial staff on land tenure."
+        },
+        {
+          "year": "2018",
+          "title": "Peace and recovery",
+          "desc": "“Solutions for Peace and Recovery” study with UNDP, MSI, the International Rescue Committee, International Alert and the Harvard Humanitarian Initiative, in North and South Kivu."
         },
         {
           "year": "2020",
-          "title": "Digitalization of the Center",
-          "desc": "Introduction of digital tools in research and complete digital archiving of publications."
+          "title": "Tracking the health crisis",
+          "desc": "High-frequency phone monitoring for the World Bank on the impact of Covid-19 among displaced and returnee populations in North Kivu and Ituri, through 2023."
         },
         {
           "year": "2023",
-          "title": "Modern Transformation",
-          "desc": "Modernization of research infrastructure and structuring towards a digital platform."
-        },
-        {
-          "year": "2026",
-          "title": "CREDDA ULPGL",
-          "desc": "Launch of the unified platform, complete digitalization of services, and international vision."
+          "title": "Cross-border trade and sustainable development goals",
+          "desc": "Endline study on cross-border trade between the DRC and Rwanda with UNDP, WFP and Search for Common Ground, assessment of localised sustainable development targets, and the Better Evidence project with Harvard."
         }
       ]
     },
@@ -498,8 +526,8 @@
       ]
     },
     "vision": {
-      "title": "Building Modern African Intelligence.",
-      "text": "CREDDA does not just observe world changes; we prepare minds to anticipate them. Our vision is that of an Africa capable of producing its own science to solve its own challenges, in permanent dialogue with the world."
+      "title": "Flying the flag of African research.",
+      "text": "Together we will fly the flag of research high across the African continent. CREDDA works to make data produced in Africa a resource for the decisions that shape Africa: better-informed public policy, better-targeted programmes, and a young generation prepared to take over."
     },
     "cde": {
       "badge": "Environmental Law Clinic",
@@ -527,6 +555,34 @@
     "cta": {
       "title": "Join a new generation of researchers and changemakers.",
       "button": "Become a Partner"
+    },
+    "references": {
+      "badge": "They have commissioned our studies",
+      "title": "Commissioning bodies and research partners.",
+      "desc": "Public institutions, international agencies and universities that have commissioned or supported our work.",
+      "items": [
+        "MONUSCO",
+        "United Nations Development Programme",
+        "World Bank",
+        "World Food Programme",
+        "Search for Common Ground",
+        "Harvard Humanitarian Initiative",
+        "University of Oxford",
+        "McCain Institute — Arizona State University",
+        "University of Michigan",
+        "NURU SARL",
+        "Translators Without Borders",
+        "ABA ROLI",
+        "Heal Africa",
+        "Bureau d'Étude Scientifique et Technique",
+        "Amnesty International",
+        "Independent National Electoral Commission",
+        "Uhaki Safi Programme (PARJ-E)",
+        "Management Systems International",
+        "International Rescue Committee",
+        "International Alert",
+        "American Jewish World Service"
+      ]
     }
   },
   "ResearchPage": {

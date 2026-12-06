@@ -244,32 +244,7 @@
     "Timeline": {
       "badge": "Notre Parcours",
       "title": "Historique & Évolution",
-      "items": {
-        "2008": {
-          "title": "Création du centre",
-          "description": "Fondation du Centre de Recherche et d’Études pour le Développement (CREDDA) avec pour vision de promouvoir la recherche académique en Afrique."
-        },
-        "2012": {
-          "title": "Structuration académique",
-          "description": "Renforcement des axes de recherche et mise en place des premiers programmes scientifiques structurés."
-        },
-        "2016": {
-          "title": "Expansion des activités",
-          "description": "Extension des domaines de recherche et intégration de projets interdisciplinaires avec des partenaires régionaux."
-        },
-        "2020": {
-          "title": "Digitalisation du centre",
-          "description": "Introduction des outils numériques dans la recherche et archivage digital complet des publications."
-        },
-        "2023": {
-          "title": "Transformation moderne",
-          "description": "Modernisation de l’infrastructure de recherche et structuration vers une plateforme digitale."
-        },
-        "2026": {
-          "title": "CREDDA ULPGL (Actuel)",
-          "description": "Lancement de la plateforme unifiée, digitalisation complète des services et vision internationale."
-        }
-      }
+      "latest": "Réalisation la plus récente"
     },
     "piliers": {
       "badge": "NOS SERVICES",
@@ -1478,9 +1453,9 @@
     "story": {
       "badge": "Notre Genèse",
       "title": "Une Histoire Écrite par la Recherche et l'Action.",
-      "p1": "Tout commence en 2008, au cœur d'une région marquée par l'instabilité et les conflits récurrents : les Grands Lacs Africains. Le CREDDA est né d'une conviction profonde : la nécessité absolue d'une réflexion endogène, scientifique et rigoureuse pour comprendre et résoudre les crises locales.",
-      "p2": "À l'Université Libre des Pays des Grands Lacs (ULPGL-Goma), une poignée de chercheurs visionnaires ont décidé de sortir des amphithéâtres pour affronter la réalité du terrain. À travers notre clinique juridique, ils ont bâti un pont entre l'académie et la société, transformant le savoir théorique en action sociale directe.",
-      "p3": "Aujourd'hui, le CREDDA ne se contente plus d'analyser. Il agit. De l'assistance juridique gratuite aux plus vulnérables jusqu'à la protection acharnée de l'environnement face au changement climatique, notre centre est devenu le fer de lance de la justice environnementale et de la bonne gouvernance en RDC.",
+      "p1": "Lancé en 2008 à l'Université Libre des Pays des Grands Lacs, à Goma, le CREDDA s'est construit un agenda de recherche qui ne cesse de rencontrer les besoins de ses partenaires. Universités, organismes internationaux, organisations de la société civile, réseaux de jeunes et de femmes, cours et tribunaux, institutions d'appui à la démocratie : tous bénéficient de son accompagnement pour affûter leurs stratégies de travail.",
+      "p2": "Le centre conduit des projets d'étude et de collecte de données, d'analyse et de traitement, ainsi que de conception, d'exécution, de suivi et d'évaluation. À cela s'ajoutent l'organisation de séminaires et de conférences, les formations professionnelles et l'encadrement de la jeunesse, dans un contexte régional marqué par les conflits armés, les mouvements de populations, les crises sanitaires et la fragilité institutionnelle.",
+      "p3": "Le CREDDA est ainsi devenu une passerelle entre la population et les institutions publiques et privées, en fournissant des données fiables et vérifiables qui renseignent les politiques publiques et les programmes des partenaires internationaux, au bénéfice des personnes déplacées, des personnes vivant avec un handicap et des milieux défavorisés. Tout cela dans le respect strict des règles de l'art, de l'éthique et de la déontologie professionnelle.",
       "image_label": "Héritage & Excellence",
       "highlights": {
         "title": "Notre Impact en Chiffres",
@@ -1493,57 +1468,110 @@
       }
     },
     "mission": {
-      "badge": "Thématiques Principales",
-      "title": "Un impact ancré dans la science.",
-      "desc": "Nous articulons notre recherche autour de trois thématiques fondamentales pour répondre aux défis du continent.",
-      "cards": {
-        "research": {
-          "title": "Conflits armés & ressources naturelles",
-          "desc": "Au cœur de l'Afrique des Grands Lacs, l'exploitation illicite des ressources naturelles finance et perpétue des conflits armés dévastateurs. Le CREDDA mène des recherches empiriques pour analyser ces dynamiques complexes, documenter les violations des droits humains qui en découlent, et proposer des cadres de gouvernance transparents favorisant la traçabilité et l'équité, afin de briser le cycle de la violence liée aux minerais de sang."
+      "badge": "Nos expertises",
+      "title": "Cinq domaines d'intervention.",
+      "desc": "La construction de vraies théories doit être portée par des pratiques vécues sur le terrain. Le CREDDA se distingue par sa flexibilité et son adaptabilité à des contextes fluctuants comme ceux de la région des Grands Lacs.",
+      "items": [
+        {
+          "id": "data",
+          "title": "Collecte de données et sondages d'opinion",
+          "desc": "Des données collectées en partenariat avec des institutions publiques et privées, exploitées par des entreprises, des organisations non gouvernementales, des agences des Nations unies, des universités et des entités étatiques."
         },
-        "innovation": {
-          "title": "Justice, environnement & climat",
-          "desc": "Face à l'urgence climatique et à la dégradation alarmante des écosystèmes du bassin du Congo, le CREDDA se positionne comme un bouclier juridique. Par le biais de notre Clinique de Droit de l'Environnement, nous défendons les droits fondamentaux des communautés locales et des peuples autochtones, tout en menant un plaidoyer rigoureux pour une transition écologique juste et une responsabilisation face aux crimes environnementaux."
+        {
+          "id": "analysis",
+          "title": "Analyse et traitement des données",
+          "desc": "Une équipe multidisciplinaire qualifiée, outillée pour l'analyse qualitative et quantitative, la cartographie et la restitution des résultats.",
+          "tools": [
+            "KoboCollect",
+            "ODK Collect",
+            "Epi Info",
+            "Stata",
+            "SPSS",
+            "R",
+            "Tableau",
+            "NVivo",
+            "Power BI",
+            "ArcGIS",
+            "EViews",
+            "SAS"
+          ]
         },
-        "impact": {
-          "title": "Paix, sécurité & gouvernance",
-          "desc": "La stabilité régionale dépend d'institutions démocratiques solides et d'une sécurité humaine garantie. Nos chercheurs déconstruisent les racines de l'instabilité politique et institutionnelle. Nous œuvrons pour le renforcement de l'État de droit, la promotion d'une gouvernance participative et la résolution pacifique des différends, posant ainsi les jalons d'une paix durable et d'un développement inclusif dans la région."
+        {
+          "id": "projects",
+          "title": "Gestion et administration de projets",
+          "desc": "De la conception des notes techniques et financières au suivi et à l'évaluation — étude de base, évaluation à mi-parcours, étude finale — jusqu'aux études de faisabilité, aux études d'impact environnemental et social et à l'accompagnement des enquêtes publiques."
+        },
+        {
+          "id": "network",
+          "title": "Partenariat, réseautage et conférences",
+          "desc": "Un réseau au service de l'organisation de séminaires, de conférences, de dialogues communautaires et politiques, de diagnostics institutionnels et de rencontres avec des personnalités de différents secteurs."
+        },
+        {
+          "id": "youth",
+          "title": "Encadrement de la jeunesse",
+          "desc": "Le programme Pépinière des Jeunes Leaders, PEJELE, prépare la relève par une école d'éducation à la citoyenneté responsable et un accompagnement par des personnalités servant de modèle."
         }
-      }
+      ],
+      "themes_title": "Thématiques abordées",
+      "themes": [
+        "Paix et sécurité",
+        "Justice",
+        "Cohésion sociale",
+        "Violences sexuelles",
+        "Sécurité alimentaire",
+        "Pauvreté",
+        "Désarmement, démobilisation et stabilisation",
+        "Responsabilité sociétale des entreprises",
+        "Commerce transfrontalier",
+        "Mouvements de populations",
+        "Élections",
+        "Bonne gouvernance",
+        "Accès aux besoins sociaux de base"
+      ]
     },
     "history": {
-      "badge": "Notre Parcours",
+      "badge": "Notre parcours",
       "title": "Un parcours de rigueur et d'engagement.",
       "timeline": [
         {
           "year": "2008",
-          "title": "Création du Centre",
-          "desc": "Fondation du Centre de Recherche et d’Études pour le Développement (CREDDA) avec pour vision de promouvoir la recherche académique en Afrique."
+          "title": "Lancement du centre",
+          "desc": "Création du CREDDA à l'Université Libre des Pays des Grands Lacs, à Goma, avec un agenda de recherche au service des universités, de la société civile et des institutions publiques."
         },
         {
           "year": "2012",
-          "title": "Structuration académique",
-          "desc": "Renforcement des axes de recherche et mise en place des premiers programmes scientifiques structurés."
+          "title": "Justice et violences sexuelles",
+          "desc": "Étude d'impact du projet Genre et Justice avec Heal Africa, et lancement du monitoring judiciaire des violences sexuelles et des crimes contre la paix, poursuivi jusqu'en 2022."
+        },
+        {
+          "year": "2013",
+          "title": "Premiers sondages d'opinion",
+          "desc": "Collecte de données sur la consolidation de la paix et la reconstruction en RDC, avec la Harvard Humanitarian Initiative et le PNUD, au Nord-Kivu, au Sud-Kivu et en Ituri."
+        },
+        {
+          "year": "2015",
+          "title": "Formation et plaidoyer",
+          "desc": "Procès fictif « Halte à la Torture » avec Amnesty International, et formation des magistrats et des avocats au contentieux électoral avec la Commission électorale nationale indépendante."
         },
         {
           "year": "2016",
-          "title": "Expansion des activités",
-          "desc": "Extension des domaines de recherche et intégration de projets interdisciplinaires avec des partenaires régionaux."
+          "title": "Extension au-delà des Kivus",
+          "desc": "Étude de base du projet d'appui aux institutions démocratiques pour le PNUD, dans les provinces du Kwilu, du Kasaï oriental et de la Tshopo, et recyclage des personnels judiciaires sur le régime foncier."
+        },
+        {
+          "year": "2018",
+          "title": "Paix et relèvement",
+          "desc": "Étude « Solution pour la Paix et le Relèvement » avec le PNUD, MSI, l'International Rescue Committee, International Alert et la Harvard Humanitarian Initiative, au Nord et au Sud-Kivu."
         },
         {
           "year": "2020",
-          "title": "Digitalisation du centre",
-          "desc": "Introduction des outils numériques dans la recherche et archivage digital complet des publications."
+          "title": "Suivi de la crise sanitaire",
+          "desc": "Suivi téléphonique à haute fréquence pour la Banque mondiale sur l'impact de la Covid-19 auprès des populations déplacées et retournées du Nord-Kivu et de l'Ituri, jusqu'en 2023."
         },
         {
           "year": "2023",
-          "title": "Transformation moderne",
-          "desc": "Modernisation de l’infrastructure de recherche et structuration vers une plateforme digitale."
-        },
-        {
-          "year": "2026",
-          "title": "CREDDA ULPGL",
-          "desc": "Lancement de la plateforme unifiée, digitalisation complète des services et vision internationale."
+          "title": "Commerce transfrontalier et objectifs de développement durable",
+          "desc": "Étude finale sur le commerce transfrontalier entre la RDC et le Rwanda avec le PNUD, le PAM et Search for Common Ground, évaluation des cibles localisées des objectifs de développement durable, et projet Better Evidence avec Harvard."
         }
       ]
     },
@@ -1595,8 +1623,8 @@
       ]
     },
     "vision": {
-      "title": "Bâtir l'Intelligence Africaine Moderne.",
-      "text": "Le CREDDA ne se contente pas d'observer les changements du monde ; nous préparons les esprits à les anticiper. Notre vision est celle d'une Afrique capable de produire sa propre science pour résoudre ses propres défis, dans un dialogue permanent avec le monde."
+      "title": "Garder haut le drapeau de la recherche africaine.",
+      "text": "Ensemble nous garderons très haut le drapeau de la recherche sur le continent africain. Le CREDDA travaille à faire des données produites en Afrique une ressource pour les décisions qui engagent l'Afrique : des politiques publiques mieux renseignées, des programmes mieux ciblés, et une jeunesse préparée à prendre la relève."
     },
     "cde": {
       "badge": "Clinique de Droit de l'Environnement",
@@ -1624,6 +1652,34 @@
     "cta": {
       "title": "Rejoignez une nouvelle génération de chercheurs et d’acteurs du changement.",
       "button": "Devenir Partenaire"
+    },
+    "references": {
+      "badge": "Ils nous ont confié des études",
+      "title": "Commanditaires et partenaires de recherche.",
+      "desc": "Institutions publiques, agences internationales et universités ayant commandité ou accompagné nos travaux.",
+      "items": [
+        "MONUSCO",
+        "Programme des Nations unies pour le développement",
+        "Banque mondiale",
+        "Programme alimentaire mondial",
+        "Search for Common Ground",
+        "Harvard Humanitarian Initiative",
+        "Université d'Oxford",
+        "McCain Institute — Arizona State University",
+        "Université du Michigan",
+        "NURU SARL",
+        "Translators Without Borders",
+        "ABA ROLI",
+        "Heal Africa",
+        "Bureau d'Étude Scientifique et Technique",
+        "Amnesty International",
+        "Commission électorale nationale indépendante",
+        "Programme Uhaki Safi (PARJ-E)",
+        "Management Systems International",
+        "International Rescue Committee",
+        "International Alert",
+        "American Jewish World Service"
+      ]
     }
   },
   "ProgrammesPage": {

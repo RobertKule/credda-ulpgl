@@ -59,13 +59,12 @@ export function getVideoPreviewSource(input: {
   //    toutes les vidéos, d'où la chaîne de replis.
   const yt = getYouTubeId(url) || getYouTubeId(thumbnailUrl) || getYouTubeId(coverImageUrl);
   if (yt) {
+    // hqdefault existe pour toutes les videos ; maxresdefault manque souvent
+    // et renvoyait un 404 bruyant dans la console avant le repli.
     return {
       kind: "image",
-      src: `https://img.youtube.com/vi/${yt}/maxresdefault.jpg`,
-      fallbacks: [
-        `https://img.youtube.com/vi/${yt}/hqdefault.jpg`,
-        `https://img.youtube.com/vi/${yt}/mqdefault.jpg`,
-      ],
+      src: `https://img.youtube.com/vi/${yt}/hqdefault.jpg`,
+      fallbacks: [`https://img.youtube.com/vi/${yt}/mqdefault.jpg`],
     };
   }
 

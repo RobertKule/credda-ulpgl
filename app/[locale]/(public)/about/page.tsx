@@ -5,6 +5,8 @@ import AboutStory from "@/components/about/AboutStory";
 import AboutMission from "@/components/about/AboutMission";
 import AboutImpact from "@/components/about/AboutImpact";
 import AboutVision from "@/components/about/AboutVision";
+import AboutTimeline from "@/components/about/AboutTimeline";
+import AboutReferences from "@/components/about/AboutReferences";
 import CliniqueCDESection from "@/components/about/CliniqueCDESection";
 import StandardGlobalCTA from "@/components/shared/StandardGlobalCTA";
 import { getTranslations } from "next-intl/server";
@@ -50,19 +52,25 @@ export default async function PremiumAboutPage({ params }: { params: Promise<{ l
       {/* 2. QUI SOMMES-NOUS ? */}
       <AboutStory />
 
-      {/* 3. MISSION & DOMAINES D'EXPERTISE */}
+      {/* 3. DOMAINES D'EXPERTISE ET THÉMATIQUES */}
       <AboutMission />
 
-      {/* 4. CLINIQUE DE DROIT DE L'ENVIRONNEMENT — 4 AXES STRATÉGIQUES */}
+      {/* 4. PARCOURS DOCUMENTÉ */}
+      <AboutTimeline />
+
+      {/* 5. CLINIQUE DE DROIT DE L'ENVIRONNEMENT — 4 AXES STRATÉGIQUES */}
       <CliniqueCDESection />
 
-      {/* 5. IMPACT & CHIFFRES */}
+      {/* 6. IMPACT & CHIFFRES */}
       <AboutImpact statsData={realStats} />
 
-      {/* 6. VISION AFRICAINE */}
+      {/* 7. COMMANDITAIRES ET PARTENAIRES DE RECHERCHE */}
+      <AboutReferences />
+
+      {/* 8. VISION AFRICAINE */}
       <AboutVision />
 
-      {/* 9. CTA FINAL */}
+      {/* 9. APPEL FINAL */}
       <StandardGlobalCTA 
         title={t_cta.rich("title", {
           span: (chunks) => <span className="text-primary italic font-light">{chunks}</span>

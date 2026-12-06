@@ -59,7 +59,7 @@ export default async function PublicationsPage({
         SELECT 1 FROM "ArticleTranslation" t 
         WHERE t."articleId" = a.id AND t.language = ${locale} AND t.status::text = 'PUBLISHED'
       )
-      ORDER BY a."createdAt" DESC
+      ORDER BY COALESCE(a."publishedAt", a."createdAt") DESC
   `.catch(() => []);
 
   // Transform data

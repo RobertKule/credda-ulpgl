@@ -250,32 +250,7 @@
     "Timeline": {
       "badge": "Safari Yetu",
       "title": "Historia na Maendeleo",
-      "items": {
-        "2008": {
-          "title": "Kuanzishwa kwa Kituo",
-          "description": "Msingi wa Kituo cha Utafiti na Masomo ya Maendeleo (CREDDA)."
-        },
-        "2012": {
-          "title": "Muundo wa Kiakademia",
-          "description": "Kuimarisha nyanja za utafiti na kuanzisha programu za kwanza za kisayansi."
-        },
-        "2016": {
-          "title": "Upanuzi wa Shughuli",
-          "description": "Upanuzi wa nyanja za utafiti na ushirikiano wa miradi ya fani mbalimbali."
-        },
-        "2020": {
-          "title": "Kidijitali Kituoni",
-          "description": "Kuanzishwa kwa zana za kidijitali katika utafiti na uhifadhi kamili wa machapisho."
-        },
-        "2023": {
-          "title": "Mageuzi ya Kisasa",
-          "description": "Kuboresha miundombinu ya utafiti na kuunda jukwaa la kidijitali."
-        },
-        "2026": {
-          "title": "CREDDA ULPGL (Sasa)",
-          "description": "Uzinduzi wa jukwaa moja, huduma kamilifu za kidijitali na maono ya kimataifa."
-        }
-      }
+      "latest": "Hatua ya hivi karibuni"
     },
     "piliers": {
       "badge": "HUDUMA ZETU",
@@ -379,9 +354,9 @@
     "story": {
       "badge": "Mwanzo Wetu",
       "title": "Historia Iliyoandikwa kwa Utafiti na Vitendo.",
-      "p1": "Yote yalianza mwaka wa 2008, katika kitovu cha mkoa uliokumbwa na ukosefu wa utulivu na migogoro ya mara kwa mara: Maziwa Makuu ya Afrika. CREDDA ilizaliwa kutokana na imani thabiti: hitaji kamili la tafakari ya ndani, ya kisayansi, na kali ili kuelewa na kutatua migogoro ya ndani.",
-      "p2": "Katika Chuo Kikuu Huria cha Nchi za Maziwa Makuu (ULPGL-Goma), kundi la watafiti wenye maono waliamua kuondoka kwenye kumbi za mihadhara ili kukabiliana na ukweli uwanjani. Walijenga daraja kati ya wasomi na jamii, wakibadilisha ujuzi wa kinadharia kuwa nguvu kwa hatua za kijamii.",
-      "p3": "Leo, CREDDA haichambui tu. Inachukua hatua. Kutoka kwa kutoa msaada wa kisheria bure kwa jamii zilizo hatarini hadi kulinda mazingira kwa nguvu dhidi ya mabadiliko ya tabianchi, kituo chetu kimekuwa kiongozi wa haki ya mazingira na utawala bora nchini RDC.",
+      "p1": "Kilizinduliwa mwaka 2008 katika Chuo Kikuu Huru cha Nchi za Maziwa Makuu mjini Goma, CREDDA imejenga mpango wa utafiti unaoendelea kukidhi mahitaji ya washirika wake. Vyuo vikuu, mashirika ya kimataifa, mashirika ya kiraia, mitandao ya vijana na wanawake, mahakama, na taasisi zinazounga mkono demokrasia hunufaika na msaada wake.",
+      "p2": "Kituo huendesha miradi ya utafiti na ukusanyaji wa data, uchambuzi na usindikaji, pamoja na ubunifu, utekelezaji, ufuatiliaji na tathmini. Pia huandaa semina na makongamano, mafunzo ya kitaalamu na malezi ya vijana, katika mazingira yenye migogoro ya silaha, uhamaji wa watu, majanga ya kiafya na udhaifu wa kitaasisi.",
+      "p3": "Hivyo CREDDA imekuwa daraja kati ya wananchi na taasisi za umma na binafsi, ikitoa data za kuaminika zinazoongoza sera za umma na mipango ya washirika wa kimataifa, kwa manufaa ya wakimbizi wa ndani, watu wenye ulemavu na jamii zisizojiweza, kwa kuzingatia kikamilifu maadili na taaluma.",
       "image_label": "Urithi na Ubora",
       "highlights": {
         "title": "Athari Zetu katika Takwimu",
@@ -394,57 +369,110 @@
       }
     },
     "mission": {
-      "badge": "Mission Yetu",
-      "title": "Athari iliyozikwa katika sayansi.",
-      "desc": "Tunapitisha utaalamu wetu kupitia nguzo tatu za kimsingi ili kubadilisha changamoto kuwa fursa.",
-      "cards": {
-        "research": {
-          "title": "Migogoro ya silaha na rasilimali za asili",
-          "desc": "Katikati mwa Maziwa Makuu ya Afrika, unyonyaji haramu wa rasilimali za asili unafadhili na kuendeleza migogoro ya silaha yenye uharibifu. CREDDA inafanya utafiti wa kimajaribio kuchambua mienendo hii tata, kunakili ukiukwaji wa haki za binadamu unaotokana nayo, na kupendekeza mifumo ya utawala uwazi inayokuza ufuatiliaji na usawa, ili kuvunja mzunguko wa vurugu zinazohusishwa na madini ya migogoro."
+      "badge": "Utaalamu wetu",
+      "title": "Maeneo matano ya kazi.",
+      "desc": "Nadharia za kweli hujengwa kutokana na uzoefu wa uwanjani. CREDDA hujipambanua kwa unyumbufu na uwezo wa kukabiliana na mazingira yanayobadilika kama ya ukanda wa Maziwa Makuu.",
+      "items": [
+        {
+          "id": "data",
+          "title": "Ukusanyaji wa data na kura za maoni",
+          "desc": "Data zinazokusanywa kwa ushirikiano na taasisi za umma na binafsi, zinazotumiwa na makampuni, mashirika yasiyo ya kiserikali, mashirika ya Umoja wa Mataifa, vyuo vikuu na taasisi za serikali."
         },
-        "innovation": {
-          "title": "Haki, mazingira na mabadiliko ya hali ya hewa",
-          "desc": "Kukabiliana na dharura ya hali ya hewa na uharibifu wa kutisha wa mifumo ikolojia ya Bonde la Kongo, CREDDA inajiweka kama ngao ya kisheria. Kupitia Kliniki yetu ya Sheria ya Mazingira, tunatetea haki za msingi za jamii za mitaa na watu wa asili, huku tukitetea kwa uthabiti mpito wa haki wa kiikolojia na uwajibikaji kwa uhalifu wa mazingira."
+        {
+          "id": "analysis",
+          "title": "Uchambuzi na usindikaji wa data",
+          "desc": "Timu yenye taaluma mbalimbali, ikiwa na zana za uchambuzi wa kina na wa kitakwimu, uchoraji ramani na uwasilishaji wa matokeo.",
+          "tools": [
+            "KoboCollect",
+            "ODK Collect",
+            "Epi Info",
+            "Stata",
+            "SPSS",
+            "R",
+            "Tableau",
+            "NVivo",
+            "Power BI",
+            "ArcGIS",
+            "EViews",
+            "SAS"
+          ]
         },
-        "impact": {
-          "title": "Amani, usalama na utawala bora",
-          "desc": "Utulivu wa kikanda unategemea taasisi dhabiti za kidemokrasia na usalama wa uhakika wa binadamu. Watafiti wetu wanachambua mizizi ya ukosefu wa utulivu wa kisiasa na kitaasisi. Tunafanya kazi kuimarisha utawala wa sheria, kukuza utawala shirikishi na kutatua migogoro kwa amani, na hivyo kuweka msingi wa amani ya kudumu na maendeleo jumuishi katika kanda."
+        {
+          "id": "projects",
+          "title": "Usimamizi na uendeshaji wa miradi",
+          "desc": "Kuanzia ubunifu wa kiufundi na kifedha hadi ufuatiliaji na tathmini — utafiti wa awali, tathmini ya katikati, utafiti wa mwisho — hadi tafiti za uwezekano, athari za kimazingira na kijamii, na msaada katika uchunguzi wa umma."
+        },
+        {
+          "id": "network",
+          "title": "Ushirikiano, mitandao na makongamano",
+          "desc": "Mtandao unaowezesha semina, makongamano, mazungumzo ya kijamii na kisiasa, uchunguzi wa kitaasisi na mikutano na watu mashuhuri wa sekta mbalimbali."
+        },
+        {
+          "id": "youth",
+          "title": "Malezi ya vijana",
+          "desc": "Mpango wa Kitalu cha Viongozi Vijana, PEJELE, huandaa kizazi kijacho kupitia shule ya uraia wenye uwajibikaji na uelekezi wa watu wa mfano."
         }
-      }
+      ],
+      "themes_title": "Mada zinazoshughulikiwa",
+      "themes": [
+        "Amani na usalama",
+        "Haki",
+        "Mshikamano wa kijamii",
+        "Ukatili wa kingono",
+        "Usalama wa chakula",
+        "Umaskini",
+        "Upokonyaji silaha na uimarishaji",
+        "Uwajibikaji wa kijamii wa makampuni",
+        "Biashara ya mipakani",
+        "Uhamaji wa watu",
+        "Uchaguzi",
+        "Utawala bora",
+        "Upatikanaji wa huduma za msingi"
+      ]
     },
     "history": {
-      "badge": "Safari Yetu",
-      "title": "Safari ya ukamilifu na kujitolea.",
+      "badge": "Safari yetu",
+      "title": "Safari ya umakini na kujitoa.",
       "timeline": [
         {
           "year": "2008",
-          "title": "Kuanzishwa kwa Kituo",
-          "desc": "Msingi wa Kituo cha Utafiti na Masomo ya Maendeleo (CREDDA) kwa maono ya kukuza utafiti wa kitaaluma barani Afrika."
+          "title": "Kuzinduliwa kwa kituo",
+          "desc": "CREDDA inaanzishwa katika Chuo Kikuu Huru cha Nchi za Maziwa Makuu mjini Goma, ikiwa na mpango wa utafiti unaohudumia vyuo vikuu, asasi za kiraia na taasisi za umma."
         },
         {
           "year": "2012",
-          "title": "Muundo wa Kiakademia",
-          "desc": "Kuimarisha nyanja za utafiti na kuanzisha programu za kwanza za kisayansi zilizopangwa."
+          "title": "Haki na ukatili wa kingono",
+          "desc": "Utafiti wa athari za mradi wa Jinsia na Haki pamoja na Heal Africa, na kuanza kwa ufuatiliaji wa kimahakama wa kesi za ukatili wa kingono, uliodumu hadi 2022."
+        },
+        {
+          "year": "2013",
+          "title": "Kura za kwanza za maoni",
+          "desc": "Ukusanyaji wa data kuhusu ujenzi wa amani na ujenzi mpya nchini DRC pamoja na Harvard Humanitarian Initiative na UNDP, katika Kivu Kaskazini, Kivu Kusini na Ituri."
+        },
+        {
+          "year": "2015",
+          "title": "Mafunzo na utetezi",
+          "desc": "Kesi ya mfano “Komesha Mateso” pamoja na Amnesty International, na mafunzo ya majaji na mawakili kuhusu migogoro ya uchaguzi pamoja na Tume Huru ya Taifa ya Uchaguzi."
         },
         {
           "year": "2016",
-          "title": "Upanuzi wa Shughuli",
-          "desc": "Upanuzi wa maeneo ya utafiti na ushirikiano wa miradi ya taaluma mbalimbali na washirika wa kikanda."
+          "title": "Zaidi ya Kivu",
+          "desc": "Utafiti wa awali wa mradi wa kuunga mkono taasisi za kidemokrasia kwa UNDP katika majimbo ya Kwilu, Kasai Mashariki na Tshopo, na mafunzo kwa watumishi wa mahakama kuhusu umiliki wa ardhi."
+        },
+        {
+          "year": "2018",
+          "title": "Amani na uimarishaji",
+          "desc": "Utafiti “Suluhu kwa Amani na Uimarishaji” pamoja na UNDP, MSI, International Rescue Committee, International Alert na Harvard Humanitarian Initiative, Kivu Kaskazini na Kusini."
         },
         {
           "year": "2020",
-          "title": "Digitalization ya Kituo",
-          "desc": "Utangulizi wa zana za kidijitali katika utafiti na uhifadhi kamili wa kidijitali wa machapisho."
+          "title": "Ufuatiliaji wa janga la afya",
+          "desc": "Ufuatiliaji wa simu wa mara kwa mara kwa Benki ya Dunia kuhusu athari za Covid-19 kwa watu waliohama na waliorudi, Kivu Kaskazini na Ituri, hadi 2023."
         },
         {
           "year": "2023",
-          "title": "Mabadiliko ya Kisasa",
-          "desc": "Uboreshaji wa miundombinu ya utafiti na upangaji kuelekea jukwaa la kidijitali."
-        },
-        {
-          "year": "2026",
-          "title": "CREDDA ULPGL",
-          "desc": "Uzinduzi wa jukwaa lililounganishwa, digitalization kamili ya huduma na maono ya kimataifa."
+          "title": "Biashara ya mipakani na malengo ya maendeleo endelevu",
+          "desc": "Utafiti wa mwisho kuhusu biashara ya mipakani kati ya DRC na Rwanda pamoja na UNDP, WFP na Search for Common Ground, tathmini ya malengo ya maendeleo endelevu, na mradi wa Better Evidence pamoja na Harvard."
         }
       ]
     },
@@ -496,8 +524,8 @@
       ]
     },
     "vision": {
-      "title": "Kujenga Akili ya Kisasa ya Afrika.",
-      "text": "CREDDA haitazami tu mabadiliko ya ulimwengu; tunatayarisha akili kuyatarajia. Maono yetu ni bara la Afrika linaloweza kuzalisha sayansi yake yenyewe kutatua changamoto zake yenyewe, katika mazungumzo ya kudumu na ulimwengu."
+      "title": "Kuinua bendera ya utafiti wa Afrika.",
+      "text": "Kwa pamoja tutainua juu bendera ya utafiti katika bara la Afrika. CREDDA hufanya kazi ili data zinazozalishwa Afrika ziwe rasilimali kwa maamuzi yanayohusu Afrika: sera bora zaidi, mipango inayolenga vizuri, na kizazi kipya kilichoandaliwa kuchukua usukani."
     },
     "cde": {
       "badge": "Kliniki ya Sheria ya Mazingira",
@@ -525,6 +553,34 @@
     "cta": {
       "title": "Jiunge na kizazi kipya cha watafiti na watendaji wa mabadiliko.",
       "button": "Kuwa Mshirika"
+    },
+    "references": {
+      "badge": "Wametukabidhi tafiti",
+      "title": "Waliotuagiza tafiti na washirika wa utafiti.",
+      "desc": "Taasisi za umma, mashirika ya kimataifa na vyuo vikuu vilivyoagiza au kuunga mkono kazi zetu.",
+      "items": [
+        "MONUSCO",
+        "Shirika la Umoja wa Mataifa la Maendeleo",
+        "Benki ya Dunia",
+        "Shirika la Chakula Duniani",
+        "Search for Common Ground",
+        "Harvard Humanitarian Initiative",
+        "Chuo Kikuu cha Oxford",
+        "McCain Institute — Arizona State University",
+        "Chuo Kikuu cha Michigan",
+        "NURU SARL",
+        "Translators Without Borders",
+        "ABA ROLI",
+        "Heal Africa",
+        "Bureau d'Étude Scientifique et Technique",
+        "Amnesty International",
+        "Tume Huru ya Taifa ya Uchaguzi",
+        "Mpango wa Uhaki Safi (PARJ-E)",
+        "Management Systems International",
+        "International Rescue Committee",
+        "International Alert",
+        "American Jewish World Service"
+      ]
     }
   },
   "ResearchPage": {
