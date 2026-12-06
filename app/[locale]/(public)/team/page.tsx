@@ -167,61 +167,65 @@ function MemberCard({
   ].filter(Boolean) as { href: string; Icon: any; label: string; external: boolean }[];
 
   return (
-    <div className="group flex flex-col">
-      <Link
-        href={`/${locale}/team/${member.slug}`}
-        className="block focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-4 focus-visible:ring-offset-background rounded-2xl"
-      >
-        {/* Cadre teinté, portrait à l'intérieur */}
-        <div className={`rounded-2xl p-2 transition-transform duration-500 group-hover:-translate-y-1.5 ${TINTS[index % TINTS.length]}`}>
-          <div className="relative aspect-[4/5] overflow-hidden rounded-xl bg-muted/40">
-            {member.image ? (
-              <Image
-                src={member.image.replace(/\\/g, "/").replace(/^public\//, "/")}
-                alt={member.name}
-                fill
-                sizes="(max-width: 1024px) 50vw, 25vw"
-                className="object-cover object-top transition-transform duration-[1200ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.04]"
-              />
-            ) : (
-              <div className="w-full h-full flex items-center justify-center bg-muted/30">
-                <Users size={56} strokeWidth={0.5} className="text-muted-foreground/20" />
-              </div>
-            )}
+    <div
+      className={`group rounded-2xl p-2 transition-transform duration-500 hover:-translate-y-1.5 ${
+        TINTS[index % TINTS.length]
+      }`}
+    >
+      {/* Le nom et la fonction sont portés par le portrait lui-même */}
+      <div className="relative aspect-[4/5] overflow-hidden rounded-xl bg-muted/40">
+        {member.image ? (
+          <Image
+            src={member.image.replace(/\\/g, "/").replace(/^public\//, "/")}
+            alt={member.name}
+            fill
+            sizes="(max-width: 1024px) 50vw, 25vw"
+            className="object-cover object-top transition-transform duration-[1200ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.04]"
+          />
+        ) : (
+          <div className="w-full h-full flex items-center justify-center bg-muted/30">
+            <Users size={56} strokeWidth={0.5} className="text-muted-foreground/20" />
           </div>
-        </div>
-      </Link>
+        )}
 
-      {/* Identité */}
-      <div className="mt-4 text-center">
-        <Link href={`/${locale}/team/${member.slug}`} className="focus:outline-none focus-visible:underline">
-          <h2 className="text-base font-semibold text-foreground transition-colors group-hover:text-primary" title={member.name}>
+        {/* Ombre de lecture */}
+        <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/15 to-transparent" />
+
+        {/* Lien vers la fiche, en dessous des icônes dans l'ordre d'empilement */}
+        <Link
+          href={`/${locale}/team/${member.slug}`}
+          aria-label={member.name}
+          className="absolute inset-0 z-10 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-inset rounded-xl"
+        />
+
+        <div className="absolute inset-x-0 bottom-0 z-20 px-4 pb-4 pointer-events-none">
+          <h2 className="text-sm sm:text-base font-semibold text-white leading-snug" title={member.name}>
             {member.name}
           </h2>
-        </Link>
-        {content.role && (
-          <p className="mt-1 text-[13px] text-muted-foreground/70 leading-snug" title={content.role}>
-            {content.role}
-          </p>
-        )}
+          {content.role && (
+            <p className="mt-0.5 text-[12px] text-white/65 leading-snug line-clamp-2" title={content.role}>
+              {content.role}
+            </p>
+          )}
 
-        {/* Canaux renseignés pour ce membre */}
-        {socials.length > 0 && (
-          <div className="mt-3 flex items-center justify-center gap-3">
-            {socials.map(({ href, Icon, label, external }) => (
-              <a
-                key={label}
-                href={href}
-                title={label}
-                aria-label={`${member.name} — ${label}`}
-                {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                className="text-muted-foreground/45 hover:text-primary transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm"
-              >
-                <Icon size={15} />
-              </a>
-            ))}
-          </div>
-        )}
+          {/* Canaux renseignés, révélés au survol */}
+          {socials.length > 0 && (
+            <div className="pointer-events-auto mt-0 flex max-h-0 items-center gap-3 overflow-hidden opacity-0 transition-all duration-500 group-hover:mt-3 group-hover:max-h-10 group-hover:opacity-100 group-focus-within:mt-3 group-focus-within:max-h-10 group-focus-within:opacity-100">
+              {socials.map(({ href, Icon, label, external }) => (
+                <a
+                  key={label}
+                  href={href}
+                  title={label}
+                  aria-label={`${member.name} — ${label}`}
+                  {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                  className="text-white/70 hover:text-white transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm"
+                >
+                  <Icon size={15} />
+                </a>
+              ))}
+            </div>
+          )}
+        </div>
       </div>
     </div>
   );
