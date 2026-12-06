@@ -839,6 +839,32 @@
         "button": "Ujumbe mpya"
       }
     },
+    "faq": {
+      "title": "Maswali <span>Yanayoulizwa Sana</span>",
+      "description": "Majibu ya maombi tunayopokea mara kwa mara.",
+      "items": [
+        {
+          "question": "Nitawasilianaje na CREDDA?",
+          "answer": "Kupitia fomu ya ukurasa huu, kwa barua pepe creddaulpgl@gmail.com, au kwa simu +243 812 345 678. Kituo kinapatikana Jumatatu hadi Ijumaa, saa 08:30 hadi 16:30."
+        },
+        {
+          "question": "Kituo hushughulikia maombi ya aina gani?",
+          "answer": "Ushirikiano, miradi ya utafiti, maombi kwa Kliniki ya Sheria, mapendekezo ya machapisho, mialiko ya matukio, na ombi lingine lolote la kitaasisi. Aina ya ombi huchaguliwa moja kwa moja kwenye fomu."
+        },
+        {
+          "question": "Ofisi za CREDDA ziko wapi?",
+          "answer": "Katika Kampasi ya Salomon ya ULPGL, Avenue de la Corniche, Himbi, Goma, kando ya Ziwa Kivu. Ramani iliyo hapa chini inaonyesha mahali hasa."
+        },
+        {
+          "question": "Jibu hupatikana baada ya muda gani?",
+          "answer": "Kila ujumbe hufikishwa kwa timu ya kituo, ambayo hujibu haraka iwezekanavyo wakati wa saa za kazi."
+        },
+        {
+          "question": "Nitapendekezaje ushirikiano wa kitaaluma?",
+          "answer": "Chagua “Ushirikiano” kama aina ya ombi, kisha eleza taasisi yako, lengo la ushirikiano na matokeo yanayotarajiwa. CREDDA iko wazi kwa ushirikiano wa kitaaluma, ushauri wa kisheria, ushirikiano wa kisayansi na mabadilishano ya kitaasisi."
+        }
+      ]
+    },
     "map": {
       "title": "Tupate",
       "description": "Kituo chetu kiko mjini Goma, kwenye Campus Salomon ya ULPGL, kando ya Ziwa Kivu."

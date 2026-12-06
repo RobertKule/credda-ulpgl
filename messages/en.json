@@ -841,6 +841,32 @@
         "button": "New message"
       }
     },
+    "faq": {
+      "title": "Frequently Asked <span>Questions</span>",
+      "description": "A closer look at the requests we receive most often.",
+      "items": [
+        {
+          "question": "How can I reach CREDDA?",
+          "answer": "Through the form on this page, by email at creddaulpgl@gmail.com, or by phone at +243 812 345 678. The centre is available Monday to Friday, from 08:30 to 16:30."
+        },
+        {
+          "question": "What kinds of requests does the centre handle?",
+          "answer": "Collaborations, research projects, Legal Clinic referrals, publication proposals, event invitations, and any other institutional enquiry. The request type is selected directly in the form."
+        },
+        {
+          "question": "Where is CREDDA located?",
+          "answer": "On the ULPGL Salomon Campus, Avenue de la Corniche, Himbi, Goma, on the shore of Lake Kivu. The map below shows the exact location."
+        },
+        {
+          "question": "How soon will I receive a reply?",
+          "answer": "Every message reaches the centre's team, which replies as soon as possible during opening hours."
+        },
+        {
+          "question": "How do I propose an academic partnership?",
+          "answer": "Select “Collaboration” as the request type, then describe your institution, the purpose of the partnership and the expected outcomes. CREDDA welcomes academic partnerships, legal consultations, scientific collaborations and institutional exchanges."
+        }
+      ]
+    },
     "map": {
       "title": "Find Us",
       "description": "Our center is located in the heart of Goma, on the Salomon Campus of ULPGL, by Lake Kivu."

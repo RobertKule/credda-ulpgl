@@ -675,6 +675,32 @@
         "button": "Nouveau message"
       }
     },
+    "faq": {
+      "title": "Les Questions <span>Fréquentes</span>",
+      "description": "Un aperçu des réponses aux demandes qui nous parviennent le plus souvent.",
+      "items": [
+        {
+          "question": "Comment contacter le CREDDA ?",
+          "answer": "Par le formulaire de cette page, par courriel à creddaulpgl@gmail.com ou par téléphone au +243 812 345 678. Le centre est joignable du lundi au vendredi, de 08:30 à 16:30."
+        },
+        {
+          "question": "Quels types de demandes le centre traite-t-il ?",
+          "answer": "Les collaborations, les projets de recherche, les saisines de la Clinique Juridique, les propositions de publication, les invitations à des événements, ainsi que toute autre demande institutionnelle. Le type de demande se choisit directement dans le formulaire."
+        },
+        {
+          "question": "Où se situent les bureaux du CREDDA ?",
+          "answer": "Au Campus Salomon de l'ULPGL, Avenue de la Corniche, quartier Himbi, à Goma, au bord du lac Kivu. La carte ci-dessous indique l'emplacement exact."
+        },
+        {
+          "question": "Dans quel délai une réponse est-elle apportée ?",
+          "answer": "Chaque message est transmis à l'équipe du centre, qui y répond dans les plus brefs délais pendant les heures d'ouverture."
+        },
+        {
+          "question": "Comment proposer un partenariat académique ?",
+          "answer": "Sélectionnez « Collaboration » comme type de demande, puis précisez votre institution, l'objet du partenariat envisagé et les résultats attendus. Le CREDDA est ouvert aux partenariats académiques, consultations juridiques, collaborations scientifiques et échanges institutionnels."
+        }
+      ]
+    },
     "map": {
       "title": "Nous Trouver",
       "description": "Notre centre est situé au cœur de la ville de Goma, sur le Campus Salomon de l'ULPGL, au bord du Lac Kivu."
