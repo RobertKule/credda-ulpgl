@@ -99,7 +99,7 @@ export async function getAnnouncements() {
     throw new Error("Accès non autorisé");
   }
 
-  let count = await db.announcement.count();
+  const count = await db.announcement.count();
   if (count === 0) {
     // Seed initial data
     for (const item of SEED_ANNOUNCEMENTS) {

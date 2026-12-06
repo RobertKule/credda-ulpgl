@@ -59,6 +59,34 @@ export default function MediaLightbox({
   const [mounted, setMounted] = React.useState(false);
   const [copied, setCopied] = React.useState(false);
 
+  // Les fichiers et les handlers sont déclarés avant l'effet clavier qui les
+  // utilise : cela évite une référence à une variable déclarée plus bas.
+  const files =
+    media?.files && media.files.length > 0
+      ? media.files
+      : media
+        ? [{ url: media.url, fileType: media.type }]
+        : [];
+
+  const handleNextFile = () => {
+    if (files.length === 0) return;
+    setCurrentFileIndex((p) => (p + 1) % files.length);
+    setIsPlaying(false);
+  };
+  const handlePrevFile = () => {
+    if (files.length === 0) return;
+    setCurrentFileIndex((p) => (p - 1 + files.length) % files.length);
+    setIsPlaying(false);
+  };
+  const handleNextGlobal = () => {
+    if (files.length > 1) handleNextFile();
+    else if (onNext) onNext();
+  };
+  const handlePrevGlobal = () => {
+    if (files.length > 1) handlePrevFile();
+    else if (onPrev) onPrev();
+  };
+
   React.useEffect(() => {
     setMounted(true);
   }, []);
@@ -94,10 +122,6 @@ export default function MediaLightbox({
 
   if (!media) return null;
 
-  const files =
-    media.files && media.files.length > 0
-      ? media.files
-      : [{ url: media.url, fileType: media.type }];
   const currentFile = files[currentFileIndex];
 
   // ✅ isVideo based on media.type — videos with a coverImageUrl are still videos
@@ -132,23 +156,6 @@ export default function MediaLightbox({
     } catch {
       // Partage refusé ou annulé par l'utilisateur : rien à signaler.
     }
-  };
-
-  const handleNextFile = () => {
-    setCurrentFileIndex((p) => (p + 1) % files.length);
-    setIsPlaying(false);
-  };
-  const handlePrevFile = () => {
-    setCurrentFileIndex((p) => (p - 1 + files.length) % files.length);
-    setIsPlaying(false);
-  };
-  const handleNextGlobal = () => {
-    if (files.length > 1) handleNextFile();
-    else if (onNext) onNext();
-  };
-  const handlePrevGlobal = () => {
-    if (files.length > 1) handlePrevFile();
-    else if (onPrev) onPrev();
   };
 
   // ─── Render ─────────────────────────────────────────────────────────────

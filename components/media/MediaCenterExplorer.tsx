@@ -16,6 +16,53 @@ interface MediaCenterExplorerProps {
   media: MediaItem[];
 }
 
+function Pagination({
+  page,
+  setPage,
+  totalPages,
+}: {
+  page: number;
+  setPage: (p: number | ((prev: number) => number)) => void;
+  totalPages: number;
+}) {
+  if (totalPages <= 1) return null;
+  return (
+    <div className="flex flex-col sm:flex-row justify-center items-center gap-8 mt-16 py-8 border-t border-border/30">
+      <button
+        disabled={page === 1}
+        onClick={() => setPage((p) => Math.max(1, p - 1))}
+        className="px-6 py-3 rounded-md border border-border/50 hover:border-primary/40 text-muted-foreground hover:text-primary disabled:opacity-20 transition-all font-bold uppercase text-[9px] tracking-[0.2em] flex items-center gap-3"
+      >
+        <ChevronLeft size={14} /> Précédent
+      </button>
+
+      <div className="flex gap-2">
+        {[...Array(totalPages)].map((_, i) => (
+          <button
+            key={i}
+            onClick={() => setPage(i + 1)}
+            className={`w-10 h-10 rounded-md text-[10px] font-bold transition-all duration-300 ${
+              page === i + 1
+                ? "bg-primary text-primary-foreground shadow-lg shadow-primary/20 scale-105"
+                : "hover:bg-muted text-muted-foreground"
+            }`}
+          >
+            {i + 1}
+          </button>
+        ))}
+      </div>
+
+      <button
+        disabled={page === totalPages}
+        onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
+        className="px-6 py-3 rounded-md border border-border/50 hover:border-primary/40 text-muted-foreground hover:text-primary disabled:opacity-20 transition-all font-bold uppercase text-[9px] tracking-[0.2em] flex items-center gap-3"
+      >
+        Suivant <ChevronRight size={14} />
+      </button>
+    </div>
+  );
+}
+
 export default function MediaCenterExplorer({ media }: MediaCenterExplorerProps) {
   const t = useTranslations("MediaCenter");
 
@@ -106,45 +153,6 @@ export default function MediaCenterExplorer({ media }: MediaCenterExplorerProps)
       document.body.style.overflow = "unset";
     }
   }, [lightboxIndex]);
-
-  const Pagination = ({ page, setPage, totalPages }: { page: number, setPage: (p: number | ((prev: number) => number)) => void, totalPages: number }) => {
-    if (totalPages <= 1) return null;
-    return (
-      <div className="flex flex-col sm:flex-row justify-center items-center gap-8 mt-16 py-8 border-t border-border/30">
-        <button 
-          disabled={page === 1}
-          onClick={() => setPage(p => Math.max(1, p - 1))}
-          className="px-6 py-3 rounded-md border border-border/50 hover:border-primary/40 text-muted-foreground hover:text-primary disabled:opacity-20 transition-all font-bold uppercase text-[9px] tracking-[0.2em] flex items-center gap-3"
-        >
-          <ChevronLeft size={14} /> Précédent
-        </button>
-        
-        <div className="flex gap-2">
-          {[...Array(totalPages)].map((_, i) => (
-            <button
-              key={i}
-              onClick={() => setPage(i + 1)}
-              className={`w-10 h-10 rounded-md text-[10px] font-bold transition-all duration-300 ${
-                page === i + 1 
-                  ? "bg-primary text-primary-foreground shadow-lg shadow-primary/20 scale-105" 
-                  : "hover:bg-muted text-muted-foreground"
-              }`}
-            >
-              {i + 1}
-            </button>
-          ))}
-        </div>
-
-        <button 
-          disabled={page === totalPages}
-          onClick={() => setPage(p => Math.min(totalPages, p + 1))}
-          className="px-6 py-3 rounded-md border border-border/50 hover:border-primary/40 text-muted-foreground hover:text-primary disabled:opacity-20 transition-all font-bold uppercase text-[9px] tracking-[0.2em] flex items-center gap-3"
-        >
-          Suivant <ChevronRight size={14} />
-        </button>
-      </div>
-    );
-  };
 
   return (
     <div className="space-y-24">

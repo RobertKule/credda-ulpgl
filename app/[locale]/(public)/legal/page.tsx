@@ -72,7 +72,7 @@ export default function LegalPage() {
             <div className="relative z-10">
               <Scale className="mx-auto mb-6 opacity-50" size={48} />
               <p className="text-lg font-light text-slate-300 italic leading-relaxed">
-                "La science au service du droit, le droit au service de la paix."
+                « La science au service du droit, le droit au service de la paix. »
               </p>
             </div>
             <div className="absolute inset-0 bg-gradient-to-br from-primary/20 to-transparent pointer-events-none" />
