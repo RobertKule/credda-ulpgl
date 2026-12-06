@@ -1,10 +1,9 @@
 "use client";
 
-import React, { useState } from "react";
+import React from "react";
 import Image from "next/image";
-import { Quote, Star } from "lucide-react";
 import { useTranslations } from "next-intl";
-import { m as motion, AnimatePresence } from "framer-motion";
+import { m as motion } from "framer-motion";
 
 export interface Testimonial {
   name: string;
@@ -14,15 +13,22 @@ export interface Testimonial {
   location?: string;
 }
 
+/* Cadres colorés alternés, repris des deux accents de l'institution :
+   le vert de la charte et le doré des titres. */
+const FRAMES = [
+  "bg-primary/20 dark:bg-primary/15",
+  "bg-[#C9A84C]/25 dark:bg-[#C9A84C]/15",
+  "bg-primary/12 dark:bg-primary/10",
+];
+
 export default function TestimonialSection({ testimonials = [] }: { testimonials: Testimonial[] }) {
   const t = useTranslations("HomePage");
 
   if (!testimonials.length) return null;
 
   return (
-    <section className="relative py-24 md:py-40 bg-background overflow-hidden">
-      
-      {/* Background Watermark */}
+    <section className="relative py-24 md:py-32 bg-background overflow-hidden">
+      {/* Filigrane institutionnel */}
       <div className="absolute inset-0 flex items-center justify-center pointer-events-none opacity-[0.015] dark:opacity-[0.03]">
         <span className="text-[25vw] font-serif font-black tracking-tighter select-none whitespace-nowrap">
           CREDDA
@@ -30,31 +36,27 @@ export default function TestimonialSection({ testimonials = [] }: { testimonials
       </div>
 
       <div className="relative z-10 max-w-7xl mx-auto px-6">
-        
-        {/* HEADER */}
-        <div className="text-center mb-24 lg:mb-32">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.8 }}
-          >
-            <p className="text-[11px] font-black uppercase tracking-[0.5em] text-primary mb-4 opacity-80">
-              {t("testimonials.badge") ?? "TÉMOIGNAGES"}
-            </p>
-            <h2 className="text-4xl md:text-6xl lg:text-7xl font-serif font-black tracking-tighter leading-tight text-foreground">
-              {t("testimonials.title_center") ?? "Ils nous font confiance"}
-            </h2>
-            <div className="h-[1px] w-24 bg-primary mx-auto mt-10 opacity-30" />
-          </motion.div>
-        </div>
+        {/* En-tête */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.8 }}
+          className="text-center mb-16 lg:mb-24"
+        >
+          <p className="text-[11px] font-black uppercase tracking-[0.5em] text-primary mb-4 opacity-80">
+            {t("testimonials.badge") ?? "TÉMOIGNAGES"}
+          </p>
+          <h2 className="text-4xl md:text-6xl font-serif font-black tracking-tighter leading-tight text-foreground">
+            {t("testimonials.title_center") ?? "Ils nous font confiance"}
+          </h2>
+          <div className="h-px w-24 bg-primary mx-auto mt-10 opacity-30" />
+        </motion.div>
 
-        {/* GRID (DYNAMIC EXPAND) */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 lg:gap-12 items-stretch">
+        {/* Cartes */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 lg:gap-10">
           {testimonials.slice(0, 3).map((testimonial, i) => (
-            <div key={i} className="flex h-full min-h-[450px]">
-              <TestimonialCard testimonial={testimonial} index={i} />
-            </div>
+            <TestimonialCard key={`${testimonial.name}-${i}`} testimonial={testimonial} index={i} />
           ))}
         </div>
       </div>
@@ -69,133 +71,52 @@ function TestimonialCard({
   testimonial: Testimonial;
   index: number;
 }) {
-  const [isHovered, setIsHovered] = useState(false);
-
   return (
-    <motion.div
+    <motion.figure
       initial={{ opacity: 0, y: 30 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
-      transition={{ delay: index * 0.1, duration: 0.8 }}
-      onMouseEnter={() => setIsHovered(true)}
-      onMouseLeave={() => setIsHovered(false)}
-      className="group relative w-full h-full cursor-pointer"
+      transition={{ delay: index * 0.1, duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+      className={`rounded-[2rem] p-2.5 transition-transform duration-500 hover:-translate-y-1.5 ${
+        FRAMES[index % FRAMES.length]
+      }`}
     >
-      {/* 1. LAYER: MAIN TEXT CONTENT (Hidden on Hover) */}
-      <motion.div
-        animate={{ 
-          opacity: isHovered ? 0 : 1,
-          scale: isHovered ? 0.95 : 1,
-          filter: isHovered ? "blur(10px)" : "blur(0px)" 
-        }}
-        transition={{ duration: 0.6, ease: "easeInOut" }}
-        className="
-          relative
-          bg-white/40 dark:bg-card/20
-          backdrop-blur-xl
-          border border-border/50
-          rounded-none
-          p-10 pt-24
-          shadow-lg
-          h-full
-          flex flex-col
-          z-10
-        "
-      >
-        {/* STARS */}
-        <div className="flex gap-1 mb-8">
-          {[...Array(5)].map((_, i) => (
-            <Star key={i} size={15} className="text-primary fill-primary" />
-          ))}
-        </div>
-
-        {/* TEXT PREVIEW */}
-        <p className="text-lg font-serif italic text-foreground/90 leading-relaxed mb-10">
-          “{testimonial.text}”
-        </p>
-
-        {/* FOOTER */}
-        <div className="mt-auto">
-           <h3 className="text-2xl font-serif font-black text-foreground tracking-tight transition-colors">
-            {testimonial.name}
-          </h3>
-          <p className="text-primary font-black text-[11px] uppercase tracking-[0.4em] mt-1 opacity-80">
-            {testimonial.role}
-          </p>
-          {testimonial.location && (
-            <p className="text-muted-foreground text-[10px] uppercase tracking-widest mt-2 opacity-50">
-              {testimonial.location}
-            </p>
-          )}
-        </div>
-      </motion.div>
-
-      {/* 2. LAYER: THE EXPANDING IMAGE (Starts as floating avatar, ends as background) */}
-      <motion.div
-        animate={{
-          top: isHovered ? 0 : -56, // -top-14
-          left: isHovered ? 0 : 40,  // left-10
-          width: isHovered ? "100%" : 128, // md:w-32
-          height: isHovered ? "100%" : 128, // md:h-32
-          zIndex: isHovered ? 30 : 20,
-        }}
-        transition={{ 
-          duration: 0.7, 
-          type: "spring", 
-          stiffness: 100, 
-          damping: 20 
-        }}
-        className="absolute overflow-hidden shadow-2xl border-4 border-background bg-muted"
+      {/*
+        Carte carrée entièrement occupée par le portrait. Au repos, seul le
+        nom se détache sur le bas de l'image ; au survol, l'ombre se renforce
+        et le propos tenu apparaît. Le focus clavier déclenche la même
+        ouverture, sans quoi le témoignage serait inatteignable sans souris.
+      */}
+      <div
+        tabIndex={0}
+        className="group/card relative aspect-square overflow-hidden rounded-[1.6rem] bg-muted shadow-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background"
       >
         <Image
           src={testimonial.image}
           alt={testimonial.name}
           fill
-          className="object-cover transition-all duration-1000"
-          priority
+          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+          className="object-cover object-top transition-transform duration-[1200ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover/card:scale-[1.04] group-focus/card:scale-[1.04]"
         />
-        
-        {/* Optional: Overlay on expanded image to show info? */}
-        <AnimatePresence>
-          {isHovered && (
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              className="absolute inset-0 bg-gradient-to-t from-background/90 via-background/20 to-transparent flex flex-col justify-end p-10"
-            >
-               <Quote className="text-primary opacity-20 w-16 h-16 absolute top-10 right-10" />
-               <motion.div
-                 initial={{ y: 20, opacity: 0 }}
-                 animate={{ y: 0, opacity: 1 }}
-                 transition={{ delay: 0.3 }}
-               >
-                 <h3 className="text-3xl font-serif font-black text-foreground mb-1">
-                   {testimonial.name}
-                 </h3>
-                 <p className="text-primary font-black text-[12px] uppercase tracking-[0.5em]">
-                   {testimonial.role}
-                 </p>
-               </motion.div>
-            </motion.div>
-          )}
-        </AnimatePresence>
-      </motion.div>
 
-      {/* 3. LAYER: FLOATING QUOTE ICON (Stays visible if needed, or animated) */}
-      {!isHovered && (
-        <motion.div 
-           className="absolute top-10 left-32 z-40 w-12 h-12 bg-primary flex items-center justify-center text-white shadow-xl ring-4 ring-background"
-        >
-          <Quote className="w-6 h-6 fill-current" />
-        </motion.div>
-      )}
+        {/* Ombre de lecture permanente, renforcée à l'ouverture */}
+        <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/75 to-black/20 opacity-0 transition-opacity duration-500 group-hover/card:opacity-100 group-focus/card:opacity-100" />
 
-      {/* 4. HOVER BORDER (As requested from ResearchSection) */}
-      <motion.div
-        animate={{ opacity: isHovered ? 1 : 0 }}
-        className="absolute inset-0 border-2 border-primary/40 pointer-events-none z-50 transition-opacity"
-      />
-    </motion.div>
+        <figcaption className="absolute inset-x-0 bottom-0 z-10 flex max-h-full flex-col justify-end px-6 pb-6 pt-6">
+          <p className="text-xl sm:text-2xl font-serif font-bold leading-tight text-white">
+            {testimonial.name}
+          </p>
+          <p className="mt-1 text-xs uppercase tracking-[0.15em] text-white/60">
+            {testimonial.role}
+          </p>
+
+          {/* Le propos tenu */}
+          <blockquote className="max-h-0 overflow-y-auto overscroll-contain pr-1 text-[13px] sm:text-sm font-light leading-relaxed text-white/85 opacity-0 transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover/card:mt-4 group-hover/card:max-h-[62%] group-hover/card:opacity-100 group-focus/card:mt-4 group-focus/card:max-h-[62%] group-focus/card:opacity-100">
+            {testimonial.text}
+          </blockquote>
+        </figcaption>
+      </div>
+    </motion.figure>
   );
 }
