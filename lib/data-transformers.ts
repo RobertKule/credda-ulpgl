@@ -15,7 +15,8 @@ export function mapArticleToEditorial(article: any): EditorialItem {
     featured: article.featured,
     published: article.published,
     category: article.categoryName,
-    createdAt: article.createdAt ? new Date(article.createdAt) : new Date(),
+    // La date editoriale prime sur la date de creation technique.
+    createdAt: new Date(article.publishedAt ?? article.createdAt ?? Date.now()),
     type: 'article'
   };
 }

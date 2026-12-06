@@ -7,6 +7,8 @@ import { ArrowUpRight, Images, Loader2, Play, ZoomIn } from "lucide-react";
 import { Link } from "@/navigation";
 import { useTranslations } from "next-intl";
 import MediaLightbox from "@/components/media/MediaLightbox";
+import MediaPreview from "@/components/media/MediaPreview";
+import { useMediaDeepLink } from "@/components/media/useMediaDeepLink";
 
 const PAGE_SIZE = 6;
 
@@ -67,10 +69,20 @@ export default function GalleryGrid({
     setPage(0);
   }, [images.length]);
 
-  // Reset page if images change
-  useEffect(() => {
-    setPage(0);
-  }, [images.length]);
+  // ─── Lien public et direct : ?media=<id> ouvre le média correspondant ───
+  const openedId =
+    selectedMediaIndex !== null ? allImages[selectedMediaIndex]?.id ?? null : null;
+
+  useMediaDeepLink(
+    openedId,
+    (id) => {
+      const index = allImages.findIndex((img) => img.id === id);
+      if (index === -1) return;
+      setSelectedMediaIndex(index);
+      setPage(Math.floor(index / PAGE_SIZE));
+    },
+    allImages.length > 0
+  );
 
   const current = allImages.slice(page * PAGE_SIZE, page * PAGE_SIZE + PAGE_SIZE);
   const displayTotal = totalCount || allImages.length;
@@ -86,16 +98,6 @@ export default function GalleryGrid({
       </div>
     );
   }
-
-  const getThumbnailUrl = (url: string) => {
-    if (!url) return "";
-    const ytRegex = /(?:youtube\.com\/(?:[^\/]+\/.+\/|(?:v|e(?:mbed)?)\/|.*[?&]v=)|youtu\.be\/)([^"&?\/\s]{11})/i;
-    const match = url.match(ytRegex);
-    if (match && match[1]) {
-      return `https://img.youtube.com/vi/${match[1]}/hqdefault.jpg`;
-    }
-    return url;
-  };
 
   return (
     <div className="w-full px-5 sm:px-8 lg:px-12 xl:px-16 py-16 lg:py-24">
@@ -153,7 +155,7 @@ export default function GalleryGrid({
               const isAlbum = img.files && img.files.length > 1;
               const isVideo = img.type === "VIDEO";
               const globalIdx = page * PAGE_SIZE + idx;
-              const thumbnailUrl = !isVideo ? img.thumbnailUrl || getThumbnailUrl(img.url) : "";
+              const thumbnailUrl = !isVideo ? img.thumbnailUrl || img.url : "";
               return (
               <motion.div
                 key={img.id}
@@ -185,11 +187,14 @@ export default function GalleryGrid({
                            focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
               >
                 {isVideo ? (
-                  <div className="w-full h-full bg-gradient-to-br from-violet-950 via-slate-900 to-zinc-900 flex items-center justify-center">
-                    <div className="w-16 h-16 rounded-full bg-black/60 border border-white/10 flex items-center justify-center shadow-2xl shadow-black/40">
-                      <Play size={28} className="text-white" />
-                    </div>
-                  </div>
+                  /* Aperçu réel de la vidéo, avec repli graphique si aucune
+                     source ne fournit d'image. */
+                  <MediaPreview
+                    url={img.url}
+                    thumbnailUrl={img.thumbnailUrl}
+                    title={img.title}
+                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                  />
                 ) : (
                   <Image
                     src={thumbnailUrl}

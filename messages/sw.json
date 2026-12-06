@@ -250,6 +250,7 @@
     "Timeline": {
       "badge": "Safari Yetu",
       "title": "Historia na Maendeleo",
+      "latest": "Hatua ya hivi karibuni",
       "items": {
         "2008": {
           "title": "Kuanzishwa kwa Kituo",
@@ -374,14 +375,15 @@
       "badge": "ILIANZISHWA MNAMO 2008 • UBORA WA KIAKADEMIA",
       "title": "Fikiria <italic>Sheria</italic>, Jenga Mustakabali.",
       "subtitle": "CREDDA ni kitovu cha utafiti wa kisheria katika RDC, ikiunganisha ukali wa kisayansi na ahadi ya kijamii.",
-      "breadcrumb": "Taasisi > Kuhusu"
+      "breadcrumb": "Taasisi > Kuhusu",
+      "display": "Kuhusu sisi"
     },
     "story": {
       "badge": "Mwanzo Wetu",
       "title": "Historia Iliyoandikwa kwa Utafiti na Vitendo.",
-      "p1": "Yote yalianza mwaka wa 2008, katika kitovu cha mkoa uliokumbwa na ukosefu wa utulivu na migogoro ya mara kwa mara: Maziwa Makuu ya Afrika. CREDDA ilizaliwa kutokana na imani thabiti: hitaji kamili la tafakari ya ndani, ya kisayansi, na kali ili kuelewa na kutatua migogoro ya ndani.",
-      "p2": "Katika Chuo Kikuu Huria cha Nchi za Maziwa Makuu (ULPGL-Goma), kundi la watafiti wenye maono waliamua kuondoka kwenye kumbi za mihadhara ili kukabiliana na ukweli uwanjani. Walijenga daraja kati ya wasomi na jamii, wakibadilisha ujuzi wa kinadharia kuwa nguvu kwa hatua za kijamii.",
-      "p3": "Leo, CREDDA haichambui tu. Inachukua hatua. Kutoka kwa kutoa msaada wa kisheria bure kwa jamii zilizo hatarini hadi kulinda mazingira kwa nguvu dhidi ya mabadiliko ya tabianchi, kituo chetu kimekuwa kiongozi wa haki ya mazingira na utawala bora nchini RDC.",
+      "p1": "Kilizinduliwa mwaka 2008 katika Chuo Kikuu Huru cha Nchi za Maziwa Makuu mjini Goma, CREDDA imejenga mpango wa utafiti unaoendelea kukidhi mahitaji ya washirika wake. Vyuo vikuu, mashirika ya kimataifa, mashirika ya kiraia, mitandao ya vijana na wanawake, mahakama, na taasisi zinazounga mkono demokrasia hunufaika na msaada wake.",
+      "p2": "Kituo huendesha miradi ya utafiti na ukusanyaji wa data, uchambuzi na usindikaji, pamoja na ubunifu, utekelezaji, ufuatiliaji na tathmini. Pia huandaa semina na makongamano, mafunzo ya kitaalamu na malezi ya vijana, katika mazingira yenye migogoro ya silaha, uhamaji wa watu, majanga ya kiafya na udhaifu wa kitaasisi.",
+      "p3": "Hivyo CREDDA imekuwa daraja kati ya wananchi na taasisi za umma na binafsi, ikitoa data za kuaminika zinazoongoza sera za umma na mipango ya washirika wa kimataifa, kwa manufaa ya wakimbizi wa ndani, watu wenye ulemavu na jamii zisizojiweza, kwa kuzingatia kikamilifu maadili na taaluma.",
       "image_label": "Urithi na Ubora",
       "highlights": {
         "title": "Athari Zetu katika Takwimu",
@@ -394,9 +396,66 @@
       }
     },
     "mission": {
-      "badge": "Mission Yetu",
-      "title": "Athari iliyozikwa katika sayansi.",
-      "desc": "Tunapitisha utaalamu wetu kupitia nguzo tatu za kimsingi ili kubadilisha changamoto kuwa fursa.",
+      "badge": "Utaalamu wetu",
+      "title": "Maeneo matano ya kazi.",
+      "desc": "Nadharia za kweli hujengwa kutokana na uzoefu wa uwanjani. CREDDA hujipambanua kwa unyumbufu na uwezo wa kukabiliana na mazingira yanayobadilika kama ya ukanda wa Maziwa Makuu.",
+      "items": [
+        {
+          "id": "data",
+          "title": "Ukusanyaji wa data na kura za maoni",
+          "desc": "Data zinazokusanywa kwa ushirikiano na taasisi za umma na binafsi, zinazotumiwa na makampuni, mashirika yasiyo ya kiserikali, mashirika ya Umoja wa Mataifa, vyuo vikuu na taasisi za serikali."
+        },
+        {
+          "id": "analysis",
+          "title": "Uchambuzi na usindikaji wa data",
+          "desc": "Timu yenye taaluma mbalimbali, ikiwa na zana za uchambuzi wa kina na wa kitakwimu, uchoraji ramani na uwasilishaji wa matokeo.",
+          "tools": [
+            "KoboCollect",
+            "ODK Collect",
+            "Epi Info",
+            "Stata",
+            "SPSS",
+            "R",
+            "Tableau",
+            "NVivo",
+            "Power BI",
+            "ArcGIS",
+            "EViews",
+            "SAS"
+          ]
+        },
+        {
+          "id": "projects",
+          "title": "Usimamizi na uendeshaji wa miradi",
+          "desc": "Kuanzia ubunifu wa kiufundi na kifedha hadi ufuatiliaji na tathmini — utafiti wa awali, tathmini ya katikati, utafiti wa mwisho — hadi tafiti za uwezekano, athari za kimazingira na kijamii, na msaada katika uchunguzi wa umma."
+        },
+        {
+          "id": "network",
+          "title": "Ushirikiano, mitandao na makongamano",
+          "desc": "Mtandao unaowezesha semina, makongamano, mazungumzo ya kijamii na kisiasa, uchunguzi wa kitaasisi na mikutano na watu mashuhuri wa sekta mbalimbali."
+        },
+        {
+          "id": "youth",
+          "title": "Malezi ya vijana",
+          "desc": "Mpango wa Kitalu cha Viongozi Vijana, PEJELE, huandaa kizazi kijacho kupitia shule ya uraia wenye uwajibikaji na uelekezi wa watu wa mfano."
+        }
+      ],
+      "themes_title": "Mada zinazoshughulikiwa",
+      "themes": [
+        "Amani na usalama",
+        "Haki",
+        "Mshikamano wa kijamii",
+        "Ukatili wa kingono",
+        "Usalama wa chakula",
+        "Umaskini",
+        "Upokonyaji silaha na uimarishaji",
+        "Uwajibikaji wa kijamii wa makampuni",
+        "Biashara ya mipakani",
+        "Uhamaji wa watu",
+        "Uchaguzi",
+        "Utawala bora",
+        "Upatikanaji wa huduma za msingi"
+      ],
       "cards": {
         "research": {
           "title": "Migogoro ya silaha na rasilimali za asili",
@@ -413,38 +472,48 @@
       }
     },
     "history": {
-      "badge": "Safari Yetu",
-      "title": "Safari ya ukamilifu na kujitolea.",
+      "badge": "Safari yetu",
+      "title": "Safari ya umakini na kujitoa.",
       "timeline": [
         {
           "year": "2008",
-          "title": "Kuanzishwa kwa Kituo",
-          "desc": "Msingi wa Kituo cha Utafiti na Masomo ya Maendeleo (CREDDA) kwa maono ya kukuza utafiti wa kitaaluma barani Afrika."
+          "title": "Kuzinduliwa kwa kituo",
+          "desc": "CREDDA inaanzishwa katika Chuo Kikuu Huru cha Nchi za Maziwa Makuu mjini Goma, ikiwa na mpango wa utafiti unaohudumia vyuo vikuu, asasi za kiraia na taasisi za umma."
         },
         {
           "year": "2012",
-          "title": "Muundo wa Kiakademia",
-          "desc": "Kuimarisha nyanja za utafiti na kuanzisha programu za kwanza za kisayansi zilizopangwa."
+          "title": "Haki na ukatili wa kingono",
+          "desc": "Utafiti wa athari za mradi wa Jinsia na Haki pamoja na Heal Africa, na kuanza kwa ufuatiliaji wa kimahakama wa kesi za ukatili wa kingono, uliodumu hadi 2022."
+        },
+        {
+          "year": "2013",
+          "title": "Kura za kwanza za maoni",
+          "desc": "Ukusanyaji wa data kuhusu ujenzi wa amani na ujenzi mpya nchini DRC pamoja na Harvard Humanitarian Initiative na UNDP, katika Kivu Kaskazini, Kivu Kusini na Ituri."
+        },
+        {
+          "year": "2015",
+          "title": "Mafunzo na utetezi",
+          "desc": "Kesi ya mfano “Komesha Mateso” pamoja na Amnesty International, na mafunzo ya majaji na mawakili kuhusu migogoro ya uchaguzi pamoja na Tume Huru ya Taifa ya Uchaguzi."
         },
         {
           "year": "2016",
-          "title": "Upanuzi wa Shughuli",
-          "desc": "Upanuzi wa maeneo ya utafiti na ushirikiano wa miradi ya taaluma mbalimbali na washirika wa kikanda."
+          "title": "Zaidi ya Kivu",
+          "desc": "Utafiti wa awali wa mradi wa kuunga mkono taasisi za kidemokrasia kwa UNDP katika majimbo ya Kwilu, Kasai Mashariki na Tshopo, na mafunzo kwa watumishi wa mahakama kuhusu umiliki wa ardhi."
+        },
+        {
+          "year": "2018",
+          "title": "Amani na uimarishaji",
+          "desc": "Utafiti “Suluhu kwa Amani na Uimarishaji” pamoja na UNDP, MSI, International Rescue Committee, International Alert na Harvard Humanitarian Initiative, Kivu Kaskazini na Kusini."
         },
         {
           "year": "2020",
-          "title": "Digitalization ya Kituo",
-          "desc": "Utangulizi wa zana za kidijitali katika utafiti na uhifadhi kamili wa kidijitali wa machapisho."
+          "title": "Ufuatiliaji wa janga la afya",
+          "desc": "Ufuatiliaji wa simu wa mara kwa mara kwa Benki ya Dunia kuhusu athari za Covid-19 kwa watu waliohama na waliorudi, Kivu Kaskazini na Ituri, hadi 2023."
         },
         {
           "year": "2023",
-          "title": "Mabadiliko ya Kisasa",
-          "desc": "Uboreshaji wa miundombinu ya utafiti na upangaji kuelekea jukwaa la kidijitali."
-        },
-        {
-          "year": "2026",
-          "title": "CREDDA ULPGL",
-          "desc": "Uzinduzi wa jukwaa lililounganishwa, digitalization kamili ya huduma na maono ya kimataifa."
+          "title": "Biashara ya mipakani na malengo ya maendeleo endelevu",
+          "desc": "Utafiti wa mwisho kuhusu biashara ya mipakani kati ya DRC na Rwanda pamoja na UNDP, WFP na Search for Common Ground, tathmini ya malengo ya maendeleo endelevu, na mradi wa Better Evidence pamoja na Harvard."
         }
       ]
     },
@@ -496,8 +565,8 @@
       ]
     },
     "vision": {
-      "title": "Kujenga Akili ya Kisasa ya Afrika.",
-      "text": "CREDDA haitazami tu mabadiliko ya ulimwengu; tunatayarisha akili kuyatarajia. Maono yetu ni bara la Afrika linaloweza kuzalisha sayansi yake yenyewe kutatua changamoto zake yenyewe, katika mazungumzo ya kudumu na ulimwengu."
+      "title": "Kuinua bendera ya utafiti wa Afrika.",
+      "text": "Kwa pamoja tutainua juu bendera ya utafiti katika bara la Afrika. CREDDA hufanya kazi ili data zinazozalishwa Afrika ziwe rasilimali kwa maamuzi yanayohusu Afrika: sera bora zaidi, mipango inayolenga vizuri, na kizazi kipya kilichoandaliwa kuchukua usukani."
     },
     "cde": {
       "badge": "Kliniki ya Sheria ya Mazingira",
@@ -525,6 +594,82 @@
     "cta": {
       "title": "Jiunge na kizazi kipya cha watafiti na watendaji wa mabadiliko.",
       "button": "Kuwa Mshirika"
+    },
+    "references": {
+      "badge": "Wametukabidhi tafiti",
+      "title": "Waliotuagiza tafiti na washirika wa utafiti.",
+      "desc": "Taasisi za umma, mashirika ya kimataifa na vyuo vikuu vilivyoagiza au kuunga mkono kazi zetu.",
+      "items": [
+        "MONUSCO",
+        "Shirika la Umoja wa Mataifa la Maendeleo",
+        "Benki ya Dunia",
+        "Shirika la Chakula Duniani",
+        "Search for Common Ground",
+        "Harvard Humanitarian Initiative",
+        "Chuo Kikuu cha Oxford",
+        "McCain Institute — Arizona State University",
+        "Chuo Kikuu cha Michigan",
+        "NURU SARL",
+        "Translators Without Borders",
+        "ABA ROLI",
+        "Heal Africa",
+        "Bureau d'Étude Scientifique et Technique",
+        "Amnesty International",
+        "Tume Huru ya Taifa ya Uchaguzi",
+        "Mpango wa Uhaki Safi (PARJ-E)",
+        "Management Systems International",
+        "International Rescue Committee",
+        "International Alert",
+        "American Jewish World Service"
+      ]
+    },
+    "statement": {
+      "badge": "Kituo",
+      "button": "Utaalamu wetu"
+    },
+    "marquee": "Kwa pamoja tutainua juu bendera ya utafiti katika bara la Afrika.",
+    "pillars": {
+      "items": [
+        {
+          "label": "Mwanzo",
+          "title": "Kilizinduliwa mwaka 2008 ULPGL-Goma.",
+          "desc": "Mpango wa utafiti uliojengwa pamoja na washirika: vyuo vikuu, mashirika ya kimataifa, asasi za kiraia, mitandao ya vijana na wanawake, na mahakama."
+        },
+        {
+          "label": "Mbinu",
+          "title": "Data za kuaminika, zilizokusanywa uwanjani.",
+          "desc": "Ukusanyaji, uchambuzi na usindikaji, ubunifu wa miradi na ufuatiliaji na tathmini, katika mazingira yenye migogoro, uhamaji na udhaifu wa kitaasisi."
+        },
+        {
+          "label": "Nafasi",
+          "title": "Daraja kati ya wananchi na taasisi.",
+          "desc": "Data zinazothibitishwa zinazoongoza sera za umma na mipango ya washirika, kwa manufaa ya wakimbizi wa ndani, watu wenye ulemavu na jamii zisizojiweza."
+        }
+      ]
+    },
+    "journey": {
+      "title": "Safari yetu ikiendelea.",
+      "scroll": "Sogeza kuona"
+    },
+    "reach": {
+      "title": "Utafiti wenye mizizi katika Maziwa Makuu.",
+      "desc": "Tafiti zilizofanyika Kivu Kaskazini, Kivu Kusini, Ituri na kwingineko, kwa taasisi za kitaifa na kimataifa."
+    },
+    "teamPreview": {
+      "badge": "Uongozi na timu",
+      "title": "Watu walio nyuma ya kituo.",
+      "cardText": "Timu yenye taaluma mbalimbali, ikiwa na zana za uchambuzi wa kina na wa kitakwimu, uchoraji ramani na uwasilishaji wa matokeo.",
+      "button": "Ona timu nzima"
+    },
+    "insights": {
+      "badge": "Kazi za hivi karibuni",
+      "title": "Machapisho yanayoongoza maamuzi yetu.",
+      "button": "Ona machapisho yote",
+      "readMore": "Soma zaidi"
+    },
+    "faq": {
+      "badge": "Maswali yanayoulizwa sana",
+      "title": "Una maswali? Tuna majibu."
     }
   },
   "ResearchPage": {
@@ -546,7 +691,8 @@
       "readingTime": "Kusoma: dkk {time}",
       "pdf": "Toleo la PDF",
       "noExcerpt": "Hakuna muhtasari unaopatikana",
-      "noTitle": "Kichwa hakipatikani"
+      "noTitle": "Kichwa hakipatikani",
+      "readMoreShort": "Soma zaidi"
     },
     "empty": {
       "title": "Kumbukumbu zinapakiwa kidijitali",
@@ -682,6 +828,21 @@
       },
       "button1": "Ona yote",
       "button2": "Pendekeza nyaraka"
+    },
+    "badge": "Hifadhi Huria",
+    "title": "Maktaba ya Kidijitali",
+    "subtitle": "Pata tafiti, ripoti za kliniki na machapisho ya kisayansi ya CREDDA.",
+    "explorer": {
+      "featured": "Zilizoangaziwa",
+      "allTitle": "Mkusanyiko kamili",
+      "count": "{count, plural, =0 {Hakuna nyaraka} one {nyaraka #} other {nyaraka #}}",
+      "searchLabel": "Tafuta chapisho",
+      "searchPlaceholder": "Tafuta kichwa, mada au kundi…",
+      "clear": "Futa utafutaji",
+      "latest": "Za hivi karibuni",
+      "readMore": "Soma chapisho",
+      "pause": "Simamisha mzunguko",
+      "play": "Endelea na mzunguko"
     }
   },
   "PublicationDetailPage": {
@@ -747,6 +908,9 @@
       "contactTitle": "Maelezo ya Mawasiliano",
       "expertiseTitle": "Maeneo ya Utaalamu",
       "biographyTitle": "Wasifu na Kazi"
+    },
+    "stats": {
+      "members": "{count, plural, one {mwanachama #} other {wanachama #}}"
     }
   },
   "SearchPage": {
@@ -783,11 +947,11 @@
         },
         "phone": {
           "title": "Simu",
-          "value": "+243 812 345 678"
+          "value": "+243824174956"
         },
         "email": {
           "title": "Barua pepe Rasmi",
-          "value": "contact@credda-ulpgl.org"
+          "value": "creddaulpgl@gmail.com"
         },
         "hours": {
           "title": "Saa za Kazi",
@@ -835,6 +999,32 @@
         "description": "Ombi lako limewasilishwa. Tutajibu haraka iwezekanavyo.",
         "button": "Ujumbe mpya"
       }
+    },
+    "faq": {
+      "title": "Maswali <span>Yanayoulizwa Sana</span>",
+      "description": "Majibu ya maombi tunayopokea mara kwa mara.",
+      "items": [
+        {
+          "question": "Nitawasilianaje na CREDDA?",
+          "answer": "Kupitia fomu ya ukurasa huu, kwa barua pepe creddaulpgl@gmail.com, au kwa simu +243824174956. Kituo kinapatikana Jumatatu hadi Ijumaa, saa 08:30 hadi 16:30."
+        },
+        {
+          "question": "Kituo hushughulikia maombi ya aina gani?",
+          "answer": "Ushirikiano, miradi ya utafiti, maombi kwa Kliniki ya Sheria, mapendekezo ya machapisho, mialiko ya matukio, na ombi lingine lolote la kitaasisi. Aina ya ombi huchaguliwa moja kwa moja kwenye fomu."
+        },
+        {
+          "question": "Ofisi za CREDDA ziko wapi?",
+          "answer": "Katika Kampasi ya Salomon ya ULPGL, Avenue de la Corniche, Himbi, Goma, kando ya Ziwa Kivu. Ramani iliyo hapa chini inaonyesha mahali hasa."
+        },
+        {
+          "question": "Jibu hupatikana baada ya muda gani?",
+          "answer": "Kila ujumbe hufikishwa kwa timu ya kituo, ambayo hujibu haraka iwezekanavyo wakati wa saa za kazi."
+        },
+        {
+          "question": "Nitapendekezaje ushirikiano wa kitaaluma?",
+          "answer": "Chagua “Ushirikiano” kama aina ya ombi, kisha eleza taasisi yako, lengo la ushirikiano na matokeo yanayotarajiwa. CREDDA iko wazi kwa ushirikiano wa kitaaluma, ushauri wa kisheria, ushirikiano wa kisayansi na mabadilishano ya kitaasisi."
+        }
+      ]
     },
     "map": {
       "title": "Tupate",
@@ -1186,7 +1376,7 @@
         "line1": "Kampasi ya ULPGL, Quartier Himbi,",
         "line2": "Goma, Kivu Kaskazini, RDC."
       },
-      "phone": "+243 812 345 678",
+      "phone": "+243824174956",
       "email": "creddaulpgl@gmail.com",
       "website": "https://credda.ulpgl.net"
     },
@@ -1671,7 +1861,10 @@
       "next": "Inayofuata",
       "prev": "Iliyotangulia",
       "close": "Funga",
-      "info": "Maelezo ya Picha"
+      "info": "Maelezo ya Picha",
+      "copy_link": "Nakili kiungo",
+      "link_copied": "Kiungo kimenakiliwa",
+      "share": "Shiriki"
     },
     "Dashboard": {
       "dashboard_title": "Dashibodi",
@@ -1689,5 +1882,32 @@
       "access_gallery": "Fungua Matunzio",
       "no_activity": "Hakuna shughuli ya hivi karibuni iliyorekodiwa."
     }
+  },
+  "AnnouncementsPage": {
+    "badge": "Mawasiliano",
+    "title": "Matangazo na Tahadhari",
+    "subtitle": "Pata habari za hivi punde za kitaasisi za CREDDA.",
+    "empty": "Hakuna tangazo lililochapishwa bado.",
+    "emptyHint": "Mawasiliano ya kitaasisi yataonekana hapa yakishachapishwa.",
+    "active": "Inaendelea",
+    "archived": "Imehifadhiwa",
+    "expired": "Imeisha",
+    "priorityINFO": "Taarifa",
+    "priorityWARNING": "Muhimu",
+    "priorityCRITICAL": "Dharura",
+    "publishedOn": "Ilichapishwa",
+    "expiresOn": "Hadi"
+  },
+  "Share": {
+    "label": "Shiriki",
+    "copy": "Nakili kiungo",
+    "copied": "Kiungo kimenakiliwa",
+    "native": "Shiriki…",
+    "whatsapp": "Shiriki kwa WhatsApp",
+    "facebook": "Shiriki kwa Facebook",
+    "linkedin": "Shiriki kwa LinkedIn",
+    "x": "Shiriki kwa X",
+    "telegram": "Shiriki kwa Telegram",
+    "email": "Shiriki kwa barua pepe"
   }
 }

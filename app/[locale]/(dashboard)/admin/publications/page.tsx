@@ -19,6 +19,7 @@ interface PublicationItem {
   pdfUrl?: string;
   status: ContentStatus;
   createdAt: string;
+  publishedAt?: string | null;
 }
 
 export default async function PublicationsPage({ params }: { params: Promise<{ locale: string }> }) {
@@ -61,7 +62,8 @@ export default async function PublicationsPage({ params }: { params: Promise<{ l
       imageUrl: article.mainImage || undefined,
       pdfUrl: article.videoUrl || undefined,
       status: translation?.status === "PUBLISHED" ? "PUBLISHED" : "DRAFT",
-      createdAt: article.createdAt.toISOString()
+      createdAt: (article.publishedAt ?? article.createdAt).toISOString(),
+      publishedAt: article.publishedAt ? article.publishedAt.toISOString() : null
     };
   });
 

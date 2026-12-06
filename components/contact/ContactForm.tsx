@@ -1,8 +1,8 @@
 "use client";
 
 import React, { useState } from "react";
-import { m as motion, AnimatePresence, Variants } from "framer-motion";
-import { CheckCircle2, ArrowRight, Loader2 } from "lucide-react";
+import { m as motion, AnimatePresence } from "framer-motion";
+import { CheckCircle2, ArrowUpRight, Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -35,6 +35,19 @@ interface ContactFormProps {
   };
 }
 
+/* Champs posés directement sur le fond : seule la surface de saisie est
+   visible, sans carte ni encadré, pour une lecture calme et institutionnelle. */
+const FIELD_CLASS =
+  "w-full bg-foreground/[0.04] dark:bg-white/[0.04] border border-border/40 rounded-lg " +
+  "placeholder:text-muted-foreground/50 text-sm font-medium text-foreground " +
+  "transition-colors duration-300 hover:border-border/70 " +
+  "focus:bg-foreground/[0.06] dark:focus:bg-white/[0.06] focus:border-primary/50 " +
+  "focus-visible:ring-2 focus-visible:ring-primary/20 focus-visible:ring-offset-0 outline-none";
+
+const LABEL_CLASS =
+  "block text-sm font-medium text-foreground/80 mb-2 transition-colors " +
+  "group-focus-within/field:text-primary";
+
 export default function ContactForm({ t }: ContactFormProps) {
   const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
   const [requestType, setRequestType] = useState<string>("");
@@ -47,7 +60,7 @@ export default function ContactForm({ t }: ContactFormProps) {
     }
 
     setStatus("loading");
-    
+
     const formData = new FormData(e.currentTarget);
     const data = {
       name: formData.get("name") as string,
@@ -64,146 +77,163 @@ export default function ContactForm({ t }: ContactFormProps) {
         setStatus("error");
         toast.error(res.error || "Une erreur est survenue.");
       }
-    } catch (error) {
+    } catch {
       setStatus("error");
       toast.error("Erreur réseau. Veuillez réessayer.");
     }
   }
 
-
-
   return (
-    <div className="relative group w-full mx-auto pb-4">
-      {/* Decorative Glow background behind the form */}
-      <div className="absolute -inset-1 rounded-[2rem] bg-gradient-to-tr from-primary/10 via-primary/5 to-transparent blur-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-1000 pointer-events-none" />
-
-      <motion.div 
-        initial={{ opacity: 0, y: 30 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
-        className="relative bg-emerald-50/90 dark:bg-card/60 backdrop-blur-2xl border border-emerald-200/50 dark:border-border/40 p-6 sm:p-8 md:p-12 shadow-[0_20px_60px_rgba(16,185,129,0.08)] dark:shadow-2xl rounded-2xl md:rounded-[2rem] overflow-hidden transition-all duration-500 hover:shadow-emerald-500/10 dark:hover:shadow-primary/5 hover:border-emerald-300/50 dark:hover:border-primary/20"
-      >
-        <AnimatePresence mode="wait">
-          {status === "success" ? (
-            <motion.div 
-              key="success"
-              initial={{ opacity: 0, scale: 0.98 }}
-              animate={{ opacity: 1, scale: 1, transition: { duration: 0.5 } }}
-              exit={{ opacity: 0, scale: 0.95, transition: { duration: 0.3 } }}
-              className="flex flex-col items-center text-center space-y-8 py-16"
+    <div className="relative w-full">
+      <AnimatePresence mode="wait">
+        {status === "success" ? (
+          <motion.div
+            key="success"
+            initial={{ opacity: 0, scale: 0.98 }}
+            animate={{ opacity: 1, scale: 1, transition: { duration: 0.5 } }}
+            exit={{ opacity: 0, scale: 0.95, transition: { duration: 0.3 } }}
+            className="flex flex-col items-center text-center space-y-8 py-20"
+            role="status"
+            aria-live="polite"
+          >
+            <motion.div
+              initial={{ scale: 0 }}
+              animate={{ scale: 1 }}
+              transition={{ type: "spring", delay: 0.2 }}
+              className="w-20 h-20 rounded-full flex items-center justify-center bg-primary/10 text-primary border border-primary/20"
             >
-              <motion.div 
-                 initial={{ scale: 0 }} 
-                 animate={{ scale: 1 }} 
-                 transition={{ type: "spring", delay: 0.2 }}
-                 className="w-20 h-20 bg-emerald-500/10 dark:bg-primary/10 rounded-full flex items-center justify-center text-emerald-600 dark:text-primary border border-emerald-300/50 dark:border-primary/20 shadow-[0_0_30px_rgba(16,185,129,0.3)] dark:shadow-[0_0_30px_rgba(201,168,76,0.3)]"
-              >
-                <CheckCircle2 size={40} />
-              </motion.div>
-              <div className="space-y-4">
-                <h2 className="text-3xl md:text-5xl font-serif font-bold tracking-tight">{t.success.title}</h2>
-                <div className="text-sm text-muted-foreground font-light max-w-sm mx-auto leading-relaxed">
-                  {t.success.description}
-                </div>
-              </div>
-              <Button 
-                onClick={() => { setStatus("idle"); setRequestType(""); }}
-                className="bg-emerald-600 text-white dark:bg-primary dark:text-primary-foreground rounded-full mt-4 uppercase font-black text-[10px] tracking-widest px-10 py-6 hover:bg-emerald-700 dark:hover:bg-primary/90 transition-all shadow-xl shadow-emerald-500/20 dark:shadow-primary/20"
-              >
-                {t.success.button}
-              </Button>
+              <CheckCircle2 size={40} />
             </motion.div>
-          ) : (
-            <motion.div key="form" initial={{ opacity: 0, scale: 0.98 }} animate={{ opacity: 1, scale: 1, transition: { duration: 0.5 } }} exit={{ opacity: 0, scale: 0.95, transition: { duration: 0.3 } }} className="w-full">
-              
-              {/* Form Header */}
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-10 pb-6 border-b border-emerald-200/50 dark:border-border/30">
-                <h3 className="text-2xl md:text-3xl font-serif font-bold text-emerald-900 dark:text-foreground">{t.title}</h3>
-                <div className="flex items-center gap-3">
-                  <span className="relative flex h-2 w-2">
-                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span>
-                    <span className="relative inline-flex rounded-full h-2 w-2 bg-primary"></span>
-                  </span>
-                  <span className="text-[10px] font-black uppercase tracking-widest text-emerald-600 dark:text-primary">
-                    {t.secure}
-                  </span>
-                </div>
+            <div className="space-y-4">
+              <h2 className="text-3xl md:text-4xl font-serif font-bold tracking-tight text-foreground">
+                {t.success.title}
+              </h2>
+              <div className="text-sm text-muted-foreground font-light max-w-sm mx-auto leading-relaxed">
+                {t.success.description}
               </div>
+            </div>
+            <Button
+              onClick={() => { setStatus("idle"); setRequestType(""); }}
+              className="rounded-full bg-primary text-primary-foreground uppercase font-black text-[10px] tracking-widest px-10 py-6 hover:bg-primary/90 transition-colors"
+            >
+              {t.success.button}
+            </Button>
+          </motion.div>
+        ) : (
+          <motion.div
+            key="form"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1, transition: { duration: 0.5 } }}
+            exit={{ opacity: 0, transition: { duration: 0.3 } }}
+            className="w-full"
+          >
+            {/* En-tête léger : intitulé du formulaire et état de la transmission */}
+            <div className="flex flex-wrap items-center justify-between gap-4 mb-8">
+              <h2 className="text-xl md:text-2xl font-serif font-bold text-foreground">
+                {t.title}
+              </h2>
+              <div className="flex items-center gap-2.5">
+                <span className="relative flex h-2 w-2">
+                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75" />
+                  <span className="relative inline-flex rounded-full h-2 w-2 bg-primary" />
+                </span>
+                <span className="text-[10px] font-black uppercase tracking-[0.2em] text-primary">
+                  {t.secure}
+                </span>
+              </div>
+            </div>
 
-              <form onSubmit={handleSubmit} className="space-y-8">
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-                  <Field label={t.fields.name.label} name="name" placeholder={t.fields.name.placeholder} required />
-                  <Field label={t.fields.email.label} name="email" type="email" placeholder={t.fields.email.placeholder} required />
-                </div>
-                
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-                   <div className="space-y-3 group/input">
-                     <label className="text-[10px] uppercase font-bold tracking-[0.2em] text-emerald-700/60 dark:text-muted-foreground/60 transition-colors group-focus-within/input:text-emerald-600 dark:group-focus-within/input:text-primary">
-                       {t.fields.requestType.label}
-                     </label>
-                     <Select value={requestType} onValueChange={setRequestType}>
-                       <SelectTrigger className="bg-white/80 dark:bg-muted/10 border-emerald-200/60 dark:border-border/50 rounded-md h-14 focus:ring-2 focus:ring-emerald-500/20 dark:focus:ring-primary/20 focus:border-emerald-500 dark:focus:border-primary/40 transition-all text-sm font-medium shadow-sm hover:bg-emerald-50 dark:hover:bg-muted/20 hover:border-emerald-300 dark:hover:border-primary/30 outline-none">
-                         <SelectValue placeholder={t.fields.requestType.placeholder} />
-                       </SelectTrigger>
-                       <SelectContent className="rounded-xl border-emerald-200/50 dark:border-border/40 bg-white/95 dark:bg-card/95 backdrop-blur-xl">
-                         {Object.entries(t.fields.requestType.options).map(([key, value]) => (
-                           <SelectItem key={key} value={key} className="text-sm cursor-pointer">{value as string}</SelectItem>
-                         ))}
-                       </SelectContent>
-                     </Select>
-                   </div>
-                   
-                   <Field label={t.fields.subject.label} name="subject" placeholder={t.fields.subject.placeholder} required />
-                </div>
-
-                <div className="space-y-3 group/field">
-                  <label className="text-[10px] uppercase font-bold tracking-[0.2em] text-emerald-700/60 dark:text-muted-foreground/60 transition-colors group-focus-within/field:text-emerald-600 dark:group-focus-within/field:text-primary">
-                    {t.fields.message.label}
-                  </label>
-                  <Textarea 
-                    name="message"
-                    placeholder={t.fields.message.placeholder} 
-                    className="bg-white/80 dark:bg-muted/10 border-emerald-200/60 dark:border-border/50 rounded-md min-h-[160px] focus:ring-2 focus:ring-emerald-500/20 dark:focus:ring-primary/20 focus:border-emerald-500 dark:focus:border-primary/40 transition-all text-sm font-light shadow-inner resize-none hover:bg-emerald-50 dark:hover:bg-muted/20 outline-none"
+            <form onSubmit={handleSubmit} className="space-y-6">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-5 md:gap-6">
+                <div className="group/field">
+                  <label htmlFor="contact-name" className={LABEL_CLASS}>{t.fields.name.label}</label>
+                  <Input
+                    id="contact-name"
+                    name="name"
+                    placeholder={t.fields.name.placeholder}
                     required
+                    autoComplete="name"
+                    className={`${FIELD_CLASS} h-12`}
                   />
                 </div>
+                <div className="group/field">
+                  <label htmlFor="contact-email" className={LABEL_CLASS}>{t.fields.email.label}</label>
+                  <Input
+                    id="contact-email"
+                    name="email"
+                    type="email"
+                    placeholder={t.fields.email.placeholder}
+                    required
+                    autoComplete="email"
+                    className={`${FIELD_CLASS} h-12`}
+                  />
+                </div>
+              </div>
 
-                <Button 
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-5 md:gap-6">
+                <div className="group/field">
+                  <label htmlFor="contact-type" className={LABEL_CLASS}>{t.fields.requestType.label}</label>
+                  <Select value={requestType} onValueChange={setRequestType}>
+                    <SelectTrigger id="contact-type" className={`${FIELD_CLASS} h-12`}>
+                      <SelectValue placeholder={t.fields.requestType.placeholder} />
+                    </SelectTrigger>
+                    <SelectContent className="rounded-xl border-border/40 bg-card/95 backdrop-blur-xl">
+                      {Object.entries(t.fields.requestType.options).map(([key, value]) => (
+                        <SelectItem key={key} value={key} className="text-sm cursor-pointer">
+                          {value as string}
+                        </SelectItem>
+                      ))}
+                    </SelectContent>
+                  </Select>
+                </div>
+
+                <div className="group/field">
+                  <label htmlFor="contact-subject" className={LABEL_CLASS}>{t.fields.subject.label}</label>
+                  <Input
+                    id="contact-subject"
+                    name="subject"
+                    placeholder={t.fields.subject.placeholder}
+                    required
+                    className={`${FIELD_CLASS} h-12`}
+                  />
+                </div>
+              </div>
+
+              <div className="group/field">
+                <label htmlFor="contact-message" className={LABEL_CLASS}>{t.fields.message.label}</label>
+                <Textarea
+                  id="contact-message"
+                  name="message"
+                  placeholder={t.fields.message.placeholder}
+                  required
+                  className={`${FIELD_CLASS} min-h-[170px] resize-none font-light py-3`}
+                />
+              </div>
+
+              <div className="pt-2 flex justify-center md:justify-end">
+                <Button
+                  type="submit"
                   disabled={status === "loading"}
-                  className="w-full bg-emerald-600 text-white dark:bg-primary dark:text-primary-foreground rounded-lg h-16 font-bold uppercase tracking-[0.2em] text-xs hover:scale-[1.01] active:scale-95 transition-all shadow-xl shadow-emerald-500/20 dark:shadow-primary/20 group/submit relative overflow-hidden"
+                  className="group/submit h-14 w-full md:w-auto pl-8 pr-3 rounded-full bg-primary text-primary-foreground text-[11px] font-black uppercase tracking-[0.2em] hover:bg-primary/90 disabled:opacity-70 transition-colors shadow-lg shadow-primary/20"
                 >
-                  {/* Subtle shine effect on button */}
-                  <div className="absolute inset-0 -translate-x-[150%] bg-gradient-to-r from-transparent via-white/20 dark:via-background/10 to-transparent group-hover/submit:translate-x-[150%] transition-transform duration-[1500ms]" />
-                  
                   {status === "loading" ? (
-                    <span className="flex items-center gap-3">
+                    <span className="flex items-center justify-center gap-3">
                       <Loader2 className="animate-spin" size={18} /> {t.submitting}
                     </span>
                   ) : (
-                    <span className="flex items-center gap-4 relative z-10">
+                    <span className="flex items-center justify-center gap-4">
                       {t.submit}
-                      <ArrowRight size={16} className="group-hover/submit:translate-x-1 transition-transform" />
+                      <span className="w-9 h-9 rounded-full bg-primary-foreground/15 flex items-center justify-center transition-transform duration-300 group-hover/submit:rotate-45">
+                        <ArrowUpRight size={16} />
+                      </span>
                     </span>
                   )}
                 </Button>
-              </form>
-            </motion.div>
-          )}
-        </AnimatePresence>
-      </motion.div>
-    </div>
-  );
-}
-
-function Field({ label, ...props }: any) {
-  return (
-    <div className="space-y-3 group/input">
-      <label className="text-[10px] uppercase font-bold tracking-[0.2em] text-emerald-700/60 dark:text-muted-foreground/60 transition-colors group-focus-within/input:text-emerald-600 dark:group-focus-within/input:text-primary">{label}</label>
-      <Input 
-        {...props}
-        className="bg-white/80 dark:bg-muted/10 border-emerald-200/60 dark:border-border/50 rounded-md h-14 focus:ring-2 focus:ring-emerald-500/20 dark:focus:ring-primary/20 focus:border-emerald-500 dark:focus:border-primary/40 transition-all text-sm font-medium shadow-sm hover:bg-emerald-50 dark:hover:bg-muted/20 hover:border-emerald-300 dark:hover:border-primary/30 outline-none"
-      />
+              </div>
+            </form>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </div>
   );
 }

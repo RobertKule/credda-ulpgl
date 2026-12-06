@@ -2,30 +2,22 @@
 
 import React from "react";
 import { m as motion } from "framer-motion";
-import { Play, ZoomIn, Film, Images } from "lucide-react";
+import { Play, ZoomIn, Images, Film } from "lucide-react";
 import Image from "next/image";
 
 import type { MediaItem } from "@/lib/mediatheque/types";
+import MediaPreview from "./MediaPreview";
 
 interface MediaCardProps {
   media: MediaItem;
   onClick: () => void;
 }
 
-/** Extrait la miniature YouTube depuis une URL YT */
-function getYoutubeThumbnail(url: string): string | null {
-  const ytRegex =
-    /(?:youtube\.com\/(?:[^\/]+\/.+\/|(?:v|e(?:mbed)?)\/|.*[?&]v=)|youtu\.be\/)([^"&?\/\s]{11})/i;
-  const match = url.match(ytRegex);
-  return match?.[1] ? `https://img.youtube.com/vi/${match[1]}/hqdefault.jpg` : null;
-}
-
 export default function MediaCard({ media, onClick }: MediaCardProps) {
   const isAlbum = media.files && media.files.length > 1;
   const isVideo = media.type === "VIDEO";
 
-  // Pour les vidéos, on n'affiche pas la couverture :
-  // on reste sur un placeholder graphique avec une icône play.
+  // Les vidéos passent par MediaPreview, qui sait extraire un aperçu réel.
   const resolvedThumbnail: string | null = isVideo ? null : media.thumbnailUrl || null;
 
   return (
@@ -56,10 +48,16 @@ export default function MediaCard({ media, onClick }: MediaCardProps) {
             />
           )
         ) : isVideo ? (
-          /* Placeholder élégant pour les vidéos sans cover */
-          <div className="w-full h-full bg-gradient-to-br from-violet-950 via-slate-900 to-zinc-900 flex items-center justify-center">
-            <Film size={40} className="text-violet-400/40" />
-          </div>
+          /* Aperçu réel : vignette fournie, miniature YouTube,
+             ou image extraite du fichier vidéo à 1,5 seconde. */
+          <MediaPreview
+            url={media.url}
+            thumbnailUrl={media.thumbnailUrl}
+            coverImageUrl={media.coverImageUrl}
+            title={media.title}
+            sizes="(max-width: 768px) 50vw, 33vw"
+            showPlayIcon={false}
+          />
         ) : (
           <div className="w-full h-full bg-muted/30" />
         )}

@@ -46,6 +46,7 @@ interface PublicationItem {
   pdfUrl?: string;
   status: ContentStatus;
   createdAt: string;
+  publishedAt?: string | null;
 }
 
 export default function PublicationsClient({ locale, initialData, userRole }: { locale: string, initialData: PublicationItem[], userRole?: string }) {
@@ -67,7 +68,8 @@ export default function PublicationsClient({ locale, initialData, userRole }: { 
           content: "",
           status: ContentStatus.DRAFT,
           imageUrl: "",
-          pdfUrl: ""
+          pdfUrl: "",
+          publishedAt: ""
         });
         setFormStep(1);
         setEditorMode("WRITE");
@@ -111,6 +113,7 @@ export default function PublicationsClient({ locale, initialData, userRole }: { 
     status: ContentStatus;
     imageUrl: string;
     pdfUrl: string;
+    publishedAt: string;
   };
   const emptyForm = {
     title: "",
@@ -120,7 +123,8 @@ export default function PublicationsClient({ locale, initialData, userRole }: { 
     content: "",
     status: ContentStatus.DRAFT,
     imageUrl: "",
-    pdfUrl: ""
+    pdfUrl: "",
+    publishedAt: ""
   } as FormData;
   const [formData, setFormData] = useState<FormData>(emptyForm);
   const setField = (field: string, value: string | Domain | ContentStatus) => setFormData(prev => ({ ...prev, [field]: value }));
@@ -242,7 +246,8 @@ export default function PublicationsClient({ locale, initialData, userRole }: { 
         content: item.content || "",
         status: item.status,
         imageUrl: item.imageUrl || "",
-        pdfUrl: item.pdfUrl || ""
+        pdfUrl: item.pdfUrl || "",
+        publishedAt: item.publishedAt ? item.publishedAt.slice(0, 10) : ""
       });
     } else {
       setEditingItem(null);
@@ -263,7 +268,8 @@ export default function PublicationsClient({ locale, initialData, userRole }: { 
         content: formData.content,
         status: formData.status,
         imageUrl: formData.imageUrl || undefined,
-        pdfUrl: formData.pdfUrl || undefined
+        pdfUrl: formData.pdfUrl || undefined,
+        publishedAt: formData.publishedAt || null
       };
       try {
         if (editingItem) {
@@ -883,6 +889,22 @@ export default function PublicationsClient({ locale, initialData, userRole }: { 
                                <span className="text-sm font-medium dark:text-zinc-300">Garder en brouillon</span>
                              </label>
                            </div>
+                        </div>
+
+                        <div className="pt-4 border-t border-slate-100 dark:border-zinc-800">
+                           <label htmlFor="pub-date" className="block text-xs font-bold text-slate-700 dark:text-zinc-300 uppercase tracking-wider mb-3">
+                             Date de publication
+                           </label>
+                           <input
+                             id="pub-date"
+                             type="date"
+                             value={formData.publishedAt}
+                             onChange={(e) => setField("publishedAt", e.target.value)}
+                             className="w-full sm:w-auto rounded-xl border border-slate-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 px-4 py-2.5 text-sm text-slate-900 dark:text-zinc-100 focus:border-green-600 focus:outline-none focus:ring-2 focus:ring-green-600/20"
+                           />
+                           <p className="mt-2 text-xs text-slate-500 dark:text-zinc-500">
+                             Laisser vide pour conserver la date de creation. Cette date est celle affichee sur le site et sert au classement.
+                           </p>
                         </div>
 
                       </div>

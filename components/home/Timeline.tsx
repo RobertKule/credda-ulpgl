@@ -2,7 +2,7 @@
 
 import { m as motion } from "framer-motion";
 import { useTranslations } from "next-intl";
-import { GraduationCap, Milestone, Globe, Cpu, Rocket, History, CheckCircle2 } from "lucide-react";
+import { GraduationCap, Scale, BarChart3, Users, Globe, Handshake, Activity, Rocket, CheckCircle2 } from "lucide-react";
 import React from "react";
 
 interface TimelineEvent {
@@ -14,45 +14,20 @@ interface TimelineEvent {
 
 const Timeline = () => {
   const t = useTranslations("HomePage.Timeline");
+  // Les jalons proviennent de la même source que la page À propos : les
+  // réalisations documentées du centre, pour éviter deux récits divergents.
+  const tHistory = useTranslations("AboutPage.history");
 
-  const events: TimelineEvent[] = [
-    {
-      year: "2008",
-      title: t("items.2008.title") ?? "Création du centre",
-      description: t("items.2008.description") ?? "Fondation du Centre de Recherche et d’Études pour le Développement (CREDDA).",
-      icon: GraduationCap,
-    },
-    {
-      year: "2012",
-      title: t("items.2012.title") ?? "Structuration académique",
-      description: t("items.2012.description") ?? "Renforcement des axes de recherche et programmes scientifiques structurés.",
-      icon: Milestone,
-    },
-    {
-      year: "2016",
-      title: t("items.2016.title") ?? "Expansion des activités",
-      description: t("items.2016.description") ?? "Extension des domaines de recherche et partenariats académiques régionaux.",
-      icon: Globe,
-    },
-    {
-      year: "2020",
-      title: t("items.2020.title") ?? "Digitalisation du centre",
-      description: t("items.2020.description") ?? "Introduction des outils numériques et archivage digital des publications.",
-      icon: Cpu,
-    },
-    {
-      year: "2023",
-      title: t("items.2023.title") ?? "Transformation moderne",
-      description: t("items.2023.description") ?? "Modernisation de l’infrastructure et structuration plateforme digitale.",
-      icon: Rocket,
-    },
-    {
-      year: "2026",
-      title: t("items.2026.title") ?? "CREDDA ULPGL",
-      description: t("items.2026.description") ?? "Lancement de la plateforme actuelle et digitalisation complète des services.",
-      icon: History,
-    },
-  ];
+  const ICONS = [GraduationCap, Scale, BarChart3, Users, Globe, Handshake, Activity, Rocket];
+
+  const milestones = tHistory.raw("timeline") as { year: string; title: string; desc: string }[];
+
+  const events: TimelineEvent[] = milestones.map((m, i) => ({
+    year: m.year,
+    title: m.title,
+    description: m.desc,
+    icon: ICONS[i % ICONS.length],
+  }));
 
   return (
     <div className="py-12 md:py-24">
@@ -123,7 +98,7 @@ const Timeline = () => {
                     {index === events.length - 1 && (
                        <div className={`mt-4 flex items-center gap-2 text-primary font-bold text-xs uppercase tracking-tighter ${isEven ? 'justify-end' : 'justify-start'}`}>
                          <CheckCircle2 size={14} />
-                         <span>Phase Actuelle</span>
+                         <span>{t("latest") ?? "Réalisation la plus récente"}</span>
                        </div>
                     )}
                   </motion.div>
