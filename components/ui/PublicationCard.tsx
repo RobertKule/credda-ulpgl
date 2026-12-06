@@ -2,7 +2,7 @@
 
 import React from "react";
 import { m as motion } from "framer-motion";
-import { BookOpen, Calendar, ArrowRight } from "lucide-react";
+import { Calendar, ArrowRight } from "lucide-react";
 import Link from "next/link";
 import Image from "next/image";
 import { Badge } from "@/components/ui/badge";
@@ -19,94 +19,74 @@ const EASE = [0.16, 1, 0.3, 1] as const;
 
 export default function PublicationCard({ doc, locale, delay = 0 }: PublicationCardProps) {
   const t = useTranslations("ResearchPage.article");
-  
-  const dateStr = doc.createdAt ? new Date(doc.createdAt).toLocaleDateString(locale, {
-    year: 'numeric',
-    month: 'long'
-  }) : "2026";
 
-  const year = doc.createdAt ? new Date(doc.createdAt).getFullYear() : "2026";
-  const category = doc.category || (doc.type === 'publication' ? "Publication" : "Recherche");
-  const fallbackImage = doc.type === 'publication' ? "/images/library.webp" : "/images/director3.webp";
+  const dateStr = doc.createdAt
+    ? new Date(doc.createdAt).toLocaleDateString(locale, { day: "numeric", month: "short", year: "numeric" })
+    : "";
+
+  const category = doc.category || (doc.type === "publication" ? "Publication" : "Recherche");
+  const fallbackImage = doc.type === "publication" ? "/images/library.webp" : "/images/director3.webp";
 
   return (
-    <motion.div
+    <motion.article
       layout
       initial={{ opacity: 0, y: 40 }}
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, scale: 0.95 }}
       transition={{ duration: 0.8, delay, ease: EASE }}
-      className="group relative flex flex-col h-full bg-background/40 dark:bg-card/20 backdrop-blur-sm border border-border/50 hover:border-primary/40 transition-all duration-700 hover:shadow-[0_30px_60px_-15px_rgba(0,0,0,0.2)] dark:hover:shadow-[0_30px_60px_-15px_rgba(0,0,0,0.5)] overflow-hidden rounded-md"
+      className="group relative flex h-full flex-col overflow-hidden rounded-xl border border-border/50 bg-card p-3 shadow-sm transition-all duration-500 hover:-translate-y-1 hover:shadow-xl hover:shadow-black/5 dark:hover:shadow-black/30"
     >
-      {/* Border Animation Lines */}
-      <span className="absolute top-0 left-1/2 h-0.5 w-0 bg-primary group-hover:w-full group-hover:left-0 transition-all duration-500 ease-out z-10" />
-      <span className="absolute bottom-0 left-1/2 h-0.5 w-0 bg-primary group-hover:w-full group-hover:left-0 transition-all duration-500 ease-out z-10" />
-      <span className="absolute left-0 top-1/2 w-0.5 h-0 bg-primary group-hover:h-full group-hover:top-0 transition-all duration-500 ease-out z-10" />
-      <span className="absolute right-0 top-1/2 w-0.5 h-0 bg-primary group-hover:h-full group-hover:top-0 transition-all duration-500 ease-out z-10" />
+      {/* Bordure dynamique conservée */}
+      <span className="pointer-events-none absolute top-0 left-1/2 z-20 h-0.5 w-0 bg-primary transition-all duration-500 ease-out group-hover:left-0 group-hover:w-full" />
+      <span className="pointer-events-none absolute bottom-0 left-1/2 z-20 h-0.5 w-0 bg-primary transition-all duration-500 ease-out group-hover:left-0 group-hover:w-full" />
+      <span className="pointer-events-none absolute left-0 top-1/2 z-20 h-0 w-0.5 bg-primary transition-all duration-500 ease-out group-hover:top-0 group-hover:h-full" />
+      <span className="pointer-events-none absolute right-0 top-1/2 z-20 h-0 w-0.5 bg-primary transition-all duration-500 ease-out group-hover:top-0 group-hover:h-full" />
 
-      <Link href={`/publications/${doc.id}`} className="flex flex-col h-full">
-        {/* IMAGE CONTAINER */}
-        <div className="relative aspect-video overflow-hidden">
+      <Link href={`/publications/${doc.id}`} className="flex h-full flex-col focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-inset rounded-lg">
+        {/* Visuel */}
+        <div className="relative aspect-[16/10] w-full overflow-hidden rounded-lg bg-muted/40">
           <Image
             src={doc.coverImage || fallbackImage}
-            fill
             alt={doc.title || t("noTitle")}
-            className="object-cover transition-transform duration-1000 group-hover:scale-110 grayscale group-hover:grayscale-0 opacity-80 group-hover:opacity-100"
+            fill
+            sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
+            className="object-cover transition-transform duration-[1200ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.05]"
           />
-          
-          {/* Overlay Gradient */}
-          <div className="absolute inset-0 bg-gradient-to-t from-background/90 via-transparent to-transparent opacity-60 group-hover:opacity-30 transition-opacity duration-700" />
 
-          {/* Category Badge Floating */}
-          <div className="absolute top-4 left-4">
-            <Badge 
-              variant="emerald" 
-              className="px-3 py-1 text-[8px] font-black uppercase tracking-widest border border-emerald/20 bg-emerald/5 backdrop-blur-md"
+          {category && (
+            <Badge
+              variant="emerald"
+              className="absolute left-3 top-3 border border-white/20 bg-black/45 px-3 py-1 text-[9px] font-bold uppercase tracking-widest text-white backdrop-blur-md"
             >
               {category}
             </Badge>
-          </div>
-
-          {/* Type Badge Floating (Publication vs Article) */}
-          <div className="absolute top-4 right-4">
-            <div className="px-2 py-1 bg-black/40 backdrop-blur-md rounded-sm border border-white/10 text-[7px] font-bold text-white/70 uppercase tracking-widest">
-              {doc.type}
-            </div>
-          </div>
+          )}
         </div>
 
-        {/* CONTENT AREA */}
-        <div className="p-6 lg:p-8 flex flex-col flex-1 min-h-[220px]">
-          <h4 className="text-lg lg:text-xl font-serif font-bold text-foreground mb-3 leading-tight group-hover:text-primary transition-colors duration-500 line-clamp-2">
+        {/* Texte */}
+        <div className="flex flex-1 flex-col px-3 pt-5 pb-3">
+          <h3 className="text-base lg:text-lg font-serif font-bold leading-snug text-foreground transition-colors duration-300 group-hover:text-primary line-clamp-2">
             {doc.title || t("noTitle")}
-          </h4>
+          </h3>
 
-          <p className="text-[11px] lg:text-xs text-muted-foreground line-clamp-3 font-light leading-relaxed mb-6 italic opacity-70 group-hover:opacity-100 transition-opacity duration-500">
-            &ldquo;{doc.excerpt || doc.content?.substring(0, 80) || t("noExcerpt")}...&rdquo;
+          <p className="mt-3 text-[13px] font-light leading-relaxed text-muted-foreground line-clamp-3">
+            {doc.excerpt || doc.content?.substring(0, 140) || t("noExcerpt")}
           </p>
 
-          {/* FOOTER CARD */}
-          <div className="mt-auto pt-6 border-t border-border/50 flex items-center justify-between">
-            <div className="flex items-center gap-2">
-              <Calendar size={12} className="text-primary opacity-50" />
-              <span className="text-[9px] font-bold text-muted-foreground uppercase tracking-widest">
-                {year}
-              </span>
-            </div>
-            
-            <div className="flex items-center gap-2 text-primary font-black text-[10px] uppercase tracking-widest group/arrow transition-colors duration-300">
-              <span className="opacity-80 group-hover/arrow:opacity-100">{t("readMore") || "Lire plus"}</span>
-              <motion.div
-                initial={{ x: 0 }}
-                whileHover={{ x: 5 }}
-                transition={{ duration: 0.3 }}
-              >
-                <ArrowRight size={14} className="text-primary" />
-              </motion.div>
-            </div>
+          {/* Pied de carte */}
+          <div className="mt-auto flex items-center justify-between gap-3 pt-6">
+            <span className="inline-flex items-center gap-2 text-[11px] text-muted-foreground/70">
+              <Calendar size={13} className="text-primary/60 shrink-0" aria-hidden />
+              {dateStr}
+            </span>
+
+            <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-primary">
+              {t("readMoreShort")}
+              <ArrowRight size={13} className="transition-transform duration-300 group-hover:translate-x-1" />
+            </span>
           </div>
         </div>
       </Link>
-    </motion.div>
+    </motion.article>
   );
 }

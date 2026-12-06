@@ -548,7 +548,8 @@
       "readingTime": "Reading: {time} min",
       "pdf": "PDF version",
       "noExcerpt": "No abstract available",
-      "noTitle": "Title not available"
+      "noTitle": "Title not available",
+      "readMoreShort": "Read more"
     },
     "empty": {
       "title": "Archives being digitized",

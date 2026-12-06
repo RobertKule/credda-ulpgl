@@ -546,7 +546,8 @@
       "readingTime": "Kusoma: dkk {time}",
       "pdf": "Toleo la PDF",
       "noExcerpt": "Hakuna muhtasari unaopatikana",
-      "noTitle": "Kichwa hakipatikani"
+      "noTitle": "Kichwa hakipatikani",
+      "readMoreShort": "Soma zaidi"
     },
     "empty": {
       "title": "Kumbukumbu zinapakiwa kidijitali",

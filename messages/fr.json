@@ -382,7 +382,8 @@
       "readingTime": "Lecture : {time} min",
       "pdf": "Version PDF",
       "noExcerpt": "Aucun résumé disponible",
-      "noTitle": "Titre non disponible"
+      "noTitle": "Titre non disponible",
+      "readMoreShort": "Lire la suite"
     },
     "empty": {
       "title": "Archives en cours de numérisation",
