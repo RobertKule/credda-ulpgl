@@ -1676,7 +1676,10 @@
       "next": "Next",
       "prev": "Previous",
       "close": "Close",
-      "info": "Image Details"
+      "info": "Image Details",
+      "copy_link": "Copy link",
+      "link_copied": "Link copied",
+      "share": "Share"
     },
     "Dashboard": {
       "dashboard_title": "Dashboard",

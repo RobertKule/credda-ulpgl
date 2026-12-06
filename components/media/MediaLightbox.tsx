@@ -3,10 +3,11 @@
 import React from "react";
 import { createPortal } from "react-dom";
 import { m as motion, AnimatePresence } from "framer-motion";
-import { X, ChevronLeft, ChevronRight, Play, Film, Images } from "lucide-react";
+import { X, ChevronLeft, ChevronRight, Play, Film, Images, Link2, Check, Share2 } from "lucide-react";
 import Image from "next/image";
-import { useTranslations } from "next-intl";
+import { useTranslations, useLocale } from "next-intl";
 import type { MediaItem } from "@/lib/mediatheque/types";
+import { buildMediaShareUrl } from "./useMediaDeepLink";
 
 // ─── Helpers ────────────────────────────────────────────────────────────────
 
@@ -51,11 +52,12 @@ export default function MediaLightbox({
   onNext,
   onPrev,
 }: MediaLightboxProps) {
-  // eslint-disable-next-line @typescript-eslint/no-unused-vars
   const t = useTranslations("MediaCenter.modal");
+  const locale = useLocale();
   const [currentFileIndex, setCurrentFileIndex] = React.useState(0);
   const [isPlaying, setIsPlaying] = React.useState(false);
   const [mounted, setMounted] = React.useState(false);
+  const [copied, setCopied] = React.useState(false);
 
   React.useEffect(() => {
     setMounted(true);
@@ -65,6 +67,7 @@ export default function MediaLightbox({
   React.useEffect(() => {
     setIsPlaying(false);
     setCurrentFileIndex(0);
+    setCopied(false);
   }, [media]);
 
   // Keyboard shortcuts and body scroll lock
@@ -102,6 +105,34 @@ export default function MediaLightbox({
   const isAlbum = files.length > 1;
   const videoPlayUrl = media.url;
   const embedUrl = isVideo ? getEmbedUrl(videoPlayUrl) : null;
+
+  const shareUrl = buildMediaShareUrl(locale, media.id);
+
+  const handleCopyLink = async () => {
+    try {
+      await navigator.clipboard.writeText(shareUrl);
+    } catch {
+      // Safari sans permission presse-papiers, ou page non sécurisée :
+      // la sélection manuelle reste possible sur le champ affiché.
+      const field = document.getElementById(`media-share-${media.id}`);
+      if (field instanceof HTMLInputElement) {
+        field.select();
+        return;
+      }
+      return;
+    }
+    setCopied(true);
+    window.setTimeout(() => setCopied(false), 2200);
+  };
+
+  const handleNativeShare = async () => {
+    if (!navigator.share) return;
+    try {
+      await navigator.share({ title: media.title, url: shareUrl });
+    } catch {
+      // Partage refusé ou annulé par l'utilisateur : rien à signaler.
+    }
+  };
 
   const handleNextFile = () => {
     setCurrentFileIndex((p) => (p + 1) % files.length);
@@ -327,6 +358,36 @@ export default function MediaLightbox({
                     ← Retour à la couverture
                   </button>
                 )}
+
+                {/* Lien public et direct vers ce média */}
+                <div className="mt-2 flex flex-wrap items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={handleCopyLink}
+                    className="flex items-center gap-2 px-4 py-2 rounded-xl bg-primary/10 hover:bg-primary/20 text-primary text-[11px] font-bold uppercase tracking-widest transition-colors border border-primary/20"
+                  >
+                    {copied ? <Check size={14} /> : <Link2 size={14} />}
+                    {copied ? t("link_copied") : t("copy_link")}
+                  </button>
+                  {typeof navigator !== "undefined" && !!navigator.share && (
+                    <button
+                      type="button"
+                      onClick={handleNativeShare}
+                      className="sm:hidden flex items-center gap-2 px-4 py-2 rounded-xl bg-muted/50 hover:bg-muted text-muted-foreground hover:text-foreground text-[11px] font-bold uppercase tracking-widest transition-colors border border-border/50"
+                    >
+                      <Share2 size={14} /> {t("share")}
+                    </button>
+                  )}
+                  {/* Repli lisible quand le presse-papiers est refusé */}
+                  <input
+                    id={`media-share-${media.id}`}
+                    readOnly
+                    value={shareUrl}
+                    aria-label={t("copy_link")}
+                    onFocus={(e) => e.currentTarget.select()}
+                    className="min-w-0 flex-1 basis-full sm:basis-auto px-3 py-2 rounded-xl bg-muted/30 border border-border/50 text-[11px] text-muted-foreground font-mono truncate"
+                  />
+                </div>
               </div>
 
               {/* Album thumbnail strip */}

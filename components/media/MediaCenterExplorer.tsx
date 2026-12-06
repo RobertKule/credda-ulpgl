@@ -6,6 +6,7 @@ import { Image as ImageIcon, LayoutGrid, ChevronLeft, ChevronRight, Play } from 
 import { useTranslations } from "next-intl";
 import MediaCard from "./MediaCard";
 import MediaLightbox from "./MediaLightbox";
+import { useMediaDeepLink } from "./useMediaDeepLink";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import type { MediaItem } from "@/lib/mediatheque/types";
 
@@ -72,6 +73,30 @@ export default function MediaCenterExplorer({ media }: MediaCenterExplorerProps)
     const start = (galleryPage - 1) * ITEMS_PER_PAGE;
     return galleryImagesOnly.slice(start, start + ITEMS_PER_PAGE);
   }, [galleryImagesOnly, galleryPage, ITEMS_PER_PAGE]);
+
+  // ─── Lien public et direct : ?media=<id> ouvre le média correspondant ───
+  const openedId =
+    lightboxIndex !== null ? lightboxList[lightboxIndex]?.id ?? null : null;
+
+  useMediaDeepLink(
+    openedId,
+    (id) => {
+      const target = normalizedMedia.find((m) => String(m.id) === id);
+      if (!target) return;
+      // La visionneuse parcourt la liste de la section d'origine du média.
+      const list = target.type === "VIDEO" ? videoReports : galleryImagesOnly;
+      const index = list.findIndex((m) => m.id === target.id);
+      if (index === -1) return;
+      setLightboxList(list);
+      setLightboxIndex(index);
+      // Afficher aussi la page qui contient ce média, pour que la grille
+      // reste cohérente après fermeture de la visionneuse.
+      const targetPage = Math.floor(index / ITEMS_PER_PAGE) + 1;
+      if (target.type === "VIDEO") setVideoPage(targetPage);
+      else setGalleryPage(targetPage);
+    },
+    normalizedMedia.length > 0
+  );
 
   // Pre-load images for lightbox & body scroll lock
   React.useEffect(() => {

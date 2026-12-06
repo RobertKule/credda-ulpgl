@@ -1646,7 +1646,10 @@
       "next": "Suivant",
       "prev": "Précédent",
       "close": "Fermer",
-      "info": "Détails de l'image"
+      "info": "Détails de l'image",
+      "copy_link": "Copier le lien",
+      "link_copied": "Lien copié",
+      "share": "Partager"
     },
     "Dashboard": {
       "dashboard_title": "Tableau de Bord",

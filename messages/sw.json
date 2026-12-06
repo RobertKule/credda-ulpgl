@@ -1674,7 +1674,10 @@
       "next": "Inayofuata",
       "prev": "Iliyotangulia",
       "close": "Funga",
-      "info": "Maelezo ya Picha"
+      "info": "Maelezo ya Picha",
+      "copy_link": "Nakili kiungo",
+      "link_copied": "Kiungo kimenakiliwa",
+      "share": "Shiriki"
     },
     "Dashboard": {
       "dashboard_title": "Dashibodi",
