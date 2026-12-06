@@ -349,7 +349,8 @@
       "badge": "ILIANZISHWA MNAMO 2008 • UBORA WA KIAKADEMIA",
       "title": "Fikiria <italic>Sheria</italic>, Jenga Mustakabali.",
       "subtitle": "CREDDA ni kitovu cha utafiti wa kisheria katika RDC, ikiunganisha ukali wa kisayansi na ahadi ya kijamii.",
-      "breadcrumb": "Taasisi > Kuhusu"
+      "breadcrumb": "Taasisi > Kuhusu",
+      "display": "Kuhusu sisi"
     },
     "story": {
       "badge": "Mwanzo Wetu",
@@ -581,6 +582,54 @@
         "International Alert",
         "American Jewish World Service"
       ]
+    },
+    "statement": {
+      "badge": "Kituo",
+      "button": "Utaalamu wetu"
+    },
+    "marquee": "Kwa pamoja tutainua juu bendera ya utafiti katika bara la Afrika.",
+    "pillars": {
+      "items": [
+        {
+          "label": "Mwanzo",
+          "title": "Kilizinduliwa mwaka 2008 ULPGL-Goma.",
+          "desc": "Mpango wa utafiti uliojengwa pamoja na washirika: vyuo vikuu, mashirika ya kimataifa, asasi za kiraia, mitandao ya vijana na wanawake, na mahakama."
+        },
+        {
+          "label": "Mbinu",
+          "title": "Data za kuaminika, zilizokusanywa uwanjani.",
+          "desc": "Ukusanyaji, uchambuzi na usindikaji, ubunifu wa miradi na ufuatiliaji na tathmini, katika mazingira yenye migogoro, uhamaji na udhaifu wa kitaasisi."
+        },
+        {
+          "label": "Nafasi",
+          "title": "Daraja kati ya wananchi na taasisi.",
+          "desc": "Data zinazothibitishwa zinazoongoza sera za umma na mipango ya washirika, kwa manufaa ya wakimbizi wa ndani, watu wenye ulemavu na jamii zisizojiweza."
+        }
+      ]
+    },
+    "journey": {
+      "title": "Safari yetu ikiendelea.",
+      "scroll": "Sogeza kuona"
+    },
+    "reach": {
+      "title": "Utafiti wenye mizizi katika Maziwa Makuu.",
+      "desc": "Tafiti zilizofanyika Kivu Kaskazini, Kivu Kusini, Ituri na kwingineko, kwa taasisi za kitaifa na kimataifa."
+    },
+    "teamPreview": {
+      "badge": "Uongozi na timu",
+      "title": "Watu walio nyuma ya kituo.",
+      "cardText": "Timu yenye taaluma mbalimbali, ikiwa na zana za uchambuzi wa kina na wa kitakwimu, uchoraji ramani na uwasilishaji wa matokeo.",
+      "button": "Ona timu nzima"
+    },
+    "insights": {
+      "badge": "Kazi za hivi karibuni",
+      "title": "Machapisho yanayoongoza maamuzi yetu.",
+      "button": "Ona machapisho yote",
+      "readMore": "Soma zaidi"
+    },
+    "faq": {
+      "badge": "Maswali yanayoulizwa sana",
+      "title": "Una maswali? Tuna majibu."
     }
   },
   "ResearchPage": {

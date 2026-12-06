@@ -351,7 +351,8 @@
       "badge": "FOUNDED IN 2008 • ACADEMIC EXCELLENCE",
       "title": "Thinking the <italic>Law</italic>, Building the Future.",
       "subtitle": "CREDDA is the epicenter of legal research in the DRC, merging scientific rigor with social engagement.",
-      "breadcrumb": "Institution > About"
+      "breadcrumb": "Institution > About",
+      "display": "About us"
     },
     "story": {
       "badge": "Our Genesis",
@@ -583,6 +584,54 @@
         "International Alert",
         "American Jewish World Service"
       ]
+    },
+    "statement": {
+      "badge": "The centre",
+      "button": "Our expertise"
+    },
+    "marquee": "Together we will fly the flag of research high across the African continent.",
+    "pillars": {
+      "items": [
+        {
+          "label": "Origins",
+          "title": "Launched in 2008 at ULPGL-Goma.",
+          "desc": "A research agenda built with its partners: universities, international organisations, civil society, youth and women's networks, courts and tribunals."
+        },
+        {
+          "label": "Method",
+          "title": "Reliable data, collected in the field.",
+          "desc": "Collection, analysis and processing, project design and monitoring and evaluation, in settings marked by conflict, displacement and institutional fragility."
+        },
+        {
+          "label": "Role",
+          "title": "A bridge between people and institutions.",
+          "desc": "Verifiable data informing public policy and partners' programmes, for the benefit of displaced people, people living with disabilities and disadvantaged communities."
+        }
+      ]
+    },
+    "journey": {
+      "title": "Our journey in motion.",
+      "scroll": "Scroll to explore"
+    },
+    "reach": {
+      "title": "Research rooted in the Great Lakes.",
+      "desc": "Studies carried out in North Kivu, South Kivu, Ituri and beyond, for national and international institutions."
+    },
+    "teamPreview": {
+      "badge": "Leadership and team",
+      "title": "The people behind the centre.",
+      "cardText": "A qualified multidisciplinary team equipped for qualitative and quantitative analysis, mapping and reporting.",
+      "button": "See the whole team"
+    },
+    "insights": {
+      "badge": "Recent work",
+      "title": "The publications that inform our decisions.",
+      "button": "See all publications",
+      "readMore": "Read more"
+    },
+    "faq": {
+      "badge": "Frequently asked questions",
+      "title": "Questions? We have answers."
     }
   },
   "ResearchPage": {

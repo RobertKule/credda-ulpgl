@@ -1448,7 +1448,8 @@
       "badge": "FONDÉ EN 2008 • EXCELLENCE ACADÉMIQUE",
       "title": "Penser le <italic>Droit</italic>, Bâtir l'Avenir.",
       "subtitle": "Le CREDDA est l'épicentre de la recherche juridique en RDC, fusionnant rigueur scientifique et engagement social.",
-      "breadcrumb": "Institution > À Propos"
+      "breadcrumb": "Institution > À Propos",
+      "display": "À propos"
     },
     "story": {
       "badge": "Notre Genèse",
@@ -1680,6 +1681,54 @@
         "International Alert",
         "American Jewish World Service"
       ]
+    },
+    "statement": {
+      "badge": "Le centre",
+      "button": "Nos expertises"
+    },
+    "marquee": "Ensemble nous garderons très haut le drapeau de la recherche sur le continent africain.",
+    "pillars": {
+      "items": [
+        {
+          "label": "Genèse",
+          "title": "Lancé en 2008 à l'ULPGL-Goma.",
+          "desc": "Un agenda de recherche construit avec ses partenaires : universités, organismes internationaux, société civile, réseaux de jeunes et de femmes, cours et tribunaux."
+        },
+        {
+          "label": "Méthode",
+          "title": "Des données fiables, collectées sur le terrain.",
+          "desc": "Collecte, analyse et traitement, conception et suivi-évaluation de projets, dans des contextes marqués par les conflits, les déplacements et la fragilité institutionnelle."
+        },
+        {
+          "label": "Rôle",
+          "title": "Une passerelle entre la population et les institutions.",
+          "desc": "Des données vérifiables qui renseignent les politiques publiques et les programmes des partenaires, au bénéfice des personnes déplacées, des personnes vivant avec un handicap et des milieux défavorisés."
+        }
+      ]
+    },
+    "journey": {
+      "title": "Notre parcours en mouvement.",
+      "scroll": "Faire défiler"
+    },
+    "reach": {
+      "title": "Une recherche ancrée dans les Grands Lacs.",
+      "desc": "Des études menées au Nord-Kivu, au Sud-Kivu, en Ituri et au-delà, pour des institutions nationales et internationales."
+    },
+    "teamPreview": {
+      "badge": "Direction et équipe",
+      "title": "Les femmes et les hommes du centre.",
+      "cardText": "Une équipe multidisciplinaire qualifiée, outillée pour l'analyse qualitative et quantitative, la cartographie et la restitution des résultats.",
+      "button": "Voir toute l'équipe"
+    },
+    "insights": {
+      "badge": "Travaux récents",
+      "title": "Les publications qui éclairent nos décisions.",
+      "button": "Voir toutes les publications",
+      "readMore": "Lire la suite"
+    },
+    "faq": {
+      "badge": "Questions fréquentes",
+      "title": "Des questions ? Nous avons les réponses."
     }
   },
   "ProgrammesPage": {
