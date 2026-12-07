@@ -643,7 +643,7 @@
         },
         "email": {
           "title": "Email Officiel",
-          "value": "creddaulpgl@gmail.com"
+          "value": "creddaulpgl2006@gmail.com"
         },
         "hours": {
           "title": "Heures d'Ouverture",
@@ -698,7 +698,7 @@
       "items": [
         {
           "question": "Comment contacter le CREDDA ?",
-          "answer": "Par le formulaire de cette page, par courriel à creddaulpgl@gmail.com ou par téléphone au +243824174956. Le centre est joignable du lundi au vendredi, de 08:30 à 16:30."
+          "answer": "Par le formulaire de cette page, par courriel à creddaulpgl2006@gmail.com ou par téléphone au +243824174956. Le centre est joignable du lundi au vendredi, de 08:30 à 16:30."
         },
         {
           "question": "Quels types de demandes le centre traite-t-il ?",
@@ -1018,7 +1018,7 @@
         "line2": "Goma, Nord-Kivu, RDC."
       },
       "phone": "+243824174956",
-      "email": "creddaulpgl@gmail.com",
+      "email": "creddaulpgl2006@gmail.com",
       "website": "https://credda.ulpgl.net"
     },
     "bottom": {
