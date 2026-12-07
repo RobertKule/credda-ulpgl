@@ -75,7 +75,7 @@ export default function PrivacyPage() {
               {t("footer.description")}
             </p>
             <a 
-              href="mailto:creddaulpgl@gmail.com" 
+              href="mailto:creddaulpgl2006@gmail.com" 
               className="inline-flex items-center px-8 py-4 bg-slate-900 text-white rounded-md font-bold hover:bg-slate-800 transition-colors"
             >
               {t("footer.cta")}
