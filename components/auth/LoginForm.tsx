@@ -21,9 +21,11 @@ import { Input } from "@/components/ui/input";
 import { useTranslations } from "next-intl";
 import { signIn } from "next-auth/react";
 import Image from "next/image";
+import LoginShowcase, { type LoginSlide } from "./LoginShowcase";
 
-export function LoginForm() {
-  const { locale } = useParams<{ locale: string }>();
+export function LoginForm({ slides = [], locale: localeProp }: { slides?: LoginSlide[]; locale?: string }) {
+  const params = useParams<{ locale: string }>();
+  const locale = localeProp ?? params.locale;
   const router = useRouter();
   const t = useTranslations("LoginPage");
 
@@ -84,66 +86,63 @@ export function LoginForm() {
   if (!mounted) return null;
 
   return (
-    <div className="min-h-screen w-full relative overflow-hidden flex items-center justify-center">
-      {/* ── Full-screen background image ── */}
-      <div className="absolute inset-0 z-0">
-        <Image
-          src="/images/home/cta.jpg"
-          alt="CREDDA Background"
-          fill
-          className="object-cover object-center"
-          priority
-        />
-      </div>
+    <div className="min-h-screen w-full bg-background lg:p-4">
+      <div className="flex min-h-screen w-full flex-col lg:min-h-[calc(100vh-2rem)] lg:flex-row lg:gap-4">
 
-
-      {/* ── Centered Card ── */}
-      <motion.div
-        initial={{ opacity: 0, y: 20, scale: 0.98 }}
-        animate={{ opacity: 1, y: 0, scale: 1 }}
-        transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-        className="relative z-10 w-full max-w-md lg:max-w-xl mx-4"
-      >
-        {/* Glass card */}
-        <div className="bg-background/80 dark:bg-background/70 backdrop-blur-2xl border border-white/10 rounded-3xl shadow-2xl overflow-hidden">
-          
-          {/* Card Header */}
-          <div className="px-8 pt-10 pb-6 border-b border-border/20 text-center">
-            <div className="flex flex-col items-center gap-2 mb-6">
-              <div className="w-10 h-10 rounded-xl border border-border/30 bg-background/80 flex items-center justify-center shadow-sm">
+        {/* ── Colonne formulaire ── */}
+        <section className="flex flex-1 flex-col px-6 py-8 sm:px-12 lg:px-16 xl:px-24">
+          {/* Barre haute : marque + retour au site */}
+          <div className="flex items-center justify-between">
+            <Link href="/" className="flex items-center gap-3 group">
+              <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-border/40 bg-card shadow-sm">
                 <Image src="/logocredda.png" alt="CREDDA" width={22} height={22} className="dark:invert" />
-              </div>
-              <div>
-                <p className="text-[9px] font-black uppercase tracking-[0.3em] text-primary">CREDDA • ULPGL</p>
-                <p className="text-[11px] text-muted-foreground font-medium">Portail Institutionnel</p>
-              </div>
-            </div>
-
-            <AnimatePresence mode="wait">
-              {view === "login" ? (
-                <motion.div key="login-header" initial={{ opacity: 0, x: 10 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -10 }} transition={{ duration: 0.2 }}>
-                  <h1 className="text-2xl font-serif font-bold text-foreground tracking-tight">
-                    {t("form_header.login_title")}
-                  </h1>
-                  <p className="text-sm text-muted-foreground mt-1 font-light">
-                    {t("form_header.login_subtitle")}
-                  </p>
-                </motion.div>
-              ) : (
-                <motion.div key="forgot-header" initial={{ opacity: 0, x: 10 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -10 }} transition={{ duration: 0.2 }}>
-                  <h1 className="text-2xl font-serif font-bold text-foreground tracking-tight">
-                    {t("form_header.forgot_title")}
-                  </h1>
-                  <p className="text-sm text-muted-foreground mt-1 font-light">
-                    {t("form_header.forgot_subtitle")}
-                  </p>
-                </motion.div>
-              )}
-            </AnimatePresence>
+              </span>
+              <span>
+                <span className="block text-[10px] font-black uppercase tracking-[0.3em] text-primary">CREDDA • ULPGL</span>
+                <span className="block text-[11px] font-medium text-muted-foreground">Portail Institutionnel</span>
+              </span>
+            </Link>
+            <Link
+              href="/"
+              className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-widest text-muted-foreground transition-colors hover:text-primary"
+            >
+              <ArrowRight size={12} className="rotate-180" />
+              {t("header.back")}
+            </Link>
           </div>
 
-          {/* Card Body — Forms */}
-          <div className="px-8 py-8">
+          {/* Formulaire centré */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+            className="mx-auto my-auto w-full max-w-md py-12"
+          >
+            <div className="mb-10">
+              <AnimatePresence mode="wait">
+                {view === "login" ? (
+                  <motion.div key="login-header" initial={{ opacity: 0, x: 10 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -10 }} transition={{ duration: 0.2 }}>
+                    <h1 className="text-4xl font-serif font-bold tracking-tight text-foreground">
+                      {t("form_header.login_title")}
+                    </h1>
+                    <p className="mt-3 text-base font-light text-muted-foreground">
+                      {t("form_header.login_subtitle")}
+                    </p>
+                  </motion.div>
+                ) : (
+                  <motion.div key="forgot-header" initial={{ opacity: 0, x: 10 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -10 }} transition={{ duration: 0.2 }}>
+                    <h1 className="text-4xl font-serif font-bold tracking-tight text-foreground">
+                      {t("form_header.forgot_title")}
+                    </h1>
+                    <p className="mt-3 text-base font-light text-muted-foreground">
+                      {t("form_header.forgot_subtitle")}
+                    </p>
+                  </motion.div>
+                )}
+              </AnimatePresence>
+            </div>
+
+            <div>
             <AnimatePresence mode="wait">
               {view === "login" ? (
                 <motion.form
@@ -296,9 +295,19 @@ export function LoginForm() {
                 </motion.form>
               )}
             </AnimatePresence>
-          </div>
-        </div>
-      </motion.div>
+            </div>
+          </motion.div>
+
+          <p className="text-center text-[11px] text-muted-foreground/70">
+            {t("footer.copyright", { year: new Date().getFullYear() })} · {t("footer.secure_access")}
+          </p>
+        </section>
+
+        {/* ── Colonne visuelle : publications récentes ── */}
+        <aside className="hidden lg:block lg:w-[48%] xl:w-1/2">
+          <LoginShowcase slides={slides} locale={locale} />
+        </aside>
+      </div>
 
       {/* ── Toast Notification (slides from right) ── */}
       <AnimatePresence>
