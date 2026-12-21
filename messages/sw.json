@@ -8,6 +8,7 @@
     "system": "CREDDA CORE"
   },
   "Navigation": {
+    "clinic": "Kliniki ya Sheria",
     "home": "Nyumbani",
     "publications": "Machapisho",
     "mediaCenter": "Media Center",
@@ -41,7 +42,7 @@
   },
   "HomePage": {
     "hero": {
-      "badge": "#1 Utafiti na Ubora 2025",
+      "badge": "#1 Utafiti na Ubora {year}",
       "title_prefix": "Kuendesha Mabadiliko kwa",
       "title_carousel": [
         "Maarifa ya Afrika",
@@ -76,7 +77,10 @@
       "prev_slide": "Picha iliyotangulia",
       "next_slide": "Picha inayofuata",
       "pause_slides": "Simamisha mzunguko",
-      "play_slides": "Endelea mzunguko"
+      "play_slides": "Endelea mzunguko",
+      "scroll": "Sogeza chini kuendelea",
+      "latest": "Soma sasa",
+      "explore": "Vinjari machapisho"
     },
     "stats": {
       "badge": "Athari na Ubora",
@@ -167,7 +171,9 @@
           "text": "Nilitembelea ULPGL mnamo 2015 kufanya utafiti wa udaktari wangu. Profesa Kennedy KIHANGI BINDU alikuwa mwenyeji mzuri ambaye alisaidia kuwasiliana na watafiti na mashirika mengine.",
           "image": "/images/testimonials/britta.webp"
         }
-      ]
+      ],
+      "less": "Punguza",
+      "tagline": "Kituo cha Utafiti kuhusu Demokrasia na Maendeleo Afrika"
     },
     "library": {
       "badge": "Rasilimali",
@@ -212,7 +218,10 @@
         "prev": "Iliyopita",
         "next": "Inayofuata"
       },
-      "title_highlight": "Sanaa ya CREDDA"
+      "title_highlight": "Sanaa ya CREDDA",
+      "prev": "Picha zilizotangulia",
+      "next": "Picha zinazofuata",
+      "open": "Fungua: {title}"
     },
     "intro_subtitle": "Utafiti na Ubora",
     "about_caption": "Kufikiria Utawala wa Sheria.",
@@ -245,7 +254,13 @@
           "q": "Je, unatoa ushirikiano wa utafiti?",
           "a": "Ndiyo, CREDDA inashirikiana na vyuo vikuu vingi vya kimataifa (Oxford, Northwestern, LSE, n.k.). Wasiliana na sekretarieti yetu ya kisayansi kwa pendekezo lolote."
         }
-      ]
+      ],
+      "badge": "MASWALI YA MARA KWA MARA",
+      "more": {
+        "title": "Swali jingine?",
+        "text": "Timu yetu inakujibu moja kwa moja.",
+        "button": "Tuandikie"
+      }
     },
     "Timeline": {
       "badge": "Safari Yetu",
@@ -303,14 +318,33 @@
           "desc": "Kujenga na kuhuisha mtandao wa kimataifa wa vyuo vikuu, NGO na taasisi washirika.",
           "icon": "Network"
         }
-      ]
+      ],
+      "idleTitle": "Tunachofanya",
+      "hint": "Elea juu ya nguzo au iguse ili kuiweka katikati na kusoma maelezo yake.",
+      "hubNumber": "4",
+      "hubLabel": "Nguzo za utendaji"
     },
     "cta": {
       "badge": "JIUNGE NASI",
       "title": "Wacha Kujenga <span>Mustakabali</span> Pamoja.",
       "collaboration": "Gundua fursa zetu za ushirikiano wa kitaaluma na kitaasisi.",
       "partner": "Kuwa Mshirika",
-      "about": "Gundua CREDDA"
+      "about": "Gundua CREDDA",
+      "switch": {
+        "label": "Wasiliana nasi",
+        "on": "Twende",
+        "hint": "Telezesha au bonyeza"
+      }
+    },
+    "scene": {
+      "kicker": "Sisi ni nani?",
+      "q1": "CREDDA… ni nini?",
+      "answerName": "Kituo cha Utafiti kuhusu Demokrasia na Maendeleo Afrika",
+      "answerAffil": "Kituo kinachohusiana na Chuo Kikuu Huria cha Nchi za Maziwa Makuu (ULPGL), mjini Goma.",
+      "q2": "Na hasa… wanafanya nini?",
+      "cta": "Jifunze zaidi kwenye ukurasa wa Kuhusu",
+      "sr": "CREDDA ni Kituo cha Utafiti kuhusu Demokrasia na Maendeleo Afrika, kinachohusiana na Chuo Kikuu Huria cha Nchi za Maziwa Makuu (ULPGL) mjini Goma.",
+      "person": "Picha: mtu anayejiuliza CREDDA ni nini"
     }
   },
   "metadata": {
@@ -376,7 +410,23 @@
       "title": "Fikiria <italic>Sheria</italic>, Jenga Mustakabali.",
       "subtitle": "CREDDA ni kitovu cha utafiti wa kisheria katika RDC, ikiunganisha ukali wa kisayansi na ahadi ya kijamii.",
       "breadcrumb": "Taasisi > Kuhusu",
-      "display": "Kuhusu sisi"
+      "display": "Kuhusu sisi",
+      "cta": "Gundua kituo",
+      "ctaSecondary": "Utaalamu wetu",
+      "prev": "Picha iliyotangulia",
+      "next": "Picha inayofuata",
+      "slides": [
+        {
+          "kicker": "Kuhusu sisi · Ilianzishwa 2008",
+          "title": "Kufikiria <span>Sheria</span>, Kujenga Kesho.",
+          "desc": "CREDDA ndio kitovu cha utafiti wa kisheria nchini DRC, ikiunganisha ukali wa kisayansi na kujitolea kwa jamii."
+        },
+        {
+          "kicker": "Chimbuko letu",
+          "title": "Hadithi iliyoandikwa na <span>utafiti</span> na vitendo.",
+          "desc": "Kutoka Goma, kituo kinasaidia vyuo vikuu, taasisi na asasi za kiraia kwa takwimu za kuaminika zilizokusanywa uwandani."
+        }
+      ]
     },
     "story": {
       "badge": "Mwanzo Wetu",
@@ -469,7 +519,9 @@
           "title": "Amani, usalama na utawala bora",
           "desc": "Utulivu wa kikanda unategemea taasisi dhabiti za kidemokrasia na usalama wa uhakika wa binadamu. Watafiti wetu wanachambua mizizi ya ukosefu wa utulivu wa kisiasa na kitaasisi. Tunafanya kazi kuimarisha utawala wa sheria, kukuza utawala shirikishi na kutatua migogoro kwa amani, na hivyo kuweka msingi wa amani ya kudumu na maendeleo jumuishi katika kanda."
         }
-      }
+      },
+      "idleTitle": "Ujuzi tano, kiwango kimoja cha ukali.",
+      "hint": "Elea juu au gusa eneo ili kuliweka katikati na kusoma maelezo yake."
     },
     "history": {
       "badge": "Safari yetu",
@@ -589,7 +641,12 @@
           "title": "Kupambana na Uchafuzi na Uharibifu wa Mazingira",
           "desc": "Hatua za kisheria na kampeni za uhamasishaji dhidi ya uchafuzi wa viwanda, migodi na kilimo."
         }
-      ]
+      ],
+      "footer": {
+        "title": "Hali inayohusu sheria ya mazingira?",
+        "text": "Ieleze kwa hatua chache. Timu ya Kliniki inaipitia kabla ya kuichukua na kukujibu.",
+        "button": "Wasilisha kesi ya kikliniki"
+      }
     },
     "cta": {
       "title": "Jiunge na kizazi kipya cha watafiti na watendaji wa mabadiliko.",
@@ -645,11 +702,17 @@
           "title": "Daraja kati ya wananchi na taasisi.",
           "desc": "Data zinazothibitishwa zinazoongoza sera za umma na mipango ya washirika, kwa manufaa ya wakimbizi wa ndani, watu wenye ulemavu na jamii zisizojiweza."
         }
-      ]
+      ],
+      "badge": "Kituo",
+      "title": "Alama tatu za kuelewa <span>CREDDA</span>."
     },
     "journey": {
       "title": "Safari yetu ikiendelea.",
-      "scroll": "Sogeza kuona"
+      "scroll": "Sogeza kuona",
+      "hint": "Elea juu ya mwaka ili kusimamisha uhuishaji na kusoma kilichotokea.",
+      "play": "Endelea na uhuishaji",
+      "pause": "Simamisha uhuishaji",
+      "year": "Mwaka"
     },
     "reach": {
       "title": "Utafiti wenye mizizi katika Maziwa Makuu.",
@@ -658,7 +721,7 @@
     "teamPreview": {
       "badge": "Uongozi na timu",
       "title": "Watu walio nyuma ya kituo.",
-      "cardText": "Timu yenye taaluma mbalimbali, ikiwa na zana za uchambuzi wa kina na wa kitakwimu, uchoraji ramani na uwasilishaji wa matokeo.",
+      "cardText": "Watafiti, wanasheria na watendaji: gundua wasifu, safari na maeneo ya kazi ya kila mmoja.",
       "button": "Ona timu nzima"
     },
     "insights": {
@@ -670,6 +733,46 @@
     "faq": {
       "badge": "Maswali yanayoulizwa sana",
       "title": "Una maswali? Tuna majibu."
+    },
+    "film": {
+      "badge": "CREDDA kwa picha",
+      "title": "Video ya utambulisho ya CREDDA"
+    },
+    "next": "Sehemu inayofuata",
+    "q": {
+      "label": "Swali",
+      "answerLabel": "Kwa kifupi",
+      "who": {
+        "question": "CREDDA ni nani?",
+        "answer": "Kituo cha Utafiti kuhusu Demokrasia na Maendeleo Afrika: kituo kilichoanzishwa mwaka 2008 katika Chuo Kikuu Huria cha Nchi za Maziwa Makuu (ULPGL), mjini Goma."
+      },
+      "what": {
+        "question": "Wanafanya nini?",
+        "answer": "Kazi tano zinazosaidia maamuzi: kukusanya data, kuichambua, kubuni na kufuatilia miradi, kujenga mtandao, kuandaa kizazi kijacho."
+      },
+      "since": {
+        "question": "Tangu lini?",
+        "answer": "Tangu 2008. Hii ni safari iliyopitwa, mwaka baada ya mwaka."
+      },
+      "team": {
+        "question": "Nyuma yake ni nani?",
+        "answer": "Watafiti, wanasheria na watendaji, waliokusanyika Goma kwa ajenda moja.",
+        "button": "Kutana na timu"
+      },
+      "clinic": {
+        "question": "Na kliniki ya kisheria?",
+        "answer": "Kliniki ya Sheria ya Mazingira: huduma ya kituo inayotetea haki za jamii kupitia nyanja nne."
+      },
+      "film": {
+        "question": "Na kwa picha?",
+        "answer": "Kituo kinajitambulisha chenyewe, kwa dakika chache."
+      },
+      "more": {
+        "question": "Swali jingine?",
+        "answer": "Tuandikie: timu itakujibu.",
+        "contact": "Tuandikie",
+        "publications": "Soma machapisho yetu"
+      }
     }
   },
   "ResearchPage": {
@@ -843,6 +946,23 @@
       "readMore": "Soma chapisho",
       "pause": "Simamisha mzunguko",
       "play": "Endelea na mzunguko"
+    },
+    "hero": {
+      "cta": "Vinjari maktaba",
+      "prev": "Picha iliyotangulia",
+      "next": "Picha inayofuata",
+      "slides": [
+        {
+          "kicker": "Hifadhi huria",
+          "title": "Maktaba <span>ya kidijitali</span>",
+          "desc": "Machapisho ya kisayansi, ripoti za kikliniki na tafiti za visa za CREDDA, kwa ufikiaji huru."
+        },
+        {
+          "kicker": "Kutoka uwandani hadi ukurasani",
+          "title": "Utafiti <span>uliozaliwa uwandani</span>, wazi kwa wote.",
+          "desc": "Pata uchambuzi, vitendo vya kikliniki na habari za kituo, zimepangwa na zinatafutika."
+        }
+      ]
     }
   },
   "PublicationDetailPage": {
@@ -907,10 +1027,46 @@
       "backToTeam": "Rudi kwenye timu",
       "contactTitle": "Maelezo ya Mawasiliano",
       "expertiseTitle": "Maeneo ya Utaalamu",
-      "biographyTitle": "Wasifu na Kazi"
+      "biographyTitle": "Wasifu na Kazi",
+      "education": "Elimu ya kitaaluma",
+      "researchAxes": "Nyanja za utafiti",
+      "moreTeam": "Ona timu nzima"
     },
     "stats": {
       "members": "{count, plural, one {mwanachama #} other {wanachama #}}"
+    },
+    "hero": {
+      "cta": "Kutana na timu",
+      "prev": "Picha iliyotangulia",
+      "next": "Picha inayofuata",
+      "slides": [
+        {
+          "kicker": "Baraza la kitaaluma",
+          "title": "<span>Watafiti</span> na wataalamu wetu.",
+          "desc": "Timu ya taaluma mbalimbali iliyojitolea kuzalisha maarifa ya kina na ubora wa kisayansi barani Afrika."
+        },
+        {
+          "kicker": "Njia zinazokutana",
+          "title": "Sheria, mazingira, <span>demokrasia</span>.",
+          "desc": "Wanasheria, watafiti na watendaji waliokusanyika kwa ajenda moja: kutumikia haki na maendeleo endelevu."
+        },
+        {
+          "kicker": "Uwandani",
+          "title": "Timu <span>iliyo karibu</span> na jamii.",
+          "desc": "Kuanzia chuo cha ULPGL hadi jamii za mitaa, kila mmoja analeta utaalamu wake kwenye utafiti na kliniki ya kisheria."
+        }
+      ]
+    },
+    "search": {
+      "label": "Tafuta kwenye timu",
+      "placeholder": "Tafuta jina, wadhifa…",
+      "clear": "Futa utafutaji",
+      "results": "{count, plural, =0 {Hakuna matokeo} one {Mwanachama #} other {Wanachama #}}",
+      "none": "Hakuna mwanachama anayelingana na “{query}”."
+    },
+    "card": {
+      "view": "Tazama wasifu",
+      "featured": "Mashuhuri"
     }
   },
   "SearchPage": {
@@ -1005,24 +1161,20 @@
       "description": "Majibu ya maombi tunayopokea mara kwa mara.",
       "items": [
         {
-          "question": "Nitawasilianaje na CREDDA?",
-          "answer": "Kupitia fomu ya ukurasa huu, kwa barua pepe creddaulpgl2006@gmail.com, au kwa simu +243824174956. Kituo kinapatikana Jumatatu hadi Ijumaa, saa 08:30 hadi 16:30."
+          "question": "Kituo kinashughulikia maombi ya aina gani?",
+          "answer": "Ushirikiano, miradi ya utafiti, mapendekezo ya uchapishaji, mialiko ya matukio na ombi lingine lolote la kitaasisi. Unachagua aina katika hatua ya kwanza ya fomu."
         },
         {
-          "question": "Kituo hushughulikia maombi ya aina gani?",
-          "answer": "Ushirikiano, miradi ya utafiti, maombi kwa Kliniki ya Sheria, mapendekezo ya machapisho, mialiko ya matukio, na ombi lingine lolote la kitaasisi. Aina ya ombi huchaguliwa moja kwa moja kwenye fomu."
+          "question": "Ninawezaje kuwasiliana na Kliniki ya Sheria?",
+          "answer": "Maombi ya kisheria yana fomu yake, kwenye ukurasa wa Kliniki ya Sheria. Imebuniwa kueleza hali na kuipitiwa na timu kabla ya msaada wowote."
         },
         {
-          "question": "Ofisi za CREDDA ziko wapi?",
-          "answer": "Katika Kampasi ya Salomon ya ULPGL, Avenue de la Corniche, Himbi, Goma, kando ya Ziwa Kivu. Ramani iliyo hapa chini inaonyesha mahali hasa."
+          "question": "Jibu hutolewa baada ya muda gani?",
+          "answer": "Kila ujumbe hupelekwa kwa timu ya kituo, ambayo hujibu haraka iwezekanavyo wakati wa saa za kazi."
         },
         {
-          "question": "Jibu hupatikana baada ya muda gani?",
-          "answer": "Kila ujumbe hufikishwa kwa timu ya kituo, ambayo hujibu haraka iwezekanavyo wakati wa saa za kazi."
-        },
-        {
-          "question": "Nitapendekezaje ushirikiano wa kitaaluma?",
-          "answer": "Chagua “Ushirikiano” kama aina ya ombi, kisha eleza taasisi yako, lengo la ushirikiano na matokeo yanayotarajiwa. CREDDA iko wazi kwa ushirikiano wa kitaaluma, ushauri wa kisheria, ushirikiano wa kisayansi na mabadilishano ya kitaasisi."
+          "question": "Ninawezaje kupendekeza ushirikiano wa kitaaluma?",
+          "answer": "Chagua “Ushirikiano” kama aina ya ombi, kisha eleza taasisi yako, ushirikiano unaopendekezwa na matokeo yanayotarajiwa."
         }
       ]
     },
@@ -1033,6 +1185,61 @@
     "cta": {
       "title": "Wacha tujenge utafiti ambao utabadilisha <span>jamii</span>.",
       "button": "Andikia CREDDA"
+    },
+    "hero": {
+      "cta": "Andikia CREDDA",
+      "ctaSecondary": "Tupate",
+      "prev": "Picha iliyotangulia",
+      "next": "Picha inayofuata",
+      "slides": [
+        {
+          "kicker": "Mawasiliano rasmi",
+          "title": "Wacha tuanze <span>mazungumzo</span>.",
+          "desc": "CREDDA iko wazi kwa ushirikiano wa kitaaluma, ushirikiano wa kisayansi na mabadilishano ya kitaasisi. Tujadili miradi yenu."
+        },
+        {
+          "kicker": "Kutoka ofisini hadi uwandani",
+          "title": "Timu <span>inayosikiliza</span>, kutoka Goma hadi Bonde la Kongo.",
+          "desc": "Washirika, watafiti, wanafunzi, jamii: tuandikieni, tunajibu wakati wa saa za kazi."
+        }
+      ]
+    },
+    "wizard": {
+      "subtitle": "Hatua chache rahisi za kutuandikia.",
+      "tabs": [
+        "Aina ya ombi",
+        "Mawasiliano",
+        "Ujumbe",
+        "Uhakiki",
+        "Uthibitisho"
+      ],
+      "typeTitle": "Ombi lako linahusu nini?",
+      "typeHint": "Chagua kategoria inayofaa zaidi.",
+      "clinic": {
+        "title": "Ombi la kisheria?",
+        "desc": "Kliniki ya Sheria ina fomu yake, iliyobuniwa kueleza hali na kuipitiwa na timu.",
+        "button": "Fungua fomu ya Kliniki"
+      },
+      "contactTitle": "Taarifa zako za mawasiliano",
+      "messageTitle": "Ujumbe wako",
+      "continue": "Endelea",
+      "back": "Rudi",
+      "send": "Tuma kwa CREDDA",
+      "review": {
+        "title": "Hakiki ujumbe wako",
+        "subtitle": "Pitia taarifa kabla ya kutuma. Unaweza kurudi nyuma kuzirekebisha.",
+        "confirm": "Nathibitisha kuwa taarifa hizi ni sahihi na ninakubali kuwasiliana tena na CREDDA.",
+        "name": "Jina",
+        "email": "Barua pepe",
+        "type": "Aina",
+        "subject": "Mada",
+        "message": "Ujumbe"
+      },
+      "done": {
+        "title": "Ujumbe umepokelewa",
+        "description": "Ujumbe wako umehifadhiwa na kupelekwa kwa timu ya CREDDA. Tutakujibu kwa barua pepe wakati wa saa za kazi.",
+        "button": "Ujumbe mpya"
+      }
     }
   },
   "RequestAccessPage": {
@@ -1833,24 +2040,67 @@
       "stats": {
         "events": "Matukio Yaliyoandikwa",
         "media": "Maudhui ya Multimédia",
-        "videos": "Ripoti za Video"
-      }
+        "videos": "Ripoti za Video",
+        "see_all": "Tazama yote",
+        "see_videos": "Tazama ripoti",
+        "photos": "Picha",
+        "see_photos": "Tazama picha"
+      },
+      "cta": "Chunguza maktaba ya picha",
+      "prev": "Picha iliyotangulia",
+      "next": "Picha inayofuata",
+      "slides": [
+        {
+          "kicker": "Maktaba ya picha",
+          "title": "CREDDA <span>kwa picha</span>",
+          "desc": "Makongamano, ziara za nyanjani, mafunzo: tazama kazi ya kituo kwa picha na video."
+        },
+        {
+          "kicker": "Ripoti za video",
+          "title": "Ripoti <span>kutoka nyanjani</span>",
+          "desc": "Mahojiano, warsha na vikao vya kazi vilivyorekodiwa karibu na jamii na watafiti."
+        },
+        {
+          "kicker": "Kumbukumbu hai",
+          "title": "Kumbukumbu <span>ya taasisi</span>",
+          "desc": "Kila picha inaandika miaka ya utafiti, kliniki ya sheria na ushirikiano nchini DRC na kimataifa."
+        },
+        {
+          "kicker": "Shiriki",
+          "title": "Picha moja, <span>kiungo cha moja kwa moja</span>",
+          "desc": "Fungua kipengee na unakili kiungo chake: kinafunguka moja kwa moja kwenye picha au video sahihi."
+        }
+      ]
     },
     "filters": {
       "all": "Vyote",
       "events": "Matukio",
       "videos": "Video",
-      "gallery": "Galerie"
+      "gallery": "Galerie",
+      "photos": "Picha",
+      "category": "Kategoria",
+      "allCategories": "Kategoria zote",
+      "results": "Vipengee {count}"
     },
     "explorer": {
       "itemsPerPage": "Onyesha:",
       "back": "Rudi kwenye Galerie",
       "events_title": "Matukio ya Kitaaluma",
-      "videos_title": "Ripoti za Video",
+      "videos_title": "Ripoti za video",
       "gallery_title": "Galerie ya Kitaasisi",
       "narrative_events": "Zaidi ya {count} matukio ya kitaaluma na shughuli za kisayansi zilizoandikwa.",
       "narrative_videos": "{count} ripoti na makala kuhusu athari za CREDDA.",
-      "narrative_gallery": "Kumbukumbu ya picha ya shughuli za CREDDA."
+      "narrative_gallery": "Kumbukumbu ya picha ya shughuli za CREDDA.",
+      "empty_videos": "Hakuna ripoti ya video.",
+      "empty_gallery": "Hakuna kipengee kwenye matunzio.",
+      "empty_filtered": "Hakuna kipengee katika kategoria hii.",
+      "prev": "Iliyotangulia",
+      "next": "Inayofuata",
+      "page": "Ukurasa {page} wa {total}",
+      "featured": "Kuu",
+      "watch": "Tazama ripoti",
+      "scroll": "Vinjari",
+      "latest_videos": "Ripoti zaidi"
     },
     "eventCard": {
       "viewMore": "Angalia maelezo",
@@ -1864,7 +2114,20 @@
       "info": "Maelezo ya Picha",
       "copy_link": "Nakili kiungo",
       "link_copied": "Kiungo kimenakiliwa",
-      "share": "Shiriki"
+      "share": "Shiriki",
+      "album_content": "Yaliyomo kwenye albamu",
+      "back_cover": "Rudi kwenye jalada",
+      "play": "Cheza video",
+      "badge_video": "Video",
+      "badge_photo": "Picha",
+      "badge_album": "Albamu",
+      "counter": "{index} / {total}",
+      "file": "Faili {n}",
+      "prev_file": "Picha iliyotangulia",
+      "next_file": "Picha inayofuata",
+      "link_label": "Kiungo cha moja kwa moja",
+      "read_more": "Soma zaidi",
+      "read_less": "Punguza"
     },
     "Dashboard": {
       "dashboard_title": "Dashibodi",
@@ -1881,6 +2144,11 @@
       "connected": "Imeunganishwa",
       "access_gallery": "Fungua Matunzio",
       "no_activity": "Hakuna shughuli ya hivi karibuni iliyorekodiwa."
+    },
+    "card": {
+      "album": "Tazama albamu",
+      "video": "Video",
+      "open": "Fungua"
     }
   },
   "AnnouncementsPage": {
@@ -1891,12 +2159,184 @@
     "emptyHint": "Mawasiliano ya kitaasisi yataonekana hapa yakishachapishwa.",
     "active": "Inaendelea",
     "archived": "Imehifadhiwa",
-    "expired": "Imeisha",
+    "expired": "Limeisha",
     "priorityINFO": "Taarifa",
     "priorityWARNING": "Muhimu",
     "priorityCRITICAL": "Dharura",
     "publishedOn": "Ilichapishwa",
-    "expiresOn": "Hadi"
+    "expiresOn": "Hadi",
+    "hero": {
+      "title": "Kila tangazo lina <em>tarehe yake</em>.",
+      "subtitle": "Wito, mafunzo, taarifa kwa watafiti: fuata kalenda ya CREDDA ili usikose tena tarehe ya mwisho.",
+      "cta": "Vinjari matangazo",
+      "live": "{count, plural, =0 {Hakuna linaloendelea} one {Tangazo # linaloendelea} other {Matangazo # yanayoendelea}}",
+      "ended": "{count, plural, =0 {Hakuna lililoisha} one {# limeisha} other {# yameisha}}",
+      "scroll": "Endelea kuchunguza"
+    },
+    "filters": {
+      "all": "Yote",
+      "live": "Yanayoendelea",
+      "ended": "Yaliyoisha"
+    },
+    "calendar": {
+      "label": "Kalenda ya matangazo",
+      "today": "Leo",
+      "deadline": "Tarehe ya mwisho",
+      "published": "Kuchapishwa",
+      "period": "Kipindi cha uhalali"
+    },
+    "countdown": {
+      "today": "Linaisha leo",
+      "tomorrow": "Linaisha kesho",
+      "in": "Linaisha baada ya siku {count}",
+      "ago": "Limeisha siku {count} zilizopita",
+      "permanent": "Halina tarehe ya mwisho",
+      "archived": "Limehifadhiwa",
+      "published": "Limechapishwa leo"
+    },
+    "card": {
+      "readMore": "Soma zaidi",
+      "readLess": "Punguza",
+      "deadlineOn": "Tarehe ya mwisho",
+      "publishedAt": "Limechapishwa tarehe"
+    }
+  },
+  "CliniqueRequest": {
+    "hero": {
+      "cta": "Wasilisha ombi",
+      "ctaSecondary": "Jinsi inavyofanya kazi",
+      "slides": [
+        {
+          "kicker": "Kliniki na Uwandani",
+          "title": "Haki kupitia <span>hatua za kisayansi</span>.",
+          "desc": "Kliniki ya Sheria na Mazingira ya CREDDA inasaidia jamii kutetea haki zao na kulinda bioanuwai."
+        },
+        {
+          "kicker": "Upatikanaji wa haki",
+          "title": "Haki <span>zinatetewa</span>, jamii zinasaidiwa.",
+          "desc": "Ushauri, usuluhishi na msaada wa kisheria kwa watu na jamii wanaouhitaji zaidi."
+        },
+        {
+          "kicker": "Haki ya mazingira",
+          "title": "Kulinda <span>msitu</span>, kusimama na wanaoulinda.",
+          "desc": "Tunasaidia jamii za Bonde la Kongo zinazokabiliwa na uharibifu wa mazingira na migogoro ya ardhi."
+        }
+      ],
+      "prev": "Picha iliyotangulia",
+      "next": "Picha inayofuata"
+    },
+    "values": {
+      "title": "Maeneo yetu ya kazi",
+      "hint": "Gusa au elea juu ya eneo ili kulijua."
+    },
+    "stepLabel": "Hatua ya {n}",
+    "wizard": {
+      "tabs": [
+        "Kabla ya kutuma",
+        "Mawasiliano",
+        "Hali",
+        "Uhakiki",
+        "Uthibitisho"
+      ],
+      "continue": "Endelea",
+      "understood": "Nimeelewa, endelea",
+      "back": "Rudi",
+      "edit": "Badilisha",
+      "contactTitle": "Taarifa zako za mawasiliano",
+      "situationTitle": "Hali yako",
+      "review": {
+        "title": "Hakiki ombi lako",
+        "subtitle": "Pitia taarifa kabla ya kutuma. Unaweza kurudi nyuma kuzirekebisha.",
+        "confirm": "Nathibitisha kuwa taarifa hizi ni sahihi na ninakubali kuwasiliana nami na timu ya kliniki.",
+        "notProvided": "Haijajazwa",
+        "name": "Jina",
+        "email": "Barua pepe",
+        "phone": "Simu",
+        "location": "Mahali",
+        "type": "Aina",
+        "description": "Hali"
+      },
+      "done": {
+        "title": "Ombi limepokelewa",
+        "description": "Ombi lako limehifadhiwa na kupelekwa kwa timu ya kliniki. Litapitiwa kabla ya msaada wowote, na tutakujibu kwa barua pepe.",
+        "button": "Tuma ombi lingine"
+      }
+    },
+    "steps": {
+      "title": "Jinsi inavyofanya kazi",
+      "items": [
+        {
+          "title": "Mnatuandikia",
+          "desc": "Eleza hali yako kwa fomu iliyo hapa chini. Huhitaji akaunti."
+        },
+        {
+          "title": "Timu inapitia",
+          "desc": "Mwanachama wa kliniki husoma ombi lako na kuhakikisha linaendana na dhamira yetu. Hakuna faili linalofunguliwa kiotomatiki."
+        },
+        {
+          "title": "Tunakujibu",
+          "desc": "Ombi likikubaliwa, tunawasiliana nawe kuthibitisha msaada na kupanga miadi."
+        }
+      ]
+    },
+    "form": {
+      "title": "Wasilisha ombi",
+      "subtitle": "Utajibiwa baada ya timu ya kliniki kupitia ombi lako.",
+      "fields": {
+        "name": {
+          "label": "Jina kamili",
+          "placeholder": "Jina lako"
+        },
+        "email": {
+          "label": "Barua pepe",
+          "placeholder": "wewe@mfano.com"
+        },
+        "phone": {
+          "label": "Simu (si lazima)",
+          "placeholder": "+243..."
+        },
+        "location": {
+          "label": "Mahali panapohusika",
+          "placeholder": "Kijiji, eneo au mtaa"
+        },
+        "problemType": {
+          "label": "Aina ya tatizo",
+          "placeholder": "Chagua...",
+          "options": {
+            "land": "Mgogoro wa ardhi",
+            "environment": "Uharibifu wa mazingira",
+            "community": "Haki za jamii",
+            "advice": "Ushauri wa kisheria",
+            "other": "Nyingine"
+          }
+        },
+        "description": {
+          "label": "Hali yako",
+          "placeholder": "Nini kilitokea? Lini? Nani anahusika?"
+        }
+      },
+      "submit": "Tuma ombi langu",
+      "submitting": "Inatuma...",
+      "selectType": "Tafadhali chagua aina ya tatizo.",
+      "errorGeneric": "Hitilafu imetokea. Tafadhali jaribu tena.",
+      "errorNetwork": "Hitilafu ya mtandao. Tafadhali jaribu tena.",
+      "success": {
+        "title": "Ombi limepokelewa",
+        "description": "Asante. Timu ya kliniki itapitia ombi lako na kukujibu kwa barua pepe.",
+        "button": "Tuma ombi lingine"
+      }
+    },
+    "notice": {
+      "title": "Kabla ya kutuma",
+      "items": [
+        "Ombi lako husomwa na timu kabla ya msaada wowote.",
+        "Usitume nyaraka nyeti kupitia fomu hii.",
+        "Ukiwa hatarini mara moja, wasiliana na mamlaka za mtaa."
+      ]
+    },
+    "recent": {
+      "title": "Shughuli za hivi karibuni za kliniki"
+    }
   },
   "Share": {
     "label": "Shiriki",

@@ -2,9 +2,10 @@
 
 import React, { useState, useMemo, useRef, useTransition, useEffect } from "react";
 import { m as motion, AnimatePresence } from "framer-motion";
-import ReactMarkdown from "react-markdown";
+import ArticleMarkdown from "@/app/[locale]/(public)/publications/[slug]/ArticleMarkdown";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Domain, ContentStatus } from "@prisma/client";
+import { compressImage } from "@/lib/compress-image-client";
 import { createArticleAction, updateArticleAction, deleteArticleAction, uploadPublicationMedia } from "./actions";
 import {
   Search,
@@ -213,8 +214,11 @@ export default function PublicationsClient({ locale, initialData, userRole }: { 
       if (type === "image") setIsUploadingImage(true);
       else setIsUploadingPdf(true);
 
+      // Compression dans le navigateur avant envoi (images uniquement).
+      const toUpload = type === "image" ? await compressImage(file) : file;
+
       const form = new FormData();
-      form.append("file", file);
+      form.append("file", toUpload);
       
       const res = await uploadPublicationMedia(form);
       if (res.error) throw new Error(res.error);
@@ -746,9 +750,9 @@ export default function PublicationsClient({ locale, initialData, userRole }: { 
                               />
                             </>
                           ) : (
-                            <div className="w-full flex-1 min-h-[300px] p-6 bg-slate-50/50 dark:bg-zinc-900/50 overflow-y-auto prose dark:prose-invert prose-green prose-sm max-w-none">
+                            <div className="w-full flex-1 min-h-[300px] p-6 bg-slate-50/50 dark:bg-zinc-900/50 overflow-y-auto">
                               {formData.content ? (
-                                <ReactMarkdown>{formData.content}</ReactMarkdown>
+                                <ArticleMarkdown content={formData.content} />
                               ) : (
                                 <p className="text-slate-400 dark:text-zinc-600 italic">Rien à afficher...</p>
                               )}
@@ -1051,8 +1055,12 @@ export default function PublicationsClient({ locale, initialData, userRole }: { 
                   
                   <div>
                     <h5 className="text-sm font-bold text-slate-900 dark:text-white mb-1">Contenu complet</h5>
-                    <div className="text-sm text-slate-600 dark:text-zinc-400 leading-relaxed p-4 bg-slate-50 dark:bg-zinc-900/50 rounded-2xl border border-slate-100 dark:border-zinc-800">
-                      {previewItem.content || "Aucun contenu détaillé."}
+                    <div className="p-4 bg-slate-50 dark:bg-zinc-900/50 rounded-2xl border border-slate-100 dark:border-zinc-800">
+                      {previewItem.content ? (
+                        <ArticleMarkdown content={previewItem.content} />
+                      ) : (
+                        <p className="text-sm text-slate-500 italic">Aucun contenu détaillé.</p>
+                      )}
                     </div>
                   </div>
                 </div>

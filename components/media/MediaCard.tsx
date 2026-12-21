@@ -4,6 +4,7 @@ import React from "react";
 import { m as motion } from "framer-motion";
 import { Play, ZoomIn, Images, Film } from "lucide-react";
 import Image from "next/image";
+import { useTranslations } from "next-intl";
 
 import type { MediaItem } from "@/lib/mediatheque/types";
 import MediaPreview from "./MediaPreview";
@@ -11,9 +12,16 @@ import MediaPreview from "./MediaPreview";
 interface MediaCardProps {
   media: MediaItem;
   onClick: () => void;
+  /** square : carré · video : 16/9 · fill : remplit la case de la mosaïque. */
+  shape?: "square" | "video" | "fill";
+  /** Rang dans la rangée, pour décaler l'apparition des cartes. */
+  index?: number;
 }
 
-export default function MediaCard({ media, onClick }: MediaCardProps) {
+const SHAPE = { square: "aspect-square", video: "aspect-video", fill: "h-full min-h-[160px]" } as const;
+
+export default function MediaCard({ media, onClick, shape = "square", index = 0 }: MediaCardProps) {
+  const t = useTranslations("MediaCenter.card");
   const isAlbum = media.files && media.files.length > 1;
   const isVideo = media.type === "VIDEO";
 
@@ -22,12 +30,22 @@ export default function MediaCard({ media, onClick }: MediaCardProps) {
 
   return (
     <motion.div
-      layoutId={`media-${media.id}`}
-      initial={{ opacity: 0, scale: 0.95 }}
-      whileInView={{ opacity: 1, scale: 1 }}
-      viewport={{ once: true }}
+      initial={{ opacity: 0, y: 28 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: "-40px" }}
+      transition={{ duration: 0.7, delay: (index % 4) * 0.08, ease: [0.16, 1, 0.3, 1] }}
+      data-media-id={media.id}
       onClick={onClick}
-      className="group relative aspect-square overflow-hidden rounded-2xl cursor-pointer bg-card/40 border border-border/50 hover:border-primary/40 transition-all duration-700 shadow-lg shadow-black/5"
+      onKeyDown={(e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          onClick();
+        }
+      }}
+      role="button"
+      tabIndex={0}
+      aria-label={`${t("open")} : ${media.title}`}
+      className={`group relative ${SHAPE[shape]} overflow-hidden rounded-2xl cursor-pointer bg-card/40 border border-border/50 hover:border-primary/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-[border-color,box-shadow,transform] duration-500 hover:-translate-y-1 shadow-lg shadow-black/5 hover:shadow-xl hover:shadow-primary/10`}
     >
       {/* THUMBNAIL / COVER */}
               {resolvedThumbnail ? (
@@ -38,12 +56,15 @@ export default function MediaCard({ media, onClick }: MediaCardProps) {
               src={resolvedThumbnail}
               alt={media.title}
               fill
+              sizes="(max-width: 768px) 50vw, (max-width: 1280px) 33vw, 25vw"
               className="object-cover transition-transform duration-1000 ease-out group-hover:scale-110"
             />
           ) : (
             <img
               src={resolvedThumbnail}
               alt={media.title}
+              loading="lazy"
+              decoding="async"
               className="object-cover w-full h-full transition-transform duration-1000 ease-out group-hover:scale-110"
             />
           )
@@ -72,15 +93,15 @@ export default function MediaCard({ media, onClick }: MediaCardProps) {
       )}
 
       {/* OVERLAY au hover */}
-      <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-all duration-500 flex flex-col items-center justify-end p-8 text-center z-20">
-        <div className="mb-4 transform translate-y-4 group-hover:translate-y-0 transition-transform duration-500 delay-75">
+      <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-0 [@media(hover:none)]:opacity-100 group-hover:opacity-100 transition-all duration-500 flex flex-col items-center justify-end p-4 sm:p-8 text-center z-20">
+        <div className="mb-4 transform translate-y-4 group-hover:translate-y-0 transition-transform duration-500 delay-75 [@media(hover:none)]:hidden">
           {!isVideo && isAlbum && (
             <div className="flex flex-col items-center gap-2">
-              <div className="w-14 h-14 bg-blue-600 rounded-full flex items-center justify-center shadow-2xl shadow-blue-600/40 border border-white/20">
+              <div className="w-14 h-14 bg-primary rounded-full flex items-center justify-center shadow-2xl shadow-primary/40 border border-white/20">
                 <Images size={24} className="text-white" />
               </div>
               <span className="text-[10px] font-black uppercase text-white tracking-widest bg-black/50 px-3 py-1 rounded-full backdrop-blur-md">
-                Voir l&apos;album
+                {t("album")}
               </span>
             </div>
           )}
@@ -111,9 +132,9 @@ export default function MediaCard({ media, onClick }: MediaCardProps) {
 
       {/* BADGE vidéo (coin haut droit) quand pas d'album */}
       {!isAlbum && isVideo && (
-        <div className="absolute top-4 left-4 z-30 px-2.5 py-1 rounded-full bg-violet-600/80 backdrop-blur-md flex items-center gap-1.5 text-white border border-white/10 text-[10px] font-black uppercase tracking-widest">
+        <div className="absolute top-4 left-4 z-30 px-2.5 py-1 rounded-full bg-black/60 backdrop-blur-md flex items-center gap-1.5 text-white border border-white/15 text-[10px] font-black uppercase tracking-widest">
           <Film size={11} />
-          Vidéo
+          {t("video")}
         </div>
       )}
 

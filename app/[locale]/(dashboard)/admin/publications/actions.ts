@@ -3,6 +3,7 @@
 import { db } from "@/lib/db";
 import { revalidatePath } from "next/cache";
 import { uploadFile } from "@/lib/storage";
+import { optimizeImageBuffer } from "@/lib/optimize-image-server";
 import { Domain, ContentStatus } from "@prisma/client";
 
 // ─── File Upload ─────────────────────────────────────────────────────────────
@@ -12,7 +13,9 @@ export async function uploadPublicationMedia(formData: FormData): Promise<{ url?
     if (!file) return { error: "Aucun fichier sélectionné" };
 
     const buffer = Buffer.from(await file.arrayBuffer());
-    const url = await uploadFile(buffer, file.name, file.type, "publications");
+    // Les images sont redimensionnées (1920 px max) et converties en WebP avant stockage.
+    const img = await optimizeImageBuffer(buffer, file.name, file.type);
+    const url = await uploadFile(img.buffer, img.fileName, img.mimeType, "publications");
     return { url };
   } catch (error: unknown) {
     return { error: error instanceof Error ? error.message : "Erreur inconnue" };

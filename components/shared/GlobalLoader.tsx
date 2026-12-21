@@ -27,8 +27,8 @@ export default function GlobalLoader() {
             src="/logocredda.png"
             alt="CREDDA"
             fill
+            sizes="128px"
             className="object-contain"
-            priority
           />
         </motion.div>
 

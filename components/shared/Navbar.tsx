@@ -87,6 +87,7 @@ export default function Navbar({ announcements = [] }: { announcements?: Announc
   // ne gagne rien a le masquer sous un libelle generique.
   const secondaryLinks = [
     { href: "/media-center", label: t("mediaCenter") },
+    { href: "/clinique", label: t("clinic") },
     { href: "/announcements", label: t("announcements") },
     { href: "/team", label: t("team") },
   ];
@@ -122,6 +123,7 @@ export default function Navbar({ announcements = [] }: { announcements?: Announc
                 src="/logocredda.png"
                 alt="CREDDA Logo"
                 fill
+                sizes="40px"
                 className="object-contain group-hover:rotate-6 transition-transform"
                 priority
               />

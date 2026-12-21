@@ -55,6 +55,9 @@ const nextConfig = {
   },
 
   experimental: {
+    // Delai max pour recuperer l'image source avant optimisation (defaut : 7 s).
+    // Evite les 504 sur les grosses images hebergees sur Supabase.
+    imgOptTimeoutInSeconds: 30,
     optimizePackageImports: ['lucide-react', 'date-fns', 'framer-motion'],
     serverActions: {
       bodySizeLimit: '5mb',

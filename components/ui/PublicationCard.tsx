@@ -2,12 +2,13 @@
 
 import React from "react";
 import { m as motion } from "framer-motion";
-import { Calendar, ArrowRight } from "lucide-react";
+import { Calendar, ArrowRight, Clock } from "lucide-react";
 import Link from "next/link";
 import Image from "next/image";
 import { Badge } from "@/components/ui/badge";
 import { EditorialItem } from "@/types/editorial";
 import { useTranslations } from "next-intl";
+import { getReadingTime } from "@/lib/reading-time";
 
 interface PublicationCardProps {
   doc: EditorialItem;
@@ -19,6 +20,8 @@ const EASE = [0.16, 1, 0.3, 1] as const;
 
 export default function PublicationCard({ doc, locale, delay = 0 }: PublicationCardProps) {
   const t = useTranslations("ResearchPage.article");
+  const tRead = useTranslations("ResearchDetailPage");
+  const readingTime = doc.content ? getReadingTime(doc.content) : null;
 
   const dateStr = doc.createdAt
     ? new Date(doc.createdAt).toLocaleDateString(locale, { day: "numeric", month: "short", year: "numeric" })
@@ -75,9 +78,17 @@ export default function PublicationCard({ doc, locale, delay = 0 }: PublicationC
 
           {/* Pied de carte */}
           <div className="mt-auto flex items-center justify-between gap-3 pt-6">
-            <span className="inline-flex items-center gap-2 text-[11px] text-muted-foreground/70">
-              <Calendar size={13} className="text-primary/60 shrink-0" aria-hidden />
-              {dateStr}
+            <span className="inline-flex flex-wrap items-center gap-x-4 gap-y-1 text-[11px] text-muted-foreground/70">
+              <span className="inline-flex items-center gap-2">
+                <Calendar size={13} className="text-primary/60 shrink-0" aria-hidden />
+                {dateStr}
+              </span>
+              {readingTime && (
+                <span className="inline-flex items-center gap-1.5">
+                  <Clock size={13} className="text-primary/60 shrink-0" aria-hidden />
+                  {tRead("readingTime", { time: readingTime })}
+                </span>
+              )}
             </span>
 
             <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-primary">

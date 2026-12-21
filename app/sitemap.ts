@@ -8,7 +8,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '',
     '/about',
     '/research',
-    '/clinical',
+    '/clinique',
     '/publications',
     '/team',
     '/events',

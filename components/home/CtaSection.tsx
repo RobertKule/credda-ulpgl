@@ -6,6 +6,7 @@ import { useTranslations } from "next-intl";
 import { m as motion, useScroll, useTransform } from "framer-motion";
 import Image from "next/image";
 import { FormattedHTML } from "@/components/ui/FormattedHTML";
+import ContactSwitch from "@/components/home/ContactSwitch";
 
 export default function CtaSection() {
     const t = useTranslations('HomePage');
@@ -90,58 +91,22 @@ export default function CtaSection() {
                         "
                     />
 
-                    {/* BUTTONS */}
-                    <div className="flex flex-col sm:flex-row gap-4 md:gap-6 w-full max-w-lg">
-                        
-                        {/* PRIMARY */}
-                        <Link
-                            href="/contact"
-                            className="
-                                flex-1
-                                px-8 py-4 md:py-5
-                                bg-primary text-white
-                                font-black uppercase text-[10px] md:text-[11px]
-                                tracking-[0.25em]
-                                rounded-md
+                    {/* INTERRUPTEUR : « Get in touch » */}
+                    <ContactSwitch
+                        label={t('cta.switch.label')}
+                        onLabel={t('cta.switch.on')}
+                        hint={t('cta.switch.hint')}
+                        href="/contact"
+                    />
 
-                                transition-all duration-300
-                                hover:scale-[1.03]
-                                hover:bg-primary/90
-                                active:scale-95
-
-                                shadow-[0_20px_50px_-15px_rgba(0,0,0,0.3)]
-                            "
-                        >
-                            {t('cta.partner')}
-                        </Link>
-
-                        {/* SECONDARY */}
-                        <Link
-                            href="/about"
-                            className="
-                                flex-1
-                                px-8 py-4 md:py-5
-                                rounded-md
-
-                                bg-muted/40 dark:bg-white/5
-                                border border-border/20
-
-                                text-foreground
-                                font-black uppercase text-[10px] md:text-[11px]
-                                tracking-[0.25em]
-
-                                backdrop-blur-md
-
-                                transition-all duration-300
-                                hover:bg-muted/60 dark:hover:bg-white/10
-                                hover:border-primary/30
-                                hover:scale-[1.03]
-                                active:scale-95
-                            "
-                        >
-                            {t('cta.about')}
-                        </Link>
-                    </div>
+                    {/* SECONDAIRE */}
+                    <Link
+                        href="/about"
+                        className="mt-7 inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.25em] text-foreground underline-offset-8 transition-colors hover:text-primary hover:underline"
+                    >
+                        {t('cta.about')}
+                        <span aria-hidden>→</span>
+                    </Link>
                 </motion.div>
             </div>
         </section>

@@ -56,7 +56,7 @@ export default function StandardGlobalCTA({
           
           <Link 
             href={href}
-            className="inline-flex items-center gap-4 bg-primary text-primary-foreground px-8 py-4 rounded-md font-bold uppercase tracking-widest text-[11px] hover:bg-primary/90 hover:scale-[1.02] active:scale-[0.98] transition-all shadow-[0_20px_50px_rgba(201,168,76,0.3)] group"
+            className="inline-flex items-center gap-4 bg-primary text-primary-foreground px-8 py-4 rounded-md font-bold uppercase tracking-widest text-[11px] hover:bg-primary/90 hover:scale-[1.02] active:scale-[0.98] transition-all shadow-[0_20px_50px_rgba(22,101,52,0.35)] group"
           >
             {buttonText}
             <ArrowRight size={18} className="group-hover:translate-x-2 transition-transform" />
