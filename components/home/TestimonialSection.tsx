@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import Image from "next/image";
+import SafeImage from "@/components/ui/SafeImage";
 import { useTranslations } from "next-intl";
 import { Quote } from "lucide-react";
 import { m as motion } from "framer-motion";
@@ -82,7 +82,7 @@ function TestimonialCard({ testimonial, index }: { testimonial: Testimonial; ind
       )}
       <figcaption className="mt-6 flex items-center gap-4 border-t border-border/60 pt-5">
         <span className="relative h-14 w-14 shrink-0 overflow-hidden rounded-full ring-2 ring-primary/30 ring-offset-2 ring-offset-card">
-          <Image src={testimonial.image} alt={testimonial.name} fill sizes="56px" className="object-cover object-top" />
+          <SafeImage src={testimonial.image} alt={testimonial.name} fill sizes="56px" className="object-cover object-top" />
         </span>
         <span className="min-w-0">
           <span className="block font-serif text-base font-bold leading-tight text-foreground">{testimonial.name}</span>
