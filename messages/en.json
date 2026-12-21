@@ -8,6 +8,7 @@
     "system": "CREDDA CORE"
   },
   "Navigation": {
+    "clinic": "Legal Clinic",
     "home": "Home",
     "research": "Research",
     "clinical": "Legal Clinic",
@@ -43,7 +44,7 @@
   },
   "HomePage": {
     "hero": {
-      "badge": "#1 Research & Excellence 2025",
+      "badge": "#1 Research & Excellence {year}",
       "title_prefix": "Driving Change with",
       "title_carousel": [
         "African Knowledge",
@@ -78,7 +79,10 @@
       "prev_slide": "Previous image",
       "next_slide": "Next image",
       "pause_slides": "Pause the slideshow",
-      "play_slides": "Resume the slideshow"
+      "play_slides": "Resume the slideshow",
+      "scroll": "Scroll to explore",
+      "latest": "Reading now",
+      "explore": "Browse publications"
     },
     "stats": {
       "badge": "Impact & Excellence",
@@ -169,7 +173,9 @@
           "text": "I visited ULPGL in 2015 to conduct research for my PhD. Professor Kennedy KIHANGI BINDU was an excellent host that helped to get in contact with other researchers and organisations.",
           "image": "/images/testimonials/britta.webp"
         }
-      ]
+      ],
+      "less": "Show less",
+      "tagline": "Centre for Research on Democracy and Development in Africa"
     },
     "library": {
       "badge": "Resources",
@@ -214,7 +220,10 @@
         "prev": "Previous",
         "next": "Next"
       },
-      "title_highlight": "Institutional Gallery"
+      "title_highlight": "Institutional Gallery",
+      "prev": "Previous photos",
+      "next": "Next photos",
+      "open": "Open: {title}"
     },
     "intro_subtitle": "Research & Excellence",
     "about_caption": "Thinking the Rule of Law.",
@@ -247,7 +256,13 @@
           "q": "Do you offer research collaborations?",
           "a": "Yes, CREDDA collaborates with many international universities (Oxford, Northwestern, LSE, etc.). Contact our scientific secretariat for any proposal."
         }
-      ]
+      ],
+      "badge": "FREQUENTLY ASKED",
+      "more": {
+        "title": "Another question?",
+        "text": "Our team answers you directly.",
+        "button": "Write to us"
+      }
     },
     "Timeline": {
       "badge": "Our Journey",
@@ -305,14 +320,33 @@
           "desc": "Building and animating an international network of partner universities, NGOs and institutions.",
           "icon": "Network"
         }
-      ]
+      ],
+      "idleTitle": "What we do",
+      "hint": "Hover or tap a pillar to bring it to the centre and read its description.",
+      "hubNumber": "4",
+      "hubLabel": "Pillars of action"
     },
     "cta": {
       "badge": "JOIN US",
       "title": "Let's Build the <span>Future</span> Together.",
       "collaboration": "Explore our academic and institutional collaboration opportunities.",
       "partner": "Become a Partner",
-      "about": "Discover CREDDA"
+      "about": "Discover CREDDA",
+      "switch": {
+        "label": "Get in touch",
+        "on": "Here we go",
+        "hint": "Slide or tap"
+      }
+    },
+    "scene": {
+      "kicker": "Who are we?",
+      "q1": "CREDDA… what is it?",
+      "answerName": "Centre for Research on Democracy and Development in Africa",
+      "answerAffil": "A centre affiliated with the Free University of the Great Lakes Countries (ULPGL), in Goma.",
+      "q2": "So what do they actually do?",
+      "cta": "Find out more on the About page",
+      "sr": "CREDDA is the Centre for Research on Democracy and Development in Africa, a centre affiliated with the Free University of the Great Lakes Countries (ULPGL) in Goma.",
+      "person": "Illustration: a person wondering what CREDDA is"
     }
   },
   "metadata": {
@@ -378,7 +412,23 @@
       "title": "Thinking the <italic>Law</italic>, Building the Future.",
       "subtitle": "CREDDA is the epicenter of legal research in the DRC, merging scientific rigor with social engagement.",
       "breadcrumb": "Institution > About",
-      "display": "About us"
+      "display": "About us",
+      "cta": "Discover the centre",
+      "ctaSecondary": "Our expertise",
+      "prev": "Previous image",
+      "next": "Next image",
+      "slides": [
+        {
+          "kicker": "About · Founded in 2008",
+          "title": "Thinking <span>Law</span>, Building the Future.",
+          "desc": "CREDDA is the epicentre of legal research in the DRC, combining scientific rigour with social commitment."
+        },
+        {
+          "kicker": "Our origins",
+          "title": "A story written by <span>research</span> and action.",
+          "desc": "From Goma, the centre supports universities, institutions and civil society with reliable data collected in the field."
+        }
+      ]
     },
     "story": {
       "badge": "Our Genesis",
@@ -471,7 +521,9 @@
           "title": "Peace, security & governance",
           "desc": "Regional stability depends on solid democratic institutions and guaranteed human security. Our researchers deconstruct the roots of political and institutional instability. We work to strengthen the rule of law, promote participatory governance, and peacefully resolve disputes, thereby laying the groundwork for lasting peace and inclusive development in the region."
         }
-      }
+      },
+      "idleTitle": "Five skills, one standard of rigour.",
+      "hint": "Hover or tap a domain to bring it to the centre and read its description."
     },
     "history": {
       "badge": "Our journey",
@@ -591,7 +643,12 @@
           "title": "Fighting Pollution and Environmental Degradation",
           "desc": "Legal actions and awareness campaigns against industrial, mining and agricultural pollution threatening ecosystems."
         }
-      ]
+      ],
+      "footer": {
+        "title": "An environmental law matter?",
+        "text": "Describe it in a few steps. The Clinic team reviews it before taking anything on and gets back to you.",
+        "button": "Submit a clinical case"
+      }
     },
     "cta": {
       "title": "Join a new generation of researchers and changemakers.",
@@ -647,11 +704,17 @@
           "title": "A bridge between people and institutions.",
           "desc": "Verifiable data informing public policy and partners' programmes, for the benefit of displaced people, people living with disabilities and disadvantaged communities."
         }
-      ]
+      ],
+      "badge": "The centre",
+      "title": "Three landmarks to understand <span>CREDDA</span>."
     },
     "journey": {
       "title": "Our journey in motion.",
-      "scroll": "Scroll to explore"
+      "scroll": "Scroll to explore",
+      "hint": "Hover over a year to pause the animation and read what happened.",
+      "play": "Resume animation",
+      "pause": "Pause animation",
+      "year": "Year"
     },
     "reach": {
       "title": "Research rooted in the Great Lakes.",
@@ -660,7 +723,7 @@
     "teamPreview": {
       "badge": "Leadership and team",
       "title": "The people behind the centre.",
-      "cardText": "A qualified multidisciplinary team equipped for qualitative and quantitative analysis, mapping and reporting.",
+      "cardText": "Researchers, lawyers and practitioners: discover everyone's profile, background and areas of work.",
       "button": "See the whole team"
     },
     "insights": {
@@ -672,6 +735,46 @@
     "faq": {
       "badge": "Frequently asked questions",
       "title": "Questions? We have answers."
+    },
+    "film": {
+      "badge": "CREDDA on film",
+      "title": "CREDDA presentation video"
+    },
+    "next": "Next section",
+    "q": {
+      "label": "Question",
+      "answerLabel": "In short",
+      "who": {
+        "question": "Who is CREDDA?",
+        "answer": "The Centre for Research on Democracy and Development in Africa: a centre launched in 2008 at the Free University of the Great Lakes Countries (ULPGL), in Goma."
+      },
+      "what": {
+        "question": "What do they do?",
+        "answer": "Five trades serving decision-making: collecting data, analysing it, designing and monitoring projects, networking, training the next generation."
+      },
+      "since": {
+        "question": "Since when?",
+        "answer": "Since 2008. Here is the road travelled, year after year."
+      },
+      "team": {
+        "question": "Who is behind it?",
+        "answer": "Researchers, lawyers and practitioners, gathered in Goma around one agenda.",
+        "button": "Meet the team"
+      },
+      "clinic": {
+        "question": "And the legal clinic?",
+        "answer": "The Environmental Law Clinic: a service of the centre that defends community rights along four axes."
+      },
+      "film": {
+        "question": "And in pictures?",
+        "answer": "The centre introduces itself, in a few minutes."
+      },
+      "more": {
+        "question": "Another question?",
+        "answer": "Write to us: the team will answer.",
+        "contact": "Write to us",
+        "publications": "Read our publications"
+      }
     }
   },
   "ResearchPage": {
@@ -845,6 +948,23 @@
       "readMore": "Read the publication",
       "pause": "Pause the carousel",
       "play": "Resume the carousel"
+    },
+    "hero": {
+      "cta": "Browse the library",
+      "prev": "Previous image",
+      "next": "Next image",
+      "slides": [
+        {
+          "kicker": "Open archive",
+          "title": "Digital <span>library</span>",
+          "desc": "CREDDA's scientific publications, clinical reports and case studies, in open access."
+        },
+        {
+          "kicker": "From the field to the page",
+          "title": "Research <span>born in the field</span>, open to everyone.",
+          "desc": "Find the centre's analyses, clinical actions and news, organised and searchable."
+        }
+      ]
     }
   },
   "PublicationDetailPage": {
@@ -909,10 +1029,46 @@
       "backToTeam": "Back to Team",
       "contactTitle": "Contact Coordinates",
       "expertiseTitle": "Expertise Fields",
-      "biographyTitle": "Biography & Career"
+      "biographyTitle": "Biography & Career",
+      "education": "Academic background",
+      "researchAxes": "Research areas",
+      "moreTeam": "See the whole team"
     },
     "stats": {
       "members": "{count, plural, one {# member} other {# members}}"
+    },
+    "hero": {
+      "cta": "Meet the team",
+      "prev": "Previous image",
+      "next": "Next image",
+      "slides": [
+        {
+          "kicker": "The academic council",
+          "title": "Our <span>researchers</span> & experts.",
+          "desc": "A multidisciplinary team committed to producing critical knowledge and scientific excellence in Africa."
+        },
+        {
+          "kicker": "Crossing paths",
+          "title": "Law, environment, <span>democracy</span>.",
+          "desc": "Lawyers, researchers and practitioners united around one agenda: serving justice and sustainable development."
+        },
+        {
+          "kicker": "In the field",
+          "title": "A team <span>close to</span> communities.",
+          "desc": "From the ULPGL campus to local communities, everyone brings their expertise to research and the legal clinic."
+        }
+      ]
+    },
+    "search": {
+      "label": "Search the team",
+      "placeholder": "Search a name, a role…",
+      "clear": "Clear search",
+      "results": "{count, plural, =0 {No results} one {# member} other {# members}}",
+      "none": "No member matches “{query}”."
+    },
+    "card": {
+      "view": "View profile",
+      "featured": "Featured"
     }
   },
   "SearchPage": {
@@ -1007,24 +1163,20 @@
       "description": "A closer look at the requests we receive most often.",
       "items": [
         {
-          "question": "How can I reach CREDDA?",
-          "answer": "Through the form on this page, by email at creddaulpgl2006@gmail.com, or by phone at +243824174956. The centre is available Monday to Friday, from 08:30 to 16:30."
-        },
-        {
           "question": "What kinds of requests does the centre handle?",
-          "answer": "Collaborations, research projects, Legal Clinic referrals, publication proposals, event invitations, and any other institutional enquiry. The request type is selected directly in the form."
+          "answer": "Collaborations, research projects, publication proposals, event invitations and any other institutional request. You choose the type in the first step of the form."
         },
         {
-          "question": "Where is CREDDA located?",
-          "answer": "On the ULPGL Salomon Campus, Avenue de la Corniche, Himbi, Goma, on the shore of Lake Kivu. The map below shows the exact location."
+          "question": "How do I contact the Legal Clinic?",
+          "answer": "Legal requests have their own form, on the Legal Clinic page. It is designed to describe a situation and have it reviewed by the team before any case is taken on."
         },
         {
-          "question": "How soon will I receive a reply?",
-          "answer": "Every message reaches the centre's team, which replies as soon as possible during opening hours."
+          "question": "How long does it take to get a reply?",
+          "answer": "Every message is passed on to the centre's team, who reply as soon as possible during opening hours."
         },
         {
           "question": "How do I propose an academic partnership?",
-          "answer": "Select “Collaboration” as the request type, then describe your institution, the purpose of the partnership and the expected outcomes. CREDDA welcomes academic partnerships, legal consultations, scientific collaborations and institutional exchanges."
+          "answer": "Choose “Collaboration” as the request type, then describe your institution, the proposed partnership and the expected results."
         }
       ]
     },
@@ -1035,6 +1187,61 @@
     "cta": {
       "title": "Let's build research that transforms <span>society</span>.",
       "button": "Write to CREDDA"
+    },
+    "hero": {
+      "cta": "Write to CREDDA",
+      "ctaSecondary": "Find us",
+      "prev": "Previous image",
+      "next": "Next image",
+      "slides": [
+        {
+          "kicker": "Institutional contact",
+          "title": "Let's start a <span>conversation</span>.",
+          "desc": "CREDDA is open to academic partnerships, scientific collaborations and institutional exchanges. Let's talk about your projects."
+        },
+        {
+          "kicker": "From the office to the field",
+          "title": "A team <span>that listens</span>, from Goma to the Congo Basin.",
+          "desc": "Partners, researchers, students, communities: write to us, we reply during opening hours."
+        }
+      ]
+    },
+    "wizard": {
+      "subtitle": "A few simple steps to write to us.",
+      "tabs": [
+        "Request type",
+        "Contact",
+        "Message",
+        "Review",
+        "Confirmation"
+      ],
+      "typeTitle": "What is your request about?",
+      "typeHint": "Choose the category that fits best.",
+      "clinic": {
+        "title": "A legal matter?",
+        "desc": "The Legal Clinic has its own form, designed to describe a situation and have it reviewed by the team.",
+        "button": "Open the Clinic form"
+      },
+      "contactTitle": "Your contact details",
+      "messageTitle": "Your message",
+      "continue": "Continue",
+      "back": "Back",
+      "send": "Send to CREDDA",
+      "review": {
+        "title": "Review your message",
+        "subtitle": "Check the information before sending. You can go back to correct it.",
+        "confirm": "I confirm that this information is accurate and I agree to be contacted again by CREDDA.",
+        "name": "Name",
+        "email": "Email",
+        "type": "Type",
+        "subject": "Subject",
+        "message": "Message"
+      },
+      "done": {
+        "title": "Message received",
+        "description": "Your message has been recorded and passed on to the CREDDA team. We will reply by email during opening hours.",
+        "button": "New message"
+      }
     }
   },
   "RequestAccessPage": {
@@ -1835,24 +2042,67 @@
       "stats": {
         "events": "Documented Events",
         "media": "Multimedia Content",
-        "videos": "Video Reports"
-      }
+        "videos": "Video Reports",
+        "see_all": "See all",
+        "see_videos": "See the reports",
+        "photos": "Photos",
+        "see_photos": "See the photos"
+      },
+      "cta": "Explore the media library",
+      "prev": "Previous image",
+      "next": "Next image",
+      "slides": [
+        {
+          "kicker": "Media library",
+          "title": "CREDDA <span>in pictures</span>",
+          "desc": "Conferences, field visits, training sessions: see the centre's work in photos and videos."
+        },
+        {
+          "kicker": "Video reports",
+          "title": "Reports <span>from the field</span>",
+          "desc": "Interviews, workshops and working sessions filmed close to communities and researchers."
+        },
+        {
+          "kicker": "Living archive",
+          "title": "An <span>institutional memory</span>",
+          "desc": "Every image documents years of research, legal clinic work and partnerships in the DRC and abroad."
+        },
+        {
+          "kicker": "Share",
+          "title": "One image, <span>one direct link</span>",
+          "desc": "Open a media item and copy its link: it opens straight on the right image or video."
+        }
+      ]
     },
     "filters": {
       "all": "All",
       "events": "Events",
       "videos": "Videos",
-      "gallery": "Gallery"
+      "gallery": "Gallery",
+      "photos": "Photos",
+      "category": "Category",
+      "allCategories": "All categories",
+      "results": "{count} items"
     },
     "explorer": {
       "itemsPerPage": "Show:",
       "back": "Back to Gallery",
       "events_title": "Academic Events",
-      "videos_title": "Video Reports",
+      "videos_title": "Video reports",
       "gallery_title": "Institutional Gallery",
       "narrative_events": "More than {count} documented academic events and scientific activities.",
       "narrative_videos": "{count} reports and documentaries on CREDDA's impact.",
-      "narrative_gallery": "A living visual archive of CREDDA's activities."
+      "narrative_gallery": "A living visual archive of CREDDA's activities.",
+      "empty_videos": "No video report available.",
+      "empty_gallery": "No media available in the gallery.",
+      "empty_filtered": "No media in this category.",
+      "prev": "Previous",
+      "next": "Next",
+      "page": "Page {page} of {total}",
+      "featured": "Featured",
+      "watch": "Watch the report",
+      "scroll": "Browse",
+      "latest_videos": "More reports"
     },
     "eventCard": {
       "viewMore": "View Details",
@@ -1866,7 +2116,20 @@
       "info": "Image Details",
       "copy_link": "Copy link",
       "link_copied": "Link copied",
-      "share": "Share"
+      "share": "Share",
+      "album_content": "Album contents",
+      "back_cover": "Back to cover",
+      "play": "Play video",
+      "badge_video": "Video",
+      "badge_photo": "Photo",
+      "badge_album": "Album",
+      "counter": "{index} / {total}",
+      "file": "File {n}",
+      "prev_file": "Previous image",
+      "next_file": "Next image",
+      "link_label": "Direct link",
+      "read_more": "Read more",
+      "read_less": "Show less"
     },
     "Dashboard": {
       "dashboard_title": "Dashboard",
@@ -1883,6 +2146,11 @@
       "connected": "Connected",
       "access_gallery": "Access Gallery",
       "no_activity": "No recent activity recorded."
+    },
+    "card": {
+      "album": "View album",
+      "video": "Video",
+      "open": "Open"
     }
   },
   "AnnouncementsPage": {
@@ -1893,12 +2161,184 @@
     "emptyHint": "Institutional communications will appear here once published.",
     "active": "Active",
     "archived": "Archived",
-    "expired": "Expired",
+    "expired": "Ended",
     "priorityINFO": "Information",
     "priorityWARNING": "Important",
     "priorityCRITICAL": "Urgent",
     "publishedOn": "Published on",
-    "expiresOn": "Until"
+    "expiresOn": "Until",
+    "hero": {
+      "title": "Every announcement has <em>its date</em>.",
+      "subtitle": "Calls, trainings, notices to researchers: follow the CREDDA calendar and never miss a deadline again.",
+      "cta": "Browse announcements",
+      "live": "{count, plural, =0 {None ongoing} one {# ongoing announcement} other {# ongoing announcements}}",
+      "ended": "{count, plural, =0 {None ended} one {# ended} other {# ended}}",
+      "scroll": "Keep exploring"
+    },
+    "filters": {
+      "all": "All",
+      "live": "Ongoing",
+      "ended": "Ended"
+    },
+    "calendar": {
+      "label": "Announcements calendar",
+      "today": "Today",
+      "deadline": "Deadline",
+      "published": "Published",
+      "period": "Validity period"
+    },
+    "countdown": {
+      "today": "Ends today",
+      "tomorrow": "Ends tomorrow",
+      "in": "Ends in {count} days",
+      "ago": "{count, plural, one {Ended # day ago} other {Ended # days ago}}",
+      "permanent": "No deadline",
+      "archived": "Archived",
+      "published": "Published today"
+    },
+    "card": {
+      "readMore": "Read more",
+      "readLess": "Show less",
+      "deadlineOn": "Deadline",
+      "publishedAt": "Published on"
+    }
+  },
+  "CliniqueRequest": {
+    "hero": {
+      "cta": "Submit a request",
+      "ctaSecondary": "How it works",
+      "slides": [
+        {
+          "kicker": "Clinic & Field",
+          "title": "Justice through <span>scientific action</span>.",
+          "desc": "The CREDDA Legal and Environmental Clinic supports communities in defending their rights and preserving biodiversity."
+        },
+        {
+          "kicker": "Access to justice",
+          "title": "Rights <span>defended</span>, communities supported.",
+          "desc": "Advice, mediation and legal assistance for the people and communities who need it most."
+        },
+        {
+          "kicker": "Environmental justice",
+          "title": "Protecting the <span>forest</span>, standing with those who protect it.",
+          "desc": "We support communities across the Congo Basin facing environmental harm and land conflicts."
+        }
+      ],
+      "prev": "Previous image",
+      "next": "Next image"
+    },
+    "values": {
+      "title": "Our areas of action",
+      "hint": "Hover over or tap an area to discover it."
+    },
+    "stepLabel": "Step {n}",
+    "wizard": {
+      "tabs": [
+        "Before you send",
+        "Contact",
+        "Situation",
+        "Review",
+        "Confirmation"
+      ],
+      "continue": "Continue",
+      "understood": "I understand, continue",
+      "back": "Back",
+      "edit": "Edit",
+      "contactTitle": "Your contact details",
+      "situationTitle": "Your situation",
+      "review": {
+        "title": "Review your request",
+        "subtitle": "Check the information before sending. You can go back to correct it.",
+        "confirm": "I confirm that this information is accurate and I agree to be contacted by the clinic team.",
+        "notProvided": "Not provided",
+        "name": "Name",
+        "email": "Email",
+        "phone": "Phone",
+        "location": "Place",
+        "type": "Nature",
+        "description": "Situation"
+      },
+      "done": {
+        "title": "Request received",
+        "description": "Your request has been recorded and passed on to the clinic team. It will be reviewed before any case is taken on, and we will reply by email.",
+        "button": "Send another request"
+      }
+    },
+    "steps": {
+      "title": "How it works",
+      "items": [
+        {
+          "title": "You write to us",
+          "desc": "Describe your situation using the form below. No account is needed."
+        },
+        {
+          "title": "The team reviews",
+          "desc": "A clinic member reads your request and checks that it falls within our mission. Nothing is opened automatically."
+        },
+        {
+          "title": "We get back to you",
+          "desc": "If your request is accepted, we contact you to confirm the support and set up a meeting."
+        }
+      ]
+    },
+    "form": {
+      "title": "Submit a request",
+      "subtitle": "You will receive a reply once the clinic team has reviewed your request.",
+      "fields": {
+        "name": {
+          "label": "Full name",
+          "placeholder": "Your name"
+        },
+        "email": {
+          "label": "Email",
+          "placeholder": "you@example.com"
+        },
+        "phone": {
+          "label": "Phone (optional)",
+          "placeholder": "+243..."
+        },
+        "location": {
+          "label": "Place concerned",
+          "placeholder": "Village, territory or neighbourhood"
+        },
+        "problemType": {
+          "label": "Nature of the problem",
+          "placeholder": "Select...",
+          "options": {
+            "land": "Land dispute",
+            "environment": "Environmental harm",
+            "community": "Community rights",
+            "advice": "Legal advice",
+            "other": "Other"
+          }
+        },
+        "description": {
+          "label": "Your situation",
+          "placeholder": "What happened? When? Who is affected?"
+        }
+      },
+      "submit": "Send my request",
+      "submitting": "Sending...",
+      "selectType": "Please select the nature of the problem.",
+      "errorGeneric": "Something went wrong. Please try again.",
+      "errorNetwork": "Network error. Please try again.",
+      "success": {
+        "title": "Request received",
+        "description": "Thank you. The clinic team will review your request and reply by email.",
+        "button": "Send another request"
+      }
+    },
+    "notice": {
+      "title": "Before you send",
+      "items": [
+        "Your request is read by the team before any case is taken on.",
+        "Do not send sensitive documents through this form.",
+        "In case of immediate danger, contact your local authorities."
+      ]
+    },
+    "recent": {
+      "title": "Recent clinic actions"
+    }
   },
   "Share": {
     "label": "Share",
