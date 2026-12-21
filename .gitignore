@@ -44,3 +44,6 @@ yarn-error.log*
 
 # Fichier de regles pour agents, regenere par next dev / next build
 AGENTS.md
+
+# Rapport genere par scripts/optimize-existing-images.mjs (adresses du stockage : ne pas publier)
+/scripts/optimize-report.json
