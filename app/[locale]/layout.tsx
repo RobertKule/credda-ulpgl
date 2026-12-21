@@ -42,7 +42,7 @@ export async function generateMetadata({
 
 const lora = Lora({
   subsets: ['latin'],
-  weight: ['400', '500', '600', '700'],
+  // Police variable : toutes les graisses (100 a 900) sont disponibles, sans repli sur la plus proche.
   style: ['normal', 'italic'],
   variable: '--font-lora',
   display: 'swap',
@@ -51,7 +51,7 @@ const lora = Lora({
 
 const inter = Inter({
   subsets: ['latin'],
-  weight: ['300', '400', '500', '600'],
+  // Police variable : evite que font-bold (700) et font-black (900) retombent sur 600.
   variable: '--font-inter',
   display: 'swap',
   preload: true,
