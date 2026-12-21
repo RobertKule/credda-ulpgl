@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useRef, useState } from "react";
-import Image from "next/image";
+import SafeImage from "@/components/ui/SafeImage";
 import { m as motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import {
   ArrowRight,
@@ -75,7 +75,7 @@ function Socials({ member, className = "" }: { member: TeamMemberCard; className
 
 function Portrait({ member, sizes, priority = false }: { member: TeamMemberCard; sizes: string; priority?: boolean }) {
   return member.image ? (
-    <Image
+    <SafeImage
       src={member.image}
       alt={member.name}
       fill
