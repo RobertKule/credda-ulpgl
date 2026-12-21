@@ -7,7 +7,7 @@ import { Metadata } from "next";
 import { ArticleWithTranslations } from "@/types/content";
 import WordReveal from "@/components/about/WordReveal";
 import { getTranslations } from "next-intl/server";
-import NextImage from "next/image";
+import SafeImage from "@/components/ui/SafeImage";
 import ShareButtons from "@/components/public/ShareButtons";
 import ArticleMarkdown from "./ArticleMarkdown";
 import { getReadingTime } from "@/lib/reading-time";
@@ -223,7 +223,7 @@ export default async function PublicationDetailPage({
         <section className="pb-6 lg:pb-10">
           <div className="container mx-auto px-6 max-w-6xl">
             <div className="w-full relative aspect-[16/9] lg:aspect-[21/9] rounded-3xl overflow-hidden shadow-2xl shadow-black/10 border border-border/20 bg-muted/10">
-              <NextImage
+              <SafeImage
                 src={article.mainImage}
                 alt={content?.title || ""}
                 fill
@@ -290,7 +290,7 @@ export default async function PublicationDetailPage({
                   >
                     <div className="relative aspect-[16/10] w-full overflow-hidden bg-muted">
                       {recentArticle.mainImage && (
-                        <NextImage
+                        <SafeImage
                           src={recentArticle.mainImage}
                           alt=""
                           fill
