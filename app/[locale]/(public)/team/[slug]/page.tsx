@@ -9,6 +9,7 @@ import {
   Linkedin, 
   ChevronLeft, 
   Users,
+  ArrowRight,
   GraduationCap,
   Microscope,
   Facebook,
@@ -16,9 +17,11 @@ import {
   Youtube,
   MessageCircle,
   Globe,
-  Music
+  Music,
+  type LucideIcon,
 } from "lucide-react";
 import { ScrollReveal } from "@/components/shared/ScrollReveal";
+import WaveDivider from "@/components/shared/WaveDivider";
 import { Badge } from "@/components/ui/badge";
 import ArticleMarkdown from "@/app/[locale]/(public)/publications/[slug]/ArticleMarkdown";
 
@@ -73,170 +76,203 @@ export default async function MemberDetailPage({ params }: Props) {
     member.youtube && { href: member.youtube, Icon: Youtube, label: "YouTube", external: true },
     member.tiktok && { href: member.tiktok, Icon: Music, label: "TikTok", external: true },
     member.website && { href: member.website, Icon: Globe, label: "Site web", external: true },
-  ].filter(Boolean) as { href: string; Icon: any; label: string; external: boolean }[];
+  ].filter(Boolean) as { href: string; Icon: LucideIcon; label: string; external: boolean }[];
 
   const expertise = (content as { expertise?: string | null }).expertise
     ?.split(",")
     .map((e) => e.trim())
     .filter(Boolean) ?? [];
 
+  const education = (content as { education?: string | null }).education;
+  const researchAxes = (content as { researchAxes?: string | null }).researchAxes;
+
   return (
     <main className="min-h-screen bg-background pb-24">
-
       {/* ══════════════════════════════════════════════════════════════
-          1. PORTRAIT PLEINE LARGEUR, NOM ET FONCTION
+          1. BANDEAU : IDENTITÉ À GAUCHE, PORTRAIT CADRÉ À DROITE
+          Fond vert uni : le texte reste lisible quelle que soit la photo.
       ══════════════════════════════════════════════════════════════ */}
-      <header className="relative w-full h-[94vh] min-h-[680px] lg:h-screen overflow-hidden bg-muted">
-        {image ? (
-          <Image
-            src={image}
-            alt={member.name}
-            fill
-            sizes="100vw"
-            priority
-            className="object-cover object-top"
-          />
-        ) : (
-          <div className="w-full h-full flex items-center justify-center bg-muted">
-            <Users size={160} strokeWidth={0.5} className="text-muted-foreground/15" />
-          </div>
-        )}
+      <header className="relative isolate overflow-hidden bg-gradient-to-br from-[#08150E] via-[#0E3B22] to-[#14532D] pb-28 pt-32 text-white lg:pb-36 lg:pt-40">
+        <div
+          aria-hidden
+          className="absolute inset-0 -z-10 bg-[linear-gradient(rgba(255,255,255,0.035)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.035)_1px,transparent_1px)] bg-[size:56px_56px]"
+        />
+        <div aria-hidden className="absolute -right-24 top-10 -z-10 h-96 w-96 rounded-full bg-emerald-400/10 blur-3xl" />
 
-        {/* Ombre de lecture cantonnée au bas : le portrait reste net sur sa plus grande partie */}
-        <div className="absolute inset-x-0 bottom-0 h-[38%] bg-gradient-to-t from-background via-background/80 to-transparent" />
-
-        {/* Retour à l'annuaire */}
-        <div className="absolute top-28 inset-x-0 z-20">
-          <div className="max-w-7xl mx-auto px-6">
+        <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-12 px-6 lg:grid-cols-12 lg:gap-16">
+          <div className="order-2 lg:order-1 lg:col-span-7">
             <Link
               href="/team"
-              className="group inline-flex items-center gap-2 px-4 py-2 rounded-full bg-background/70 backdrop-blur-md border border-border/50 text-[10px] font-black uppercase tracking-[0.25em] text-foreground hover:text-primary transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+              className="group inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-4 py-2 text-[10px] font-black uppercase tracking-[0.25em] text-white backdrop-blur-md transition-colors hover:bg-white/20 focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
             >
-              <ChevronLeft size={14} className="group-hover:-translate-x-1 transition-transform" />
-              {t('detail.backToTeam')}
+              <ChevronLeft size={14} className="transition-transform group-hover:-translate-x-1" />
+              {t("detail.backToTeam")}
             </Link>
-          </div>
-        </div>
 
-        {/* Identité */}
-        <div className="absolute inset-x-0 bottom-0 z-10 pb-8 lg:pb-10">
-          <div className="max-w-7xl mx-auto px-6">
-            <span className="text-[11px] font-black uppercase tracking-[0.3em] text-primary">
-              {t('header.badge')}
+            <span className="mt-10 block text-[11px] font-black uppercase tracking-[0.3em] text-emerald-300">
+              {t("header.badge")}
             </span>
-            <h1 className="mt-3 text-4xl md:text-5xl lg:text-6xl font-serif font-bold text-foreground leading-[1.03] tracking-tight">
+            <h1 className="mt-4 text-balance font-serif text-4xl font-bold leading-[1.05] tracking-tight md:text-5xl lg:text-6xl">
               {member.name}
             </h1>
             {content.role && (
-              <p className="mt-3 max-w-2xl text-base md:text-lg font-light text-muted-foreground leading-relaxed">
-                {content.role}
-              </p>
+              <p className="mt-5 max-w-2xl text-base font-light leading-relaxed text-white/80 md:text-lg">{content.role}</p>
             )}
 
-            {/* Canaux de contact, en ligne */}
             {socials.length > 0 && (
-              <div className="mt-5 flex flex-wrap items-center gap-2.5">
+              <div className="mt-8 flex flex-wrap items-center gap-2.5">
                 {socials.map(({ href, Icon, label, external }) => (
                   <a
                     key={label}
                     href={href}
                     {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                    className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-border/50 bg-background/60 backdrop-blur-sm text-xs font-medium text-foreground hover:border-primary/50 hover:text-primary transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                    className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-4 py-2 text-xs font-medium text-white backdrop-blur-md transition-colors hover:border-emerald-300/60 hover:bg-white/20 focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
                   >
-                    <Icon size={14} className="text-primary shrink-0" aria-hidden />
+                    <Icon size={14} className="shrink-0 text-emerald-300" aria-hidden />
                     {label}
                   </a>
                 ))}
               </div>
             )}
           </div>
+
+          {/* Portrait : cadre à taille mesurée, pour que la photo reste nette */}
+          <div className="order-1 mx-auto w-full max-w-[300px] lg:order-2 lg:col-span-5 lg:max-w-[400px] lg:justify-self-center">
+            <div className="relative">
+              <div aria-hidden className="absolute -inset-3 rotate-3 rounded-[2rem] border border-emerald-300/30" />
+              <div aria-hidden className="absolute -inset-3 -rotate-2 rounded-[2rem] bg-white/5" />
+              <div className="relative aspect-[4/5] overflow-hidden rounded-[1.75rem] bg-[#0b2417] shadow-2xl shadow-black/50 ring-1 ring-white/20">
+                {image ? (
+                  <Image
+                    src={image}
+                    alt={member.name}
+                    fill
+                    sizes="(min-width: 1024px) 400px, 300px"
+                    priority
+                    className="object-cover object-top"
+                  />
+                ) : (
+                  <div className="flex h-full w-full items-center justify-center">
+                    <Users size={120} strokeWidth={0.6} className="text-white/20" />
+                  </div>
+                )}
+              </div>
+            </div>
+          </div>
         </div>
+        <WaveDivider position="bottom" className="z-10 text-background" />
       </header>
 
       {/* ══════════════════════════════════════════════════════════════
-          2. PARCOURS ET TRAVAUX
+          2. PARCOURS ET TRAVAUX : colonne latérale + récit
       ══════════════════════════════════════════════════════════════ */}
-      <div className="max-w-7xl mx-auto px-6 pt-16 lg:pt-24 space-y-16 lg:space-y-20">
-
-        {/* Domaines d'expertise */}
-        {expertise.length > 0 && (
-          <ScrollReveal>
-            <section>
-              <h2 className="text-[11px] font-black uppercase tracking-[0.3em] text-primary mb-5">
-                {t('detail.expertiseTitle')}
-              </h2>
-              <div className="flex flex-wrap gap-2">
-                {expertise.map((exp, i) => (
-                  <Badge
-                    key={i}
-                    variant="outline"
-                    className="border-border/60 px-4 py-1.5 text-[11px] font-medium text-muted-foreground"
-                  >
-                    {exp}
-                  </Badge>
-                ))}
-              </div>
-            </section>
-          </ScrollReveal>
-        )}
-
-        {/* Biographie */}
-        <ScrollReveal delay={0.1}>
-          <section className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-16">
-            <h2 className="lg:col-span-3 text-[11px] font-black uppercase tracking-[0.3em] text-primary lg:pt-2">
-              {t('detail.biographyTitle')}
-            </h2>
-            <div className="lg:col-span-9 text-base lg:text-lg font-light leading-relaxed text-foreground/90">
-              {content.bio ? (
-                <ArticleMarkdown content={content.bio} />
-              ) : (
-                <p className="italic text-muted-foreground/50">—</p>
-              )}
-            </div>
-          </section>
-        </ScrollReveal>
-
-        {/* Formation et axes de recherche */}
-        {((content as { education?: string | null }).education ||
-          (content as { researchAxes?: string | null }).researchAxes) && (
-          <div className="space-y-16 lg:space-y-20">
-            {(content as { education?: string | null }).education && (
-              <ScrollReveal delay={0.15}>
-                <section className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-16">
-                  <h2 className="lg:col-span-3 flex items-center gap-3 lg:pt-2">
-                    <span className="w-9 h-9 shrink-0 rounded-xl bg-primary/10 text-primary flex items-center justify-center">
-                      <GraduationCap size={18} />
-                    </span>
-                    <span className="text-[11px] font-black uppercase tracking-[0.3em] text-primary">
-                      Formation académique
-                    </span>
+      <div className="mx-auto grid max-w-7xl grid-cols-1 gap-12 px-6 pt-4 lg:grid-cols-12 lg:gap-16 lg:pt-10">
+        <aside className="space-y-8 lg:col-span-4">
+          <div className="space-y-8 lg:sticky lg:top-28">
+            {socials.length > 0 && (
+              <ScrollReveal>
+                <section className="rounded-3xl border border-border/60 bg-card p-6 shadow-sm">
+                  <h2 className="mb-4 text-[11px] font-black uppercase tracking-[0.3em] text-primary">
+                    {t("detail.contactTitle")}
                   </h2>
-                  <div className="lg:col-span-9 text-base lg:text-lg font-light leading-relaxed text-foreground/90">
-                    <ArticleMarkdown content={(content as { education?: string }).education as string} />
-                  </div>
+                  <ul className="space-y-1">
+                    {socials.map(({ href, Icon, label, external }) => (
+                      <li key={label}>
+                        <a
+                          href={href}
+                          {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                          className="group flex items-center gap-3 rounded-xl px-2 py-2.5 text-sm text-foreground/85 transition-colors hover:bg-primary/5 hover:text-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                        >
+                          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
+                            <Icon size={16} aria-hidden />
+                          </span>
+                          <span className="min-w-0 flex-1 truncate">{label}</span>
+                          <ArrowRight size={14} className="shrink-0 opacity-0 transition-all group-hover:translate-x-1 group-hover:opacity-100" aria-hidden />
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
                 </section>
               </ScrollReveal>
             )}
 
-            {(content as { researchAxes?: string | null }).researchAxes && (
-              <ScrollReveal delay={0.2}>
-                <section className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-16">
-                  <h2 className="lg:col-span-3 flex items-center gap-3 lg:pt-2">
-                    <span className="w-9 h-9 shrink-0 rounded-xl bg-primary/10 text-primary flex items-center justify-center">
-                      <Microscope size={18} />
-                    </span>
-                    <span className="text-[11px] font-black uppercase tracking-[0.3em] text-primary">
-                      Axes de recherche
-                    </span>
+            {expertise.length > 0 && (
+              <ScrollReveal delay={0.08}>
+                <section className="rounded-3xl border border-border/60 bg-card p-6 shadow-sm">
+                  <h2 className="mb-4 text-[11px] font-black uppercase tracking-[0.3em] text-primary">
+                    {t("detail.expertiseTitle")}
                   </h2>
-                  <div className="lg:col-span-9 text-base lg:text-lg font-light leading-relaxed text-foreground/90">
-                    <ArticleMarkdown content={(content as { researchAxes?: string }).researchAxes as string} />
+                  <div className="flex flex-wrap gap-2">
+                    {expertise.map((exp, i) => (
+                      <Badge key={i} variant="outline" className="border-border/60 px-3.5 py-1.5 text-[11px] font-medium text-foreground/80">
+                        {exp}
+                      </Badge>
+                    ))}
                   </div>
                 </section>
               </ScrollReveal>
             )}
           </div>
-        )}
+        </aside>
+
+        <div className="space-y-14 lg:col-span-8 lg:space-y-16">
+          <ScrollReveal>
+            <section>
+              <h2 className="mb-6 flex items-center gap-4 text-[11px] font-black uppercase tracking-[0.3em] text-primary">
+                {t("detail.biographyTitle")}
+                <span aria-hidden className="h-px flex-1 bg-border" />
+              </h2>
+              <div className="text-base font-light leading-relaxed text-foreground/90 lg:text-lg">
+                {content.bio ? <ArticleMarkdown content={content.bio} /> : <p className="italic text-muted-foreground/50">—</p>}
+              </div>
+            </section>
+          </ScrollReveal>
+
+          {education && (
+            <ScrollReveal delay={0.05}>
+              <section>
+                <h2 className="mb-6 flex items-center gap-3 text-[11px] font-black uppercase tracking-[0.3em] text-primary">
+                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
+                    <GraduationCap size={18} />
+                  </span>
+                  {t("detail.education")}
+                  <span aria-hidden className="h-px flex-1 bg-border" />
+                </h2>
+                <div className="text-base font-light leading-relaxed text-foreground/90 lg:text-lg">
+                  <ArticleMarkdown content={education} />
+                </div>
+              </section>
+            </ScrollReveal>
+          )}
+
+          {researchAxes && (
+            <ScrollReveal delay={0.05}>
+              <section>
+                <h2 className="mb-6 flex items-center gap-3 text-[11px] font-black uppercase tracking-[0.3em] text-primary">
+                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
+                    <Microscope size={18} />
+                  </span>
+                  {t("detail.researchAxes")}
+                  <span aria-hidden className="h-px flex-1 bg-border" />
+                </h2>
+                <div className="text-base font-light leading-relaxed text-foreground/90 lg:text-lg">
+                  <ArticleMarkdown content={researchAxes} />
+                </div>
+              </section>
+            </ScrollReveal>
+          )}
+
+          <div className="pt-4">
+            <Link
+              href="/team"
+              className="group inline-flex items-center gap-3 rounded-full border border-border bg-card px-7 py-3.5 text-xs font-bold uppercase tracking-widest text-foreground transition hover:-translate-y-0.5 hover:border-primary/50 hover:text-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+            >
+              <Users size={16} aria-hidden />
+              {t("detail.moreTeam")}
+              <ArrowRight size={16} className="transition-transform group-hover:translate-x-1" />
+            </Link>
+          </div>
+        </div>
       </div>
     </main>
   );
