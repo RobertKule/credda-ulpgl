@@ -5,22 +5,28 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Textarea } from "@/components/ui/textarea";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
-import { Heading1, Heading2, Type, Link as LinkIcon, Eye, PenLine } from "lucide-react";
-import ReactMarkdown from "react-markdown";
-import remarkGfm from "remark-gfm";
+import { Heading1, Heading2, Type, Link as LinkIcon, Eye, PenLine, Bold, Italic, List } from "lucide-react";
+import type { ReactNode } from "react";
+import ArticleMarkdown from "@/app/[locale]/(public)/publications/[slug]/ArticleMarkdown";
 
 interface ModernMarkdownEditorProps {
   value: string;
   onChange: (value: string) => void;
   label?: string;
   placeholder?: string;
+  /** Variante plus basse, pour un formulaire en fenêtre (annonces). */
+  compact?: boolean;
+  /** Remplace le rendu de l'aperçu : il doit montrer ce que verra le public. */
+  renderPreview?: (value: string) => ReactNode;
 }
 
 export function ModernMarkdownEditor({ 
   value, 
   onChange, 
   label = "Description", 
-  placeholder = "# Votre contenu ici..." 
+  placeholder = "# Votre contenu ici...",
+  compact = false,
+  renderPreview,
 }: ModernMarkdownEditorProps) {
   const [activeTab, setActiveTab] = useState<"write" | "preview">("write");
   const textareaRef = useRef<HTMLTextAreaElement>(null);
@@ -54,7 +60,7 @@ export function ModernMarkdownEditor({
         <span className="text-[9px] font-bold text-primary/50 uppercase tracking-tighter">Markdown supporté</span>
       </div>
 
-      <div className="border border-border/60 rounded-[2.5rem] overflow-hidden bg-background/50 backdrop-blur-sm shadow-inner transition-all focus-within:border-primary/40 focus-within:ring-4 focus-within:ring-primary/5 min-h-[450px] flex flex-col group/editor">
+      <div className={`border border-border/60 overflow-hidden bg-background/50 backdrop-blur-sm shadow-inner transition-all focus-within:border-primary/40 focus-within:ring-4 focus-within:ring-primary/5 flex flex-col group/editor ${compact ? "rounded-2xl min-h-[300px]" : "rounded-[2.5rem] min-h-[450px]"}`}>
         <Tabs 
           value={activeTab} 
           onValueChange={(v) => setActiveTab(v as "write" | "preview")} 
@@ -79,6 +85,16 @@ export function ModernMarkdownEditor({
                   <Heading2 size={16} />
                 </Button>
                 <div className="w-px h-6 bg-border/40 mx-1" />
+                <Button type="button" variant="ghost" size="icon" className="h-9 w-9 text-muted-foreground hover:text-primary hover:bg-primary/10 rounded-lg transition-all" onClick={() => insertText("**", "**")} title="Gras">
+                  <Bold size={16} />
+                </Button>
+                <Button type="button" variant="ghost" size="icon" className="h-9 w-9 text-muted-foreground hover:text-primary hover:bg-primary/10 rounded-lg transition-all" onClick={() => insertText("*", "*")} title="Italique">
+                  <Italic size={16} />
+                </Button>
+                <Button type="button" variant="ghost" size="icon" className="h-9 w-9 text-muted-foreground hover:text-primary hover:bg-primary/10 rounded-lg transition-all" onClick={() => insertText("\n- ")} title="Liste">
+                  <List size={16} />
+                </Button>
+                <div className="w-px h-6 bg-border/40 mx-1" />
                 <Button type="button" variant="ghost" size="icon" className="h-9 w-9 text-muted-foreground hover:text-primary hover:bg-primary/10 rounded-lg transition-all" onClick={() => insertText("\n\n")} title="Paragraphe">
                   <Type size={14} />
                 </Button>
@@ -92,7 +108,7 @@ export function ModernMarkdownEditor({
           <TabsContent value="write" className="mt-0 outline-none flex-1 flex">
             <Textarea 
               ref={textareaRef}
-              className="flex-1 min-h-[380px] border-0 rounded-none bg-transparent font-mono text-[13px] leading-relaxed p-8 focus-visible:ring-0 text-foreground resize-none selection:bg-primary/20"
+              className={`flex-1 border-0 rounded-none bg-transparent font-mono text-[13px] leading-relaxed focus-visible:ring-0 text-foreground resize-none selection:bg-primary/20 ${compact ? "min-h-[230px] p-4" : "min-h-[380px] p-8"}`}
               placeholder={placeholder}
               value={value}
               onChange={(e) => onChange(e.target.value)}
@@ -100,10 +116,12 @@ export function ModernMarkdownEditor({
           </TabsContent>
 
           <TabsContent value="preview" className="mt-0 outline-none flex-1 overflow-auto bg-muted/[0.02]">
-            <div className="p-10 prose prose-slate dark:prose-invert max-w-none prose-headings:font-black prose-headings:text-primary prose-a:text-primary prose-p:leading-relaxed prose-lg animate-in fade-in duration-500">
-              <ReactMarkdown remarkPlugins={[remarkGfm]}>
-                {value || "*Aucun contenu à prévisualiser*"}
-              </ReactMarkdown>
+            <div className={`animate-in fade-in duration-500 ${compact ? "p-5" : "p-10"}`}>
+              {value ? (
+                renderPreview ? renderPreview(value) : <ArticleMarkdown content={value} />
+              ) : (
+                <p className="text-sm text-muted-foreground italic">Aucun contenu à prévisualiser</p>
+              )}
             </div>
           </TabsContent>
         </Tabs>
