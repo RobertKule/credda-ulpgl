@@ -4,29 +4,21 @@ import { db } from "@/lib/db";
 import { getTranslations } from "next-intl/server";
 import MediaCenterHero from "@/components/media/MediaCenterHero";
 import MediaCenterExplorer from "@/components/media/MediaCenterExplorer";
-import { absoluteUrl, getSiteUrl, FALLBACK_OG_IMAGE } from "@/lib/site-url";
+import { absoluteUrl, getRequestSiteUrl, FALLBACK_OG_IMAGE } from "@/lib/site-url";
 import { isDirectVideoFile, isImageUrl, getVideoPreviewSource } from "@/lib/media-preview";
+import type { MediaItem } from "@/lib/mediatheque/types";
 
-interface EventTranslation {
-  language: string;
-  title: string;
-  description: string;
-  content: string | null;
-  eventId: string;
-}
+// Photos de l'institution : repli du carrousel si la galerie n'a pas assez d'images.
+const FALLBACK_HERO = [
+  "/images/hero/onSiteCredda.jpeg",
+  "/images/hero/seanceCredda.jpg",
+  "/images/hero/surlaClinique.jpg",
+  "/images/hero/bureauCredda.jpg",
+];
 
-interface Event {
-  id: string;
-  slug: string;
-  date: Date;
-  location: string;
-  type: string;
-  coverImageUrl: string | null;
-  isPublished: boolean;
-  createdAt: Date;
-  updatedAt: Date;
-  translations: EventTranslation[] | null;
-}
+/** next/image n'accepte que les domaines déclarés : on ne garde que le local et Supabase. */
+const canUseInHero = (src: string) =>
+  src.startsWith("/") || /^https:\/\/[^/]+\.supabase\.co\//.test(src);
 
 interface GalleryImageTranslation {
   language: string;
@@ -61,6 +53,7 @@ export async function generateMetadata({
   const pageTitle = `${t_meta("title")} | CREDDA-ULPGL`;
   const pageDescription = t_meta("subtitle");
   const mediaId = (await searchParams)?.media;
+  const siteUrl = await getRequestSiteUrl();
 
   // Lien profond vers un média : l'aperçu social reprend son titre et son image.
   if (mediaId) {
@@ -74,7 +67,7 @@ export async function generateMetadata({
     if (item) {
       const title = item.translations?.[0]?.title || pageTitle;
       const description = item.translations?.[0]?.description || pageDescription;
-      const url = `${getSiteUrl()}/${locale}/media-center?media=${encodeURIComponent(mediaId)}`;
+      const url = `${siteUrl}/${locale}/media-center?media=${encodeURIComponent(mediaId)}`;
       const preview = getVideoPreviewSource({
         url: item.src,
         thumbnailUrl: item.src,
@@ -85,7 +78,8 @@ export async function generateMetadata({
             ? item.src
             : preview.kind === "image"
               ? preview.src
-              : FALLBACK_OG_IMAGE
+              : FALLBACK_OG_IMAGE,
+          siteUrl
         ) ?? undefined;
 
       return {
@@ -112,7 +106,7 @@ export async function generateMetadata({
   return {
     title: pageTitle,
     description: pageDescription,
-    alternates: { canonical: `${getSiteUrl()}/${locale}/media-center` },
+    alternates: { canonical: `${siteUrl}/${locale}/media-center` },
   };
 }
 
@@ -136,7 +130,7 @@ export default async function MediaCenterPage({ params }: { params: Promise<{ lo
   const galleryImages = galleryImagesData as unknown as GalleryImage[];
 
   // MAPPING DATA FOR EXPLORER
-  const mappedMedia = galleryImages.map(gi => {
+  const mappedMedia: MediaItem[] = galleryImages.map((gi) => {
     const isVideo = !!(
       gi.src?.includes("youtube.com") ||
       gi.src?.includes("youtu.be") ||
@@ -145,7 +139,7 @@ export default async function MediaCenterPage({ params }: { params: Promise<{ lo
       gi.files?.some((f) => f.fileType === "VIDEO" || isDirectVideoFile(f.url))
     );
     
-    const media: any = {
+    const media: MediaItem = {
       id: gi.id,
       title: gi.translations?.[0]?.title || `Média ${gi.category}`,
       type: isVideo ? "VIDEO" : "IMAGE",
@@ -173,28 +167,39 @@ export default async function MediaCenterPage({ params }: { params: Promise<{ lo
   });
 
   const stats = {
-    events: 0,
     media: galleryImages.length,
     videos: mappedMedia.filter(m => m.type === "VIDEO").length
+  };
+
+  // Carrousel : photos mises en avant d'abord, puis les plus récentes.
+  const heroImages = [
+    ...mappedMedia.filter((m, i) => m.type === "IMAGE" && galleryImages[i].featured),
+    ...mappedMedia.filter((m, i) => m.type === "IMAGE" && !galleryImages[i].featured),
+  ]
+    .map((m) => m.url)
+    .filter((u) => canUseInHero(u));
+  const heroSources = Array.from(new Set([...heroImages.slice(0, 4), ...FALLBACK_HERO])).slice(0, 4);
+
+  // Images révélées au survol des cartes de chiffres : la plus récente photo et un aperçu de reportage.
+  const firstVideo = mappedMedia.find((m) => m.type === "VIDEO");
+  const videoSource = firstVideo
+    ? getVideoPreviewSource({ url: firstVideo.url, thumbnailUrl: firstVideo.thumbnailUrl, coverImageUrl: firstVideo.coverImageUrl })
+    : null;
+  const previews = {
+    media: mappedMedia.find((m) => m.type === "IMAGE")?.thumbnailUrl ?? null,
+    photos: mappedMedia.filter((m) => m.type === "IMAGE")[1]?.thumbnailUrl ?? mappedMedia.find((m) => m.type === "IMAGE")?.thumbnailUrl ?? null,
+    videos: videoSource?.kind === "image" ? videoSource.src : null,
   };
 
   return (
     <main className="min-h-screen bg-background selection:bg-primary selection:text-primary-foreground relative">
       {/* HERO SECTION - Premium Immersive */}
-      <MediaCenterHero stats={stats} />
+      <MediaCenterHero stats={stats} images={heroSources} previews={previews} />
 
       {/* EXPLORER SECTION - Filters, Grid, Pagination */}
-      <section className="relative py-24 bg-background">
+      <section className="relative pt-2 bg-background">
         <MediaCenterExplorer media={mappedMedia} />
       </section>
-
-      {/* INSTITUTIONAL FOOTER ACCENT */}
-      <div className="py-24 border-t border-border/50 flex flex-col items-center gap-6 opacity-30">
-         <div className="h-16 w-px bg-gradient-to-b from-primary to-transparent" />
-         <p className="text-[10px] font-bold uppercase tracking-[0.5em] text-foreground">
-           CREDDA Digital Heritage
-         </p>
-      </div>
     </main>
   );
 }

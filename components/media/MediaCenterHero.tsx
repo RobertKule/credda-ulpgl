@@ -1,124 +1,164 @@
 "use client";
 
-import React from "react";
-import { m as motion } from "framer-motion";
-import WordReveal from "@/components/about/WordReveal";
+import { useEffect, useRef, useState } from "react";
+import { animate, m as motion, useInView, useReducedMotion } from "framer-motion";
+import { ArrowRight, Film, Images, LayoutGrid, type LucideIcon } from "lucide-react";
 import { useTranslations } from "next-intl";
+import PageHeroCarousel, { type HeroSlide } from "@/components/shared/PageHeroCarousel";
+import MediaGuide from "./MediaGuide";
 
-interface StatItemProps {
-  value: string | number;
+interface Stats {
+  media: number;
+  videos: number;
+}
+
+interface Props {
+  stats: Stats;
+  /** Images révélées au survol des cartes de chiffres. */
+  previews?: { media?: string | null; videos?: string | null; photos?: string | null };
+  /** Images du carrousel : les plus récentes de la galerie, sinon des photos de l'institution. */
+  images: string[];
+}
+
+function CountUp({ value }: { value: number }) {
+  const reduce = useReducedMotion();
+  const ref = useRef<HTMLSpanElement>(null);
+  const inView = useInView(ref, { once: true, margin: "-40px" });
+  const [shown, setShown] = useState(0);
+
+  useEffect(() => {
+    if (!inView || reduce) return;
+    const controls = animate(0, value, {
+      duration: 1.6,
+      ease: [0.16, 1, 0.3, 1],
+      onUpdate: (v) => setShown(Math.round(v)),
+    });
+    return () => controls.stop();
+  }, [inView, reduce, value]);
+
+  return <span ref={ref}>{reduce ? value : shown}</span>;
+}
+
+type Target = "all" | "videos" | "gallery" | null;
+
+/** Demande à l'explorateur d'appliquer un filtre, puis d'y faire défiler la page. */
+function goTo(target: Exclude<Target, null>) {
+  window.dispatchEvent(new CustomEvent("mediacenter:filter", { detail: target }));
+}
+
+function Stat({
+  icon: Icon,
+  value,
+  label,
+  hint,
+  target,
+  preview,
+  index,
+}: {
+  icon: LucideIcon;
+  value: number;
   label: string;
-  delay?: number;
-}
+  hint: string;
+  target: Target;
+  preview?: string | null;
+  index: number;
+}) {
+  const body = (
+    <>
+      {/* Révélé au survol : une image du contenu sous un voile vert de la charte */}
+      <span aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden rounded-[inherit]">
+        {preview && (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img
+            src={preview}
+            alt=""
+            loading="lazy"
+            decoding="async"
+            className="absolute inset-0 h-full w-full scale-110 object-cover opacity-0 transition-all duration-700 ease-out group-hover:scale-100 group-hover:opacity-100 group-focus-visible:scale-100 group-focus-visible:opacity-100"
+          />
+        )}
+        <span className="absolute inset-0 bg-gradient-to-t from-[#08150E] via-[#0E3B22]/85 to-[#166534]/70 opacity-0 transition-opacity duration-500 group-hover:opacity-100 group-focus-visible:opacity-100" />
+      </span>
 
-const StatItem = ({ value, label, delay = 0 }: StatItemProps) => (
-  <motion.div 
-    initial={{ opacity: 0, y: 20 }}
-    whileInView={{ opacity: 1, y: 0 }}
-    viewport={{ once: true }}
-    transition={{ duration: 0.8, delay, ease: [0.22, 1, 0.36, 1] }}
-    className="flex flex-col items-center gap-2"
-  >
-    <span className="text-3xl md:text-5xl font-serif font-black text-primary">
-      {value}
-    </span>
-    <span className="text-[10px] md:text-xs font-bold uppercase tracking-[0.2em] text-muted-foreground/60 text-center max-w-[120px]">
-      {label}
-    </span>
-  </motion.div>
-);
+      <span className="relative flex h-12 w-12 items-center justify-center rounded-2xl border border-primary/25 bg-primary/10 text-primary transition-all duration-500 group-hover:border-white/40 group-hover:bg-white/15 group-hover:text-white group-focus-visible:border-white/40 group-focus-visible:bg-white/15 group-focus-visible:text-white sm:h-14 sm:w-14">
+        <Icon size={24} strokeWidth={1.75} />
+      </span>
 
-interface MediaCenterHeroProps {
-  stats: {
-    events: number;
-    media: number;
-    videos: number;
-  };
-}
+      <span className="relative mt-auto flex w-full flex-col gap-1.5">
+        <span className="text-[10px] font-bold uppercase leading-snug tracking-[0.18em] text-muted-foreground transition-colors duration-500 group-hover:text-white/80 group-focus-visible:text-white/80">
+          {label}
+        </span>
+        <span className="font-serif text-5xl font-black leading-none text-foreground transition-all duration-500 group-hover:-translate-y-1 group-hover:text-white group-focus-visible:text-white sm:text-6xl">
+          <CountUp value={value} />
+        </span>
+      </span>
 
-export default function MediaCenterHero({ stats }: MediaCenterHeroProps) {
-  const t = useTranslations("MediaCenter.hero");
+      {target && (
+        <span className="absolute right-4 top-4 flex items-center gap-2 text-white opacity-0 transition-all duration-500 group-hover:opacity-100 group-focus-visible:opacity-100 max-lg:opacity-100 max-lg:text-primary">
+          <span className="flex h-9 w-9 items-center justify-center rounded-full border border-current transition-transform duration-500 group-hover:rotate-0 group-hover:bg-white group-hover:text-[#0E3B22] -rotate-45">
+            <ArrowRight size={15} />
+          </span>
+        </span>
+      )}
+    </>
+  );
+
+  const cls =
+    "group relative flex aspect-square w-full flex-col items-start overflow-hidden rounded-3xl border border-border/70 bg-card p-5 text-left shadow-lg shadow-black/5 transition-all duration-500 hover:-translate-y-1 hover:border-primary/60 hover:shadow-2xl hover:shadow-primary/25 dark:border-white/10 sm:p-6";
 
   return (
-    <section className="relative min-h-[75vh] flex items-center justify-center pt-44 pb-24 overflow-hidden border-b border-border/50 bg-background">
-      {/* BACKGROUND TEXTURES & EFFECTS */}
-      <div className="absolute inset-0 z-0">
-        {/* Main Gradient Background */}
-        <div className="absolute inset-0 bg-gradient-to-b from-primary/15 via-background to-background dark:from-primary/25 dark:via-background dark:to-background z-0" />
-        
-        {/* Dramatic Radial Glow */}
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_0%,rgba(22,101,52,0.25),transparent_60%)] dark:bg-[radial-gradient(ellipse_at_50%_0%,rgba(22,101,52,0.35),transparent_60%)] z-10" />
-        
-        {/* Glass Overlay for Depth */}
-        <div className="absolute inset-0 bg-background/40 dark:bg-background/60 z-20" />
-        
-        {/* Subtle animated texture (CSS-only, no missing files) */}
-        <div
-          aria-hidden="true"
-          className="absolute inset-0 opacity-[0.03] dark:opacity-[0.06] pointer-events-none select-none"
-          style={{
-            backgroundImage:
-              "repeating-linear-gradient(45deg,currentColor 0,currentColor 1px,transparent 0,transparent 50%)",
-            backgroundSize: "8px 8px",
-            animation: "none",
-          }}
-        />
-      </div>
+    <motion.div
+      data-stat-card={target ?? undefined}
+      className="w-[calc(50%-0.5rem)] sm:w-56 lg:w-64"
+      initial={{ opacity: 0, y: 28 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: "-20px" }}
+      transition={{ duration: 0.7, delay: index * 0.12, ease: [0.16, 1, 0.3, 1] }}
+    >
+      {target ? (
+        <button type="button" onClick={() => goTo(target)} aria-label={`${label} : ${hint}`} className={`${cls} cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary`}>
+          {body}
+        </button>
+      ) : (
+        <div className={cls}>{body}</div>
+      )}
+    </motion.div>
+  );
+}
 
-      {/* Floating Institutional Orb */}
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full h-[600px] bg-[radial-gradient(circle_at_50%_0%,rgba(22,101,52,0.1),transparent_70%)] blur-[80px] pointer-events-none z-10" />
+export default function MediaCenterHero({ stats, images, previews }: Props) {
+  const t = useTranslations("MediaCenter.hero");
+  const slides = t.raw("slides") as HeroSlide[];
+  const shown = images.slice(0, slides.length);
 
-      {/* Floating Gradient Orb */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[400px] bg-primary/5 blur-[120px] rounded-full pointer-events-none z-0" />
+  const photos = Math.max(0, stats.media - stats.videos);
+  const items = [
+    { icon: LayoutGrid, value: stats.media, label: t("stats.media"), hint: t("stats.see_all"), target: "all" as Target, preview: previews?.media },
+    { icon: Film, value: stats.videos, label: t("stats.videos"), hint: t("stats.see_videos"), target: "videos" as Target, preview: previews?.videos },
+    { icon: Images, value: photos, label: t("stats.photos"), hint: t("stats.see_photos"), target: "gallery" as Target, preview: previews?.photos },
+  ];
 
-      {/* GRID TEXTURE */}
-      <div className="absolute inset-0 bg-[linear-gradient(rgba(0,0,0,0.02)_1px,transparent_1px),linear-gradient(90deg,rgba(0,0,0,0.02)_1px,transparent_1px)] dark:bg-[linear-gradient(rgba(255,255,255,0.01)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.01)_1px,transparent_1px)] bg-[size:60px_60px] pointer-events-none opacity-40 z-0" />
+  return (
+    <>
+      <PageHeroCarousel
+        images={shown}
+        slides={slides}
+        primaryCta={{ label: t("cta"), href: "#mediatheque" }}
+        prevLabel={t("prev")}
+        nextLabel={t("next")}
+        heightClass="min-h-[640px] lg:h-[88vh] lg:max-h-[880px]"
+        contentPaddingClass="pb-40 sm:pb-48 lg:pb-56"
+        wave
+      />
 
-      <div className="container relative z-20 mx-auto px-6 text-center">
-        <div className="max-w-4xl mx-auto flex flex-col items-center">
-          {/* BADGE */}
-          <motion.div
-            initial={{ opacity: 0, scale: 0.9, filter: "blur(4px)" }}
-            animate={{ opacity: 1, scale: 1, filter: "blur(0px)" }}
-            transition={{ duration: 0.6 }}
-            className="mb-8 px-6 py-2 rounded-full border border-primary/25 bg-background dark:bg-primary/10 backdrop-blur-md shadow-sm"
-          >
-            <span className="text-[11px] font-black tracking-[0.3em] uppercase text-primary">
-              {t("badge")}
-            </span>
-          </motion.div>
-
-          {/* TITLE */}
-          <h1 className="text-4xl md:text-6xl lg:text-8xl font-serif font-black text-foreground mb-8 tracking-tighter leading-none">
-            <WordReveal text={t("title")} stagger={0.06} />
-          </h1>
-
-          {/* SUBTITLE */}
-          <motion.p
-            initial={{ opacity: 0, y: 15 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.4, duration: 0.8 }}
-            className="max-w-2xl text-lg md:text-xl text-muted-foreground font-light leading-relaxed mb-16"
-          >
-            {t("subtitle")}
-          </motion.p>
-
-          {/* STATS ROW */}
-          <div className="grid grid-cols-3 gap-8 md:gap-24 items-center">
-            <StatItem value={stats.events} label={t("stats.events")} delay={0.6} />
-            <StatItem value={stats.media} label={t("stats.media")} delay={0.7} />
-            <StatItem value={stats.videos} label={t("stats.videos")} delay={0.8} />
-          </div>
-
-          {/* DECORATIVE LINE */}
-          <motion.div
-            initial={{ scaleX: 0 }}
-            animate={{ scaleX: 1 }}
-            transition={{ delay: 1, duration: 1 }}
-            className="mt-20 h-px w-48 bg-gradient-to-r from-transparent via-primary/40 to-transparent"
-          />
+      <section aria-label={t("badge")} className="pointer-events-none relative z-20 -mt-[7.5rem] sm:-mt-[9.5rem] lg:-mt-[10.5rem]">
+        <div className="pointer-events-auto mx-auto flex max-w-5xl flex-wrap justify-center gap-4 px-6 lg:gap-6">
+          {items.map((s, i) => (
+            <Stat key={s.label} icon={s.icon} value={s.value} label={s.label} hint={s.hint} target={s.target} preview={s.preview} index={i} />
+          ))}
         </div>
-      </div>
-    </section>
+      </section>
+      <MediaGuide />
+    </>
   );
 }
