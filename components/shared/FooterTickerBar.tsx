@@ -5,6 +5,7 @@ import { m as motion, AnimatePresence } from "framer-motion";
 import { Megaphone, X, Info, AlertTriangle, ShieldAlert } from "lucide-react";
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
+import { stripMarkdown } from "@/lib/markdown-text";
 
 function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs));
@@ -120,7 +121,7 @@ export default function FooterTickerBar({ announcements }: { announcements: Anno
                         "font-medium text-white/90",
                         isUrgent && "font-bold"
                       )}>
-                        {ann.content}
+                        {stripMarkdown(ann.content)}
                       </span>
 
                       <span className="opacity-25 font-black text-[10px] text-emerald-200 px-2">◆</span>
