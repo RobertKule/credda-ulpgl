@@ -1,8 +1,9 @@
 "use client";
 
-import React from "react";
+import React, { useState } from "react";
 import Image from "next/image";
 import { useTranslations } from "next-intl";
+import { Quote } from "lucide-react";
 import { m as motion } from "framer-motion";
 
 export interface Testimonial {
@@ -13,110 +14,81 @@ export interface Testimonial {
   location?: string;
 }
 
-/* Cadres colorés alternés, repris des deux accents de l'institution :
-   le vert de la charte et le doré des titres. */
-const FRAMES = [
-  "bg-primary/20 dark:bg-primary/15",
-  "bg-[#C9A84C]/25 dark:bg-[#C9A84C]/15",
-  "bg-primary/12 dark:bg-primary/10",
-];
+const EASE = [0.16, 1, 0.3, 1] as const;
+const LONG_TEXT = 210; // au-delà, le propos est replié avec « Lire plus »
 
+/**
+ * « Ils nous font confiance » : trois témoignages. Le mot CREDDA qui descend
+ * derrière eux, puis la bande où il se pose, sont portés par `ConfianceZone`
+ * (ils traversent aussi la section de l'équipe). Le bas de la section réserve
+ * donc la place de cette bande.
+ */
 export default function TestimonialSection({ testimonials = [] }: { testimonials: Testimonial[] }) {
   const t = useTranslations("HomePage");
 
   if (!testimonials.length) return null;
 
   return (
-    <section className="relative py-24 md:py-32 bg-background overflow-hidden">
-      {/* Filigrane institutionnel */}
-      <div className="absolute inset-0 flex items-center justify-center pointer-events-none opacity-[0.015] dark:opacity-[0.03]">
-        <span className="text-[25vw] font-serif font-black tracking-tighter select-none whitespace-nowrap">
-          CREDDA
-        </span>
-      </div>
+    <div className="mx-auto max-w-7xl px-6 pb-[calc(var(--band-h)+56px)] pt-24 md:pt-32">
+      <motion.div
+        initial={{ opacity: 0, y: 20 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
+        transition={{ duration: 0.8 }}
+        className="mb-14 text-center lg:mb-20"
+      >
+        <p className="mb-4 text-[11px] font-black uppercase tracking-[0.5em] text-primary">{t("testimonials.badge")}</p>
+        <h2 className="font-serif text-4xl font-black leading-tight tracking-tighter text-foreground md:text-6xl">
+          {t("testimonials.title_center")}
+        </h2>
+        <div className="mx-auto mt-8 h-px w-24 bg-primary/40" />
+      </motion.div>
 
-      <div className="relative z-10 max-w-7xl mx-auto px-6">
-        {/* En-tête */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.8 }}
-          className="text-center mb-16 lg:mb-24"
-        >
-          <p className="text-[11px] font-black uppercase tracking-[0.5em] text-primary mb-4 opacity-80">
-            {t("testimonials.badge") ?? "TÉMOIGNAGES"}
-          </p>
-          <h2 className="text-4xl md:text-6xl font-serif font-black tracking-tighter leading-tight text-foreground">
-            {t("testimonials.title_center") ?? "Ils nous font confiance"}
-          </h2>
-          <div className="h-px w-24 bg-primary mx-auto mt-10 opacity-30" />
-        </motion.div>
-
-        {/* Cartes */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 lg:gap-10">
-          {testimonials.slice(0, 3).map((testimonial, i) => (
-            <TestimonialCard key={`${testimonial.name}-${i}`} testimonial={testimonial} index={i} />
-          ))}
-        </div>
+      <div className="grid grid-cols-1 gap-6 md:grid-cols-3 lg:gap-8">
+        {testimonials.slice(0, 3).map((testimonial, i) => (
+          <TestimonialCard key={`${testimonial.name}-${i}`} testimonial={testimonial} index={i} />
+        ))}
       </div>
-    </section>
+    </div>
   );
 }
 
-function TestimonialCard({
-  testimonial,
-  index,
-}: {
-  testimonial: Testimonial;
-  index: number;
-}) {
+function TestimonialCard({ testimonial, index }: { testimonial: Testimonial; index: number }) {
+  const t = useTranslations("HomePage");
+  const [open, setOpen] = useState(false);
+  const long = testimonial.text.length > LONG_TEXT;
+
   return (
     <motion.figure
-      initial={{ opacity: 0, y: 30 }}
+      initial={{ opacity: 0, y: 32 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true }}
-      transition={{ delay: index * 0.1, duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-      className={`rounded-[2rem] p-2.5 transition-transform duration-500 hover:-translate-y-1.5 ${
-        FRAMES[index % FRAMES.length]
-      }`}
+      viewport={{ once: true, margin: "-60px" }}
+      transition={{ delay: index * 0.12, duration: 0.8, ease: EASE }}
+      className="group relative flex flex-col rounded-2xl border border-border/60 bg-card/95 p-7 shadow-lg shadow-black/5 backdrop-blur-sm transition-all duration-500 hover:-translate-y-1.5 hover:border-primary/40 hover:shadow-xl dark:shadow-black/30"
     >
-      {/*
-        Carte carrée entièrement occupée par le portrait. Au repos, seul le
-        nom se détache sur le bas de l'image ; au survol, l'ombre se renforce
-        et le propos tenu apparaît. Le focus clavier déclenche la même
-        ouverture, sans quoi le témoignage serait inatteignable sans souris.
-      */}
-      <div
-        tabIndex={0}
-        className="group/card relative aspect-square overflow-hidden rounded-[1.6rem] bg-muted shadow-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background"
-      >
-        <Image
-          src={testimonial.image}
-          alt={testimonial.name}
-          fill
-          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-          className="object-cover object-top transition-transform duration-[1200ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover/card:scale-[1.04] group-focus/card:scale-[1.04]"
-        />
-
-        {/* Ombre de lecture permanente, renforcée à l'ouverture */}
-        <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent" />
-        <div className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/75 to-black/20 opacity-0 transition-opacity duration-500 group-hover/card:opacity-100 group-focus/card:opacity-100" />
-
-        <figcaption className="absolute inset-x-0 bottom-0 z-10 flex max-h-full flex-col justify-end px-6 pb-6 pt-6">
-          <p className="text-xl sm:text-2xl font-serif font-bold leading-tight text-white">
-            {testimonial.name}
-          </p>
-          <p className="mt-1 text-xs uppercase tracking-[0.15em] text-white/60">
-            {testimonial.role}
-          </p>
-
-          {/* Le propos tenu */}
-          <blockquote className="max-h-0 overflow-y-auto overscroll-contain pr-1 text-[13px] sm:text-sm font-light leading-relaxed text-white/85 opacity-0 transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover/card:mt-4 group-hover/card:max-h-[62%] group-hover/card:opacity-100 group-focus/card:mt-4 group-focus/card:max-h-[62%] group-focus/card:opacity-100">
-            {testimonial.text}
-          </blockquote>
-        </figcaption>
-      </div>
+      <Quote size={34} className="text-primary/25" aria-hidden />
+      <blockquote className={`mt-4 flex-1 text-[15px] font-light leading-relaxed text-foreground/85 ${open ? "" : "line-clamp-6"}`}>
+        {testimonial.text}
+      </blockquote>
+      {long && (
+        <button
+          type="button"
+          onClick={() => setOpen((o) => !o)}
+          aria-expanded={open}
+          className="mt-3 self-start text-[11px] font-bold uppercase tracking-widest text-primary hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+        >
+          {open ? t("testimonials.less") : t("research.read_more")}
+        </button>
+      )}
+      <figcaption className="mt-6 flex items-center gap-4 border-t border-border/60 pt-5">
+        <span className="relative h-14 w-14 shrink-0 overflow-hidden rounded-full ring-2 ring-primary/30 ring-offset-2 ring-offset-card">
+          <Image src={testimonial.image} alt={testimonial.name} fill sizes="56px" className="object-cover object-top" />
+        </span>
+        <span className="min-w-0">
+          <span className="block font-serif text-base font-bold leading-tight text-foreground">{testimonial.name}</span>
+          <span className="mt-1 block text-[11px] uppercase leading-snug tracking-[0.12em] text-muted-foreground">{testimonial.role}</span>
+        </span>
+      </figcaption>
     </motion.figure>
   );
 }

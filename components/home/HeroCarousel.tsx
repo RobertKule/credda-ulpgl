@@ -75,7 +75,7 @@ export default function HeroCarousel() {
     <div
       role="region"
       aria-roledescription="carrousel"
-      aria-label={t("badge")}
+      aria-label={t("badge", { year: new Date().getFullYear() })}
       tabIndex={0}
       onKeyDown={onKeyDown}
       onMouseEnter={() => setIsHovered(true)}
@@ -145,7 +145,7 @@ export default function HeroCarousel() {
       {/* Commandes basses. Compteur et barre de progression sur petit écran,
           pastilles à partir de md : douze pastilles à zone tactile de 44 px
           débordaient d'un écran de téléphone. */}
-      <div className="absolute bottom-6 sm:bottom-10 left-1/2 -translate-x-1/2 z-[30] flex items-center gap-4">
+      <div className="absolute bottom-6 sm:bottom-10 lg:bottom-32 left-1/2 lg:left-[40%] -translate-x-1/2 z-[30] flex items-center gap-4">
         <button
           type="button"
           onClick={() => setIsPaused((p) => !p)}
