@@ -3,6 +3,7 @@
 
 import React, { useRef } from "react";
 import Image from "next/image";
+import { stripMarkdown } from "@/lib/markdown-text";
 import { Link } from "@/navigation";
 import { useTranslations } from "next-intl";
 import { ArrowRight, ChevronDown } from "lucide-react";
@@ -73,7 +74,7 @@ function Portrait({ member, index, progress }: { member: TeamMember; index: numb
           />
         </div>
         <p className="mt-3 text-sm font-semibold text-foreground transition-colors group-hover:text-primary md:text-base">{member.name}</p>
-        <p className="mt-0.5 text-[12px] tracking-wide text-muted-foreground/80 md:text-[13px]">{member.translations?.[0]?.role}</p>
+        <p className="mt-0.5 line-clamp-2 break-words text-[12px] tracking-wide text-muted-foreground/80 md:text-[13px]">{stripMarkdown(member.translations?.[0]?.role)}</p>
       </Link>
     </motion.div>
   );
@@ -151,7 +152,7 @@ export default function TeamSection({ team }: { team: TeamMember[] }) {
                 <Image src={member.image || "/images/director3.webp"} alt={member.name} fill sizes="25vw" className="object-cover object-top" />
               </div>
               <p className="mt-3 font-medium text-foreground">{member.name}</p>
-              <p className="text-[13px] text-muted-foreground">{member.translations?.[0]?.role}</p>
+              <p className="line-clamp-2 break-words text-[13px] text-muted-foreground">{stripMarkdown(member.translations?.[0]?.role)}</p>
             </Link>
           ))}
         </div>

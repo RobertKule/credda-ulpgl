@@ -66,7 +66,7 @@ export default async function TeamPage({ params }: Props) {
       name: m.name,
       slug: m.slug,
       image: m.image ? m.image.replace(/\\/g, "/").replace(/^public\//, "/") : null,
-      role: content.role,
+      role: stripMarkdown(content.role).slice(0, 140),
       excerpt: excerpt.length > 260 ? `${excerpt.slice(0, 257).trimEnd()}…` : excerpt,
       socials: candidates.filter((c): c is [SocialKind, string] => !!c[1]).map(([kind, href]) => ({ kind, href })),
     };

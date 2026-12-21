@@ -23,6 +23,7 @@ import {
 import { ScrollReveal } from "@/components/shared/ScrollReveal";
 import WaveDivider from "@/components/shared/WaveDivider";
 import { Badge } from "@/components/ui/badge";
+import { stripMarkdown } from "@/lib/markdown-text";
 import ArticleMarkdown from "@/app/[locale]/(public)/publications/[slug]/ArticleMarkdown";
 
 interface Props {
@@ -116,7 +117,7 @@ export default async function MemberDetailPage({ params }: Props) {
               {member.name}
             </h1>
             {content.role && (
-              <p className="mt-5 max-w-2xl text-base font-light leading-relaxed text-white/80 md:text-lg">{content.role}</p>
+              <p className="mt-5 max-w-2xl text-base font-light leading-relaxed text-white/80 md:text-lg">{stripMarkdown(content.role).slice(0, 220)}</p>
             )}
 
             {socials.length > 0 && (
