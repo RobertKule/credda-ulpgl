@@ -2,7 +2,7 @@
 import { db } from "@/lib/db";
 import { notFound } from "next/navigation";
 import { getTranslations } from "next-intl/server";
-import Image from "next/image";
+import SafeImage from "@/components/ui/SafeImage";
 import { Link } from "@/navigation";
 import { 
   Mail, 
@@ -144,7 +144,7 @@ export default async function MemberDetailPage({ params }: Props) {
               <div aria-hidden className="absolute -inset-3 -rotate-2 rounded-[2rem] bg-white/5" />
               <div className="relative aspect-[4/5] overflow-hidden rounded-[1.75rem] bg-[#0b2417] shadow-2xl shadow-black/50 ring-1 ring-white/20">
                 {image ? (
-                  <Image
+                  <SafeImage
                     src={image}
                     alt={member.name}
                     fill

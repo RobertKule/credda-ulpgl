@@ -2,7 +2,7 @@
 "use client";
 
 import React, { useRef } from "react";
-import Image from "next/image";
+import SafeImage from "@/components/ui/SafeImage";
 import { stripMarkdown } from "@/lib/markdown-text";
 import { Link } from "@/navigation";
 import { useTranslations } from "next-intl";
@@ -65,8 +65,9 @@ function Portrait({ member, index, progress }: { member: TeamMember; index: numb
         className="group block rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-4 focus-visible:ring-offset-background"
       >
         <div className="relative aspect-[4/5] max-h-[40dvh] w-full overflow-hidden rounded-lg bg-muted/50 shadow-xl shadow-black/10 lg:max-h-[44dvh]">
-          <Image
-            src={member.image || "/images/director3.webp"}
+          <SafeImage
+            src={member.image}
+            fallbackSrc="/images/director3.webp"
             alt={member.name}
             fill
             sizes="(max-width: 1024px) 50vw, 25vw"
@@ -149,7 +150,7 @@ export default function TeamSection({ team }: { team: TeamMember[] }) {
           {displayTeam.map((member, idx) => (
             <Link key={member.slug ?? idx} href={`/team/${member.slug}`} className="group block">
               <div className="relative aspect-[4/5] overflow-hidden rounded-lg bg-muted/50">
-                <Image src={member.image || "/images/director3.webp"} alt={member.name} fill sizes="25vw" className="object-cover object-top" />
+                <SafeImage src={member.image} fallbackSrc="/images/director3.webp" alt={member.name} fill sizes="25vw" className="object-cover object-top" />
               </div>
               <p className="mt-3 font-medium text-foreground">{member.name}</p>
               <p className="line-clamp-2 break-words text-[13px] text-muted-foreground">{stripMarkdown(member.translations?.[0]?.role)}</p>
