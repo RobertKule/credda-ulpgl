@@ -24,6 +24,9 @@ import {
   Filter
 } from "lucide-react";
 import { m as motion, AnimatePresence } from "framer-motion";
+import { ModernMarkdownEditor } from "@/components/admin/shared/ModernMarkdownEditor";
+import AnnouncementMarkdown from "@/components/announcements/AnnouncementMarkdown";
+import { stripMarkdown } from "@/lib/markdown-text";
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
 import { 
@@ -531,7 +534,7 @@ export default function AnnouncementsClient({
 
                   <div className="p-4 bg-slate-50 dark:bg-zinc-900 rounded-2xl border border-slate-100 dark:border-zinc-800">
                     <span className="text-[10px] font-bold uppercase tracking-widest text-slate-400 block mb-2">Message de diffusion ({locale.toUpperCase()})</span>
-                    <p className="text-sm text-slate-700 dark:text-zinc-300 leading-relaxed whitespace-pre-wrap">{tr.content}</p>
+                    <AnnouncementMarkdown content={tr.content} />
                   </div>
 
                   {/* Other locales tabs */}
@@ -541,7 +544,7 @@ export default function AnnouncementsClient({
                       <div key={t.language} className="border-t border-slate-100 dark:border-zinc-800/60 pt-2 first:border-0 first:pt-0">
                         <span className="text-[9px] font-bold uppercase tracking-widest text-green-800 dark:text-green-500">{t.language}</span>
                         <h4 className="text-xs font-bold text-slate-900 dark:text-white">{t.title}</h4>
-                        <p className="text-xs text-slate-500 dark:text-zinc-400 line-clamp-2 mt-0.5">{t.content}</p>
+                        <p className="text-xs text-slate-500 dark:text-zinc-400 line-clamp-2 mt-0.5">{stripMarkdown(t.content)}</p>
                       </div>
                     ))}
                   </div>
@@ -762,37 +765,52 @@ export default function AnnouncementsClient({
                       {/* Trilingual Content textarea */}
                       {formLang === "fr" && (
                         <div className="space-y-1">
-                          <label className="block text-xs font-bold text-slate-600 dark:text-zinc-400 uppercase tracking-wider mb-1">Contenu détaillé (FR) <span className="text-red-500">*</span></label>
-                          <textarea 
-                            value={formData.contentFr} 
-                            onChange={e => setField("contentFr", e.target.value)} 
-                            placeholder="Saisissez le message complet en français..."
-                            rows={6}
-                            className="w-full px-4 py-3 bg-slate-50 dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-green-800/20 focus:border-green-800 transition-all resize-none leading-relaxed" 
+                          <ModernMarkdownEditor
+                            compact
+                            label="Contenu détaillé (FR) *"
+                            value={formData.contentFr}
+                            onChange={v => setField("contentFr", v)}
+                            placeholder="Saisissez le message complet en français…"
+                            renderPreview={v => (
+                              <div className="rounded-3xl border border-border/60 bg-card p-5">
+                                {formData.titleFr && <h3 className="mb-2 font-serif text-xl font-bold text-foreground">{formData.titleFr}</h3>}
+                                <AnnouncementMarkdown content={v} />
+                              </div>
+                            )}
                           />
                         </div>
                       )}
                       {formLang === "en" && (
                         <div className="space-y-1">
-                          <label className="block text-xs font-bold text-slate-600 dark:text-zinc-400 uppercase tracking-wider mb-1">Contenu détaillé (EN)</label>
-                          <textarea 
-                            value={formData.contentEn} 
-                            onChange={e => setField("contentEn", e.target.value)} 
-                            placeholder="Saisissez le message complet en anglais..."
-                            rows={6}
-                            className="w-full px-4 py-3 bg-slate-50 dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-green-800/20 focus:border-green-800 transition-all resize-none leading-relaxed" 
+                          <ModernMarkdownEditor
+                            compact
+                            label="Contenu détaillé (EN)"
+                            value={formData.contentEn}
+                            onChange={v => setField("contentEn", v)}
+                            placeholder="Write the full message in English…"
+                            renderPreview={v => (
+                              <div className="rounded-3xl border border-border/60 bg-card p-5">
+                                {formData.titleEn && <h3 className="mb-2 font-serif text-xl font-bold text-foreground">{formData.titleEn}</h3>}
+                                <AnnouncementMarkdown content={v} />
+                              </div>
+                            )}
                           />
                         </div>
                       )}
                       {formLang === "sw" && (
                         <div className="space-y-1">
-                          <label className="block text-xs font-bold text-slate-600 dark:text-zinc-400 uppercase tracking-wider mb-1">Contenu détaillé (SW)</label>
-                          <textarea 
-                            value={formData.contentSw} 
-                            onChange={e => setField("contentSw", e.target.value)} 
-                            placeholder="Saisissez le message complet en swahili..."
-                            rows={6}
-                            className="w-full px-4 py-3 bg-slate-50 dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-green-800/20 focus:border-green-800 transition-all resize-none leading-relaxed" 
+                          <ModernMarkdownEditor
+                            compact
+                            label="Contenu détaillé (SW)"
+                            value={formData.contentSw}
+                            onChange={v => setField("contentSw", v)}
+                            placeholder="Andika ujumbe kamili kwa Kiswahili…"
+                            renderPreview={v => (
+                              <div className="rounded-3xl border border-border/60 bg-card p-5">
+                                {formData.titleSw && <h3 className="mb-2 font-serif text-xl font-bold text-foreground">{formData.titleSw}</h3>}
+                                <AnnouncementMarkdown content={v} />
+                              </div>
+                            )}
                           />
                         </div>
                       )}
