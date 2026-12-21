@@ -85,7 +85,7 @@ export default async function RootLayout({
   }));
 
   return (
-    <html lang={locale} suppressHydrationWarning className={`${lora.variable} ${inter.variable} scroll-smooth overflow-x-hidden`}>
+    <html lang={locale} suppressHydrationWarning className={`${lora.variable} ${inter.variable} scroll-smooth overflow-x-clip`}>
       <head>
         <script
           id="theme-script"
@@ -103,7 +103,7 @@ export default async function RootLayout({
           }}
         />
       </head>
-      <body className="font-sans antialiased text-foreground bg-background relative overflow-x-hidden">
+      <body className="font-sans antialiased text-foreground bg-background relative overflow-x-clip">
         <Providers locale={locale} messages={messages}>
           <MainLayoutWrapper announcements={announcements}>
             {children}
