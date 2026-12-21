@@ -4,7 +4,7 @@ import React from "react";
 import { m as motion } from "framer-motion";
 import { Calendar, ArrowRight, Clock } from "lucide-react";
 import Link from "next/link";
-import Image from "next/image";
+import SafeImage from "@/components/ui/SafeImage";
 import { Badge } from "@/components/ui/badge";
 import { EditorialItem } from "@/types/editorial";
 import { useTranslations } from "next-intl";
@@ -48,8 +48,9 @@ export default function PublicationCard({ doc, locale, delay = 0 }: PublicationC
       <Link href={`/publications/${doc.id}`} className="flex h-full flex-col focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-inset rounded-lg">
         {/* Visuel */}
         <div className="relative aspect-[16/10] w-full overflow-hidden rounded-lg bg-muted/40">
-          <Image
-            src={doc.coverImage || fallbackImage}
+          <SafeImage
+            src={doc.coverImage}
+            fallbackSrc={fallbackImage}
             alt={doc.title || t("noTitle")}
             fill
             sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"

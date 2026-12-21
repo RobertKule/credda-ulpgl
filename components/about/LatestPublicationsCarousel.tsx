@@ -3,7 +3,7 @@
 import React, { useEffect, useState } from "react";
 import { useReducedMotion } from "framer-motion";
 import { ArrowUpRight, Pause, Play } from "lucide-react";
-import Image from "next/image";
+import SafeImage from "@/components/ui/SafeImage";
 import { Link } from "@/navigation";
 import { useTranslations } from "next-intl";
 import { getReadingTime } from "@/lib/reading-time";
@@ -101,8 +101,9 @@ export default function LatestPublicationsCarousel({
               <div className="grid h-full grid-cols-1 md:grid-cols-[minmax(0,40%)_1fr] gap-0 p-3 md:p-4">
                 {/* Visuel */}
                 <div className="relative aspect-square overflow-hidden rounded-[1.5rem] bg-muted/40">
-                  <Image
-                    src={item.coverImage || FALLBACK_IMAGE}
+                  <SafeImage
+                    src={item.coverImage}
+                    fallbackSrc={FALLBACK_IMAGE}
                     alt=""
                     fill
                     sizes="(max-width: 768px) 76vw, 370px"
