@@ -6,6 +6,7 @@ import { Bell, X, AlertTriangle, Info, ShieldAlert, ChevronLeft, ChevronRight, C
 import { m as motion, AnimatePresence } from "framer-motion";
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
+import { stripMarkdown } from "@/lib/markdown-text";
 
 function cn(...inputs: ClassValue[]) { return twMerge(clsx(inputs)); }
 
@@ -187,7 +188,7 @@ export default function AnnouncementBell({ announcements }: { announcements: Ann
 
                       {/* Content */}
                       <p className="text-sm text-muted-foreground leading-relaxed">
-                        {item.content}
+                        {stripMarkdown(item.content)}
                       </p>
 
                       {/* Counter */}
