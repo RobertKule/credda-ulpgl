@@ -1,12 +1,13 @@
 "use client";
 
-import { m as motion, useMotionValue, useTransform, animate, useInView } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
+import { m as motion, animate, useInView, useReducedMotion } from "framer-motion";
 import { useTranslations } from "next-intl";
 import { Landmark, BookOpen, Globe2, Scale, BarChart3 } from "lucide-react";
-import { useTheme } from "@/components/shared/ThemeProvider";
 
-/** Une icone par indicateur, plutot qu'un chiffre seul. */
+const EASE = [0.22, 1, 0.36, 1] as const;
+
+/** Une icône par indicateur, plutôt qu'un chiffre seul. */
 const STAT_ICONS = {
   years: Landmark,
   pubs: BookOpen,
@@ -27,188 +28,109 @@ interface StatsSectionProps {
   data?: StatItem[];
 }
 
-const CountUp = ({ value, suffix = "" }: { value: number; suffix?: string }) => {
-  const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, margin: "-100px" });
-  const count = useMotionValue(0);
-  const rounded = useTransform(count, (latest) => Math.round(latest));
-  const [displayValue, setDisplayValue] = useState(0);
+/** Compteur qui monte de 0 à `value` lorsqu'il entre à l'écran. */
+function CountUp({ value, suffix = "" }: { value: number; suffix?: string }) {
+  const ref = useRef<HTMLSpanElement>(null);
+  const inView = useInView(ref, { once: true, margin: "-80px" });
+  const reduce = useReducedMotion();
+  const [shown, setShown] = useState(0);
 
   useEffect(() => {
-    if (isInView) {
-      const controls = animate(count, value, { duration: 2, ease: "easeOut" });
-      return controls.stop;
-    }
-  }, [isInView, value, count]);
+    if (!inView || reduce) return;
+    const controls = animate(0, value, {
+      duration: 2.2,
+      ease: "easeOut",
+      onUpdate: (v) => setShown(Math.round(v)),
+    });
+    return () => controls.stop();
+  }, [inView, value, reduce]);
 
-  useEffect(() => {
-    return rounded.onChange((latest) => setDisplayValue(latest));
-  }, [rounded]);
+  const display = reduce ? value : shown;
+  return (
+    <span ref={ref} aria-label={`${value}${suffix}`}>
+      <span aria-hidden>
+        {display}
+        {suffix}
+      </span>
+    </span>
+  );
+}
 
-  return <span ref={ref}>{displayValue}{suffix}</span>;
-};
-
+/**
+ * Chiffres clés. Bande vert profond de la charte, quatre colonnes séparées
+ * par un filet. Aucune valeur de repli : seules les données réelles non
+ * nulles s'affichent, et la section disparaît s'il n'en reste aucune.
+ */
 export default function StatsSection({ data }: StatsSectionProps) {
   const t = useTranslations("HomePage.stats");
-
-  // Aucune valeur de repli : les chiffres affiches viennent uniquement des
-  // donnees reelles. Les anciens defauts 18, 7+, 15 et 120+ s'affichaient des
-  // que la base etait vide ou injoignable, donc des chiffres faux.
   const stats = (data ?? []).filter((s) => Number.isFinite(s.value) && s.value > 0);
-
-  // Plutot qu'un compteur faux, aucune section.
   if (stats.length === 0) return null;
 
   return (
-    <section className="
-  relative py-6 lg:py-8 mx-4 lg:mx-8 my-4
-  rounded-md overflow-hidden
-  bg-background/60 backdrop-blur-xl
-  border border-border/10
-  shadow-[0_20px_80px_-30px_rgba(0,0,0,0.25)]
-">
-     {/* BACKGROUND SVG */}
-<div className="absolute right-[-10%] top-[-30%] w-[420px] h-[420px] opacity-[0.05] pointer-events-none" aria-hidden>  
-  <svg viewBox="0 0 100 100" className="w-full h-full animate-pulse">
-    
-    {/* cercle principal */}
-    <circle
-      cx="50"
-      cy="50"
-      r="48"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="0.3"
-      className="text-primary/30"
-    />
+    <section
+      aria-labelledby="stats-title"
+      className="relative overflow-hidden border-y border-primary/15 bg-gradient-to-br from-green-50 via-white to-emerald-50 py-16 text-foreground dark:border-white/10 dark:from-[#0A1F13] dark:via-[#07150C] dark:to-[#040D06] dark:text-white lg:py-24"
+    >
+      {/* Trame discrète et halo vert */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-0 opacity-[0.07] [--dot:#166534] dark:[--dot:#ffffff]"
+        style={{
+          backgroundImage: "radial-gradient(circle at 1px 1px, var(--dot) 1px, transparent 0)",
+          backgroundSize: "26px 26px",
+        }}
+      />
+      <div
+        aria-hidden
+        className="pointer-events-none absolute -top-40 left-1/2 h-80 w-[60rem] -translate-x-1/2 rounded-full bg-primary/15 blur-[120px] dark:bg-primary/20"
+      />
+      <div aria-hidden className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-primary/40 to-transparent dark:via-green-400/50" />
 
-    {/* grille radiale */}
-    <path
-      d="M50 2 L50 98"
-      stroke="currentColor"
-      strokeWidth="0.2"
-      className="text-foreground/20"
-    />
-    <path
-      d="M2 50 L98 50"
-      stroke="currentColor"
-      strokeWidth="0.2"
-      className="text-foreground/20"
-    />
+      <div className="container relative z-10 mx-auto max-w-6xl px-6">
+        <motion.div
+          initial={{ opacity: 0, y: 16 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.7, ease: EASE }}
+          className="mx-auto mb-12 flex max-w-3xl flex-col items-center text-center lg:mb-16"
+        >
+          <span className="text-[11px] font-black uppercase tracking-[0.3em] text-primary dark:text-green-400">{t("badge")}</span>
+          <h2 id="stats-title" className="mt-4 font-serif text-3xl font-bold leading-tight md:text-4xl lg:text-5xl">
+            {t("titleLine1")} <span className="italic text-primary dark:text-green-400">{t("titleLine2")}</span>
+          </h2>
+          <div aria-hidden className="mt-6 h-px w-16 bg-primary/50 dark:bg-green-400/60" />
+        </motion.div>
 
-    {/* diagonales subtiles */}
-    <path
-      d="M15 15 L85 85"
-      stroke="currentColor"
-      strokeWidth="0.15"
-      className="text-primary/10"
-    />
-    <path
-      d="M85 15 L15 85"
-      stroke="currentColor"
-      strokeWidth="0.15"
-      className="text-primary/10"
-    />
-
-    {/* cercle secondaire flottant */}
-    <circle
-      cx="50"
-      cy="50"
-      r="30"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="0.2"
-      className="text-primary/10"
-      opacity="0.6"
-    />
-
-  </svg>
-</div>
-      <div className="container mx-auto px-6 lg:px-12 relative z-10">
-
-        {/* HEADER */}
-        <div className="max-w-3xl mx-auto mb-6 lg:mb-8 text-center">
-          <motion.p
-            initial={{ opacity: 0, y: 15 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="text-[11px] font-bold tracking-[0.3em] uppercase text-primary mb-2"
-          >
-            {t("badge") || "Impact & Excellence"}
-          </motion.p>
-
-          <motion.h2
-            initial={{ opacity: 0, y: 15 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.1 }}
-            className="text-2xl md:text-3xl lg:text-4xl font-serif font-black leading-tight text-foreground"
-          >
-            {t("titleLine1") || "L'impact du CREDDA"}{" "}
-            <span className="text-primary">{t("titleLine2") || "en chiffres"}</span>
-          </motion.h2>
-        </div>
-
-        {/* STATS GRID */}
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 lg:gap-6 items-stretch">
-
-          {stats.map((stat, idx) => (
-            <motion.div
-              key={idx}
-              initial={{ opacity: 0, y: 25 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: 0.15 + idx * 0.1 }}
-              className="
-    group relative flex h-full flex-col items-center justify-center
-    text-center
-    p-4 rounded-md
-    border border-transparent
-    transition-all duration-300 ease-out
-    hover:bg-muted/40
-    hover:-translate-y-1
-    hover:border-primary/20
-  "
-            >
-              {/* ICONE */}
-              {(() => {
-                const Icon = stat.id ? STAT_ICONS[stat.id] : BarChart3;
-                return (
-                  <span
-                    aria-hidden
-                    className="mb-2 w-8 h-8 rounded-md bg-primary/10 border border-primary/20 flex items-center justify-center text-primary transition-colors duration-300 group-hover:bg-primary group-hover:text-primary-foreground"
-                  >
-                    <Icon className="w-4 h-4" />
-                  </span>
-                );
-              })()}
-
-              {/* NOMBRE */}
-              <div
-                className="
-      text-3xl lg:text-4xl font-serif font-black tracking-tight
-      text-foreground tabular-nums mb-1
-      transition-colors duration-300
-      group-hover:text-primary
-    "
+        <dl className="grid grid-cols-2 gap-y-12 lg:grid-cols-4 lg:gap-y-0">
+          {stats.map((stat, i) => {
+            const Icon = stat.id ? STAT_ICONS[stat.id] : BarChart3;
+            return (
+              <motion.div
+                key={stat.id ?? i}
+                initial={{ opacity: 0, y: 24 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.7, delay: i * 0.12, ease: EASE }}
+                className={`group flex flex-col items-center px-4 text-center ${
+                  i > 0 ? "lg:border-l lg:border-primary/15 dark:lg:border-white/10" : ""
+                } ${i % 2 === 1 ? "border-l border-primary/15 dark:border-white/10 lg:border-l" : ""}`}
               >
-                <CountUp value={stat.value} suffix={stat.suffix} />
-              </div>
-
-              {/* LABEL */}
-              <p className="
-    text-[11px] font-semibold uppercase tracking-wide
-    text-muted-foreground mx-auto max-w-[170px] leading-snug
-    transition-colors duration-300
-    group-hover:text-foreground
-  ">
-                {stat.label}
-              </p>
-
-            </motion.div>
-          ))}
-
-        </div>
+                <span
+                  aria-hidden
+                  className="mb-5 flex h-12 w-12 items-center justify-center rounded-full border border-primary/25 bg-primary/10 text-primary transition-colors duration-300 group-hover:border-primary/60 group-hover:bg-primary/15 dark:border-white/15 dark:bg-white/5 dark:text-green-400 dark:group-hover:border-green-400/60 dark:group-hover:bg-green-400/10"
+                >
+                  <Icon size={20} strokeWidth={1.75} />
+                </span>
+                <dd className="order-1 font-serif text-5xl font-black leading-none tracking-tight tabular-nums md:text-6xl">
+                  <CountUp value={stat.value} suffix={stat.suffix} />
+                </dd>
+                <dt className="order-2 mt-4 max-w-[190px] text-[11px] font-semibold uppercase leading-snug tracking-[0.16em] text-muted-foreground dark:text-white/65">
+                  {stat.label}
+                </dt>
+              </motion.div>
+            );
+          })}
+        </dl>
       </div>
     </section>
   );
