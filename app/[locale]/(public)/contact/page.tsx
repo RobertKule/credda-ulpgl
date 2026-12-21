@@ -1,9 +1,11 @@
 import { getTranslations } from "next-intl/server";
 import { Mail, Phone, MapPin, Clock, ArrowUpRight } from "lucide-react";
 import React from "react";
-import ContactForm from "@/components/contact/ContactForm";
+import ContactHero from "@/components/contact/ContactHero";
+import ContactWizard from "@/components/contact/ContactWizard";
 import ContactFaq, { FaqItem } from "@/components/contact/ContactFaq";
 import { ScrollReveal } from "@/components/shared/ScrollReveal";
+import WaveDivider from "@/components/shared/WaveDivider";
 
 /* Carte : point exact du centre, donné sous forme de code plus Google.
    Google le résout lui-même, ce qui évite toute coordonnée approximative. */
@@ -19,132 +21,80 @@ function accentuate(raw: string, extra = "") {
 
 export default async function ContactPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
-  const t = await getTranslations({ locale, namespace: 'ContactPage' });
+  const t = await getTranslations({ locale, namespace: "ContactPage" });
 
-  const formTranslations = {
-    fields: {
-      name: { label: t('form.fields.name.label'), placeholder: t('form.fields.name.placeholder') },
-      email: { label: t('form.fields.email.label'), placeholder: t('form.fields.email.placeholder') },
-      subject: { label: t('form.fields.subject.label'), placeholder: t('form.fields.subject.placeholder') },
-      requestType: {
-        label: t('form.fields.requestType.label'),
-        placeholder: t('form.fields.requestType.placeholder'),
-        options: {
-          collaboration: t('form.fields.requestType.options.collaboration'),
-          research: t('form.fields.requestType.options.research'),
-          clinic: t('form.fields.requestType.options.clinic'),
-          publication: t('form.fields.requestType.options.publication'),
-          event: t('form.fields.requestType.options.event'),
-          other: t('form.fields.requestType.options.other')
-        }
-      },
-      message: { label: t('form.fields.message.label'), placeholder: t('form.fields.message.placeholder') }
-    },
-    submit: t('form.submit'),
-    submitting: t('form.submitting'),
-    success: {
-      title: t('form.success.title'),
-      description: t('form.success.description'),
-      button: t('form.success.button')
-    },
-    title: t('form.title'),
-    secure: t('form.secure')
-  };
-
-  // Coordonnées réelles du centre, déjà présentes dans les traductions.
-  const phone = t('info.items.phone.value');
-  const email = t('info.items.email.value');
-
-  const faqItems = t.raw('faq.items') as FaqItem[];
+  // Coordonnées réelles du centre : affichées une seule fois, dans la bande ci-dessous.
+  const phone = t("info.items.phone.value");
+  const email = t("info.items.email.value");
+  const faqItems = t.raw("faq.items") as FaqItem[];
 
   return (
-    <main className="min-h-screen bg-background pb-0 selection:bg-primary selection:text-primary-foreground">
+    <main className="min-h-screen bg-background selection:bg-primary selection:text-primary-foreground">
+      {/* ── 1. HERO : deux images fixes, message qui change ── */}
+      <ContactHero />
 
-      {/* ══════════════════════════════════════════════════════════════
-          1. BLOC D'ENTRÉE — présentation éditoriale et formulaire côte à côte
-      ══════════════════════════════════════════════════════════════ */}
-      <section
-        className="relative pt-32 lg:pt-44 pb-20 lg:pb-28 px-5 sm:px-6 overflow-hidden bg-gradient-to-b from-primary/10 via-background to-background dark:from-primary/15"
-        id="form-section"
-      >
-        {/* Textures de fond, cohérentes avec les autres pages du site */}
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_0%,rgba(201,168,76,0.10),transparent_70%)] dark:bg-[radial-gradient(ellipse_at_50%_0%,rgba(201,168,76,0.15),transparent_70%)] pointer-events-none" />
-        <div className="absolute inset-0 bg-[linear-gradient(rgba(0,0,0,0.03)_1px,transparent_1px),linear-gradient(90deg,rgba(0,0,0,0.03)_1px,transparent_1px)] dark:bg-[linear-gradient(rgba(255,255,255,0.02)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.02)_1px,transparent_1px)] bg-[size:60px_60px] opacity-40 pointer-events-none" />
-        <div className="absolute -top-32 left-1/2 -translate-x-1/2 w-[900px] h-[420px] bg-primary/10 blur-[140px] rounded-full pointer-events-none" />
-
-        <div className="container mx-auto max-w-7xl relative z-10">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 xl:gap-14 items-stretch">
-
-            {/* ── Colonne éditoriale ── */}
-            <ScrollReveal direction="right" className="lg:col-span-5 flex">
-              <div className="relative w-full flex flex-col lg:pr-8">
-                <div className="relative z-10 flex flex-col h-full">
-                  <span className="self-start px-5 py-2 rounded-full border border-primary/20 bg-primary/10 text-[10px] font-black tracking-[0.25em] uppercase text-primary">
-                    {t('header.badge')}
-                  </span>
-
-                  <h1
-                    className="mt-8 text-4xl md:text-5xl xl:text-[3.4rem] font-serif font-bold text-foreground leading-[1.08] tracking-tight"
-                    dangerouslySetInnerHTML={{ __html: accentuate(t.raw('header.title') as string) }}
-                  />
-
-                  <p className="mt-6 text-base lg:text-lg text-muted-foreground font-light leading-relaxed max-w-md">
-                    {t('header.description')}
-                  </p>
-
-                  {/* Coordonnées : accès direct à chaque canal */}
-                  <div className="mt-10 lg:mt-auto lg:pt-12 space-y-3">
-                    <ContactChannel
-                      icon={<MapPin size={18} />}
-                      label={t('info.items.address.title')}
-                      value={t('info.items.address.value')}
-                      href="#carte"
-                    />
-                    <ContactChannel
-                      icon={<Phone size={18} />}
-                      label={t('info.items.phone.title')}
-                      value={phone}
-                      href={`tel:${phone.replace(/\s/g, "")}`}
-                    />
-                    <ContactChannel
-                      icon={<Mail size={18} />}
-                      label={t('info.items.email.title')}
-                      value={email}
-                      href={`mailto:${email}`}
-                    />
-                    <ContactChannel
-                      icon={<Clock size={18} />}
-                      label={t('info.items.hours.title')}
-                      value={t('info.items.hours.value')}
-                    />
-                  </div>
-                </div>
-              </div>
-            </ScrollReveal>
-
-            {/* ── Formulaire, inchangé dans son fonctionnement ── */}
-            <ScrollReveal direction="left" delay={0.15} className="lg:col-span-7 flex">
-              <div className="w-full">
-                <ContactForm t={formTranslations} />
-              </div>
-            </ScrollReveal>
-
-          </div>
+      {/* ── 2. COORDONNÉES : une seule fois, chaque canal à un clic ── */}
+      <section className="relative z-10 -mt-12 px-5 sm:px-6 lg:-mt-16">
+        <div className="container mx-auto max-w-6xl">
+          <ScrollReveal>
+            <div className="grid grid-cols-1 gap-3 rounded-3xl border border-border/50 bg-card p-3 shadow-xl shadow-black/10 sm:grid-cols-2 lg:grid-cols-4">
+              <ContactChannel
+                icon={<MapPin size={18} />}
+                label={t("info.items.address.title")}
+                value={t("info.items.address.value")}
+                href="#carte"
+              />
+              <ContactChannel
+                icon={<Phone size={18} />}
+                label={t("info.items.phone.title")}
+                value={phone}
+                href={`tel:${phone.replace(/\s/g, "")}`}
+              />
+              <ContactChannel
+                icon={<Mail size={18} />}
+                label={t("info.items.email.title")}
+                value={email}
+                href={`mailto:${email}`}
+              />
+              <ContactChannel
+                icon={<Clock size={18} />}
+                label={t("info.items.hours.title")}
+                value={t("info.items.hours.value")}
+              />
+            </div>
+          </ScrollReveal>
         </div>
       </section>
 
-      {/* ══════════════════════════════════════════════════════════════
-          2. QUESTIONS FRÉQUENTES
-      ══════════════════════════════════════════════════════════════ */}
-      <section className="py-20 lg:py-28 px-5 sm:px-6 bg-background" id="questions">
-        <div className="container mx-auto max-w-4xl">
-          <ScrollReveal className="flex flex-col items-center text-center space-y-4 mb-12 lg:mb-16">
+      {/* ── 3. FORMULAIRE EN ÉTAPES ── */}
+      <section id="demande" className="scroll-mt-24 px-5 py-20 sm:px-6 lg:py-28">
+        <div className="container mx-auto max-w-3xl">
+          <h2 className="text-3xl font-serif font-bold text-foreground md:text-4xl">{t("form.title")}</h2>
+          <p className="mb-10 mt-3 font-light leading-relaxed text-muted-foreground">{t("wizard.subtitle")}</p>
+          <ContactWizard />
+        </div>
+      </section>
+
+      {/* ── 4. QUESTIONS FRÉQUENTES : section teintée entre deux vagues ── */}
+      <section
+        id="questions"
+        className="relative bg-gradient-to-b from-primary/[0.06] via-muted/40 to-primary/[0.06] px-5 py-28 shadow-[inset_0_28px_36px_-28px_rgba(0,0,0,0.12),inset_0_-28px_36px_-28px_rgba(0,0,0,0.12)] sm:px-6 lg:py-36"
+      >
+        <WaveDivider position="top" />
+        <WaveDivider position="bottom" />
+        <div
+          className="pointer-events-none absolute inset-0 opacity-[0.35] [background-image:radial-gradient(var(--color-primary,#166534)_1px,transparent_1px)] [background-size:22px_22px] [mask-image:linear-gradient(to_bottom,transparent,black_25%,black_75%,transparent)]"
+          aria-hidden
+        />
+
+        <div className="container relative mx-auto max-w-4xl">
+          <ScrollReveal className="mb-12 flex flex-col items-center space-y-4 text-center lg:mb-16">
             <h2
-              className="text-3xl md:text-5xl font-serif font-bold text-foreground leading-[1.12] tracking-tight"
-              dangerouslySetInnerHTML={{ __html: accentuate(t.raw('faq.title') as string, "block") }}
+              className="text-3xl font-serif font-bold leading-[1.12] tracking-tight text-foreground md:text-5xl"
+              dangerouslySetInnerHTML={{ __html: accentuate(t.raw("faq.title") as string, "block") }}
             />
-            <p className="text-sm md:text-base text-muted-foreground font-light max-w-xl leading-relaxed">
-              {t('faq.description')}
+            <p className="max-w-xl text-sm font-light leading-relaxed text-muted-foreground md:text-base">
+              {t("faq.description")}
             </p>
           </ScrollReveal>
 
@@ -154,27 +104,21 @@ export default async function ContactPage({ params }: { params: Promise<{ locale
         </div>
       </section>
 
-      {/* ══════════════════════════════════════════════════════════════
-          3. NOUS TROUVER — repère géographique
-      ══════════════════════════════════════════════════════════════ */}
-      <section className="pt-20 lg:pt-28 bg-card/30 border-t border-border/30" id="carte">
-        <div className="container mx-auto px-6 max-w-3xl mb-12 lg:mb-16 flex flex-col items-center text-center gap-5">
-          <h2 className="text-3xl md:text-5xl font-serif font-bold text-foreground leading-[1.12] tracking-tight">
-            Nous <span className="text-primary italic font-normal">Trouver</span>
+      {/* ── 5. NOUS TROUVER : l'adresse est déjà dans la bande des coordonnées ── */}
+      <section className="bg-background pt-16 lg:pt-24" id="carte">
+        <div className="container mx-auto mb-10 flex max-w-3xl flex-col items-center gap-4 px-6 text-center lg:mb-14">
+          <h2 className="text-3xl font-serif font-bold leading-[1.12] tracking-tight text-foreground md:text-5xl">
+            {t("map.title")}
           </h2>
-          <p className="text-sm md:text-base text-muted-foreground font-light leading-relaxed">
-            {t('map.description')}
+          <p className="text-sm font-light leading-relaxed text-muted-foreground md:text-base">
+            {t("map.description")}
           </p>
-          <span className="inline-flex items-center gap-2.5 px-5 py-2.5 rounded-full border border-border/50 bg-background/60 backdrop-blur-sm text-xs font-medium text-foreground">
-            <MapPin size={14} className="text-primary shrink-0" aria-hidden />
-            {t('info.items.address.value')}
-          </span>
         </div>
 
         {/* Vue satellite pleine largeur, centrée sur le centre de recherche */}
-        <div className="w-full h-[380px] md:h-[520px] lg:h-[640px] border-y border-border/50 bg-muted/40">
+        <div className="h-[380px] w-full border-t border-border/50 bg-muted/40 md:h-[520px] lg:h-[600px]">
           <iframe
-            title={t('map.title')}
+            title={t("map.title")}
             src={`https://maps.google.com/maps?q=${encodeURIComponent(MAP_QUERY)}&t=h&z=18&hl=${locale}&output=embed`}
             width="100%"
             height="100%"
@@ -182,11 +126,10 @@ export default async function ContactPage({ params }: { params: Promise<{ locale
             allowFullScreen
             loading="lazy"
             referrerPolicy="no-referrer-when-downgrade"
-            className="w-full h-full"
+            className="h-full w-full"
           />
         </div>
       </section>
-
     </main>
   );
 }
