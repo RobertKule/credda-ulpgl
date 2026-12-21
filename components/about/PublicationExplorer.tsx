@@ -3,7 +3,7 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { m as motion, AnimatePresence } from "framer-motion";
 import { Search, X } from "lucide-react";
-import Image from "next/image";
+import SafeImage from "@/components/ui/SafeImage";
 import { Link, useRouter } from "@/navigation";
 import { useTranslations } from "next-intl";
 import { getReadingTime } from "@/lib/reading-time";
@@ -194,8 +194,9 @@ export default function PublicationExplorer({
                           }`}
                         >
                           <span className="relative shrink-0 w-11 h-11 rounded-lg overflow-hidden bg-muted/50">
-                            <Image
-                              src={doc.coverImage || FALLBACK_IMAGE}
+                            <SafeImage
+                              src={doc.coverImage}
+                              fallbackSrc={FALLBACK_IMAGE}
                               alt=""
                               fill
                               sizes="44px"
@@ -266,8 +267,9 @@ export default function PublicationExplorer({
                               index % 2 === 1 ? "aspect-[16/10]" : "aspect-[4/3]"
                             }`}
                           >
-                            <Image
-                              src={doc.coverImage || FALLBACK_IMAGE}
+                            <SafeImage
+                              src={doc.coverImage}
+                              fallbackSrc={FALLBACK_IMAGE}
                               alt=""
                               fill
                               sizes="(max-width: 1024px) 100vw, 50vw"
