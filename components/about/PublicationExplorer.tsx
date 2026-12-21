@@ -6,7 +6,9 @@ import { Search, X } from "lucide-react";
 import Image from "next/image";
 import { Link, useRouter } from "@/navigation";
 import { useTranslations } from "next-intl";
+import { getReadingTime } from "@/lib/reading-time";
 import PublicationCard from "@/components/ui/PublicationCard";
+import WaveDivider from "@/components/shared/WaveDivider";
 import LatestPublicationsCarousel from "@/components/about/LatestPublicationsCarousel";
 import { EditorialItem } from "@/types/editorial";
 
@@ -32,12 +34,15 @@ export default function PublicationExplorer({
   locale
 }: PublicationExplorerProps) {
   const t = useTranslations("PublicationsPage");
+  const tRead = useTranslations("ResearchDetailPage");
   const router = useRouter();
 
   const [query, setQuery] = useState("");
   const [open, setOpen] = useState(false);
   const [activeIndex, setActiveIndex] = useState(0);
   const containerRef = useRef<HTMLDivElement>(null);
+  const endRef = useRef<HTMLDivElement>(null);
+  const [atEnd, setAtEnd] = useState(false);
 
   const search = query.trim().toLowerCase();
 
@@ -62,9 +67,21 @@ export default function PublicationExplorer({
     return () => document.removeEventListener("mousedown", onPointerDown);
   }, [open]);
 
+  // La barre collée s'efface quand la fin de la liste, donc le pied de page,
+  // arrive à l'écran, et revient dès qu'on remonte.
   useEffect(() => {
-    setActiveIndex(0);
-  }, [search]);
+    const end = endRef.current;
+    if (!end) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        setAtEnd(entry.isIntersecting);
+        if (entry.isIntersecting) setOpen(false);
+      },
+      { rootMargin: "0px 0px -15% 0px" }
+    );
+    observer.observe(end);
+    return () => observer.disconnect();
+  }, []);
 
   const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
     if (e.key === "Escape") {
@@ -101,15 +118,23 @@ export default function PublicationExplorer({
     new Date(date).toLocaleDateString(locale, { day: "numeric", month: "long", year: "numeric" });
 
   return (
-    <div>
-      {/* ── Recherche ── */}
-      <div className="container mx-auto px-6 lg:px-12">
-        <div ref={containerRef} className="relative max-w-2xl">
+    <div id="bibliotheque" className="scroll-mt-24">
+      {/* ── Recherche : à cheval sur le bas de la bannière, puis collée sous l'en-tête.
+          Elle reste active tant que la liste est à l'écran et s'efface avec elle
+          à l'arrivée du pied de page. Le conteneur laisse passer les clics. ── */}
+      <div className="pointer-events-none sticky top-[84px] z-30 container mx-auto -mt-8 px-6 lg:px-12">
+        <div
+          ref={containerRef}
+          inert={atEnd}
+          className={`relative max-w-2xl transition-all duration-300 ${
+            atEnd ? "pointer-events-none -translate-y-2 opacity-0" : "pointer-events-auto"
+          }`}
+        >
           <label htmlFor="publications-search" className="sr-only">
             {t("explorer.searchLabel")}
           </label>
 
-          <div className="group flex items-center gap-3 h-14 px-5 rounded-full bg-card/70 dark:bg-card/50 backdrop-blur-xl border border-border/50 shadow-lg shadow-black/5 focus-within:border-primary/50 focus-within:shadow-primary/10 transition-all">
+          <div className="group flex items-center gap-3 h-14 px-5 rounded-full bg-card border border-border/50 shadow-xl shadow-black/10 focus-within:border-primary/50 focus-within:shadow-primary/10 transition-all">
             <Search
               size={18}
               className="shrink-0 text-muted-foreground/60 group-focus-within:text-primary transition-colors"
@@ -124,7 +149,7 @@ export default function PublicationExplorer({
               aria-autocomplete="list"
               autoComplete="off"
               value={query}
-              onChange={(e) => { setQuery(e.target.value); setOpen(true); }}
+              onChange={(e) => { setQuery(e.target.value); setActiveIndex(0); setOpen(true); }}
               onFocus={() => setOpen(true)}
               onKeyDown={handleKeyDown}
               placeholder={t("explorer.searchPlaceholder")}
@@ -213,14 +238,16 @@ export default function PublicationExplorer({
             transition={{ duration: 0.5, ease: EASE }}
           >
             {/* ── Les plus récentes ── */}
-            <section className="container mx-auto px-6 lg:px-12 pt-14 lg:pt-20 pb-20 lg:pb-28">
+            <section className="pt-10 lg:pt-14 pb-16 lg:pb-20 overflow-hidden">
               <LatestPublicationsCarousel items={latest} locale={locale} />
             </section>
 
             {/* ── À la une, sur fond sombre ── */}
             {featured.length > 0 && (
-              <section className="bg-[#08150E] text-white">
-                <div className="container mx-auto px-6 lg:px-12 py-20 lg:py-28">
+              <section className="relative bg-[#08150E] text-white">
+                <WaveDivider position="top" />
+                <WaveDivider position="bottom" />
+                <div className="container mx-auto px-6 lg:px-12 py-32 lg:py-44">
                   <p className="text-[11px] font-black uppercase tracking-[0.3em] text-primary mb-12">
                     {t("explorer.featured")}
                   </p>
@@ -257,6 +284,7 @@ export default function PublicationExplorer({
                           )}
                           <span className="mt-4 text-[11px] font-medium uppercase tracking-[0.12em] text-white/40">
                             {doc.category ? `${doc.category} · ` : ""}{formatDate(doc.createdAt)}
+                            {doc.content ? ` · ${tRead("readingTime", { time: getReadingTime(doc.content) })}` : ""}
                           </span>
                         </Link>
                       </article>
@@ -268,26 +296,31 @@ export default function PublicationExplorer({
 
             {/* ── Le fonds complet ── */}
             {others.length > 0 && (
-              <section className="container mx-auto px-6 lg:px-12 pt-14 lg:pt-20 pb-20 lg:pb-28">
-                <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12">
-                  <h2 className="text-3xl md:text-4xl font-serif font-bold text-foreground tracking-tight">
-                    {t("explorer.allTitle")}
-                  </h2>
-                  <span className="text-[11px] font-black uppercase tracking-[0.2em] text-muted-foreground/50">
-                    {t("explorer.count", { count: list.length })}
-                  </span>
-                </div>
+              <section className="relative bg-gradient-to-b from-primary/[0.06] via-muted/40 to-primary/[0.04] shadow-[inset_0_28px_36px_-28px_rgba(0,0,0,0.12)]">
+                <WaveDivider position="top" />
+                <div className="container mx-auto px-6 lg:px-12 pt-32 lg:pt-44 pb-20 lg:pb-28">
+                  <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12">
+                    <h2 className="text-3xl md:text-4xl font-serif font-bold text-foreground tracking-tight">
+                      {t("explorer.allTitle")}
+                    </h2>
+                    <span className="text-[11px] font-black uppercase tracking-[0.2em] text-muted-foreground/50">
+                      {t("explorer.count", { count: list.length })}
+                    </span>
+                  </div>
 
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                  {others.map((doc) => (
-                    <PublicationCard key={doc.id} doc={doc} locale={locale} delay={0} />
-                  ))}
+                  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    {others.map((doc) => (
+                      <PublicationCard key={doc.id} doc={doc} locale={locale} delay={0} />
+                    ))}
+                  </div>
                 </div>
               </section>
             )}
           </motion.div>
         </AnimatePresence>
       )}
+      {/* Repère de fin de liste */}
+      <div ref={endRef} aria-hidden className="h-px" />
     </div>
   );
 }
