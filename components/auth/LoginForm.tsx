@@ -60,7 +60,7 @@ export function LoginForm({ redirectTo }: { redirectTo: string }) {
     } catch {
       code = "connection";
     }
-    if (code) return fail(ERRORS[code] ?? "connection");
+    if (code) return fail(ERRORS[code] ?? (code === "connection" ? code : "server"));
     setStatus("success");
     router.push(redirectTo);
     router.refresh();
@@ -87,7 +87,7 @@ export function LoginForm({ redirectTo }: { redirectTo: string }) {
       placeholder={t("email_example")}
       defaultValue={typed}
       required
-      aria-invalid={error === "invalid" || error === "email" || undefined}
+      aria-invalid={error === "invalid" || error === "email" || error === "unknown" || undefined}
       aria-describedby={error ? "login-error" : undefined}
       {...guide.watch("email")}
       onInput={() => setError(null)}

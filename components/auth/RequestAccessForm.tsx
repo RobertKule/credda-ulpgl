@@ -32,7 +32,7 @@ export default function RequestAccessForm() {
         window.scrollTo({ top: 0 });
         return;
       }
-      setError(res.status === 429 ? "limited" : res.status === 400 ? "invalid" : "connection");
+      setError(res.status === 429 ? "limited" : res.status === 400 ? "invalid" : "server");
     } catch {
       setError("connection");
     }

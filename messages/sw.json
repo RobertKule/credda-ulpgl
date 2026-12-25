@@ -1383,7 +1383,8 @@
     "errors": {
       "invalid": "Kuna taarifa inayokosekana au isiyo sahihi. Kagua sehemu zote kisha ujaribu tena.",
       "limited": "Maombi ni mengi mno. Jaribu tena baada ya dakika 15.",
-      "connection": "Ombi lako halijatumwa. Kagua intaneti yako kisha ujaribu tena."
+      "connection": "Ombi lako halijatumwa. Kagua intaneti yako kisha ujaribu tena.",
+      "server": "Kuna tatizo upande wetu. Jaribu tena baada ya muda mfupi au tuandikie."
     },
     "sent": {
       "title": "Ombi limetumwa",
@@ -1409,7 +1410,10 @@
       "limited": "Umejaribu mara nyingi mno. Jaribu tena baada ya dakika 15.",
       "connection": "Tovuti haijibu. Kagua intaneti yako kisha ujaribu tena.",
       "email": "Barua pepe hii si sahihi.",
-      "password": "Chagua nenosiri lenye angalau herufi 8."
+      "password": "Chagua nenosiri lenye angalau herufi 8.",
+      "unknown": "Hakuna akaunti yenye anwani hii. Ikague, au omba ufikiaji.",
+      "mail": "Akaunti yako ipo, lakini barua pepe haikutumwa. Jaribu tena baada ya dakika chache au tuandikie.",
+      "server": "Kuna tatizo upande wetu. Jaribu tena baada ya muda mfupi au tuandikie."
     },
     "forgot": {
       "link": "Umesahau nenosiri?",
@@ -1417,7 +1421,7 @@
       "text": "Andika barua pepe ya akaunti yako. Tutakutumia kiungo cha kuchagua nenosiri jipya.",
       "submit": "Nitumie kiungo",
       "sending": "Inatuma…",
-      "sent": "Kama kuna akaunti yenye <b>{email}</b>, kiungo kimetumwa. Kinafanya kazi kwa dakika 30.",
+      "sent": "Kiungo kimetumwa kwa <b>{email}</b>. Kinafanya kazi kwa dakika 30.",
       "nothing": "Hujapokea kitu? Angalia barua taka, kisha ujaribu tena.",
       "contact": "Tuandikie",
       "back": "Rudi kwenye kuingia"

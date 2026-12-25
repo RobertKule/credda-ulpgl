@@ -2,7 +2,6 @@
 
 import bcrypt from "bcryptjs";
 import { headers } from "next/headers";
-import { after } from "next/server";
 import { z } from "zod";
 import { db } from "@/lib/db";
 import { logger } from "@/lib/logger";
@@ -11,14 +10,15 @@ import { clientIp, rateLimit } from "@/lib/rate-limit";
 import { getSiteUrl } from "@/lib/site-url";
 import { sendPasswordResetLink } from "@/services/mail-service";
 
-export type PasswordResult = { ok: true } | { ok: false; code: "limited" | "invalid" | "expired" | "connection" };
+export type PasswordResult = { ok: true } | { ok: false; code: "limited" | "invalid" | "expired" | "unknown" | "rejected" | "mail" | "server" };
 
 const requestSchema = z.object({ email: z.string().trim().email().max(200), locale: z.enum(["fr", "en", "sw"]) });
 const resetSchema = z.object({ token: z.string().max(500), password: z.string().min(8).max(200) });
 
 /**
- * Envoie le lien si le compte existe. La réponse est la même dans tous les cas,
- * et l'e-mail part après elle : ni le texte ni l'attente ne disent qui a un compte.
+ * Envoie le lien et dit franchement ce qui s'est passé : adresse sans compte,
+ * ou e-mail qui n'est pas parti. Les limites ci-dessous empêchent de s'en
+ * servir pour essayer des adresses en série.
  */
 export async function requestPasswordReset(raw: unknown): Promise<PasswordResult> {
   const parsed = requestSchema.safeParse(raw);
@@ -31,15 +31,16 @@ export async function requestPasswordReset(raw: unknown): Promise<PasswordResult
 
   try {
     const user = await db.user.findUnique({ where: { email }, select: { id: true, name: true, password: true, status: true } });
-    if (user && user.status !== "REJECTED") {
-      // L'adresse du lien vient de la configuration, jamais de la requête : elle ne peut pas être détournée.
-      const link = `${getSiteUrl()}/${locale}/reset-password?token=${createResetToken(user)}`;
-      after(() => sendPasswordResetLink(email, user.name, link, locale));
-    }
+    if (!user) return { ok: false, code: "unknown" };
+    if (user.status === "REJECTED") return { ok: false, code: "rejected" };
+    // L'adresse du lien vient de la configuration, jamais de la requête : elle ne peut pas être détournée.
+    const link = `${getSiteUrl()}/${locale}/reset-password?token=${createResetToken(user)}`;
+    const mail = await sendPasswordResetLink(email, user.name, link, locale);
+    if (!mail.success) return { ok: false, code: "mail" };
     return { ok: true };
   } catch (err) {
     logger.error({ err }, "Demande de nouveau mot de passe impossible");
-    return { ok: false, code: "connection" };
+    return { ok: false, code: "server" };
   }
 }
 
@@ -71,6 +72,6 @@ export async function resetPassword(raw: unknown): Promise<PasswordResult> {
     return count === 1 ? { ok: true } : { ok: false, code: "expired" };
   } catch (err) {
     logger.error({ err }, "Changement de mot de passe impossible");
-    return { ok: false, code: "connection" };
+    return { ok: false, code: "server" };
   }
 }

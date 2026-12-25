@@ -1,18 +1,17 @@
 import { createHmac, timingSafeEqual } from "crypto";
+import { sessionSecret } from "@/lib/session-secret";
 
 /**
  * Lien « mot de passe oublié » sans rien stocker en base.
  *
  * Le jeton contient l'identifiant et l'heure de fin, signés avec la clé des
- * sessions (NEXTAUTH_SECRET). Le hash du mot de passe actuel entre dans la
+ * sessions. Le hash du mot de passe actuel entre dans la
  * signature : dès que le mot de passe change, tous les anciens liens meurent.
  */
 export const RESET_MINUTES = 30;
 
 function sign(payload: string, passwordHash: string): Buffer {
-  const secret = process.env.NEXTAUTH_SECRET;
-  if (!secret) throw new Error("NEXTAUTH_SECRET manquant");
-  return createHmac("sha256", secret).update(`reset-password\n${payload}\n${passwordHash}`).digest();
+  return createHmac("sha256", sessionSecret()).update(`reset-password\n${payload}\n${passwordHash}`).digest();
 }
 
 export function createResetToken(user: { id: string; password: string }, now = Date.now()): string {

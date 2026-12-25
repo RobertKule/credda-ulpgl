@@ -56,10 +56,22 @@ describe("demande du lien", () => {
     expect(link.origin + link.pathname).toBe("https://credda.test/sw/reset-password");
     expect(await isResetLinkValid(link.searchParams.get("token"))).toBe(true);
   });
-  it("répond pareil sans compte, et n'envoie rien", async () => {
+  it("dit quand l'adresse n'a pas de compte, et n'envoie rien", async () => {
     h.user.findUnique.mockResolvedValue(null);
-    expect(await requestPasswordReset({ email: "a2@b.cd", locale: "fr" })).toEqual({ ok: true });
+    expect(await requestPasswordReset({ email: "a2@b.cd", locale: "fr" })).toEqual({ ok: false, code: "unknown" });
     expect(h.reset).not.toHaveBeenCalled();
+  });
+  it("dit quand l'e-mail n'est pas parti", async () => {
+    h.reset.mockResolvedValueOnce({ success: false });
+    expect(await requestPasswordReset({ email: "a4@b.cd", locale: "fr" })).toEqual({ ok: false, code: "mail" });
+  });
+  it("marche aussi quand la clé s'appelle AUTH_SECRET", async () => {
+    vi.stubEnv("NEXTAUTH_SECRET", "");
+    vi.stubEnv("AUTH_SECRET", "autre-nom");
+    expect(await requestPasswordReset({ email: "a5@b.cd", locale: "fr" })).toEqual({ ok: true });
+    vi.stubEnv("AUTH_SECRET", "");
+    expect(await requestPasswordReset({ email: "a6@b.cd", locale: "fr" })).toEqual({ ok: false, code: "server" });
+    vi.unstubAllEnvs();
   });
   it("s'arrête à 3 e-mails par adresse", async () => {
     for (let i = 0; i < 3; i++) await requestPasswordReset({ email: "a3@b.cd", locale: "fr" });
