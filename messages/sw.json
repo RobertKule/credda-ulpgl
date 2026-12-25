@@ -1390,14 +1390,10 @@
       "title": "Utawala",
       "subtitle": "Usimamizi wa jukwaa la CREDDA",
       "kpis": {
-        "publications": "Jumla ya Machapisho",
-        "publications_trend": "+12% mwezi huu",
-        "cases": "Kesi za Kliniki Amilifu",
-        "cases_trend": "Migogoro ya mazingira",
-        "members": "Wanachama wa Timu",
-        "members_trend": "Watafiti amilifu",
-        "media": "Maktaba ya Vyombo vya Habari",
-        "media_trend": "Picha na video zilizohifadhiwa"
+        "publications": "Machapisho yaliyochapishwa",
+        "cases": "Kesi zilizo wazi",
+        "members": "Wanachama wa timu",
+        "media": "Picha na video"
       },
       "quick_actions": {
         "title": "Hatua za Haraka",
@@ -1407,20 +1403,59 @@
         "invite_researcher": "Alika Mtafiti"
       },
       "analytics": {
-        "publications_evolution": "Mwenendo wa Machapisho & Utafiti",
-        "cases_distribution": "Mgawanyo wa Kesi za Kliniki",
-        "cases_statuses": {
-          "pending": "Zinazosubiri",
-          "in_progress": "Zinaendelea",
-          "resolved": "Zilizotatuliwa"
-        },
-        "cases_total": "Jumla ya Kesi",
-        "no_data": "Hakuna data ya kutosha kuonyesha chati"
+        "evolution": "Mwezi kwa mwezi",
+        "period": "Kipindi",
+        "measure": "Takwimu inayoonyeshwa",
+        "months": "Miezi {count}",
+        "period_total": "Jumla {count} katika miezi {months}",
+        "table": "Tazama takwimu",
+        "no_data": "Hakuna kitu katika kipindi hiki.",
+        "no_cases": "Hakuna kesi kwa sasa.",
+        "cases_distribution": "Kesi kwa hatua",
+        "urgency": "Uharaka wa kesi zilizo wazi"
       },
       "activity": {
         "title": "Shughuli za Hivi Karibuni",
-        "empty": "Hakuna shughuli za hivi karibuni.",
-        "you": "Wewe"
+        "empty": "Hakuna shughuli za hivi karibuni."
+      },
+      "greeting": "Habari {name}",
+      "failed": "Hifadhidata haikujibu. Takwimu hazipatikani kwa sasa.",
+      "added_this_month": "{count, plural, =0 {Hakuna kilichoongezwa mwezi huu} other {# zimeongezwa mwezi huu}}",
+      "metrics": {
+        "publications": "Machapisho",
+        "cases": "Kesi",
+        "media": "Picha na video",
+        "messages": "Ujumbe"
+      },
+      "todo": {
+        "title": "Ya kushughulikia",
+        "empty": "Kila kitu kimekamilika.",
+        "urgentCases": "kesi za haraka zilizo wazi",
+        "newCases": "kesi mpya za kuchambua",
+        "unread": "ujumbe ambao haujasomwa",
+        "pendingAccounts": "akaunti za kuidhinisha",
+        "drafts": "rasimu za kukamilisha"
+      },
+      "status": {
+        "NEW": "Mpya",
+        "IN_ANALYSIS": "Inachambuliwa",
+        "MEETING_SCHEDULED": "Miadi",
+        "IN_PROGRESS": "Inaendelea",
+        "ACTION_ENGAGED": "Hatua imechukuliwa",
+        "RESOLVED": "Imetatuliwa",
+        "CLOSED": "Imefungwa"
+      },
+      "urgency": {
+        "LOW": "Ndogo",
+        "MEDIUM": "Wastani",
+        "HIGH": "Kubwa",
+        "CRITICAL": "Dharura"
+      },
+      "kind": {
+        "publication": "Chapisho",
+        "case": "Kesi",
+        "media": "Picha/video",
+        "message": "Ujumbe"
       }
     },
     "overview": {

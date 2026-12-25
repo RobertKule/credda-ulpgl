@@ -1729,14 +1729,10 @@
       "title": "Administration",
       "subtitle": "CREDDA platform management",
       "kpis": {
-        "publications": "Total Publications",
-        "publications_trend": "+12% this month",
-        "cases": "Active Clinical Cases",
-        "cases_trend": "Environmental litigation",
-        "members": "Team Members",
-        "members_trend": "Active researchers",
-        "media": "Media Library",
-        "media_trend": "Photos & videos stored"
+        "publications": "Published articles",
+        "cases": "Open cases",
+        "members": "Team members",
+        "media": "Media"
       },
       "quick_actions": {
         "title": "Quick Actions",
@@ -1746,20 +1742,59 @@
         "invite_researcher": "Invite Researcher"
       },
       "analytics": {
-        "publications_evolution": "Evolution of Publications & Research",
-        "cases_distribution": "Distribution of Clinical Cases",
-        "cases_statuses": {
-          "pending": "Pending",
-          "in_progress": "In Progress",
-          "resolved": "Resolved"
-        },
-        "cases_total": "Total Cases",
-        "no_data": "Not enough data to display the chart"
+        "evolution": "Month by month",
+        "period": "Period",
+        "measure": "Data shown",
+        "months": "{count} months",
+        "period_total": "{count} in total over {months} months",
+        "table": "See the figures",
+        "no_data": "Nothing in this period.",
+        "no_cases": "No cases yet.",
+        "cases_distribution": "Cases by stage",
+        "urgency": "Urgency of open cases"
       },
       "activity": {
         "title": "Recent Activity",
-        "empty": "No recent activity.",
-        "you": "You"
+        "empty": "No recent activity."
+      },
+      "greeting": "Hello {name}",
+      "failed": "The database did not respond. Figures are not available right now.",
+      "added_this_month": "{count, plural, =0 {Nothing added this month} other {# added this month}}",
+      "metrics": {
+        "publications": "Publications",
+        "cases": "Cases",
+        "media": "Media",
+        "messages": "Messages"
+      },
+      "todo": {
+        "title": "To do",
+        "empty": "Everything is up to date.",
+        "urgentCases": "{count, plural, one {urgent open case} other {urgent open cases}}",
+        "newCases": "{count, plural, one {new case to review} other {new cases to review}}",
+        "unread": "{count, plural, one {unread message} other {unread messages}}",
+        "pendingAccounts": "{count, plural, one {account to approve} other {accounts to approve}}",
+        "drafts": "{count, plural, one {draft to finish} other {drafts to finish}}"
+      },
+      "status": {
+        "NEW": "New",
+        "IN_ANALYSIS": "In review",
+        "MEETING_SCHEDULED": "Meeting",
+        "IN_PROGRESS": "In progress",
+        "ACTION_ENGAGED": "Action taken",
+        "RESOLVED": "Resolved",
+        "CLOSED": "Closed"
+      },
+      "urgency": {
+        "LOW": "Low",
+        "MEDIUM": "Medium",
+        "HIGH": "High",
+        "CRITICAL": "Critical"
+      },
+      "kind": {
+        "publication": "Publication",
+        "case": "Case",
+        "media": "Media",
+        "message": "Message"
       }
     },
     "overview": {

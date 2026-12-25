@@ -1350,14 +1350,10 @@
       "title": "Administration",
       "subtitle": "Gestion de la plateforme CREDDA",
       "kpis": {
-        "publications": "Total Publications",
-        "publications_trend": "+12% ce mois",
-        "cases": "Cas Cliniques Actifs",
-        "cases_trend": "Litiges environnementaux",
-        "members": "Membres de l'Équipe",
-        "members_trend": "Chercheurs actifs",
-        "media": "Médiathèque",
-        "media_trend": "Photos & vidéos stockées"
+        "publications": "Publications en ligne",
+        "cases": "Dossiers ouverts",
+        "members": "Membres de l'équipe",
+        "media": "Médias"
       },
       "quick_actions": {
         "title": "Actions Rapides",
@@ -1367,20 +1363,59 @@
         "invite_researcher": "Inviter un Chercheur"
       },
       "analytics": {
-        "publications_evolution": "Évolution des Publications & Recherches",
-        "cases_distribution": "Répartition des Cas Cliniques",
-        "cases_statuses": {
-          "pending": "En attente",
-          "in_progress": "En cours",
-          "resolved": "Résolus"
-        },
-        "cases_total": "Total Cas",
-        "no_data": "Pas assez de données pour afficher le graphique"
+        "evolution": "Évolution mois par mois",
+        "period": "Période",
+        "measure": "Donnée affichée",
+        "months": "{count} mois",
+        "period_total": "{count} au total sur {months} mois",
+        "table": "Voir les chiffres",
+        "no_data": "Aucun élément sur cette période.",
+        "no_cases": "Aucun dossier pour l'instant.",
+        "cases_distribution": "Dossiers par étape",
+        "urgency": "Urgence des dossiers ouverts"
       },
       "activity": {
         "title": "Activité Récente",
-        "empty": "Aucune activité récente.",
-        "you": "Vous"
+        "empty": "Aucune activité récente."
+      },
+      "greeting": "Bonjour {name}",
+      "failed": "La base de données n'a pas répondu. Les chiffres ne sont pas disponibles pour le moment.",
+      "added_this_month": "{count, plural, =0 {Aucun ajout ce mois-ci} one {# ajout ce mois-ci} other {# ajouts ce mois-ci}}",
+      "metrics": {
+        "publications": "Publications",
+        "cases": "Dossiers",
+        "media": "Médias",
+        "messages": "Messages"
+      },
+      "todo": {
+        "title": "À traiter",
+        "empty": "Tout est à jour.",
+        "urgentCases": "{count, plural, one {dossier ouvert urgent} other {dossiers ouverts urgents}}",
+        "newCases": "{count, plural, one {nouveau dossier à analyser} other {nouveaux dossiers à analyser}}",
+        "unread": "{count, plural, one {message non lu} other {messages non lus}}",
+        "pendingAccounts": "{count, plural, one {compte à valider} other {comptes à valider}}",
+        "drafts": "{count, plural, one {brouillon à terminer} other {brouillons à terminer}}"
+      },
+      "status": {
+        "NEW": "Nouveau",
+        "IN_ANALYSIS": "En analyse",
+        "MEETING_SCHEDULED": "Rendez-vous",
+        "IN_PROGRESS": "En cours",
+        "ACTION_ENGAGED": "Action engagée",
+        "RESOLVED": "Résolu",
+        "CLOSED": "Clôturé"
+      },
+      "urgency": {
+        "LOW": "Faible",
+        "MEDIUM": "Moyenne",
+        "HIGH": "Élevée",
+        "CRITICAL": "Critique"
+      },
+      "kind": {
+        "publication": "Publication",
+        "case": "Dossier",
+        "media": "Média",
+        "message": "Message"
       }
     },
     "overview": {
