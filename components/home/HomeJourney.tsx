@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
+import Image from "next/image";
 import { AnimatePresence, m as motion, useInView } from "framer-motion";
 import { Pause, Play } from "lucide-react";
 import { useTranslations } from "next-intl";
@@ -12,6 +13,9 @@ interface Milestone {
   title: string;
   desc: string;
 }
+
+/** Années accompagnées d'une photo, qui apparaît derrière le chiffre. */
+const PHOTOS: Record<string, string> = { "2026": "/images/parcours/cours-makoki-2026.webp" };
 
 /** Un chiffre qui roule comme un compteur kilométrique. */
 function Digit({ value }: { value: number }) {
@@ -46,7 +50,13 @@ export default function HomeJourney() {
   const current = items[active];
 
   return (
-    <section ref={ref} id="history" className="relative overflow-hidden bg-[#0E3B22] px-6 pb-16 pt-24 text-white lg:px-12 lg:pb-20 lg:pt-32">
+    <section ref={ref} id="history" className="relative isolate overflow-hidden bg-[#0E3B22] px-6 pb-16 pt-24 text-white lg:px-12 lg:pb-20 lg:pt-32">
+      {Object.entries(PHOTOS).map(([year, src]) => (
+        <div key={year} aria-hidden className={`absolute inset-0 -z-10 transition-opacity duration-1000 ${current.year === year ? "opacity-100" : "opacity-0"}`}>
+          <Image src={src} alt="" fill sizes="100vw" className="object-cover" />
+          <div className="absolute inset-0 [--voile:180deg] lg:[--voile:90deg] bg-[linear-gradient(var(--voile),rgba(10,42,24,0.5)_0%,rgba(10,42,24,0.62)_55%,rgba(10,42,24,0.9)_80%)]" />
+        </div>
+      ))}
       <RiseTitle text={t("journey.title").replace(/\.$/, "")} className="text-3xl lg:text-5xl" />
 
       <div className="mt-10 grid gap-x-16 gap-y-10 lg:mt-6 lg:grid-cols-12 lg:items-end">
@@ -74,7 +84,7 @@ export default function HomeJourney() {
       </div>
 
       <div className="mt-10 flex items-end gap-4 lg:mt-14 lg:gap-8">
-        <div className="flex flex-1 gap-1.5 lg:gap-3">
+        <div className="flex flex-1 gap-1 lg:gap-3">
           {items.map((m, i) => (
             <button
               key={m.year}

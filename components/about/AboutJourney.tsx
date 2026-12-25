@@ -103,7 +103,7 @@ export default function AboutJourney({ next = "#cde", question = false }: { next
           onBlurCapture={() => setHover(false)}
         >
           {/* Bulle du jalon courant : elle glisse d'un point à l'autre */}
-          <div className="relative h-[230px] sm:h-[210px]" aria-live="off">
+          <div className="relative h-[265px] sm:h-[250px]" aria-live="off">
             <motion.div
               animate={{ x: cardX }}
               transition={reduce ? { duration: 0 } : { type: "spring", stiffness: 90, damping: 18 }}
@@ -123,7 +123,7 @@ export default function AboutJourney({ next = "#cde", question = false }: { next
                       {current.year}
                     </span>
                     <h3 className="mt-3 font-serif text-lg font-bold leading-snug text-foreground">{current.title}</h3>
-                    <p className="mt-2 text-[13px] font-light leading-relaxed text-muted-foreground line-clamp-4">
+                    <p className="mt-2 text-[13px] font-light leading-relaxed text-muted-foreground line-clamp-6">
                       {current.desc}
                     </p>
                   </motion.div>
