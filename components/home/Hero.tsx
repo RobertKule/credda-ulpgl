@@ -69,7 +69,7 @@ export default function Hero({ latest }: { latest?: HeroLatest | null }) {
   // Au défilement : la photo suit plus lentement et les deux lignes s'écartent.
   // Le hero est en haut de page : la position de la page suffit.
   const { scrollY } = useScroll();
-  const progress = useTransform(scrollY, (y) => Math.min(1, y / Math.max(1, window.innerHeight)));
+  const progress = useTransform(scrollY, (y) => Math.min(1, y / Math.max(1, typeof window === "undefined" ? 1 : window.innerHeight)));
   const p = useSpring(progress, { stiffness: 220, damping: 40, mass: 0.4 });
   const photoY = useTransform(p, [0, 1], ["0%", "22%"]);
   const photoScale = useTransform(p, [0, 1], [1, 1.12]);
