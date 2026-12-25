@@ -423,3 +423,16 @@
   .hero-slide, .hero-slide *, .hero-word > span, .hero-rise, .hero-fade, .hero-timer { animation: none !important; }
   .hero-word[data-state="intro"] > span, .hero-word[data-state="in"] > span { transform: none; }
 }
+
+/* ── Accueil, 4 piliers : textes en oblique et photos qui dérivent ── */
+
+.pilier-word { display: inline-block; overflow: hidden; vertical-align: bottom; margin: -0.12em 0.24em -0.2em 0; padding: 0.12em 0 0.2em; }
+.pilier-word > span { display: inline-block; transform-origin: left bottom; transform: translateY(120%) rotate(9deg); transition: transform 0.3s cubic-bezier(0.7, 0, 0.84, 0); }
+[data-on="1"] > h3 .pilier-word > span { transform: none; transition: transform 0.95s cubic-bezier(0.16, 1, 0.3, 1) var(--d, 0s); }
+.pilier-desc { opacity: 0; transform: translate(-28px, 0); transition: opacity 0.25s, transform 0.25s; }
+[data-on="1"] > .pilier-desc { opacity: 1; transform: none; transition: opacity 0.8s ease 0.45s, transform 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.45s; }
+
+/* La photo n'est jamais figée : elle dérive lentement tant qu'on la regarde. */
+.pilier-drift { animation: pilier-drift 16s ease-in-out infinite alternate; animation-play-state: paused; }
+.pilier-drift[data-on="1"] { animation-play-state: running; }
+@keyframes pilier-drift { from { transform: scale(1.04) translate(-1.2%, 0.8%); } to { transform: scale(1.13) translate(1.8%, -1.6%); } }
