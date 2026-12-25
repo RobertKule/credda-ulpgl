@@ -20,4 +20,6 @@ export const galleryImageSchema = z.object({
 
 export const updateGalleryImageSchema = galleryImageSchema.extend({
   id: z.string(),
+  // Absent = inchangé : le formulaire ne propose pas ce réglage.
+  featured: z.boolean().optional(),
 });

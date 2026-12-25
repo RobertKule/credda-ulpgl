@@ -17,7 +17,7 @@ async function getMediaItems(): Promise<MediaItem[]> {
   });
 
   return galleryImages.map((img) => {
-    const translation = img.translations[0];
+    const translation = img.translations.find((t) => t.language === "fr") ?? img.translations[0];
 
     // Détecter le type : VIDEO si au moins un fichier a fileType VIDEO,
     // ou si le src ressemble à une URL vidéo (mp4/webm/mov)

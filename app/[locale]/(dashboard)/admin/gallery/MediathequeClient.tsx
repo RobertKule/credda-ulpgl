@@ -206,7 +206,6 @@ export default function MediathequeClient({ initialItems }: MediathequeClientPro
           id: editingMedia.id,
           src: dbSrc,
           category: data.category,
-          featured: false,
           translations: [
             {
               language: "fr",
