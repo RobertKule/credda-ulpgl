@@ -1026,74 +1026,36 @@
     }
   },
   "LoginPage": {
-    "header": {
-      "back": "RETOUR AU SITE",
-      "title": "CREDDA",
-      "subtitle": "SYSTÈME HARMONISÉ D'ADMINISTRATION"
-    },
-    "fields": {
-      "email_label": "Identifiant Institutionnel",
-      "email_placeholder": "nom@ulpgl.ac.cd",
-      "password_label": "Clé d'Accès Sécurisée",
-      "password_placeholder": "••••••••",
-      "show_password": "Voir",
-      "hide_password": "Cacher",
-      "remember_me": "Mémoriser l'accès",
-      "forgot_link": "Oubliée ?"
-    },
-    "submit": {
-      "label": "Initialiser la session",
-      "sending": "Initialisation..."
-    },
-    "footer": {
-      "university": "ULPGL GOMA",
-      "copyright": "CREDDA © {year}",
-      "secure_access": "Accès Chiffré",
-      "data_protection": "Données Protégées",
-      "institution": "Institution Académique"
-    },
-    "forgot_view": {
-      "back": "RETOUR AU LOGIN",
-      "title": "RÉCUPÉRATION",
-      "description": "Saisissez votre email pour recevoir les instructions de réinitialisation.",
-      "submit": "Envoyer les instructions"
-    },
-    "modal": {
-      "welcome": "Bienvenue",
-      "denied": "Accès Refusé",
-      "retry": "Réessayer",
-      "reset_success": "Si cet email existe, un lien de réinitialisation a été envoyé.",
-      "success_msg": "Authentification réussie. Redirection en cours..."
-    },
+    "title": "Connexion",
+    "intro": "L’espace de travail des membres du CREDDA : publications, recherches et dossiers de la clinique juridique.",
+    "email": "Adresse e-mail",
+    "email_example": "nom@exemple.org",
+    "password": "Mot de passe",
+    "show": "Afficher le mot de passe",
+    "submit": "Se connecter",
+    "sending": "Connexion en cours…",
+    "success": "Bienvenue ! Ouverture de votre espace…",
+    "no_account": "Pas encore de compte ?",
+    "write_us": "Écrivez-nous",
     "errors": {
-      "invalid": "Identifiants invalides",
-      "connection": "Erreur de connexion"
+      "invalid": "E-mail ou mot de passe incorrect. Vérifiez les deux et réessayez.",
+      "pending": "Votre compte attend la validation d’un administrateur.",
+      "rejected": "Votre demande de compte n’a pas été acceptée. Écrivez-nous si vous pensez à une erreur.",
+      "limited": "Trop d’essais. Réessayez dans 15 minutes.",
+      "connection": "Le site ne répond pas. Vérifiez votre connexion internet et réessayez."
     },
-    "visual": {
-      "badge": "Accès Institutionnel Sécurisé",
-      "title": "L'Excellence au Service de la <span>Recherche</span> et du Développement.",
-      "description": "Connectez-vous à la plateforme d'administration harmonisée du CREDDA pour gérer vos travaux, publications et cliniques juridiques.",
-      "slogan": "Research Excellence"
+    "forgot": {
+      "link": "Mot de passe oublié ?",
+      "title": "Mot de passe oublié",
+      "text": "Écrivez-nous depuis la page Contact, avec l’adresse e-mail de votre compte. L’équipe vous aidera à retrouver l’accès.",
+      "contact": "Écrire à l’équipe",
+      "back": "Revenir à la connexion"
     },
-    "form_header": {
-      "login_title": "Connexion",
-      "forgot_title": "Récupération",
-      "login_subtitle": "Accédez à votre espace institutionnel",
-      "forgot_subtitle": "Identifiant Institutionnel Requis"
-    },
-    "navigation": {
-      "exit": "QUITTER",
-      "back_to_portal": "Retour au portail public",
-      "create_account": "Créer un compte",
-      "request_access": "Demander un accès institutionnel",
-      "request_access_desc": "Professionnel ou Chercheur ?"
-    },
-    "success_modal": {
-      "title": "Accès Accordé",
-      "message": "Vérification de vos accès... Vous allez être redirigé vers votre tableau de bord."
-    },
-    "error_modal": {
-      "title": "Échec d'Accès"
+    "showcase": {
+      "title": "Dernières publications",
+      "read": "Lire la publication",
+      "pause": "Arrêter le défilement",
+      "play": "Reprendre le défilement"
     }
   },
   "RegisterPage": {

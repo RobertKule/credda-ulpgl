@@ -1413,74 +1413,36 @@
     }
   },
   "LoginPage": {
-    "header": {
-      "back": "RUDI KWENYE TOVUTI",
-      "title": "CREDDA",
-      "subtitle": "MFUMO ULIOREKEBISHWA WA UTAWALA"
-    },
-    "fields": {
-      "email_label": "Utambulisho wa Kitaasisi",
-      "email_placeholder": "jina@ulpgl.ac.cd",
-      "password_label": "Ufunguo wa Ufikiaji Salama",
-      "password_placeholder": "••••••••",
-      "show_password": "Onyesha",
-      "hide_password": "Ficha",
-      "remember_me": "Kumbuka ufikiaji",
-      "forgot_link": "Imesahaulika?"
-    },
-    "submit": {
-      "label": "Anzisha kikao",
-      "sending": "Inaanza..."
-    },
-    "footer": {
-      "university": "ULPGL GOMA",
-      "copyright": "CREDDA © {year}",
-      "secure_access": "Ufikiaji Uliosimbwa",
-      "data_protection": "Data Iliyolindwa",
-      "institution": "Taasisi ya Kiakademia"
-    },
-    "forgot_view": {
-      "back": "RUDI KWENYE LOGIN",
-      "title": "UKUREJESHAJI",
-      "description": "Ingiza email yako ili kupokea maelekezo ya kuweka upya.",
-      "submit": "Tuma maelekezo"
-    },
-    "modal": {
-      "welcome": "Karibu",
-      "denied": "Ufikiaji Umekataliwa",
-      "retry": "Jaribu tena",
-      "reset_success": "Ikiwa email hii ipo, kiungo cha kuweka upya kimetumwa.",
-      "success_msg": "Uthibitishaji umefanikiwa. Uelekezaji upya unaendelea..."
-    },
+    "title": "Ingia",
+    "intro": "Nafasi ya kazi ya wanachama wa CREDDA: machapisho, tafiti na kesi za kliniki ya kisheria.",
+    "email": "Barua pepe",
+    "email_example": "jina@mfano.org",
+    "password": "Nenosiri",
+    "show": "Onyesha nenosiri",
+    "submit": "Ingia",
+    "sending": "Inaingia…",
+    "success": "Karibu! Tunafungua nafasi yako…",
+    "no_account": "Huna akaunti bado?",
+    "write_us": "Tuandikie",
     "errors": {
-      "invalid": "Utambulisho usio sahihi",
-      "connection": "Hitilafu ya unganisho"
+      "invalid": "Barua pepe au nenosiri si sahihi. Kagua yote mawili kisha ujaribu tena.",
+      "pending": "Akaunti yako inasubiri kuidhinishwa na msimamizi.",
+      "rejected": "Ombi lako la akaunti halikukubaliwa. Tuandikie ukidhani ni kosa.",
+      "limited": "Umejaribu mara nyingi mno. Jaribu tena baada ya dakika 15.",
+      "connection": "Tovuti haijibu. Kagua intaneti yako kisha ujaribu tena."
     },
-    "visual": {
-      "badge": "Ufikiaji wa Kitaasisi Salama",
-      "title": "Ubora katika Huduma ya <span>Utafiti</span> na Maendeleo.",
-      "description": "Ingia kwenye jukwaa la utawala lililolinganishwa la CREDDA ili kudhibiti kazi zako, machapisho na kliniki za kisheria.",
-      "slogan": "Research Excellence"
+    "forgot": {
+      "link": "Umesahau nenosiri?",
+      "title": "Umesahau nenosiri",
+      "text": "Tuandikie kupitia ukurasa wa Mawasiliano, ukitaja barua pepe ya akaunti yako. Timu itakusaidia kuingia tena.",
+      "contact": "Andikia timu",
+      "back": "Rudi kwenye kuingia"
     },
-    "form_header": {
-      "login_title": "Ingia",
-      "forgot_title": "Urejeshaji",
-      "login_subtitle": "Fikia nafasi yako ya kitaasisi",
-      "forgot_subtitle": "Kitambulisho cha Kitaasisi Kinahitajika"
-    },
-    "navigation": {
-      "exit": "ONDOKA",
-      "back_to_portal": "Rudi kwenye portal ya umma",
-      "create_account": "Fungua akaunti",
-      "request_access": "Omba ufikiaji wa kitaasisi",
-      "request_access_desc": "Mtaalamu au Mtafiti?"
-    },
-    "success_modal": {
-      "title": "Ufikiaji Umekubaliwa",
-      "message": "Kuhakiki ufikiaji wako... Utatafsiriwa kwenye dashibodi yako."
-    },
-    "error_modal": {
-      "title": "Ufikiaji Umekataliwa"
+    "showcase": {
+      "title": "Machapisho mapya",
+      "read": "Soma chapisho",
+      "pause": "Simamisha onyesho",
+      "play": "Endeleza onyesho"
     }
   },
   "AdminDashboard": {

@@ -1,370 +1,173 @@
 "use client";
 
-import { useState, useTransition, useEffect, useMemo } from "react";
-import { useRouter, useParams } from "next/navigation";
-import { m as motion, AnimatePresence } from "framer-motion";
-import { Link } from "@/navigation";
-
-import {
-  Loader2,
-  Eye,
-  EyeOff,
-  CheckCircle2,
-  AlertTriangle,
-  Mail,
-  KeyRound,
-  ArrowRight,
-} from "lucide-react";
-
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { useTranslations } from "next-intl";
+import { useRef, useState, useSyncExternalStore } from "react";
+import { useRouter } from "next/navigation";
+import { ArrowLeft, ArrowRight, Eye, EyeOff, Loader2 } from "lucide-react";
 import { signIn } from "next-auth/react";
-import Image from "next/image";
-import LoginShowcase, { type LoginSlide } from "./LoginShowcase";
+import { useTranslations } from "next-intl";
+import { TEXT_LINK } from "@/components/home/motion";
+import { Link } from "@/navigation";
+import LoginGuide, { type GuideMood } from "./LoginGuide";
 
-export function LoginForm({ slides = [], locale: localeProp }: { slides?: LoginSlide[]; locale?: string }) {
-  const params = useParams<{ locale: string }>();
-  const locale = localeProp ?? params.locale;
-  const router = useRouter();
+/** Codes renvoyés par `authorize` (lib/auth.ts) → texte à afficher. */
+const ERRORS: Record<string, string> = {
+  INVALID: "invalid",
+  CredentialsSignin: "invalid",
+  PENDING: "pending",
+  REJECTED: "rejected",
+  RATE_LIMIT: "limited",
+};
+
+const FIELD =
+  "block h-13 w-full rounded-md border border-foreground/35 bg-background px-4 text-base text-foreground transition-[border-color,box-shadow] placeholder:text-muted-foreground focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/35 aria-invalid:border-red-700 dark:aria-invalid:border-red-400";
+const BUTTON =
+  "group flex h-13 w-full items-center justify-center gap-3 rounded-md bg-primary px-6 text-base font-semibold text-white transition-colors hover:bg-[#14532D] focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:cursor-wait disabled:opacity-70";
+
+const noop = () => () => {};
+
+export function LoginForm({ redirectTo }: { redirectTo: string }) {
   const t = useTranslations("LoginPage");
+  const router = useRouter();
+  // Tant que la page n'est pas prête, le bouton attend : rien ne part de travers sur une connexion lente.
+  const ready = useSyncExternalStore(noop, () => true, () => false);
+  const emailRef = useRef<HTMLInputElement>(null);
+  const passwordRef = useRef<HTMLInputElement>(null);
 
-  const [mounted, setMounted] = useState(false);
-  const [isPending, startTransition] = useTransition();
-  const [isSubmitting, setIsSubmitting] = useState(false);
-  const [showPassword, setShowPassword] = useState(false);
-  const [rememberMe, setRememberMe] = useState(false);
-  const [modalType, setModalType] = useState<"success" | "error" | null>(null);
-  const [modalMessage, setModalMessage] = useState("");
   const [view, setView] = useState<"login" | "forgot">("login");
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
-  const [resetEmail, setResetEmail] = useState("");
+  const [status, setStatus] = useState<"idle" | "sending" | "success">("idle");
+  const [error, setError] = useState<string | null>(null);
+  const [field, setField] = useState<"email" | "password" | null>(null);
+  const [visible, setVisible] = useState(false);
+  const [look, setLook] = useState(0);
 
-  useEffect(() => { setMounted(true); }, []);
-
-  const isEmailValid = useMemo(() => {
-    if (!email) return false;
-    return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
-  }, [email]);
-
-  const handleSubmit = async (e: React.FormEvent) => {
+  const submit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setIsSubmitting(true);
-    setModalType(null);
+    if (status !== "idle") return;
+    setStatus("sending");
+    setError(null);
+    let code: string | null | undefined;
     try {
-      const result = await signIn("credentials", { email, password, redirect: false });
-      if (result?.error) {
-        setModalMessage(t("errors.invalid"));
-        setModalType("error");
-        setIsSubmitting(false);
-      } else {
-        setModalType("success");
-        setModalMessage(t("success_modal.message"));
-        startTransition(() => {
-          setTimeout(() => { router.push(`/admin`); router.refresh(); }, 2000);
-        });
-      }
+      const result = await signIn("credentials", {
+        email: emailRef.current?.value.trim(),
+        password: passwordRef.current?.value,
+        redirect: false,
+      });
+      code = result ? result.error : "connection";
     } catch {
-      setModalMessage(t("errors.connection"));
-      setModalType("error");
-      setIsSubmitting(false);
+      code = "connection";
     }
+    if (code) {
+      setStatus("idle");
+      setError(ERRORS[code] ?? "connection");
+      return;
+    }
+    setStatus("success");
+    router.push(redirectTo);
+    router.refresh();
   };
 
-  const handleResetRequest = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setIsSubmitting(true);
-    setTimeout(() => {
-      setIsSubmitting(false);
-      setModalType("success");
-      setModalMessage(t("modal.reset_success"));
-      setTimeout(() => { setModalType(null); setView("login"); }, 3000);
-    }, 1500);
-  };
-
-  if (!mounted) return null;
+  const mood: GuideMood =
+    status === "success" ? "success" : error ? "error" : field === "password" ? (visible ? "peek" : "password") : field === "email" ? "email" : "idle";
 
   return (
-    <div className="min-h-screen w-full bg-background lg:p-4">
-      <div className="flex min-h-screen w-full flex-col lg:min-h-[calc(100vh-2rem)] lg:flex-row lg:gap-4">
-
-        {/* ── Colonne formulaire ── */}
-        <section className="flex flex-1 flex-col px-6 py-8 sm:px-12 lg:px-16 xl:px-24">
-          {/* Barre haute : marque + retour au site */}
-          <div className="flex items-center justify-between">
-            <Link href="/" className="flex items-center gap-3 group">
-              <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-border/40 bg-card shadow-sm">
-                <Image src="/logocredda.png" alt="CREDDA" width={22} height={22} className="dark:invert" />
-              </span>
-              <span>
-                <span className="block text-[10px] font-black uppercase tracking-[0.3em] text-primary">CREDDA • ULPGL</span>
-                <span className="block text-[11px] font-medium text-muted-foreground">Portail Institutionnel</span>
-              </span>
-            </Link>
-            <Link
-              href="/"
-              className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-widest text-muted-foreground transition-colors hover:text-primary"
-            >
-              <ArrowRight size={12} className="rotate-180" />
-              {t("header.back")}
-            </Link>
-          </div>
-
-          {/* Formulaire centré */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-            className="mx-auto my-auto w-full max-w-md py-12"
-          >
-            <div className="mb-10">
-              <AnimatePresence mode="wait">
-                {view === "login" ? (
-                  <motion.div key="login-header" initial={{ opacity: 0, x: 10 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -10 }} transition={{ duration: 0.2 }}>
-                    <h1 className="text-4xl font-serif font-bold tracking-tight text-foreground">
-                      {t("form_header.login_title")}
-                    </h1>
-                    <p className="mt-3 text-base font-light text-muted-foreground">
-                      {t("form_header.login_subtitle")}
-                    </p>
-                  </motion.div>
-                ) : (
-                  <motion.div key="forgot-header" initial={{ opacity: 0, x: 10 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -10 }} transition={{ duration: 0.2 }}>
-                    <h1 className="text-4xl font-serif font-bold tracking-tight text-foreground">
-                      {t("form_header.forgot_title")}
-                    </h1>
-                    <p className="mt-3 text-base font-light text-muted-foreground">
-                      {t("form_header.forgot_subtitle")}
-                    </p>
-                  </motion.div>
-                )}
-              </AnimatePresence>
-            </div>
-
-            <div>
-            <AnimatePresence mode="wait">
-              {view === "login" ? (
-                <motion.form
-                  key="login-form"
-                  initial={{ opacity: 0, x: 20 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  exit={{ opacity: 0, x: -20 }}
-                  transition={{ duration: 0.25 }}
-                  onSubmit={handleSubmit}
-                  className="space-y-5"
-                >
-                  {/* Email */}
-                  <div className="space-y-1.5">
-                    <label className="text-[11px] font-bold uppercase tracking-widest text-muted-foreground">
-                      Email
-                    </label>
-                    <div className="relative group/input">
-                      <Mail size={16} className="absolute left-4 top-1/2 -translate-y-1/2 text-muted-foreground/50 group-focus-within/input:text-primary transition-colors" />
-                      <Input
-                        type="email"
-                        value={email}
-                        onChange={(e) => setEmail(e.target.value)}
-                        placeholder="robert@credda.net"
-                        className="h-12 pl-11 pr-10 rounded-xl bg-muted/40 dark:bg-muted/20 border-border/40 focus-visible:ring-1 focus-visible:ring-primary/40 focus-visible:border-primary/60 text-sm transition-all"
-                        required
-                      />
-                      <AnimatePresence>
-                        {isEmailValid && (
-                          <motion.div
-                            initial={{ opacity: 0, scale: 0 }}
-                            animate={{ opacity: 1, scale: 1 }}
-                            exit={{ opacity: 0, scale: 0 }}
-                            className="absolute right-3 top-1/2 -translate-y-1/2 text-primary"
-                          >
-                            <CheckCircle2 size={16} strokeWidth={2.5} />
-                          </motion.div>
-                        )}
-                      </AnimatePresence>
-                    </div>
-                  </div>
-
-                  {/* Password */}
-                  <div className="space-y-1.5">
-                    <label className="text-[11px] font-bold uppercase tracking-widest text-muted-foreground">
-                      Mot de passe
-                    </label>
-                    <div className="relative group/input">
-                      <KeyRound size={16} className="absolute left-4 top-1/2 -translate-y-1/2 text-muted-foreground/50 group-focus-within/input:text-primary transition-colors" />
-                      <Input
-                        type={showPassword ? "text" : "password"}
-                        value={password}
-                        onChange={(e) => setPassword(e.target.value)}
-                        placeholder="••••••••••"
-                        className="h-12 pl-11 pr-10 rounded-xl bg-muted/40 dark:bg-muted/20 border-border/40 focus-visible:ring-1 focus-visible:ring-primary/40 focus-visible:border-primary/60 text-sm tracking-widest transition-all"
-                        required
-                      />
-                      <button
-                        type="button"
-                        onClick={() => setShowPassword(!showPassword)}
-                        className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground/50 hover:text-foreground transition-colors"
-                      >
-                        {showPassword ? <EyeOff size={16} /> : <Eye size={16} />}
-                      </button>
-                    </div>
-                  </div>
-
-                  {/* Options */}
-                  <div className="flex items-center justify-between pt-1">
-                    <button
-                      type="button"
-                      onClick={() => setRememberMe(!rememberMe)}
-                      className="flex items-center gap-2 group"
-                    >
-                      <div className={`w-4 h-4 rounded border-2 flex items-center justify-center transition-all ${rememberMe ? "bg-primary border-primary" : "border-border/60 group-hover:border-primary/50"}`}>
-                        {rememberMe && <CheckCircle2 size={10} strokeWidth={3} className="text-white" />}
-                      </div>
-                      <span className="text-[12px] text-muted-foreground">{t("fields.remember_me")}</span>
-                    </button>
-
-                    <button
-                      type="button"
-                      onClick={() => setView("forgot")}
-                      className="text-[12px] text-primary/70 hover:text-primary font-semibold transition-colors"
-                    >
-                      {t("fields.forgot_link")}
-                    </button>
-                  </div>
-
-                  {/* Submit */}
-                  <Button
-                    type="submit"
-                    disabled={isSubmitting || isPending || !email || !password}
-                    className="w-full h-12 rounded-xl bg-primary hover:bg-primary/90 text-primary-foreground font-bold uppercase tracking-[0.15em] text-[11px] shadow-lg shadow-primary/20 hover:shadow-primary/30 transition-all hover:-translate-y-px active:scale-[0.99] mt-2 group"
-                  >
-                    {isSubmitting || isPending ? (
-                      <Loader2 size={18} className="animate-spin" />
-                    ) : (
-                      <span className="flex items-center gap-2">
-                        {t("submit.label")}
-                        <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform" />
-                      </span>
-                    )}
-                  </Button>
-                </motion.form>
-              ) : (
-                <motion.form
-                  key="forgot-form"
-                  initial={{ opacity: 0, x: 20 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  exit={{ opacity: 0, x: -20 }}
-                  transition={{ duration: 0.25 }}
-                  onSubmit={handleResetRequest}
-                  className="space-y-5"
-                >
-                  <div className="space-y-1.5">
-                    <label className="text-[11px] font-bold uppercase tracking-widest text-muted-foreground">
-                      Email
-                    </label>
-                    <div className="relative group/input">
-                      <Mail size={16} className="absolute left-4 top-1/2 -translate-y-1/2 text-muted-foreground/50 group-focus-within/input:text-primary transition-colors" />
-                      <Input
-                        type="email"
-                        value={resetEmail}
-                        onChange={(e) => setResetEmail(e.target.value)}
-                        placeholder="robert@credda.net"
-                        className="h-12 pl-11 rounded-xl bg-muted/40 dark:bg-muted/20 border-border/40 focus-visible:ring-1 focus-visible:ring-primary/40 focus-visible:border-primary/60 text-sm transition-all"
-                        required
-                      />
-                    </div>
-                  </div>
-
-                  <Button
-                    type="submit"
-                    disabled={isSubmitting}
-                    className="w-full h-12 rounded-xl bg-primary hover:bg-primary/90 text-primary-foreground font-bold uppercase tracking-[0.15em] text-[11px] transition-all mt-2"
-                  >
-                    {isSubmitting ? <Loader2 size={18} className="animate-spin" /> : t("forgot_view.submit")}
-                  </Button>
-
-                  <div className="flex justify-center">
-                    <button
-                      type="button"
-                      onClick={() => setView("login")}
-                      className="text-[11px] font-bold uppercase tracking-widest text-muted-foreground/60 hover:text-foreground transition-colors flex items-center gap-1.5"
-                    >
-                      <ArrowRight size={11} className="rotate-180" />
-                      {t("forgot_view.back")}
-                    </button>
-                  </div>
-                </motion.form>
-              )}
-            </AnimatePresence>
-            </div>
-          </motion.div>
-
-          <p className="text-center text-[11px] text-muted-foreground/70">
-            {t("footer.copyright", { year: new Date().getFullYear() })} · {t("footer.secure_access")}
-          </p>
-        </section>
-
-        {/* ── Colonne visuelle : publications récentes ── */}
-        <aside className="hidden lg:block lg:w-[48%] xl:w-1/2">
-          <LoginShowcase slides={slides} locale={locale} />
-        </aside>
+    <div className="w-full max-w-md">
+      <div className="flex items-end justify-between gap-4 border-b-2 border-foreground">
+        <h1 className="pb-5 font-serif text-4xl font-semibold leading-[1.05] tracking-[-0.025em] text-foreground lg:text-5xl">
+          {t(view === "login" ? "title" : "forgot.title")}
+        </h1>
+        <LoginGuide mood={mood} look={look} className="h-24 w-auto shrink-0 lg:h-32" />
       </div>
 
-      {/* ── Toast Notification (slides from right) ── */}
-      <AnimatePresence>
-        {modalType && (
-          <motion.div
-            initial={{ opacity: 0, x: 80, scale: 0.95 }}
-            animate={{ opacity: 1, x: 0, scale: 1 }}
-            exit={{ opacity: 0, x: 80, scale: 0.95 }}
-            transition={{ type: "spring", stiffness: 400, damping: 30 }}
-            className="fixed bottom-6 right-6 z-[9999] w-full max-w-sm"
-          >
-            <div className={`flex items-start gap-3 p-4 rounded-2xl border shadow-2xl backdrop-blur-2xl ${
-              modalType === "success"
-                ? "bg-background/90 border-green-500/30 text-foreground"
-                : "bg-background/90 border-destructive/30 text-foreground"
-            }`}>
-              {/* Icon */}
-              <div className={`flex-shrink-0 w-9 h-9 rounded-xl flex items-center justify-center ${
-                modalType === "success" ? "bg-green-500/15 text-green-500" : "bg-destructive/15 text-destructive"
-              }`}>
-                {modalType === "success"
-                  ? <CheckCircle2 size={18} strokeWidth={2.5} />
-                  : <AlertTriangle size={18} strokeWidth={2.5} />
-                }
-              </div>
+      {view === "login" ? (
+        <form method="post" onSubmit={submit} className="mt-6 space-y-5 lg:mt-8">
+          <p className="hidden text-base leading-relaxed text-foreground/75 sm:block">{t("intro")}</p>
 
-              {/* Text */}
-              <div className="flex-1 min-w-0 pt-0.5">
-                <p className="text-[12px] font-bold uppercase tracking-widest text-foreground mb-0.5">
-                  {modalType === "success" ? t("success_modal.title") : t("error_modal.title")}
-                </p>
-                <p className="text-[13px] text-muted-foreground font-light leading-snug">
-                  {modalMessage}
-                </p>
-              </div>
+          <div role="alert">
+            {error && (
+              <p id="login-error" className="border-l-4 border-red-700 bg-red-50 px-4 py-3 text-[15px] leading-relaxed text-red-900 dark:border-red-400 dark:bg-red-950/50 dark:text-red-100">
+                {t(`errors.${error}`)}
+              </p>
+            )}
+          </div>
 
-              {/* Close */}
-              <button
-                onClick={() => setModalType(null)}
-                className="flex-shrink-0 w-6 h-6 flex items-center justify-center rounded-full text-muted-foreground/50 hover:text-foreground hover:bg-muted/50 transition-all text-xs"
-              >
-                ✕
+          <div>
+            <label htmlFor="login-email" className="mb-2 block text-[15px] font-semibold text-foreground">{t("email")}</label>
+            <input
+              ref={emailRef}
+              id="login-email"
+              type="email"
+              autoComplete="username"
+              placeholder={t("email_example")}
+              required
+              aria-invalid={error === "invalid" || undefined}
+              aria-describedby={error ? "login-error" : undefined}
+              onFocus={() => { setField("email"); setError(null); }}
+              onBlur={() => setField(null)}
+              onChange={(e) => setLook(e.target.value.length / 28)}
+              className={FIELD}
+            />
+          </div>
+
+          <div>
+            <div className="mb-2 flex items-baseline justify-between gap-4">
+              <label htmlFor="login-password" className="text-[15px] font-semibold text-foreground">{t("password")}</label>
+              <button type="button" onClick={() => { setView("forgot"); setError(null); }} className={`${TEXT_LINK} !text-sm !font-medium text-primary dark:text-[#86EFAC]`}>
+                {t("forgot.link")}
               </button>
             </div>
-
-            {/* Progress bar for success */}
-            {modalType === "success" && (
-              <motion.div
-                initial={{ scaleX: 1 }}
-                animate={{ scaleX: 0 }}
-                transition={{ duration: 2, ease: "linear" }}
-                className="absolute bottom-0 left-0 h-[2px] w-full bg-green-500/50 rounded-full origin-left"
+            <div className="relative">
+              <input
+                ref={passwordRef}
+                id="login-password"
+                type={visible ? "text" : "password"}
+                autoComplete="current-password"
+                required
+                aria-invalid={error === "invalid" || undefined}
+                aria-describedby={error ? "login-error" : undefined}
+                onFocus={() => { setField("password"); setError(null); }}
+                onBlur={() => setField(null)}
+                className={`${FIELD} pr-14`}
               />
+              <button
+                type="button"
+                onMouseDown={(e) => e.preventDefault()}
+                onClick={() => setVisible(!visible)}
+                aria-pressed={visible}
+                aria-label={t("show")}
+                className="absolute inset-y-0 right-0 flex w-13 items-center justify-center rounded-md text-foreground/70 hover:text-foreground focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+              >
+                {visible ? <EyeOff size={20} aria-hidden /> : <Eye size={20} aria-hidden />}
+              </button>
+            </div>
+          </div>
+
+          <button type="submit" disabled={!ready || status !== "idle"} className={BUTTON}>
+            <span aria-live="polite">{t(status === "success" ? "success" : status === "sending" ? "sending" : "submit")}</span>
+            {status === "idle" ? (
+              <ArrowRight size={18} aria-hidden className="transition-transform group-hover:translate-x-1" />
+            ) : (
+              <Loader2 size={18} aria-hidden className="animate-spin" />
             )}
-          </motion.div>
-        )}
-      </AnimatePresence>
+          </button>
+
+          <p className="pt-2 text-[15px] text-foreground/75">
+            {t("no_account")}{" "}
+            <Link href="/contact" className={`${TEXT_LINK} text-primary dark:text-[#86EFAC]`}>{t("write_us")}</Link>
+          </p>
+        </form>
+      ) : (
+        <div className="mt-6 lg:mt-8">
+          <p className="text-base leading-relaxed text-foreground/75">{t("forgot.text")}</p>
+          <Link href="/contact" className={`${BUTTON} mt-7`}>
+            {t("forgot.contact")}
+            <ArrowRight size={18} aria-hidden className="transition-transform group-hover:translate-x-1" />
+          </Link>
+          <button type="button" onClick={() => setView("login")} className={`${TEXT_LINK} mt-6 text-foreground`}>
+            <ArrowLeft size={16} aria-hidden />
+            {t("forgot.back")}
+          </button>
+        </div>
+      )}
     </div>
   );
 }

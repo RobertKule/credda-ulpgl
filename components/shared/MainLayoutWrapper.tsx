@@ -25,7 +25,7 @@ export default function MainLayoutWrapper({
   const pathname = useNextPathname();
   const isAdmin = pathname?.includes("/admin") || pathname?.split('/').includes("admin");
   const isHome = pathname === '/' || /^\/[a-z]{2}$/.test(pathname || '');
-  const isAuthPage = !!(pathname?.includes("/login") || pathname?.includes("/request-access"));
+  const isAuthPage = !!(pathname?.includes("/login"));
 
   if (isAdmin) {
     return <>{children}</>;
@@ -43,7 +43,8 @@ export default function MainLayoutWrapper({
       <div id="contenu-principal" className="relative z-10 m-0 p-0 mt-20 min-h-screen bg-transparent text-foreground transition-all duration-500 overflow-x-clip">
         {children}
       </div>
-      <FooterTickerBar announcements={announcements} />
+      {/* Sur un petit téléphone, le bandeau cacherait le bouton du formulaire */}
+      {!isAuthPage && <FooterTickerBar announcements={announcements} />}
       <Footer />
     </>
   );
