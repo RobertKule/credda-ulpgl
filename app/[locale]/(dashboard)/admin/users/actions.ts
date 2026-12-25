@@ -11,6 +11,7 @@ const ALLOWED_ROLES = ["ADMIN", "SUPERADMIN"];
 import { Role, AccountStatus } from "@prisma/client";
 import { requireRole, ADMIN_ROLES } from "@/lib/authz";
 import { readUpload } from "@/lib/upload-validation";
+import { sendApprovalNotification, sendRejectionNotification } from "@/services/mail-service";
 
 /** Seul un SUPERADMIN peut créer, modifier ou supprimer un compte SUPERADMIN. */
 async function assertCanManage(actorRole: string, target: { userId?: string; role?: string }) {
@@ -21,6 +22,21 @@ async function assertCanManage(actorRole: string, target: { userId?: string; rol
   if (target.role === "SUPERADMIN" || current?.role === "SUPERADMIN") {
     throw new Error("Accès non autorisé");
   }
+}
+
+/**
+ * Prévient la personne quand sa demande est acceptée ou refusée.
+ * `null` : rien à envoyer (par exemple la suspension d'un compte déjà actif).
+ */
+async function notifyStatusChange(
+  before: AccountStatus | undefined,
+  user: { email: string; name: string | null; status: AccountStatus }
+): Promise<boolean | null> {
+  if (before === user.status) return null;
+  const name = user.name || "Utilisateur";
+  if (user.status === "APPROVED") return (await sendApprovalNotification(user.email, name)).success;
+  if (user.status === "REJECTED" && before === "PENDING") return (await sendRejectionNotification(user.email, name)).success;
+  return null;
 }
 
 export async function getUsersAndTeam() {
@@ -94,7 +110,8 @@ export async function updateUserAccount(userId: string, data: {
   }
   await assertCanManage(session.user.role, { userId, role: data.role });
 
-  await db.user.update({
+  const before = await db.user.findUnique({ where: { id: userId }, select: { status: true } });
+  const user = await db.user.update({
     where: { id: userId },
     data: {
       name: data.name,
@@ -103,9 +120,10 @@ export async function updateUserAccount(userId: string, data: {
       status: data.status as AccountStatus,
     }
   });
+  const emailSent = await notifyStatusChange(before?.status, user);
 
   revalidatePath("/admin/users");
-  return { success: true };
+  return { success: true, emailSent };
 }
 
 export async function updateUserRole(userId: string, role: "SUPERADMIN" | "ADMIN" | "EDITOR" | "USER") {
@@ -131,16 +149,12 @@ export async function updateUserStatus(userId: string, status: "PENDING" | "APPR
   }
   await assertCanManage(session.user.role, { userId });
 
-  await db.user.update({
+  const before = await db.user.findUnique({ where: { id: userId }, select: { status: true } });
+  const user = await db.user.update({
     where: { id: userId },
     data: { status: status as AccountStatus }
   });
-
-  let emailSent = false;
-  if (status === "APPROVED") {
-    console.log(`[EMAIL_SERVICE] Sending welcome email to user ID: ${userId}`);
-    emailSent = true;
-  }
+  const emailSent = await notifyStatusChange(before?.status, user);
 
   revalidatePath("/admin/users");
   return { success: true, emailSent };

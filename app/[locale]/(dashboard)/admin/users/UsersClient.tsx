@@ -47,6 +47,8 @@ import {
 } from "./actions";
 import { ModernMarkdownEditor } from "@/components/admin/shared/ModernMarkdownEditor";
 
+import { REQUESTED_ROLE_LABELS, type RequestedRole } from "@/lib/requested-roles";
+
 function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs));
 }
@@ -58,7 +60,13 @@ interface UserAccount {
   role: 'SUPERADMIN' | 'ADMIN' | 'EDITOR' | 'USER';
   status: 'PENDING' | 'ACTIVE' | 'SUSPENDED';
   createdAt: string;
+  phone?: string | null;
+  organization?: string | null;
+  bio?: string | null;
+  requestedRole?: string | null;
 }
+
+const EMAIL_FAILED = "Enregistré, mais l'e-mail n'est pas parti. Prévenez la personne vous-même.";
 
 interface TeamMember {
   id: string;
@@ -289,7 +297,8 @@ export default function UsersClient({
             status: dbStatus
           });
           if (res.success) {
-            showToast("Compte utilisateur mis à jour.");
+            if (res.emailSent === false) showToast(EMAIL_FAILED, "error");
+            else showToast(res.emailSent ? "Compte mis à jour, la personne est prévenue par e-mail." : "Compte utilisateur mis à jour.");
             setIsUserFormOpen(false);
             router.refresh();
           }
@@ -346,8 +355,9 @@ export default function UsersClient({
       try {
         const res = await updateUserStatus(userId, dbStatus);
         if (res.success) {
-          showToast(`Statut mis à jour.`);
-          if (res.emailSent) {
+          if (res.emailSent === false) showToast(EMAIL_FAILED, "error");
+          else showToast(res.emailSent && dbStatus === "REJECTED" ? "Demande refusée, la personne est prévenue par e-mail." : `Statut mis à jour.`);
+          if (res.emailSent && dbStatus === "APPROVED") {
             setEmailNotification({ isOpen: true, name, email });
           }
           router.refresh();
@@ -1526,6 +1536,17 @@ export default function UsersClient({
                     {viewingUser.status === "SUSPENDED" && "Suspendu"}
                   </span>
                 </div>
+                {([
+                  ["Profil demandé", REQUESTED_ROLE_LABELS[viewingUser.requestedRole as RequestedRole] ?? viewingUser.requestedRole],
+                  ["Organisation", viewingUser.organization],
+                  ["Téléphone", viewingUser.phone],
+                  ["Motif ou présentation", viewingUser.bio],
+                ] as const).filter(([, value]) => value).map(([label, value]) => (
+                  <div key={label} className={cn("space-y-1", value === viewingUser.bio && "col-span-2")}>
+                    <span className="text-[9px] uppercase font-bold text-slate-500 dark:text-zinc-400 block">{label}</span>
+                    <p className="max-h-40 overflow-y-auto whitespace-pre-wrap break-words text-sm font-medium text-slate-800 dark:text-zinc-300">{value}</p>
+                  </div>
+                ))}
                 <div className="space-y-1 col-span-2 border-t border-slate-100 dark:border-zinc-900 pt-4">
                   <span className="text-[9px] uppercase font-bold text-slate-400 dark:text-zinc-550 block">Date de création du compte</span>
                   <div className="flex items-center gap-1.5 text-slate-700 dark:text-zinc-350 mt-1">
@@ -1776,7 +1797,7 @@ export default function UsersClient({
         )}
       </AnimatePresence>
 
-      {/* --- SIMULATED EMAIL NOTIFICATION MODAL --- */}
+      {/* --- EMAIL NOTIFICATION MODAL --- */}
       <AnimatePresence>
         {emailNotification && (
           <>
@@ -1802,7 +1823,7 @@ export default function UsersClient({
                     Compte activé avec succès !
                   </h3>
                   <p className="text-xs text-slate-500 dark:text-zinc-550 mt-1 max-w-xs">
-                    Un e-mail d'approbation et de bienvenue a été simulé et transmis à l'utilisateur.
+                    Un e-mail vient de partir pour prévenir la personne.
                   </p>
                 </div>
               </div>
@@ -1815,10 +1836,10 @@ export default function UsersClient({
                 </div>
                 <div className="border-t border-slate-200 dark:border-zinc-800 pt-2 text-xs text-slate-600 dark:text-zinc-400 space-y-1.5">
                   <p className="font-extrabold text-slate-800 dark:text-zinc-350">
-                    Sujet: Votre demande d'accès au CREDDA a été approuvée
+                    Sujet: Votre compte CREDDA-ULPGL a été approuvé
                   </p>
                   <p className="leading-relaxed">
-                    Bonjour <strong>{emailNotification.name}</strong>, votre demande d'accès à la console d'administration du CREDDA a été approuvée par un administrateur. Vous pouvez désormais vous connecter en toute sécurité.
+                    Bonjour <strong>{emailNotification.name}</strong>, votre accès à la plateforme CREDDA-ULPGL a été approuvé. Vous pouvez désormais vous connecter.
                   </p>
                 </div>
               </div>

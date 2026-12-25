@@ -36,7 +36,11 @@ export default async function UsersPage({ params }: { params: Promise<{ locale: 
     email: u.email,
     role: u.role as 'SUPERADMIN' | 'ADMIN' | 'EDITOR' | 'USER',
     status: (u.status === 'APPROVED' ? 'ACTIVE' : u.status === 'REJECTED' ? 'SUSPENDED' : 'PENDING') as 'ACTIVE' | 'SUSPENDED' | 'PENDING',
-    createdAt: u.createdAt.toISOString()
+    createdAt: u.createdAt.toISOString(),
+    phone: u.phone,
+    organization: u.organization,
+    bio: u.bio,
+    requestedRole: u.requestedRole
   }));
 
   const mappedMembers = members.map(m => {
