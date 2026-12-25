@@ -72,7 +72,7 @@ export default function AboutJourney({ next = "#cde", question = false }: { next
   };
 
   return (
-    <section className="px-6 pb-24 pt-16 lg:pb-32 lg:pt-20" id="parcours">
+    <section className="scroll-mt-16 px-6 pb-24 pt-16 lg:pb-32 lg:pt-20" id="parcours">
       <div className="container mx-auto max-w-6xl">
         {question ? (
           <AboutQuestion n={3} question={q("since.question")} answer={q("since.answer")} className="mb-10 lg:mb-12">

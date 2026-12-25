@@ -8,6 +8,90 @@
     "system": "CREDDA CORE"
   },
   "Navigation": {
+    "news": "Habari",
+    "latest": "Machapisho ya hivi karibuni",
+    "groups": {
+      "institution": {
+        "title": "Taasisi",
+        "intro": "Kituo cha utafiti cha ULPGL, mjini Goma, kinachohudumia sheria, demokrasia na maendeleo.",
+        "all": "Ifahamu CREDDA",
+        "links": {
+          "expertise": {
+            "label": "Nyanja za utaalamu",
+            "desc": "Tunachochunguza na jinsi tunavyofanya kazi"
+          },
+          "journey": {
+            "label": "Safari yetu",
+            "desc": "Kutoka 2008 hadi leo, mwaka baada ya mwaka"
+          },
+          "team": {
+            "label": "Timu",
+            "desc": "Watafiti, wanasheria na wasaidizi wa kituo"
+          },
+          "film": {
+            "label": "Filamu",
+            "desc": "Kituo kinajitambulisha kwa dakika chache"
+          }
+        }
+      },
+      "publications": {
+        "title": "Machapisho",
+        "intro": "Makala, tafiti, ripoti na miito ya michango ya kituo.",
+        "all": "Machapisho yote",
+        "links": {
+          "search": {
+            "label": "Tafuta",
+            "desc": "Pata maandishi kwa neno muhimu"
+          },
+          "fields": {
+            "label": "Nyanja za utafiti",
+            "desc": "Mada ambazo kituo kinafanyia kazi"
+          },
+          "authors": {
+            "label": "Watafiti",
+            "desc": "Watu wanaoandika"
+          }
+        }
+      },
+      "clinic": {
+        "title": "Kliniki ya Sheria",
+        "intro": "Msaada wa kisheria kwa watu na jamii wanaotetea haki zao na mazingira yao.",
+        "all": "Ifahamu kliniki",
+        "links": {
+          "request": {
+            "label": "Omba msaada wa kisheria",
+            "desc": "Eleza hali yako kwa timu"
+          },
+          "steps": {
+            "label": "Jinsi inavyofanya kazi",
+            "desc": "Hatua, kuanzia ombi hadi ufuatiliaji"
+          },
+          "cde": {
+            "label": "Sheria ya mazingira",
+            "desc": "Nafasi ya kliniki ndani ya CREDDA"
+          }
+        }
+      },
+      "news": {
+        "title": "Habari",
+        "intro": "Matangazo ya kituo na picha za shughuli zake.",
+        "all": "Matangazo yote",
+        "links": {
+          "media": {
+            "label": "Maktaba ya picha na video",
+            "desc": "Picha na video zote za kituo"
+          },
+          "photos": {
+            "label": "Picha",
+            "desc": "Mikutano, mafunzo na kazi za uwandani"
+          },
+          "videos": {
+            "label": "Video",
+            "desc": "Taarifa na mawasilisho"
+          }
+        }
+      }
+    },
     "clinic": "Kliniki ya Sheria",
     "home": "Nyumbani",
     "publications": "Machapisho",
@@ -341,6 +425,7 @@
     },
     "scene": {
       "kicker": "Sisi ni nani?",
+      "scroll": "Endelea kushuka, nikueleze",
       "q1": "CREDDA… ni nini?",
       "answerName": "Kituo cha Utafiti kuhusu Demokrasia na Maendeleo Afrika",
       "answerAffil": "Kituo kinachohusiana na Chuo Kikuu Huria cha Nchi za Maziwa Makuu (ULPGL), mjini Goma.",

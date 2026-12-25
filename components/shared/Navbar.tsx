@@ -4,12 +4,17 @@ import Image from "next/image";
 import { Link, usePathname } from "./../../navigation";
 import { useLocale, useTranslations } from "next-intl";
 import { Menu, X, Sun, Moon, ChevronDown, LayoutDashboard, UserCircle, LogOut } from "lucide-react";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { m as motion, AnimatePresence } from "framer-motion";
 import { useSession, signOut } from "next-auth/react";
 import { useTheme } from "./ThemeProvider";
 import AnnouncementBell from "./AnnouncementBell";
 import { FLAGS } from "./FlagIcons";
+import NavPanel from "./NavPanel";
+import { NAV_GROUPS, type GroupId } from "./nav-groups";
+
+const MOBILE_TAB =
+  "flex w-full items-center justify-between py-3.5 text-left font-serif text-[1.9rem] font-semibold leading-[1.1] tracking-[-0.02em] focus:outline-none focus-visible:ring-2 focus-visible:ring-white";
 
 interface Announcement {
   id: string;
@@ -24,14 +29,16 @@ export default function Navbar({ announcements = [] }: { announcements?: Announc
   const t = useTranslations("Navigation");
   const [isOpen, setIsOpen] = useState(false);
   const [isHidden, setIsHidden] = useState(false);
+  const [openGroup, setOpenGroup] = useState<GroupId | null>(null);
+  const [mobileGroup, setMobileGroup] = useState<GroupId | null>(null);
+  const hoverTimer = useRef<number | null>(null);
   const [isScrolled, setIsScrolled] = useState(false);
   const [isLangOpen, setIsLangOpen] = useState(false);
-  const [isMoreOpen, setIsMoreOpen] = useState(false);
   const [isProfileOpen, setIsProfileOpen] = useState(false);
   const { data: session } = useSession();
   const { theme, toggleTheme } = useTheme();
   // En haut de l'accueil, la barre se pose sur la photo du hero : fond transparent, texte blanc.
-  const overlay = pathname === "/" && !isScrolled;
+  const overlay = pathname === "/" && !isScrolled && !openGroup;
 
   useEffect(() => {
     // Deux seuils distincts : la barre se compacte a 80 px et ne se deploie
@@ -39,33 +46,61 @@ export default function Navbar({ announcements = [] }: { announcements?: Announc
     // 80 px faisait basculer la mise en page d'avant en arriere.
     let raf = 0;
     let last = window.scrollY;
+    let mouseOnTop = false;
     const handleScroll = () => {
       if (raf) return;
       raf = window.requestAnimationFrame(() => {
         raf = 0;
         const y = window.scrollY;
         setIsScrolled((prev) => (prev ? y > 40 : y > 80));
-        // La barre s'efface quand on descend, pour laisser la page respirer,
-        // et revient des qu'on remonte.
+        // La barre se cache quand on descend et revient des qu'on remonte.
         if (Math.abs(y - last) > 6) {
-          setIsHidden(y > last && y > 400);
+          setIsHidden(y > last && y > 400 && !mouseOnTop);
           last = y;
         }
       });
     };
+    // Elle revient aussi quand la souris s'approche du haut de l'ecran.
+    const handlePointer = (e: PointerEvent) => {
+      if (e.pointerType !== "mouse") return;
+      mouseOnTop = e.clientY <= 90;
+      if (mouseOnTop) setIsHidden(false);
+    };
     handleScroll();
     window.addEventListener("scroll", handleScroll, { passive: true });
+    window.addEventListener("pointermove", handlePointer, { passive: true });
     return () => {
       window.removeEventListener("scroll", handleScroll);
+      window.removeEventListener("pointermove", handlePointer);
       if (raf) window.cancelAnimationFrame(raf);
     };
   }, []);
+
+  // Lien vers la rubrique d'une autre page : Next change de page mais reste en
+  // haut quand la rubrique arrive apres coup. On l'attend, deux secondes au plus.
+  useEffect(() => {
+    const id = decodeURIComponent(window.location.hash.slice(1));
+    if (!id) return;
+    let tries = 0;
+    const timer = window.setInterval(() => {
+      tries += 1;
+      const target = document.getElementById(id);
+      const moved = window.scrollY > 4;
+      if (target && !moved) target.scrollIntoView();
+      if (target || moved || tries >= 20) window.clearInterval(timer);
+    }, 100);
+    return () => window.clearInterval(timer);
+  }, [pathname]);
 
   // Fermeture des menus a la touche Echap.
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.key !== "Escape") return;
-      setIsMoreOpen(false);
+      setOpenGroup((g) => {
+        // Le clavier revient sur l'onglet qui vient de se fermer.
+        if (g && document.getElementById(`nav-panel-${g}`)?.contains(document.activeElement)) document.getElementById(`nav-tab-${g}`)?.focus();
+        return null;
+      });
       setIsLangOpen(false);
       setIsProfileOpen(false);
       setIsOpen(false);
@@ -83,24 +118,22 @@ export default function Navbar({ announcements = [] }: { announcements?: Announc
     return () => { document.body.style.overflow = previous; };
   }, [isOpen]);
 
-  // Primary Links
-  // L'option fallback n'existe pas dans next-intl : le second argument de t()
-  // sert aux valeurs d'interpolation. Ces replis ne produisaient rien.
-  const primaryLinks = [
-    { href: "/", label: t("home") },
-    { href: "/about", label: t("about") },
-    { href: "/publications", label: t("publications") },
-    { href: "/contact", label: t("contact") },
-  ];
+  // Survol : court délai, pour ne pas ouvrir un panneau en traversant la barre
+  // et pour laisser le temps de descendre vers lui.
+  const hoverGroup = (id: GroupId | null, delay: number) => {
+    if (hoverTimer.current) window.clearTimeout(hoverTimer.current);
+    hoverTimer.current = window.setTimeout(() => setOpenGroup(id), delay);
+  };
+  const closeGroup = () => {
+    if (hoverTimer.current) window.clearTimeout(hoverTimer.current);
+    setOpenGroup(null);
+  };
+  useEffect(() => () => { if (hoverTimer.current) window.clearTimeout(hoverTimer.current); }, []);
 
-  // Contact a quitte ce menu : une institution qui cherche des partenariats
-  // ne gagne rien a le masquer sous un libelle generique.
-  const secondaryLinks = [
-    { href: "/media-center", label: t("mediaCenter") },
-    { href: "/clinique", label: t("clinic") },
-    { href: "/announcements", label: t("announcements") },
-    { href: "/team", label: t("team") },
-  ];
+  const inGroup = (match: string[]) => match.some((m) => pathname === m || pathname.startsWith(`${m}/`));
+  const tabClass = `group relative py-1 text-[15px] font-medium focus:outline-none focus-visible:ring-2 focus-visible:ring-current ${overlay ? "text-white" : "text-foreground"}`;
+  const underline = (on: boolean) =>
+    `absolute inset-x-0 bottom-0 h-px bg-current transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${on ? "" : "origin-right scale-x-0 group-hover:origin-left group-hover:scale-x-100"}`;
 
   const languages = [
     { code: "fr", label: "Français" },
@@ -114,9 +147,10 @@ export default function Navbar({ announcements = [] }: { announcements?: Announc
     <>
       <header
         onFocusCapture={() => setIsHidden(false)}
+        onPointerLeave={(e) => e.pointerType === "mouse" && hoverGroup(null, 220)}
         className={`fixed inset-x-0 top-0 z-[100] border-b transition-[transform,background-color,border-color] duration-500 ease-[cubic-bezier(0.23,1,0.32,1)] motion-reduce:transition-none ${
           overlay ? "border-transparent" : "border-foreground/10 bg-background"
-        } ${isHidden && !isMoreOpen && !isLangOpen && !isProfileOpen ? "-translate-y-full" : ""}`}
+        } ${isHidden && !openGroup && !isLangOpen && !isProfileOpen ? "-translate-y-full" : ""}`}
       >
         <div
           className={`flex items-center justify-between gap-8 px-6 transition-[padding] duration-500 lg:px-12 ${isScrolled ? "py-3" : "py-5 lg:py-7"}`}
@@ -139,65 +173,52 @@ export default function Navbar({ announcements = [] }: { announcements?: Announc
           </Link>
 
           {/* DESKTOP NAV */}
-          <nav className="hidden items-center gap-7 lg:flex xl:gap-9">
-            {primaryLinks.map((link) => (
-              <Link
-                key={link.href}
-                href={link.href}
-                aria-current={pathname === link.href ? "page" : undefined}
-                className={`group relative py-1 text-[15px] font-medium focus:outline-none focus-visible:ring-2 focus-visible:ring-current ${
-                    overlay ? "text-white" : "text-foreground"
-                }`}
-              >
-                {link.label}
-                <span className={`absolute inset-x-0 bottom-0 h-px bg-current transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${pathname === link.href ? "" : "origin-right scale-x-0 group-hover:origin-left group-hover:scale-x-100"}`} />
-              </Link>
-            ))}
-
-            {/* "Plus" Dropdown */}
-            <div 
-                className="relative"
-                onMouseEnter={() => setIsMoreOpen(true)}
-                onMouseLeave={() => setIsMoreOpen(false)}
-            >
-                <button
-                    type="button"
-                    onClick={() => setIsMoreOpen((o) => !o)}
-                    aria-expanded={isMoreOpen}
-                    aria-haspopup="menu"
-                    className={`flex items-center gap-1.5 py-1 text-[15px] font-medium ${overlay ? "text-white" : "text-foreground"} focus:outline-none focus-visible:ring-2 focus-visible:ring-current`}
+          <nav aria-label="CREDDA" className="hidden items-center gap-5 lg:flex xl:gap-9">
+            {NAV_GROUPS.map((group) => {
+              const open = openGroup === group.id;
+              return (
+                <div
+                  key={group.id}
+                  onBlur={(e) => {
+                    if (e.relatedTarget && !e.currentTarget.contains(e.relatedTarget)) closeGroup();
+                  }}
                 >
-                    {t("more")} <ChevronDown size={14} className={`transition-transform duration-300 ${isMoreOpen ? 'rotate-180' : ''}`} />
-                </button>
-
-                <AnimatePresence>
-                    {isMoreOpen && (
-                        <motion.div
-                            initial={{ opacity: 0, y: 10, scale: 1 }}
-                            animate={{ opacity: 1, y: 0, scale: 1 }}
-                            exit={{ opacity: 0, y: 10, scale: 1 }}
-                            transition={{ duration: 0.2 }}
-                            className="absolute -left-5 top-full w-60 pt-4"
-                        >
-                            <div role="menu" className="flex flex-col border border-foreground/10 bg-background py-2 shadow-lg shadow-black/5">
-                                {secondaryLinks.map((link) => (
-                                    <Link
-                                        key={link.href}
-                                        href={link.href}
-                                        className="px-5 py-2.5 text-[15px] text-foreground decoration-1 underline-offset-4 hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary"
-                                    >
-                                        {link.label}
-                                    </Link>
-                                ))}
-                            </div>
-                        </motion.div>
-                    )}
-                </AnimatePresence>
-            </div>
+                  <button
+                    type="button"
+                    id={`nav-tab-${group.id}`}
+                    aria-expanded={open}
+                    aria-controls={`nav-panel-${group.id}`}
+                    onPointerEnter={(e) => e.pointerType === "mouse" && hoverGroup(group.id, openGroup ? 90 : 130)}
+                    onClick={(e) => {
+                      if (hoverTimer.current) window.clearTimeout(hoverTimer.current);
+                      // À la souris, le survol a déjà ouvert le panneau : le clic ne doit pas le refermer.
+                      const mouse = e.detail > 0 && window.matchMedia("(hover: hover)").matches;
+                      setOpenGroup(open && !mouse ? null : group.id);
+                    }}
+                    className={tabClass}
+                  >
+                    {t(`groups.${group.id}.title`)}
+                    <span className={underline(open || (!openGroup && inGroup(group.match)))} />
+                  </button>
+                  <AnimatePresence>
+                    {open && <NavPanel key={group.id} group={group} id={`nav-panel-${group.id}`} onNavigate={closeGroup} />}
+                  </AnimatePresence>
+                </div>
+              );
+            })}
+            <Link
+              href="/contact"
+              aria-current={pathname === "/contact" ? "page" : undefined}
+              onPointerEnter={(e) => e.pointerType === "mouse" && hoverGroup(null, 90)}
+              className={tabClass}
+            >
+              {t("contact")}
+              <span className={underline(!openGroup && pathname === "/contact")} />
+            </Link>
           </nav>
 
           {/* ACTIONS */}
-          <div className="hidden lg:flex items-center gap-4">
+          <div className="hidden items-center gap-2 lg:flex xl:gap-4" onPointerEnter={(e) => e.pointerType === "mouse" && hoverGroup(null, 90)}>
             {/* Lang Dropdown */}
             <div 
                 className="relative"
@@ -343,6 +364,21 @@ export default function Navbar({ announcements = [] }: { announcements?: Announc
         </div>
       </header>
 
+      {/* Voile derriere le panneau : un clic referme */}
+      <AnimatePresence>
+        {openGroup && (
+          <motion.div
+            aria-hidden
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.25 }}
+            onClick={closeGroup}
+            className="fixed inset-0 z-[99] hidden bg-black/45 lg:block"
+          />
+        )}
+      </AnimatePresence>
+
       {/* MENU TELEPHONE : plein ecran, dans le vert du site */}
       <AnimatePresence>
         {isOpen && (
@@ -369,39 +405,48 @@ export default function Navbar({ announcements = [] }: { announcements?: Announc
               </button>
             </div>
 
-            <nav className="flex flex-1 flex-col justify-center py-6">
-              {primaryLinks.map((link, i) => (
-                <span key={link.href} className="block overflow-hidden">
-                  <motion.span
-                    initial={{ y: "110%" }}
-                    animate={{ y: 0 }}
-                    transition={{ delay: 0.25 + i * 0.06, duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-                    className="block"
-                  >
-                    <Link
-                      href={link.href}
-                      onClick={() => setIsOpen(false)}
-                      aria-current={pathname === link.href ? "page" : undefined}
-                      className={`block py-1.5 font-serif text-[2.6rem] font-semibold leading-[1.1] tracking-[-0.025em] decoration-1 underline-offset-8 ${pathname === link.href ? "underline" : ""}`}
+            <nav className="flex flex-1 flex-col justify-center py-4">
+              <Link href="/" onClick={() => setIsOpen(false)} aria-current={pathname === "/" ? "page" : undefined} className={MOBILE_TAB}>
+                {t("home")}
+              </Link>
+              {NAV_GROUPS.map((group) => {
+                const open = mobileGroup === group.id;
+                return (
+                  <div key={group.id} className="border-t border-white/15">
+                    <button
+                      type="button"
+                      aria-expanded={open}
+                      aria-controls={`nav-mobile-${group.id}`}
+                      onClick={() => setMobileGroup(open ? null : group.id)}
+                      className={MOBILE_TAB}
                     >
-                      {link.label}
-                    </Link>
-                  </motion.span>
-                </span>
-              ))}
-              <div className="mt-8 grid grid-cols-2 gap-x-6">
-                {secondaryLinks.map((link) => (
-                  <Link
-                    key={link.href}
-                    href={link.href}
-                    onClick={() => setIsOpen(false)}
-                    aria-current={pathname === link.href ? "page" : undefined}
-                    className="py-2.5 text-base text-white/90 aria-[current=page]:underline aria-[current=page]:underline-offset-4"
-                  >
-                    {link.label}
-                  </Link>
-                ))}
-              </div>
+                      {t(`groups.${group.id}.title`)}
+                      <span aria-hidden className="relative h-4 w-4 shrink-0">
+                        <span className="absolute inset-x-0 top-1/2 h-0.5 -translate-y-1/2 bg-current" />
+                        <span className={`absolute inset-y-0 left-1/2 w-0.5 -translate-x-1/2 bg-current transition-transform duration-300 ${open ? "scale-y-0" : ""}`} />
+                      </span>
+                    </button>
+                    <div
+                      id={`nav-mobile-${group.id}`}
+                      inert={!open}
+                      className={`grid transition-[grid-template-rows] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${open ? "grid-rows-[1fr]" : "grid-rows-[0fr]"}`}
+                    >
+                      <ul className="overflow-hidden">
+                        {[{ id: "", href: group.href }, ...group.links].map((link) => (
+                          <li key={link.href} className="last:pb-4">
+                            <Link href={link.href} onClick={() => setIsOpen(false)} className="block py-2.5 text-base text-white/90">
+                              {link.id ? t(`groups.${group.id}.links.${link.id}.label`) : t(`groups.${group.id}.all`)}
+                            </Link>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  </div>
+                );
+              })}
+              <Link href="/contact" onClick={() => setIsOpen(false)} aria-current={pathname === "/contact" ? "page" : undefined} className={`${MOBILE_TAB} border-t border-white/15`}>
+                {t("contact")}
+              </Link>
             </nav>
 
             <div className="flex items-center justify-between border-t border-white/20 py-3">

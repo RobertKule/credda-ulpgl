@@ -8,6 +8,90 @@
     "system": "CREDDA CORE"
   },
   "Navigation": {
+    "news": "Actualités",
+    "latest": "Dernières publications",
+    "groups": {
+      "institution": {
+        "title": "L'Institution",
+        "intro": "Un centre de recherche de l'ULPGL, à Goma, au service du droit, de la démocratie et du développement.",
+        "all": "Découvrir le CREDDA",
+        "links": {
+          "expertise": {
+            "label": "Domaines d'expertise",
+            "desc": "Ce que nous étudions et comment nous travaillons"
+          },
+          "journey": {
+            "label": "Notre parcours",
+            "desc": "De 2008 à aujourd'hui, année après année"
+          },
+          "team": {
+            "label": "L'équipe",
+            "desc": "Les chercheurs, juristes et assistants du centre"
+          },
+          "film": {
+            "label": "Le film",
+            "desc": "Le centre se présente en quelques minutes"
+          }
+        }
+      },
+      "publications": {
+        "title": "Publications",
+        "intro": "Articles, études, rapports et appels à contributions du centre.",
+        "all": "Toutes les publications",
+        "links": {
+          "search": {
+            "label": "Rechercher",
+            "desc": "Trouver un texte par mot-clé"
+          },
+          "fields": {
+            "label": "Domaines de recherche",
+            "desc": "Les thèmes sur lesquels porte le travail du centre"
+          },
+          "authors": {
+            "label": "Les chercheurs",
+            "desc": "Celles et ceux qui écrivent"
+          }
+        }
+      },
+      "clinic": {
+        "title": "Clinique juridique",
+        "intro": "Une aide juridique pour les personnes et les communautés qui défendent leurs droits et leur environnement.",
+        "all": "Découvrir la clinique",
+        "links": {
+          "request": {
+            "label": "Demander une assistance",
+            "desc": "Expliquer votre situation à l'équipe"
+          },
+          "steps": {
+            "label": "Comment ça marche",
+            "desc": "Les étapes, de la demande au suivi"
+          },
+          "cde": {
+            "label": "Droit de l'environnement",
+            "desc": "Le rôle de la clinique au sein du CREDDA"
+          }
+        }
+      },
+      "news": {
+        "title": "Actualités",
+        "intro": "Les annonces du centre et les images de ses activités.",
+        "all": "Toutes les annonces",
+        "links": {
+          "media": {
+            "label": "Médiathèque",
+            "desc": "Toutes les photos et vidéos du centre"
+          },
+          "photos": {
+            "label": "Photos",
+            "desc": "Conférences, formations et terrain"
+          },
+          "videos": {
+            "label": "Vidéos",
+            "desc": "Reportages et présentations"
+          }
+        }
+      }
+    },
     "clinic": "Clinique juridique",
     "home": "Accueil",
     "publications": "Publications",
@@ -335,6 +419,7 @@
     },
     "scene": {
       "kicker": "Qui sommes-nous ?",
+      "scroll": "Faites défiler, je vous raconte",
       "q1": "CREDDA… c'est quoi ?",
       "answerName": "Centre de Recherche sur la Démocratie et le Développement en Afrique",
       "answerAffil": "Un centre affilié à l'Université Libre des Pays des Grands Lacs (ULPGL), à Goma.",

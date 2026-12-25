@@ -8,6 +8,90 @@
     "system": "CREDDA CORE"
   },
   "Navigation": {
+    "news": "News",
+    "latest": "Latest publications",
+    "groups": {
+      "institution": {
+        "title": "The Institution",
+        "intro": "A research centre of ULPGL, in Goma, serving law, democracy and development.",
+        "all": "Discover CREDDA",
+        "links": {
+          "expertise": {
+            "label": "Areas of expertise",
+            "desc": "What we study and how we work"
+          },
+          "journey": {
+            "label": "Our journey",
+            "desc": "From 2008 to today, year by year"
+          },
+          "team": {
+            "label": "The team",
+            "desc": "The centre's researchers, lawyers and assistants"
+          },
+          "film": {
+            "label": "The film",
+            "desc": "The centre introduces itself in a few minutes"
+          }
+        }
+      },
+      "publications": {
+        "title": "Publications",
+        "intro": "Articles, studies, reports and calls for papers from the centre.",
+        "all": "All publications",
+        "links": {
+          "search": {
+            "label": "Search",
+            "desc": "Find a text by keyword"
+          },
+          "fields": {
+            "label": "Research areas",
+            "desc": "The themes the centre works on"
+          },
+          "authors": {
+            "label": "The researchers",
+            "desc": "The people who write"
+          }
+        }
+      },
+      "clinic": {
+        "title": "Legal Clinic",
+        "intro": "Legal help for people and communities defending their rights and their environment.",
+        "all": "Discover the clinic",
+        "links": {
+          "request": {
+            "label": "Request assistance",
+            "desc": "Explain your situation to the team"
+          },
+          "steps": {
+            "label": "How it works",
+            "desc": "The steps, from request to follow-up"
+          },
+          "cde": {
+            "label": "Environmental law",
+            "desc": "The clinic's role within CREDDA"
+          }
+        }
+      },
+      "news": {
+        "title": "News",
+        "intro": "Announcements from the centre and images of its activities.",
+        "all": "All announcements",
+        "links": {
+          "media": {
+            "label": "Media library",
+            "desc": "All the centre's photos and videos"
+          },
+          "photos": {
+            "label": "Photos",
+            "desc": "Conferences, training and fieldwork"
+          },
+          "videos": {
+            "label": "Videos",
+            "desc": "Reports and presentations"
+          }
+        }
+      }
+    },
     "clinic": "Legal Clinic",
     "home": "Home",
     "research": "Research",
@@ -343,6 +427,7 @@
     },
     "scene": {
       "kicker": "Who are we?",
+      "scroll": "Keep scrolling, I'll show you",
       "q1": "CREDDA… what is it?",
       "answerName": "Centre for Research on Democracy and Development in Africa",
       "answerAffil": "A centre affiliated with the Free University of the Great Lakes Countries (ULPGL), in Goma.",
