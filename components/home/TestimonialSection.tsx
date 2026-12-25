@@ -1,9 +1,12 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
+import { useInView } from "framer-motion";
+import { Pause, Play } from "lucide-react";
 import { useTranslations } from "next-intl";
 import SafeImage from "@/components/ui/SafeImage";
 import { RiseTitle } from "@/components/home/motion";
+import { usePrefersReducedMotion } from "@/lib/use-reduced-motion";
 
 export interface Testimonial {
   name: string;
@@ -13,19 +16,44 @@ export interface Testimonial {
   location?: string;
 }
 
-/** Une citation à la fois, en grand. On choisit la personne pour lire ses mots. */
+/**
+ * Une citation à la fois, en grand. Elles défilent seules (le trait au-dessus du
+ * nom montre le temps restant), s'arrêtent au survol, au clavier ou avec le bouton,
+ * et ne défilent pas si la personne a demandé moins de mouvement.
+ */
 export default function TestimonialSection({ testimonials = [] }: { testimonials: Testimonial[] }) {
   const t = useTranslations("HomePage.testimonials");
+  const j = useTranslations("AboutPage.journey");
+  const reduce = usePrefersReducedMotion();
+  const ref = useRef<HTMLElement>(null);
+  const inView = useInView(ref, { margin: "-25% 0px" });
   const [active, setActive] = useState(0);
+  const [paused, setPaused] = useState(false);
+  const [hover, setHover] = useState(false);
+  const [focus, setFocus] = useState(false);
   const list = testimonials.slice(0, 3);
+  const auto = !reduce && !paused && list.length > 1;
+  const running = auto && inView && !hover && !focus;
   if (!list.length) return null;
 
   return (
-    <section id="testimonials" className="bg-[#EDF3EE] px-6 py-24 text-[#0B2415] dark:bg-[#0B1A11] dark:text-white lg:px-12 lg:py-32">
-      <RiseTitle text={t("title_center")} className="text-2xl lg:text-3xl" />
+    <section ref={ref} id="testimonials" className="bg-[#EDF3EE] px-6 py-24 text-[#0B2415] dark:bg-[#0B1A11] dark:text-white lg:px-12 lg:py-32">
+      <div className="flex items-center justify-between gap-6">
+        <RiseTitle text={t("title_center")} className="text-2xl lg:text-3xl" />
+        {!reduce && list.length > 1 && (
+          <button
+            type="button"
+            onClick={() => setPaused((p) => !p)}
+            aria-label={paused ? j("play") : j("pause")}
+            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-current/35 transition-colors hover:border-current focus:outline-none focus-visible:ring-2 focus-visible:ring-current"
+          >
+            {paused ? <Play className="h-4 w-4" /> : <Pause className="h-4 w-4" />}
+          </button>
+        )}
+      </div>
 
       {/* Les citations partagent la même case : la page ne bouge pas quand on change. */}
-      <div className="mt-8 grid lg:mt-12" aria-live="polite">
+      <div className="mt-8 grid lg:mt-12" aria-live={auto ? "off" : "polite"} onPointerEnter={(e) => e.pointerType === "mouse" && setHover(true)} onPointerLeave={() => setHover(false)}>
         {list.map((item, i) => (
           <blockquote
             key={item.name}
@@ -39,17 +67,30 @@ export default function TestimonialSection({ testimonials = [] }: { testimonials
         ))}
       </div>
 
-      <div className="mt-12 grid gap-2 md:grid-cols-3 md:gap-8 lg:mt-20">
+      <div
+        className="mt-12 grid gap-2 md:grid-cols-3 md:gap-8 lg:mt-20"
+        onFocusCapture={(e) => setFocus(e.target.matches(":focus-visible"))}
+        onBlurCapture={() => setFocus(false)}
+      >
         {list.map((item, i) => (
           <button
             key={item.name}
             type="button"
             aria-pressed={i === active}
             onClick={() => setActive(i)}
-            className={`flex items-center gap-4 border-t-2 py-4 text-left transition-[border-color,opacity] duration-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-current md:py-6 ${
-              i === active ? "border-current" : "border-current/15 opacity-75 hover:opacity-100"
+            className={`relative flex items-center gap-4 py-4 text-left transition-opacity duration-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-current md:py-6 ${
+              i === active ? "" : "opacity-75 hover:opacity-100"
             }`}
           >
+            <span aria-hidden className="absolute inset-x-0 top-0 h-0.5 overflow-hidden bg-current/15">
+              {i === active && (
+                <span
+                  className={`absolute inset-0 origin-left bg-current ${auto ? "hero-timer" : ""}`}
+                  style={auto ? { animationDuration: "8s", animationPlayState: running ? "running" : "paused" } : undefined}
+                  onAnimationEnd={() => setActive((active + 1) % list.length)}
+                />
+              )}
+            </span>
             <span className="relative h-14 w-14 shrink-0 overflow-hidden rounded-full lg:h-16 lg:w-16">
               <SafeImage src={item.image} alt="" fill sizes="64px" className="object-cover object-top" />
             </span>
