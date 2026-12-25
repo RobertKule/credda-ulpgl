@@ -73,6 +73,9 @@
           "label": "Bénéficiaires Assistés"
         }
       ],
+      "chapters": ["Savoir africain", "Excellence", "Innovation", "Développement", "Justice"],
+      "chapters_label": "Nos engagements",
+      "slides_alt": ["Une équipe du CREDDA étudie des cartes au milieu de la végétation", "Étudiants et responsables du CREDDA réunis en forêt", "Plantation sur le site écologique du CREDDA", "Équipe du CREDDA en tenue de terrain dans la forêt", "Participants assis en plein air lors d'une séance de travail"],
       "slide_alt": "Photographie du CREDDA, vue {index} sur {total}",
       "prev_slide": "Image précédente",
       "next_slide": "Image suivante",

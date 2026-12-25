@@ -29,6 +29,8 @@ export default function Navbar({ announcements = [] }: { announcements?: Announc
   const [isProfileOpen, setIsProfileOpen] = useState(false);
   const { data: session } = useSession();
   const { theme, toggleTheme } = useTheme();
+  // En haut de l'accueil, la barre se pose sur la photo du hero : fond transparent, texte blanc.
+  const overlay = pathname === "/" && !isScrolled;
 
   useEffect(() => {
     // Deux seuils distincts : la barre se compacte a 80 px et ne se deploie
@@ -105,8 +107,8 @@ export default function Navbar({ announcements = [] }: { announcements?: Announc
       <header
         className={`fixed top-0 left-0 right-0 z-[100] transition-all duration-700 ease-[cubic-bezier(0.23,1,0.32,1)] ${
           isScrolled
-            ? "top-4 lg:top-6 px-4 md:px-10 pointer-events-none"
-            : "top-0 px-0 pointer-events-auto bg-background/95 backdrop-blur-xl border-b border-border/40"
+            ? "top-4 lg:top-6 px-4 md:px-10 pointer-events-none border-b border-transparent"
+            : `top-0 px-0 pointer-events-auto border-b ${overlay ? "border-transparent" : "bg-background/95 backdrop-blur-xl border-border/40"}`
         }`}
       >
         <div 
@@ -124,11 +126,11 @@ export default function Navbar({ announcements = [] }: { announcements?: Announc
                 alt="CREDDA Logo"
                 fill
                 sizes="40px"
-                className="object-contain group-hover:rotate-6 transition-transform"
+                className={`object-contain group-hover:rotate-6 transition-all duration-500 ${overlay ? "brightness-0 invert" : ""}`}
                 priority
               />
             </div>
-            <span className={`font-serif font-black tracking-tighter text-foreground transition-all duration-500 ${isScrolled ? "text-lg" : "text-xl lg:text-3xl"}`}>
+            <span className={`font-serif font-black tracking-tighter ${overlay ? "text-white" : "text-foreground"} transition-all duration-500 ${isScrolled ? "text-lg" : "text-xl lg:text-3xl"}`}>
               CREDDA
             </span>
           </Link>
@@ -140,11 +142,11 @@ export default function Navbar({ announcements = [] }: { announcements?: Announc
                 key={link.href}
                 href={link.href}
                 className={`text-[13px] font-bold transition-all duration-300 relative group px-2 py-1 ${
-                    pathname === link.href ? "text-primary" : "text-foreground/70 hover:text-foreground"
+                    overlay ? "text-white" : pathname === link.href ? "text-primary" : "text-foreground/70 hover:text-foreground"
                 }`}
               >
                 {link.label}
-                <span className={`absolute bottom-0 left-0 h-[2px] bg-primary transition-all duration-300 ${pathname === link.href ? "w-full" : "w-0 group-hover:w-full"}`} />
+                <span className={`absolute bottom-0 left-0 h-[2px] ${overlay ? "bg-white" : "bg-primary"} transition-all duration-300 ${pathname === link.href ? "w-full" : "w-0 group-hover:w-full"}`} />
               </Link>
             ))}
 
@@ -159,7 +161,7 @@ export default function Navbar({ announcements = [] }: { announcements?: Announc
                     onClick={() => setIsMoreOpen((o) => !o)}
                     aria-expanded={isMoreOpen}
                     aria-haspopup="menu"
-                    className="flex items-center gap-1.5 text-[13px] font-bold text-foreground/70 hover:text-foreground transition-all py-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded"
+                    className={`flex items-center gap-1.5 text-[13px] font-bold ${overlay ? "text-white" : "text-foreground/70 hover:text-foreground"} transition-all py-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded`}
                 >
                     {t("more")} <ChevronDown size={14} className={`transition-transform duration-300 ${isMoreOpen ? 'rotate-180' : ''}`} />
                 </button>
@@ -207,8 +209,8 @@ export default function Navbar({ announcements = [] }: { announcements?: Announc
                     className={`flex items-center gap-2 px-3 py-1.5 rounded-full border border-border/20 transition-all duration-500 font-black text-[11px] uppercase focus:outline-none focus-visible:ring-2 focus-visible:ring-primary ${isScrolled ? "bg-muted/40" : "bg-white/5"}`}
                 >
                     {(() => { const Flag = FLAGS[currentLang.code]; return Flag ? <Flag className="w-5" title={currentLang.label} /> : null; })()}
-                    <span className="text-foreground/80">{currentLang.code}</span>
-                    <ChevronDown size={12} className={`transition-transform duration-300 ${isLangOpen ? 'rotate-180' : ''}`} />
+                    <span className={overlay ? "text-white" : "text-foreground/80"}>{currentLang.code}</span>
+                    <ChevronDown size={12} className={`${overlay ? "text-white" : ""} transition-transform duration-300 ${isLangOpen ? 'rotate-180' : ''}`} />
                 </button>
 
                 <AnimatePresence>
@@ -245,12 +247,14 @@ export default function Navbar({ announcements = [] }: { announcements?: Announc
             <div className="w-[1px] h-4 bg-border/20 mx-1" />
 
             {/* Announcement Bell */}
-            <AnnouncementBell announcements={announcements} />
+            <div className={overlay ? "contents [&>button]:border-white/30 [&>button]:bg-white/10 [&>button]:text-white" : "contents"}>
+              <AnnouncementBell announcements={announcements} />
+            </div>
 
             <button
                 onClick={toggleTheme}
                 aria-label={t("changeTheme")}
-                className="w-8 h-8 flex items-center justify-center rounded-full transition-colors text-muted-foreground hover:text-primary bg-muted/40 border border-border/10"
+                className={`w-8 h-8 flex items-center justify-center rounded-full transition-colors border ${overlay ? "border-white/30 bg-white/10 text-white" : "border-border/10 bg-muted/40 text-muted-foreground hover:text-primary"}`}
             >
                 {theme === "dark" ? <Sun size={14} /> : <Moon size={14} />}
             </button>
@@ -275,8 +279,8 @@ export default function Navbar({ announcements = [] }: { announcements?: Announc
                     </div>
                     {!isScrolled && (
                       <div className="text-left hidden xl:block">
-                        <div className="text-[11px] font-bold text-foreground leading-tight truncate max-w-[100px]">{session.user?.name || t("user")}</div>
-                        <div className="text-[9px] text-muted-foreground uppercase font-black">{session.user?.role || "USER"}</div>
+                        <div className={`text-[11px] font-bold leading-tight truncate max-w-[100px] ${overlay ? "text-white" : "text-foreground"}`}>{session.user?.name || t("user")}</div>
+                        <div className={`text-[9px] uppercase font-black ${overlay ? "text-white/80" : "text-muted-foreground"}`}>{session.user?.role || "USER"}</div>
                       </div>
                     )}
                     <ChevronDown size={14} className={`text-muted-foreground transition-transform ${isProfileOpen ? 'rotate-180' : ''}`} />
@@ -336,7 +340,7 @@ export default function Navbar({ announcements = [] }: { announcements?: Announc
             onClick={() => setIsOpen(true)}
             aria-label={t("openMenu")}
             className={`lg:hidden flex items-center justify-center rounded-full transition-all duration-500 ${
-              isScrolled ? "w-9 h-9 bg-primary text-white" : "w-10 h-10 bg-muted text-foreground border border-border"
+              isScrolled ? "w-9 h-9 bg-primary text-white" : overlay ? "w-10 h-10 border border-white/35 bg-white/10 text-white" : "w-10 h-10 bg-muted text-foreground border border-border"
             }`}
           >
             <Menu size={18} />

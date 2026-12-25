@@ -75,6 +75,9 @@
           "label": "Assisted Beneficiaries"
         }
       ],
+      "chapters": ["African knowledge", "Excellence", "Innovation", "Development", "Justice"],
+      "chapters_label": "Our commitments",
+      "slides_alt": ["A CREDDA team studying maps among the trees", "Students and CREDDA staff gathered in the forest", "Planting at CREDDA's ecological site", "CREDDA team in field gear in the forest", "Participants seated outdoors during a working session"],
       "slide_alt": "CREDDA photograph, view {index} of {total}",
       "prev_slide": "Previous image",
       "next_slide": "Next image",

@@ -73,6 +73,9 @@
           "label": "Wanufaika waliosaidiwa"
         }
       ],
+      "chapters": ["Maarifa ya Afrika", "Ubora", "Ubunifu", "Maendeleo", "Haki"],
+      "chapters_label": "Ahadi zetu",
+      "slides_alt": ["Timu ya CREDDA ikichunguza ramani kati ya miti", "Wanafunzi na viongozi wa CREDDA wakiwa msituni", "Upandaji miti kwenye eneo la ikolojia la CREDDA", "Timu ya CREDDA ikiwa kazini msituni", "Washiriki wakiwa wameketi nje wakati wa kikao cha kazi"],
       "slide_alt": "Picha ya CREDDA, mwonekano {index} kati ya {total}",
       "prev_slide": "Picha iliyotangulia",
       "next_slide": "Picha inayofuata",
