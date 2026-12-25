@@ -29,7 +29,8 @@ export async function generateMetadata({
       SELECT a.*, 
         (SELECT json_agg(t) FROM "ArticleTranslation" t WHERE t."articleId" = a.id AND t.language = ${locale}) as translations
       FROM "Article" a
-      WHERE a.slug = ${slug} OR a.id = ${slug}
+      WHERE (a.slug = ${slug} OR a.id = ${slug})
+        AND EXISTS (SELECT 1 FROM "ArticleTranslation" s WHERE s."articleId" = a.id AND s.status::text = 'PUBLISHED')
     `) as ArticleWithTranslations[];
 
     if (!article) return { title: t_meta("title") };
@@ -107,7 +108,8 @@ export default async function PublicationDetailPage({
         (SELECT json_agg(ct) FROM "CategoryTranslation" ct WHERE ct."categoryId" = a."categoryId" AND ct.language = ${locale}) as category_translations,
         (SELECT json_agg(m) FROM "Media" m WHERE m."articleId" = a.id AND m.type::text = 'DOCUMENT') as medias
       FROM "Article" a
-      WHERE a.slug = ${slug} OR a.id = ${slug}
+      WHERE (a.slug = ${slug} OR a.id = ${slug})
+        AND EXISTS (SELECT 1 FROM "ArticleTranslation" s WHERE s."articleId" = a.id AND s.status::text = 'PUBLISHED')
     `.catch(() => [null]),
     sql`
       SELECT a.id, a.slug, a."mainImage", a."createdAt",
@@ -134,7 +136,10 @@ export default async function PublicationDetailPage({
         day: "numeric",
       })
     : "Récent";
-  const pdfFile = article.medias?.find((m) => m.type === "DOCUMENT")?.url || "#";
+  // L'administration enregistre le PDF dans `videoUrl` ; les anciens documents sont dans `medias`.
+  // Un vrai lien vidéo n'est pas proposé comme document à télécharger.
+  const attached = article.videoUrl && !/youtu\.?be|vimeo|\.(mp4|webm|mov)(\?|$)/i.test(article.videoUrl) ? article.videoUrl : null;
+  const pdfFile = attached || article.medias?.find((m) => m.type === "DOCUMENT")?.url || "#";
   // Calcule sur le texte reel, a 200 mots par minute. La page affichait
   // auparavant « 10 min » en dur, quelle que soit la publication.
   const readingTime = getReadingTime(content?.content || "");
