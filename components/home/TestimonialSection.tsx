@@ -68,7 +68,7 @@ export default function TestimonialSection({ testimonials = [] }: { testimonials
       </div>
 
       <div
-        className="mt-12 grid gap-2 md:grid-cols-3 md:gap-8 lg:mt-20"
+        className="mt-12 flex flex-col gap-2 md:min-h-44 md:flex-row md:gap-8 lg:mt-20 lg:min-h-52"
         onFocusCapture={(e) => setFocus(e.target.matches(":focus-visible"))}
         onBlurCapture={() => setFocus(false)}
       >
@@ -78,8 +78,8 @@ export default function TestimonialSection({ testimonials = [] }: { testimonials
             type="button"
             aria-pressed={i === active}
             onClick={() => setActive(i)}
-            className={`relative flex items-center gap-4 py-4 text-left transition-opacity duration-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-current md:py-6 ${
-              i === active ? "" : "opacity-75 hover:opacity-100"
+            className={`relative flex min-w-0 basis-0 items-center gap-4 self-start py-4 text-left transition-[flex-grow,opacity] duration-1000 ease-[cubic-bezier(0.16,1,0.3,1)] focus:outline-none focus-visible:ring-2 focus-visible:ring-current md:py-6 ${
+              i === active ? "md:grow-[2.1] md:gap-6" : "opacity-75 hover:opacity-100 md:grow"
             }`}
           >
             <span aria-hidden className="absolute inset-x-0 top-0 h-0.5 overflow-hidden bg-current/15">
@@ -91,12 +91,12 @@ export default function TestimonialSection({ testimonials = [] }: { testimonials
                 />
               )}
             </span>
-            <span className="relative h-14 w-14 shrink-0 overflow-hidden rounded-full lg:h-16 lg:w-16">
-              <SafeImage src={item.image} alt="" fill sizes="64px" className="object-cover object-top" />
+            <span className={`relative shrink-0 overflow-hidden rounded-full transition-[width,height] duration-1000 ease-[cubic-bezier(0.16,1,0.3,1)] ${i === active ? "h-24 w-24 md:h-32 md:w-32 lg:h-40 lg:w-40" : "h-14 w-14 lg:h-16 lg:w-16"}`}>
+              <SafeImage src={item.image} alt="" fill sizes="160px" className="object-cover object-top" />
             </span>
             <span className="min-w-0">
-              <span className="block font-semibold">{item.name}</span>
-              <span className="mt-0.5 block text-sm opacity-80">{item.role}</span>
+              <span className={`block font-semibold leading-tight transition-[font-size] duration-1000 ease-[cubic-bezier(0.16,1,0.3,1)] ${i === active ? "font-serif text-xl lg:text-3xl" : "text-base"}`}>{item.name}</span>
+              <span className="mt-1 block text-sm opacity-80">{item.role}</span>
             </span>
           </button>
         ))}
