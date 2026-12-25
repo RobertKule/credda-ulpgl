@@ -5,20 +5,18 @@ import { m as motion, AnimatePresence } from "framer-motion";
 import { useDropzone } from "react-dropzone";
 import {
   X,
-  ChevronRight,
-  ChevronLeft,
   UploadCloud,
   Image as ImageIcon,
   Video,
   Link2,
   CheckCircle2,
-  Loader2,
   Plus,
   Clapperboard,
 } from "lucide-react";
 import type { MediaItem, MediaSource, MediaType } from "@/lib/mediatheque/types";
 import { MEDIA_CATEGORIES } from "@/lib/mediatheque/types";
 import { cn } from "@/lib/utils";
+import SidePanel, { StepFooter } from "@/components/admin/shared/SidePanel";
 
 export interface MediaFile {
   url: string;
@@ -56,6 +54,12 @@ const EMPTY_FORM: MediaFormData = {
   coverImageFile: undefined,
   files: [],
 };
+
+/** Vraie miniature YouTube ; Vimeo n'en fournit pas d'adresse prévisible. */
+function externalThumbnail(url: string): string {
+  const id = url.match(/(?:youtu\.be\/|[?&]v=|\/(?:embed|shorts|live)\/)([\w-]{11})/)?.[1];
+  return id ? `https://i.ytimg.com/vi/${id}/hqdefault.jpg` : "";
+}
 
 interface MediaImportSlideOverProps {
   isOpen: boolean;
@@ -169,7 +173,7 @@ export default function MediaImportSlideOver({
     if (url.includes("youtube.com") || url.includes("youtu.be") || url.includes("vimeo.com")) {
       setTimeout(() => {
         updateForm({
-          thumbnailUrl: "https://images.unsplash.com/photo-1611162616305-c69b3fa7fbe0?w=600",
+          thumbnailUrl: externalThumbnail(url),
         });
         setExternalThumbnailGenerated(true);
       }, 600);
@@ -187,6 +191,15 @@ export default function MediaImportSlideOver({
   const canProceedStep1 = form.title.trim().length > 0 && form.category.length > 0;
   const canProceedStep2 =
     form.source === "EXTERNAL" ? form.url.trim().length > 0 : (form.files && form.files.length > 0) || form.url.length > 0;
+
+  const [message, setMessage] = useState("");
+  const goToStep = (next: number) => {
+    const blocked = next > 1 && !canProceedStep1 ? 1 : next > 2 && !canProceedStep2 ? 2 : 0;
+    setMessage(
+      blocked === 1 ? "Donnez un titre au média." : blocked === 2 ? "Ajoutez au moins un fichier, ou un lien vidéo." : ""
+    );
+    setStep((blocked || Math.min(3, Math.max(1, next))) as 1 | 2 | 3);
+  };
 
   const handleSubmit = async () => {
     if (!canProceedStep1 || !canProceedStep2) return;
@@ -213,72 +226,38 @@ export default function MediaImportSlideOver({
   };
 
   return (
-    <AnimatePresence>
-      {isOpen && (
-        <>
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            onClick={handleClose}
-            className="fixed inset-0 bg-black/60 z-[110] backdrop-blur-sm"
+    <>
+      <SidePanel
+        open={isOpen}
+        onClose={handleClose}
+        title={editingMedia ? "Modifier le média" : "Ajouter un média"}
+        subtitle="Photos et vidéos de la médiathèque publique."
+        image="/images/hero/onSiteCredda.jpeg"
+        help="Demandez l'accord des personnes reconnaissables avant de publier leur image."
+        steps={[
+          { label: "Description", hint: "Titre, catégorie et type" },
+          { label: "Fichiers", hint: "Images, vidéo ou lien YouTube" },
+          { label: "Vérification", hint: "Un dernier coup d'œil" },
+        ]}
+        step={step}
+        onStep={goToStep}
+        footer={
+          <StepFooter
+            step={step}
+            total={3}
+            onPrev={() => (step > 1 ? goToStep(step - 1) : handleClose())}
+            onNext={() => goToStep(step + 1)}
+            onSubmit={handleSubmit}
+            pending={isSubmitting}
+            submitLabel={editingMedia ? "Enregistrer" : "Ajouter à la médiathèque"}
           />
-          <motion.aside
-            initial={{ x: "100%" }}
-            animate={{ x: 0 }}
-            exit={{ x: "100%" }}
-            transition={{ type: "spring", damping: 30, stiffness: 300 }}
-            className="fixed top-0 right-0 bottom-0 z-[111] w-full max-w-xl bg-white dark:bg-zinc-950 border-l border-slate-200 dark:border-zinc-800 shadow-2xl flex flex-col overflow-hidden"
-          >
-            <header className="flex items-center justify-between px-6 py-5 border-b border-slate-100 dark:border-zinc-800 shrink-0">
-              <div>
-                <h2 className="text-lg font-black text-slate-900 dark:text-white">
-                  {editingMedia ? "Modifier le média" : "Ajouter un média"}
-                </h2>
-                <p className="text-xs text-slate-500 dark:text-zinc-500 mt-0.5">
-                  Étape {step} sur 3 — {step === 1 ? "Infos & indexation" : step === 2 ? "Source & fichier" : "Confirmation"}
-                </p>
-              </div>
-              <button
-                type="button"
-                onClick={handleClose}
-                className="p-2 rounded-xl text-slate-400 hover:text-slate-600 dark:hover:text-zinc-300 hover:bg-slate-100 dark:hover:bg-zinc-800 transition-colors"
-              >
-                <X size={20} />
-              </button>
-            </header>
-
-            <div className="px-6 py-4 border-b border-slate-100 dark:border-zinc-800 shrink-0 overflow-x-auto">
-              <div className="flex items-center gap-3 min-w-[300px]">
-                {[1, 2, 3].map((s) => (
-                  <div key={s} className="flex items-center gap-2 flex-1">
-                    <div
-                      className={cn(
-                        "w-8 h-8 rounded-full flex shrink-0 items-center justify-center text-xs font-black transition-colors",
-                        step >= s
-                          ? "bg-emerald-700 text-white"
-                          : "bg-slate-100 dark:bg-zinc-800 text-slate-400"
-                      )}
-                    >
-                      {step > s ? <CheckCircle2 size={16} /> : s}
-                    </div>
-                    <span
-                      className={cn(
-                        "text-xs font-bold hidden sm:block whitespace-nowrap",
-                        step >= s ? "text-slate-900 dark:text-white" : "text-slate-400"
-                      )}
-                    >
-                      {s === 1 ? "Indexation" : s === 2 ? "Fichiers" : "Confirmer"}
-                    </span>
-                    {s < 3 && (
-                      <div className="flex-1 h-px bg-slate-200 dark:bg-zinc-700 mx-1 min-w-[20px]" />
-                    )}
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            <div className="flex-1 overflow-y-auto px-6 py-6 space-y-5">
+        }
+      >
+        {message && (
+          <p role="alert" className="mb-5 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm font-semibold text-red-800 dark:border-red-900 dark:bg-red-950/30 dark:text-red-300">
+            {message}
+          </p>
+        )}
               {step === 1 && (
                 <motion.div
                   initial={{ opacity: 0, x: 20 }}
@@ -286,10 +265,10 @@ export default function MediaImportSlideOver({
                   className="space-y-5"
                 >
                   <div className="space-y-2">
-                    <label className="text-xs font-bold uppercase tracking-widest text-slate-500 dark:text-zinc-500">
+                    <label htmlFor="media-title" className="text-xs font-bold uppercase tracking-widest text-slate-500 dark:text-zinc-500">
                       Titre *
                     </label>
-                    <input
+                    <input id="media-title"
                       type="text"
                       value={form.title}
                       onChange={(e) => updateForm({ title: e.target.value })}
@@ -299,10 +278,10 @@ export default function MediaImportSlideOver({
                   </div>
 
                   <div className="space-y-2">
-                    <label className="text-xs font-bold uppercase tracking-widest text-slate-500 dark:text-zinc-500">
+                    <label htmlFor="media-description" className="text-xs font-bold uppercase tracking-widest text-slate-500 dark:text-zinc-500">
                       Description
                     </label>
-                    <textarea
+                    <textarea id="media-description"
                       value={form.description}
                       onChange={(e) => updateForm({ description: e.target.value })}
                       rows={3}
@@ -312,10 +291,10 @@ export default function MediaImportSlideOver({
                   </div>
 
                   <div className="space-y-2">
-                    <label className="text-xs font-bold uppercase tracking-widest text-slate-500 dark:text-zinc-500">
+                    <label htmlFor="media-category" className="text-xs font-bold uppercase tracking-widest text-slate-500 dark:text-zinc-500">
                       Catégorie *
                     </label>
-                    <select
+                    <select id="media-category"
                       value={form.category}
                       onChange={(e) => updateForm({ category: e.target.value })}
                       className="w-full px-4 py-3 rounded-2xl bg-slate-50 dark:bg-zinc-900 border border-slate-200 dark:border-zinc-700 text-sm outline-none focus:border-emerald-600 transition-colors"
@@ -409,19 +388,18 @@ export default function MediaImportSlideOver({
                           <div className="grid grid-cols-3 gap-3">
                             {form.files.map((file, idx) => (
                               <div key={idx} className="relative aspect-square rounded-xl overflow-hidden border border-slate-200 dark:border-zinc-700 group cursor-pointer" onClick={() => setViewingFile(file)}>
-                                {/* eslint-disable-next-line @next/next/no-img-element */}
                                 {form.type === "IMAGE" ? (
                                   <img src={file.thumbnailUrl} className="w-full h-full object-cover group-hover:scale-105 transition-transform" alt="Aperçu" />
                                 ) : (
                                   <video src={file.thumbnailUrl} className="w-full h-full object-cover group-hover:scale-105 transition-transform" />
                                 )}
-                                <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                                <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 focus-within:opacity-100 focus-visible:opacity-100 pointer-coarse:opacity-100 transition-opacity flex items-center justify-center">
                                   <span className="text-white text-xs font-bold">Voir</span>
                                 </div>
                                 <button
                                   type="button"
                                   onClick={(e) => { e.stopPropagation(); removeFile(idx); }}
-                                  className="absolute top-1.5 right-1.5 bg-red-500 text-white p-1 rounded-full opacity-0 group-hover:opacity-100 transition-opacity shadow-md hover:bg-red-600"
+                                  className="absolute top-1.5 right-1.5 bg-red-500 text-white p-1 rounded-full opacity-0 group-hover:opacity-100 focus-within:opacity-100 focus-visible:opacity-100 pointer-coarse:opacity-100 transition-opacity shadow-md hover:bg-red-600"
                                 >
                                   <X size={14} />
                                 </button>
@@ -452,13 +430,12 @@ export default function MediaImportSlideOver({
                         >
                           <input {...getInputProps()} />
                           <div className="relative w-full h-full p-3 group">
-                            {/* eslint-disable-next-line @next/next/no-img-element */}
                             {form.type === "IMAGE" ? (
                               <img src={form.thumbnailUrl} className="w-full h-full object-contain rounded-xl" alt="Fichier actuel" />
                             ) : (
                               <video src={form.thumbnailUrl} className="w-full h-full object-contain rounded-xl" />
                             )}
-                            <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center rounded-xl m-3">
+                            <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 focus-within:opacity-100 focus-visible:opacity-100 pointer-coarse:opacity-100 transition-opacity flex items-center justify-center rounded-xl m-3">
                               <span className="text-white text-sm font-bold">Cliquez ou glissez pour remplacer</span>
                             </div>
                             <p className="absolute bottom-4 left-1/2 -translate-x-1/2 text-xs font-semibold text-white bg-black/60 px-3 py-1 rounded-full backdrop-blur-sm">
@@ -497,17 +474,17 @@ export default function MediaImportSlideOver({
 
                   {form.type === "VIDEO" && form.source === "EXTERNAL" && (
                     <div className="space-y-3">
-                      <label className="text-xs font-bold uppercase tracking-widest text-slate-500 dark:text-zinc-500">
+                      <label htmlFor="media-url" className="text-xs font-bold uppercase tracking-widest text-slate-500 dark:text-zinc-500">
                         Lien YouTube ou Vimeo
                       </label>
-                      <input
+                      <input id="media-url"
                         type="url"
                         value={form.url}
                         onChange={(e) => handleExternalUrlChange(e.target.value)}
                         placeholder="https://www.youtube.com/watch?v=…"
                         className="w-full px-4 py-3 rounded-2xl bg-slate-50 dark:bg-zinc-900 border border-slate-200 dark:border-zinc-700 text-sm outline-none focus:border-violet-600 transition-colors"
                       />
-                      {externalThumbnailGenerated && (
+                      {externalThumbnailGenerated && form.thumbnailUrl && (
                         <motion.div
                           initial={{ opacity: 0, y: 8 }}
                           animate={{ opacity: 1, y: 0 }}
@@ -522,10 +499,10 @@ export default function MediaImportSlideOver({
                           <div>
                             <p className="text-xs font-bold text-violet-800 dark:text-violet-300 flex items-center gap-1">
                               <CheckCircle2 size={14} />
-                              Miniature générée automatiquement
+                              Miniature de la vidéo
                             </p>
                             <p className="text-[10px] text-violet-600 dark:text-violet-400 mt-0.5">
-                              Aperçu simulé depuis la plateforme externe
+                              Image fournie par YouTube
                             </p>
                           </div>
                         </motion.div>
@@ -564,7 +541,7 @@ export default function MediaImportSlideOver({
                             alt="Image de couverture"
                             className="w-full h-full object-cover"
                           />
-                          <div className="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                          <div className="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 focus-within:opacity-100 focus-visible:opacity-100 pointer-coarse:opacity-100 transition-opacity flex items-center justify-center">
                             <div
                               {...getCoverRootProps()}
                               className="cursor-pointer"
@@ -633,77 +610,8 @@ export default function MediaImportSlideOver({
                   </div>
                 </motion.div>
               )}
+      </SidePanel>
 
-              {step === 3 && (
-                <motion.div
-                  initial={{ opacity: 0, x: 20 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  className="space-y-5"
-                >
-                  <div className="bg-emerald-50 dark:bg-emerald-950/20 border border-emerald-100 dark:border-emerald-900/50 p-5 rounded-2xl flex flex-col items-center text-center space-y-2">
-                    <CheckCircle2 size={40} className="text-emerald-500" />
-                    <h3 className="text-lg font-black text-slate-900 dark:text-white">Tout est prêt !</h3>
-                    <p className="text-sm text-slate-600 dark:text-zinc-400">
-                      Vous allez importer <strong>{form.source === "LOCAL" && form.files ? form.files.length : 1}</strong> média(s) sous la catégorie <strong>{form.category}</strong>.
-                    </p>
-                  </div>
-                  
-                  <div className="bg-slate-50 dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 p-5 rounded-2xl space-y-3">
-                    <h4 className="text-xs font-bold uppercase text-slate-500 tracking-widest">Récapitulatif</h4>
-                    <div className="space-y-1">
-                      <p className="text-sm text-slate-700 dark:text-zinc-300"><strong>Titre :</strong> {form.title}</p>
-                      {form.description && <p className="text-sm text-slate-700 dark:text-zinc-300"><strong>Description :</strong> {form.description}</p>}
-                      <p className="text-sm text-slate-700 dark:text-zinc-300"><strong>Type :</strong> {form.type}</p>
-                    </div>
-                  </div>
-                </motion.div>
-              )}
-            </div>
-
-            <footer className="px-6 py-5 border-t border-slate-100 dark:border-zinc-800 flex gap-3 shrink-0">
-              {step > 1 && (
-                <button
-                  type="button"
-                  onClick={() => setStep((step - 1) as 1 | 2 | 3)}
-                  className="flex items-center gap-1.5 px-4 py-3 rounded-2xl border border-slate-200 dark:border-zinc-700 text-sm font-bold text-slate-600 dark:text-zinc-400 hover:bg-slate-50 dark:hover:bg-zinc-900 transition-colors"
-                >
-                  <ChevronLeft size={16} />
-                  Retour
-                </button>
-              )}
-              <div className="flex-1" />
-              {step < 3 ? (
-                <button
-                  type="button"
-                  onClick={() => setStep((step + 1) as 1 | 2 | 3)}
-                  disabled={step === 1 ? !canProceedStep1 : !canProceedStep2}
-                  className="flex items-center gap-1.5 px-6 py-3 rounded-2xl bg-emerald-700 hover:bg-emerald-800 text-white text-sm font-bold transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
-                >
-                  Continuer
-                  <ChevronRight size={16} />
-                </button>
-              ) : (
-                <button
-                  type="button"
-                  onClick={handleSubmit}
-                  disabled={!canProceedStep2 || isSubmitting}
-                  className="flex items-center gap-1.5 px-6 py-3 rounded-2xl bg-emerald-700 hover:bg-emerald-800 text-white text-sm font-bold transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
-                >
-                  {isSubmitting ? (
-                    <>
-                      <Loader2 size={16} className="animate-spin" />
-                      Traitement en cours...
-                    </>
-                  ) : editingMedia ? (
-                    "Enregistrer"
-                  ) : (
-                    "Confirmer et Ajouter"
-                  )}
-                </button>
-              )}
-            </footer>
-          </motion.aside>
-          
           {/* File Viewer Modal */}
           <AnimatePresence>
             {viewingFile && (
@@ -712,7 +620,7 @@ export default function MediaImportSlideOver({
                 animate={{ opacity: 1 }}
                 exit={{ opacity: 0 }}
                 onClick={() => setViewingFile(null)}
-                className="fixed inset-0 bg-black/90 z-[120] backdrop-blur-md flex items-center justify-center p-4"
+                className="fixed inset-0 bg-black/90 z-[140] flex items-center justify-center p-4"
               >
                 <button className="absolute top-4 right-4 text-white/50 hover:text-white bg-black/50 p-2 rounded-full"><X size={24} /></button>
                 {form.type === "IMAGE" ? (
@@ -729,8 +637,6 @@ export default function MediaImportSlideOver({
               </motion.div>
             )}
           </AnimatePresence>
-        </>
-      )}
-    </AnimatePresence>
+    </>
   );
 }

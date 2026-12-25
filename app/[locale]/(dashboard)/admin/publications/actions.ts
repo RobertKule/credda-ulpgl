@@ -31,8 +31,8 @@ export interface PublicationFormData {
   shortDescription: string;
   content: string;
   status: ContentStatus;       // "PUBLISHED" | "DRAFT"
-  imageUrl?: string;
-  pdfUrl?: string;
+  imageUrl?: string | null;
+  pdfUrl?: string | null;
   /** Date de publication choisie dans l'administration (AAAA-MM-JJ). */
   publishedAt?: string | null;
 }
@@ -44,8 +44,8 @@ const publicationSchema = z.object({
   shortDescription: z.string().max(2000),
   content: z.string().max(500_000),
   status: z.nativeEnum(ContentStatus),
-  imageUrl: z.string().max(2000).regex(/^(https?:\/\/|\/)/).optional(),
-  pdfUrl: z.string().max(2000).regex(/^(https?:\/\/|\/)/).optional(),
+  imageUrl: z.string().max(2000).regex(/^(https?:\/\/|\/)/).nullish(),
+  pdfUrl: z.string().max(2000).regex(/^(https?:\/\/|\/)/).nullish(),
   publishedAt: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).nullish(),
 });
 
@@ -145,16 +145,23 @@ export async function updateArticleAction(
     data: {
       domain: data.type,
       published: data.status === ContentStatus.PUBLISHED,
-      mainImage: data.imageUrl ?? undefined,
-      videoUrl: data.pdfUrl ?? undefined,
+      mainImage: data.imageUrl ?? null,
+      videoUrl: data.pdfUrl ?? null,
       categoryId: category.id,
       // Champ vide : on revient a la date de creation comme date affichee.
       publishedAt: data.publishedAt ? new Date(data.publishedAt) : null,
     },
   });
 
-  // Upsert translations for each locale
+  // Le formulaire porte sur le français. L'anglais et le swahili ne suivent que
+  // s'ils étaient une simple copie du français : une vraie traduction est gardée.
+  const previous = await db.articleTranslation.findMany({ where: { articleId: id } });
+  const oldFr = previous.find((t) => t.language === "fr");
+
   for (const lang of ["fr", "en", "sw"]) {
+    const current = previous.find((t) => t.language === lang);
+    const isTranslated =
+      lang !== "fr" && !!current && !!oldFr && (current.title !== oldFr.title || current.content !== oldFr.content);
     await db.articleTranslation.upsert({
       where: { articleId_language: { articleId: id, language: lang } },
       create: {
@@ -165,12 +172,14 @@ export async function updateArticleAction(
         excerpt: data.shortDescription,
         status: data.status,
       },
-      update: {
-        title: data.title,
-        content: data.content,
-        excerpt: data.shortDescription,
-        status: data.status,
-      },
+      update: isTranslated
+        ? { status: data.status }
+        : {
+            title: data.title,
+            content: data.content,
+            excerpt: data.shortDescription,
+            status: data.status,
+          },
     });
   }
 

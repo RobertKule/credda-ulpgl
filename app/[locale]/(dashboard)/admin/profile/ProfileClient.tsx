@@ -181,7 +181,7 @@ export default function ProfileClient({ user, locale }: ProfileClientProps) {
               {/* Overlay */}
               <div
                 onClick={() => fileInputRef.current?.click()}
-                className={`absolute inset-0 rounded-2xl bg-black/60 flex flex-col items-center justify-center cursor-pointer transition-all duration-200 ${isUploading || uploadProgress === "success" ? "opacity-100" : "opacity-0 group-hover:opacity-100"}`}
+                className={`absolute inset-0 rounded-2xl bg-black/60 flex flex-col items-center justify-center cursor-pointer transition-all duration-200 ${isUploading || uploadProgress === "success" ? "opacity-100" : "opacity-0 group-hover:opacity-100 focus-within:opacity-100 focus-visible:opacity-100 pointer-coarse:opacity-100"}`}
               >
                 {uploadProgress === "uploading" && (
                   <div className="flex flex-col items-center gap-1">

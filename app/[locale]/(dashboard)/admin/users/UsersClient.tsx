@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useMemo, useTransition, useEffect } from "react";
+import React, { useState, useMemo, useRef, useTransition, useEffect } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { 
   Users, 
@@ -33,6 +33,7 @@ import {
 import { m as motion, AnimatePresence } from "framer-motion";
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
+import SidePanel, { StepFooter } from "@/components/admin/shared/SidePanel";
 import { 
   createUserAccount,
   updateUserAccount,
@@ -244,12 +245,36 @@ export default function UsersClient({
     });
   };
 
+  const userFormRef = useRef<HTMLFormElement>(null);
+  const memberFormRef = useRef<HTMLFormElement>(null);
+  const [showErrors, setShowErrors] = useState(false);
+
+  const goToMemberStep = (next: number) => {
+    const blocked =
+      next > 1 && !memberFormData.name.trim()
+        ? 1
+        : next > 2 && (!memberFormData.titleFr.trim() || !memberFormData.bioFr.trim())
+          ? 2
+          : 0;
+    setShowErrors(blocked > 0);
+    if (blocked) {
+      if (blocked === 2) setMemberFormLangTab("fr");
+      showToast(blocked === 1 ? "Indiquez le nom du membre." : "Indiquez la fonction et la biographie en français.", "error");
+    }
+    setMemberFormStep((blocked || Math.min(4, Math.max(1, next))) as 1 | 2 | 3 | 4);
+  };
+
   // User CRUD - Save
   const handleSaveUser = (e: React.FormEvent) => {
     e.preventDefault();
 
     if (!userFormData.name || !userFormData.email) {
       showToast("Veuillez renseigner le nom et l'adresse e-mail.", "error");
+      return;
+    }
+
+    if (!editingUserId && userFormData.password.length < 8) {
+      showToast("Choisissez un mot de passe d'au moins 8 caractères.", "error");
       return;
     }
 
@@ -540,7 +565,7 @@ export default function UsersClient({
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -20 }}
             className={cn(
-              "fixed top-6 right-6 z-[60] px-4 py-3 rounded-xl shadow-2xl flex items-center gap-2 text-white font-semibold text-sm",
+              "fixed top-6 right-6 z-[130] px-4 py-3 rounded-xl shadow-2xl flex items-center gap-2 text-white font-semibold text-sm",
               toast.type === "success" ? "bg-emerald-600 dark:bg-emerald-700" : "bg-rose-600 dark:bg-rose-700"
             )}
           >
@@ -920,48 +945,31 @@ export default function UsersClient({
       </AnimatePresence>
 
       {/* --- USER ACCOUNT EDIT/CREATE FORM SLIDE-OVER --- */}
-      <AnimatePresence>
-        {isUserFormOpen && (
-          <>
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 0.5 }}
-              exit={{ opacity: 0 }}
-              onClick={() => setIsUserFormOpen(false)}
-              className="fixed inset-0 bg-black/60 z-[110]"
-            />
-            <motion.div
-              initial={{ x: "100%" }}
-              animate={{ x: 0 }}
-              exit={{ x: "100%" }}
-              transition={{ type: "tween", duration: 0.35, ease: "easeOut" }}
-              className="fixed top-0 right-0 bottom-0 w-full max-w-md bg-white dark:bg-zinc-950 border-l border-slate-200 dark:border-zinc-800 z-[120] shadow-2xl flex flex-col"
-            >
-              {/* Header */}
-              <div className="p-6 border-b border-slate-100 dark:border-zinc-900 bg-slate-50/50 dark:bg-zinc-900/10 flex items-center justify-between">
+      <SidePanel
+        open={isUserFormOpen}
+        onClose={() => setIsUserFormOpen(false)}
+        title={editingUserId ? "Modifier le compte" : "Nouveau compte"}
+        subtitle="Accès à l'espace d'administration."
+        image="/images/hero/profKenedyWithEtudiant3.jpeg"
+        help="Donnez le rôle le plus limité qui suffit au travail de la personne. Vous pourrez l'élargir plus tard."
+        footer={
+          <StepFooter
+            step={1}
+            total={1}
+            onPrev={() => setIsUserFormOpen(false)}
+            onNext={() => {}}
+            onSubmit={() => userFormRef.current?.requestSubmit()}
+            pending={isPending}
+            submitLabel={editingUserId ? "Enregistrer" : "Créer le compte"}
+          />
+        }
+      >
+              <form ref={userFormRef} onSubmit={handleSaveUser} className="grid gap-5 md:grid-cols-2">
                 <div>
-                  <h2 className="text-lg font-black uppercase tracking-tight text-slate-900 dark:text-white">
-                    {editingUserId ? "Modifier le compte" : "Créer un compte"}
-                  </h2>
-                  <p className="text-xs text-slate-500 dark:text-zinc-400 mt-1">
-                    Gérez les accès et rôles administratifs de la console.
-                  </p>
-                </div>
-                <button
-                  onClick={() => setIsUserFormOpen(false)}
-                  className="w-10 h-10 rounded-full bg-slate-100 hover:bg-slate-200 dark:bg-zinc-900 dark:hover:bg-zinc-800 text-slate-600 dark:text-zinc-400 flex items-center justify-center transition-all cursor-pointer"
-                >
-                  <X size={18} />
-                </button>
-              </div>
-
-              {/* Form Content */}
-              <form onSubmit={handleSaveUser} className="flex-1 overflow-y-auto p-6 space-y-5">
-                <div>
-                  <label className="block text-xs font-black text-slate-600 dark:text-zinc-400 uppercase tracking-wider mb-1.5">
+                  <label htmlFor="compte-name" className="block text-xs font-black text-slate-600 dark:text-zinc-400 uppercase tracking-wider mb-1.5">
                     Nom Complet <span className="text-rose-500">*</span>
                   </label>
-                  <input
+                  <input id="compte-name"
                     type="text"
                     required
                     value={userFormData.name}
@@ -972,10 +980,10 @@ export default function UsersClient({
                 </div>
 
                 <div>
-                  <label className="block text-xs font-black text-slate-600 dark:text-zinc-400 uppercase tracking-wider mb-1.5">
+                  <label htmlFor="compte-email" className="block text-xs font-black text-slate-600 dark:text-zinc-400 uppercase tracking-wider mb-1.5">
                     Adresse E-mail <span className="text-rose-500">*</span>
                   </label>
-                  <input
+                  <input id="compte-email"
                     type="email"
                     required
                     value={userFormData.email}
@@ -987,10 +995,10 @@ export default function UsersClient({
 
                 {!editingUserId && (
                   <div>
-                    <label className="block text-xs font-black text-slate-600 dark:text-zinc-400 uppercase tracking-wider mb-1.5">
+                    <label htmlFor="compte-password" className="block text-xs font-black text-slate-600 dark:text-zinc-400 uppercase tracking-wider mb-1.5">
                       Mot de passe d'initialisation
                     </label>
-                    <input
+                    <input id="compte-password"
                       type="password"
                       value={userFormData.password}
                       onChange={e => setUserField("password", e.target.value)}
@@ -1007,10 +1015,10 @@ export default function UsersClient({
                 )}
 
                 <div>
-                  <label className="block text-xs font-black text-slate-600 dark:text-zinc-400 uppercase tracking-wider mb-1.5">
+                  <label htmlFor="compte-role" className="block text-xs font-black text-slate-600 dark:text-zinc-400 uppercase tracking-wider mb-1.5">
                     Rôle de l'utilisateur
                   </label>
-                  <select
+                  <select id="compte-role"
                     value={userFormData.role}
                     onChange={e => setUserField("role", e.target.value as "SUPERADMIN" | "ADMIN" | "EDITOR" | "USER")}
                     className="w-full px-3.5 py-3 bg-slate-50 dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500/20 dark:text-white font-semibold"
@@ -1023,10 +1031,10 @@ export default function UsersClient({
                 </div>
 
                 <div>
-                  <label className="block text-xs font-black text-slate-600 dark:text-zinc-400 uppercase tracking-wider mb-1.5">
+                  <label htmlFor="compte-status" className="block text-xs font-black text-slate-600 dark:text-zinc-400 uppercase tracking-wider mb-1.5">
                     Statut du compte
                   </label>
-                  <select
+                  <select id="compte-status"
                     value={userFormData.status}
                     onChange={e => setUserField("status", e.target.value as "PENDING" | "ACTIVE" | "SUSPENDED")}
                     className="w-full px-3.5 py-3 bg-slate-50 dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500/20 dark:text-white font-semibold"
@@ -1037,102 +1045,37 @@ export default function UsersClient({
                   </select>
                 </div>
               </form>
-
-              {/* Footer */}
-              <div className="p-6 border-t border-slate-100 dark:border-zinc-900 flex items-center gap-3 bg-slate-50/30 dark:bg-zinc-900/10">
-                <button
-                  type="button"
-                  onClick={() => setIsUserFormOpen(false)}
-                  className="flex-1 py-2.5 border border-slate-200 dark:border-zinc-800 rounded-xl text-xs font-bold text-slate-600 dark:text-zinc-400 hover:bg-slate-50 dark:hover:bg-zinc-900/50 transition-all cursor-pointer"
-                >
-                  Annuler
-                </button>
-                <button
-                  type="button"
-                  onClick={handleSaveUser}
-                  disabled={isPending}
-                  className="flex-1 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-black uppercase tracking-wider transition-all disabled:opacity-60 cursor-pointer"
-                >
-                  {isPending ? "Enregistrement..." : editingUserId ? "Enregistrer" : "Créer le compte"}
-                </button>
-              </div>
-            </motion.div>
-          </>
-        )}
-      </AnimatePresence>
+      </SidePanel>
 
       {/* --- FORM SLIDE-OVER (Team Member addition / modifications) --- */}
-      <AnimatePresence>
-        {isMemberFormOpen && (
-          <>
-            {/* Overlay */}
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 0.5 }}
-              exit={{ opacity: 0 }}
-              onClick={() => setIsMemberFormOpen(false)}
-              className="fixed inset-0 bg-black/60 z-[110]"
-            />
-
-            {/* Slide-over panel */}
-            <motion.div
-              initial={{ x: "100%" }}
-              animate={{ x: 0 }}
-              exit={{ x: "100%" }}
-              transition={{ type: "tween", duration: 0.35, ease: "easeOut" }}
-              className="fixed top-0 right-0 bottom-0 w-full max-w-xl bg-white dark:bg-zinc-950 border-l border-slate-200 dark:border-zinc-800 z-[120] shadow-2xl flex flex-col"
-            >
-              {/* Header */}
-              <div className="p-6 border-b border-slate-100 dark:border-zinc-900 bg-slate-50/50 dark:bg-zinc-900/10 flex items-center justify-between">
-                <div>
-                  <h2 className="text-lg font-black uppercase tracking-tight text-slate-900 dark:text-white">
-                    {editingMemberId ? "Modifier le membre" : "Ajouter un membre"}
-                  </h2>
-                  <p className="text-xs text-slate-500 dark:text-zinc-400 mt-1">
-                    Configurez le profil et l'ordre d'affichage public.
-                  </p>
-                </div>
-                <button
-                  onClick={() => setIsMemberFormOpen(false)}
-                  className="w-10 h-10 rounded-full bg-slate-100 hover:bg-slate-200 dark:bg-zinc-900 dark:hover:bg-zinc-800 text-slate-600 dark:text-zinc-400 flex items-center justify-center transition-all cursor-pointer"
-                >
-                  <X size={18} />
-                </button>
-              </div>
-
-              {/* Progress Steps Indicators */}
-              <div className="px-6 py-4.5 bg-slate-50/30 dark:bg-zinc-900/5 border-b border-slate-100 dark:border-zinc-900 flex items-center justify-between">
-                {[1, 2, 3, 4].map(step => (
-                  <button
-                    key={step}
-                    onClick={() => setMemberFormStep(step as 1 | 2 | 3 | 4)}
-                    className="flex items-center gap-2 text-left focus:outline-none cursor-pointer"
-                  >
-                    <span className={cn(
-                      "w-7 h-7 rounded-full flex items-center justify-center text-xs font-black transition-all",
-                      memberFormStep === step
-                        ? "bg-emerald-600 text-white shadow-md shadow-emerald-600/20"
-                        : memberFormStep > step
-                          ? "bg-emerald-100 text-emerald-800 dark:bg-emerald-950/40 dark:text-emerald-400"
-                          : "bg-slate-100 text-slate-500 dark:bg-zinc-900 dark:text-zinc-550"
-                    )}>
-                      {step}
-                    </span>
-                    <span className={cn(
-                      "text-[10px] font-black uppercase tracking-wider hidden sm:inline",
-                      memberFormStep === step ? "text-emerald-700 dark:text-emerald-400" : "text-slate-400"
-                    )}>
-                      {step === 1 && "Identité"}
-                      {step === 2 && "Biographie"}
-                      {step === 3 && "Visuels"}
-                      {step === 4 && "Réseaux Sociaux"}
-                    </span>
-                  </button>
-                ))}
-              </div>
-
-              {/* Form Content */}
-              <form onSubmit={handleSaveMember} className="flex-1 overflow-y-auto p-6 space-y-6">
+      <SidePanel
+        open={isMemberFormOpen}
+        onClose={() => setIsMemberFormOpen(false)}
+        title={editingMemberId ? "Modifier le membre" : "Nouveau membre"}
+        subtitle="Ce profil apparaît sur la page Équipe du site."
+        image="/images/hero/profKenedyWithEtudiant3.jpeg"
+        help="Une vraie photo et une biographie de quelques lignes inspirent confiance aux partenaires."
+        steps={[
+          { label: "Identité", hint: "Nom, e-mail et compte lié" },
+          { label: "Biographie", hint: "Fonction et parcours par langue" },
+          { label: "Photo et ordre", hint: "Portrait et place dans la liste" },
+          { label: "Réseaux", hint: "Liens facultatifs" },
+        ]}
+        step={memberFormStep}
+        onStep={goToMemberStep}
+        footer={
+          <StepFooter
+            step={memberFormStep}
+            total={4}
+            onPrev={() => (memberFormStep > 1 ? goToMemberStep(memberFormStep - 1) : setIsMemberFormOpen(false))}
+            onNext={() => goToMemberStep(memberFormStep + 1)}
+            onSubmit={() => memberFormRef.current?.requestSubmit()}
+            pending={isPending || uploadProgress}
+            submitLabel={editingMemberId ? "Enregistrer" : "Ajouter à l'équipe"}
+          />
+        }
+      >
+              <form ref={memberFormRef} onSubmit={handleSaveMember} className="space-y-6">
                 
                 {/* STEP 1: Identité */}
                 {memberFormStep === 1 && (
@@ -1149,24 +1092,24 @@ export default function UsersClient({
                     </div>
 
                     <div>
-                      <label className="block text-xs font-black text-slate-600 dark:text-zinc-400 uppercase tracking-wider mb-1.5">
+                      <label htmlFor="membre-name" className="block text-xs font-black text-slate-600 dark:text-zinc-400 uppercase tracking-wider mb-1.5">
                         Nom complet <span className="text-rose-500">*</span>
                       </label>
-                      <input
+                      <input id="membre-name" aria-invalid={showErrors && !memberFormData.name.trim()}
                         type="text"
                         required
                         value={memberFormData.name}
                         onChange={e => setMemberField("name", e.target.value)}
                         placeholder="Ex: Prof. Jean-Baptiste Mukanire"
-                        className="w-full px-3.5 py-3 bg-slate-50 dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500/20 dark:text-white font-medium"
+                        className="w-full px-3.5 py-3 bg-slate-50 dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500/20 dark:text-white font-medium aria-[invalid=true]:border-red-600 aria-[invalid=true]:bg-red-50 dark:aria-[invalid=true]:bg-red-950/20"
                       />
                     </div>
 
                     <div>
-                      <label className="block text-xs font-black text-slate-600 dark:text-zinc-400 uppercase tracking-wider mb-1.5">
+                      <label htmlFor="membre-email" className="block text-xs font-black text-slate-600 dark:text-zinc-400 uppercase tracking-wider mb-1.5">
                         Adresse E-mail (Professionnelle)
                       </label>
-                      <input
+                      <input id="membre-email"
                         type="email"
                         value={memberFormData.email}
                         onChange={e => setMemberField("email", e.target.value)}
@@ -1176,10 +1119,10 @@ export default function UsersClient({
                     </div>
 
                     <div>
-                      <label className="block text-xs font-black text-slate-600 dark:text-zinc-400 uppercase tracking-wider mb-1.5">
+                      <label htmlFor="membre-slug" className="block text-xs font-black text-slate-600 dark:text-zinc-400 uppercase tracking-wider mb-1.5">
                         Slug de profil public (Auto-généré)
                       </label>
-                      <input
+                      <input id="membre-slug"
                         type="text"
                         required
                         value={memberFormData.slug}
@@ -1189,10 +1132,10 @@ export default function UsersClient({
                     </div>
 
                     <div>
-                      <label className="block text-xs font-black text-slate-600 dark:text-zinc-400 uppercase tracking-wider mb-1.5">
+                      <label htmlFor="membre-userId" className="block text-xs font-black text-slate-600 dark:text-zinc-400 uppercase tracking-wider mb-1.5">
                         Associer à un compte utilisateur
                       </label>
-                      <select
+                      <select id="membre-userId"
                         value={memberFormData.userId}
                         onChange={e => setMemberField("userId", e.target.value)}
                         className="w-full px-3.5 py-3 bg-slate-50 dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500/20 dark:text-white font-semibold"
@@ -1247,15 +1190,15 @@ export default function UsersClient({
                           className="space-y-4"
                         >
                           <div>
-                            <label className="block text-xs font-black text-slate-600 dark:text-zinc-400 uppercase tracking-wider mb-1.5">
+                            <label htmlFor="membre-titleFr" className="block text-xs font-black text-slate-600 dark:text-zinc-400 uppercase tracking-wider mb-1.5">
                               Titre / Fonction (FR) <span className="text-rose-500">*</span>
                             </label>
-                            <input
+                            <input id="membre-titleFr" aria-invalid={showErrors && !memberFormData.titleFr.trim()}
                               type="text"
                               value={memberFormData.titleFr}
                               onChange={e => setMemberField("titleFr", e.target.value)}
                               placeholder="Ex: Directeur de Recherche, Spécialiste Foncier"
-                              className="w-full px-3.5 py-3 bg-slate-50 dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500/20 dark:text-white font-medium"
+                              className="w-full px-3.5 py-3 bg-slate-50 dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500/20 dark:text-white font-medium aria-[invalid=true]:border-red-600 aria-[invalid=true]:bg-red-50 dark:aria-[invalid=true]:bg-red-950/20"
                             />
                           </div>
                           <div className="space-y-8">
@@ -1274,10 +1217,10 @@ export default function UsersClient({
                             />
 
                             <div>
-                              <label className="block text-xs font-black text-slate-600 dark:text-zinc-400 uppercase tracking-wider mb-1.5">
+                              <label htmlFor="membre-expertiseFr" className="block text-xs font-black text-slate-600 dark:text-zinc-400 uppercase tracking-wider mb-1.5">
                                 Domaines d'Expertise (FR)
                               </label>
-                              <textarea
+                              <textarea id="membre-expertiseFr"
                                 rows={3}
                                 value={memberFormData.expertiseFr}
                                 onChange={e => setMemberField("expertiseFr", e.target.value)}
@@ -1299,10 +1242,10 @@ export default function UsersClient({
                           className="space-y-4"
                         >
                           <div>
-                            <label className="block text-xs font-black text-slate-600 dark:text-zinc-400 uppercase tracking-wider mb-1.5">
+                            <label htmlFor="membre-titleEn" className="block text-xs font-black text-slate-600 dark:text-zinc-400 uppercase tracking-wider mb-1.5">
                               Title / Role (EN)
                             </label>
-                            <input
+                            <input id="membre-titleEn"
                               type="text"
                               value={memberFormData.titleEn}
                               onChange={e => setMemberField("titleEn", e.target.value)}
@@ -1326,10 +1269,10 @@ export default function UsersClient({
                             />
 
                             <div>
-                              <label className="block text-xs font-black text-slate-600 dark:text-zinc-400 uppercase tracking-wider mb-1.5">
+                              <label htmlFor="membre-expertiseEn" className="block text-xs font-black text-slate-600 dark:text-zinc-400 uppercase tracking-wider mb-1.5">
                                 Areas of Expertise (EN)
                               </label>
-                              <textarea
+                              <textarea id="membre-expertiseEn"
                                 rows={3}
                                 value={memberFormData.expertiseEn}
                                 onChange={e => setMemberField("expertiseEn", e.target.value)}
@@ -1351,10 +1294,10 @@ export default function UsersClient({
                           className="space-y-4"
                         >
                           <div>
-                            <label className="block text-xs font-black text-slate-600 dark:text-zinc-400 uppercase tracking-wider mb-1.5">
+                            <label htmlFor="membre-titleSw" className="block text-xs font-black text-slate-600 dark:text-zinc-400 uppercase tracking-wider mb-1.5">
                               Kazi / Cheo (SW)
                             </label>
-                            <input
+                            <input id="membre-titleSw"
                               type="text"
                               value={memberFormData.titleSw}
                               onChange={e => setMemberField("titleSw", e.target.value)}
@@ -1378,10 +1321,10 @@ export default function UsersClient({
                             />
 
                             <div>
-                              <label className="block text-xs font-black text-slate-600 dark:text-zinc-400 uppercase tracking-wider mb-1.5">
+                              <label htmlFor="membre-expertiseSw" className="block text-xs font-black text-slate-600 dark:text-zinc-400 uppercase tracking-wider mb-1.5">
                                 Maeneo ya Utaalamu (SW)
                               </label>
-                              <textarea
+                              <textarea id="membre-expertiseSw"
                                 rows={3}
                                 value={memberFormData.expertiseSw}
                                 onChange={e => setMemberField("expertiseSw", e.target.value)}
@@ -1433,17 +1376,17 @@ export default function UsersClient({
                             />
                           </label>
                           <p className="text-[10px] text-slate-500 dark:text-zinc-500 mt-2">
-                            PNG, JPG ou WEBP. Max 2Mo.
+                            PNG, JPG ou WebP, 5 Mo au maximum.
                           </p>
                         </div>
                       </div>
                     </div>
 
                     <div>
-                      <label className="block text-xs font-black text-slate-600 dark:text-zinc-400 uppercase tracking-wider mb-1.5">
+                      <label htmlFor="membre-order" className="block text-xs font-black text-slate-600 dark:text-zinc-400 uppercase tracking-wider mb-1.5">
                         Ordre d'affichage public (Priorité)
                       </label>
-                      <input
+                      <input id="membre-order"
                         type="number"
                         min={1}
                         required
@@ -1483,8 +1426,8 @@ export default function UsersClient({
                         { label: 'Site Web Personnel', key: 'website', placeholder: 'https://mon-site.com' },
                       ].map(field => (
                         <div key={field.key}>
-                          <label className="block text-xs font-black text-slate-600 dark:text-zinc-400 uppercase tracking-wider mb-1.5">{field.label}</label>
-                          <input
+                          <label htmlFor={`membre-${field.key}`} className="block text-xs font-black text-slate-600 dark:text-zinc-400 uppercase tracking-wider mb-1.5">{field.label}</label>
+                          <input id={`membre-${field.key}`}
                             type={field.key === 'whatsapp' ? 'tel' : 'url'}
                             value={memberFormData[field.key as keyof typeof memberFormData] || ''}
                             onChange={e => setMemberField(field.key as any, e.target.value)}
@@ -1498,48 +1441,7 @@ export default function UsersClient({
                 )}
 
               </form>
-
-              {/* Footer Buttons */}
-              <div className="p-6 border-t border-slate-100 dark:border-zinc-900 flex items-center justify-between bg-slate-50/30 dark:bg-zinc-900/10">
-                {memberFormStep > 1 ? (
-                  <button
-                    type="button"
-                    onClick={() => setMemberFormStep((memberFormStep - 1) as 1 | 2 | 3 | 4)}
-                    className="px-5 py-2.5 border border-slate-200 dark:border-zinc-800 rounded-xl text-xs font-bold text-slate-600 dark:text-zinc-400 hover:bg-slate-50 dark:hover:bg-zinc-900/50 transition-all cursor-pointer"
-                  >
-                    Précédent
-                  </button>
-                ) : (
-                  <div />
-                )}
-
-                <div className="flex items-center gap-2">
-                  {memberFormStep < 4 ? (
-                    <button
-                      type="button"
-                      onClick={() => setMemberFormStep((memberFormStep + 1) as 1 | 2 | 3 | 4)}
-                      className="px-5 py-2.5 bg-slate-900 hover:bg-slate-800 dark:bg-zinc-800 dark:hover:bg-zinc-700 text-white rounded-xl text-xs font-black uppercase tracking-wider flex items-center gap-1.5 cursor-pointer"
-                    >
-                      <span>Suivant</span>
-                      <ArrowRight size={12} />
-                    </button>
-                  ) : (
-                    <button
-                      type="button"
-                      onClick={handleSaveMember}
-                      disabled={isPending}
-                      className="px-6 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-black uppercase tracking-wider flex items-center gap-1.5 cursor-pointer disabled:opacity-55"
-                    >
-                      <span>{isPending ? "Enregistrement..." : editingMemberId ? "Mettre à jour" : "Ajouter au Staff"}</span>
-                    </button>
-                  )}
-                </div>
-              </div>
-
-            </motion.div>
-          </>
-        )}
-      </AnimatePresence>
+      </SidePanel>
 
       {/* --- DETAILS MODAL: USER ACCOUNT --- */}
       <AnimatePresence>

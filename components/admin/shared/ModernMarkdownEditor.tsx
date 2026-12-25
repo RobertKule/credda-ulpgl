@@ -1,11 +1,11 @@
 "use client";
 
-import { useState, useRef } from "react";
+import { useId, useState, useRef } from "react";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Textarea } from "@/components/ui/textarea";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
-import { Heading1, Heading2, Type, Link as LinkIcon, Eye, PenLine, Bold, Italic, List } from "lucide-react";
+import { Heading1, Heading2, Type, Link as LinkIcon, Eye, PenLine, Bold, Italic, List, Quote, Table as TableIcon } from "lucide-react";
 import type { ReactNode } from "react";
 import ArticleMarkdown from "@/app/[locale]/(public)/publications/[slug]/ArticleMarkdown";
 
@@ -29,6 +29,7 @@ export function ModernMarkdownEditor({
   renderPreview,
 }: ModernMarkdownEditorProps) {
   const [activeTab, setActiveTab] = useState<"write" | "preview">("write");
+  const fieldId = useId();
   const textareaRef = useRef<HTMLTextAreaElement>(null);
 
   const insertText = (before: string, after: string = "") => {
@@ -56,7 +57,7 @@ export function ModernMarkdownEditor({
   return (
     <div className="space-y-4">
       <div className="flex items-center justify-between">
-        <Label className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">{label}</Label>
+        <Label htmlFor={fieldId} className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">{label}</Label>
         <span className="text-[9px] font-bold text-primary/50 uppercase tracking-tighter">Markdown supporté</span>
       </div>
 
@@ -66,7 +67,7 @@ export function ModernMarkdownEditor({
           onValueChange={(v) => setActiveTab(v as "write" | "preview")} 
           className="w-full flex-1 flex flex-col"
         >
-          <div className="flex items-center justify-between bg-muted/40 dark:bg-muted/20 px-6 py-3 border-b border-border/40">
+          <div className="flex flex-wrap items-center justify-between gap-2 bg-muted/40 dark:bg-muted/20 px-6 py-3 border-b border-border/40">
             <TabsList className="bg-transparent h-9 p-0 gap-6">
               <TabsTrigger value="write" className="bg-transparent data-[state=active]:bg-transparent data-[state=active]:text-primary font-black uppercase text-[10px] tracking-[0.25em] shadow-none p-0 h-auto">
                 <PenLine size={16} className="mr-2.5" /> Écrire
@@ -77,7 +78,7 @@ export function ModernMarkdownEditor({
             </TabsList>
 
             {activeTab === "write" && (
-              <div className="flex items-center gap-1.5 p-1 bg-background/50 rounded-xl border border-border/20 shadow-sm">
+              <div className="flex flex-wrap items-center gap-0.5 p-1 bg-background/50 rounded-xl border border-border/20 shadow-sm">
                 <Button type="button" variant="ghost" size="icon" className="h-9 w-9 text-muted-foreground hover:text-primary hover:bg-primary/10 rounded-lg transition-all" onClick={() => insertText("# ")} title="Titre">
                   <Heading1 size={16} />
                 </Button>
@@ -94,6 +95,12 @@ export function ModernMarkdownEditor({
                 <Button type="button" variant="ghost" size="icon" className="h-9 w-9 text-muted-foreground hover:text-primary hover:bg-primary/10 rounded-lg transition-all" onClick={() => insertText("\n- ")} title="Liste">
                   <List size={16} />
                 </Button>
+                <Button type="button" variant="ghost" size="icon" className="h-9 w-9 text-muted-foreground hover:text-primary hover:bg-primary/10 rounded-lg transition-all" onClick={() => insertText("\n> ")} title="Citation">
+                  <Quote size={16} />
+                </Button>
+                <Button type="button" variant="ghost" size="icon" className="h-9 w-9 text-muted-foreground hover:text-primary hover:bg-primary/10 rounded-lg transition-all" onClick={() => insertText("\n| Colonne 1 | Colonne 2 |\n| --- | --- |\n| ", " |  |\n")} title="Tableau">
+                  <TableIcon size={16} />
+                </Button>
                 <div className="w-px h-6 bg-border/40 mx-1" />
                 <Button type="button" variant="ghost" size="icon" className="h-9 w-9 text-muted-foreground hover:text-primary hover:bg-primary/10 rounded-lg transition-all" onClick={() => insertText("\n\n")} title="Paragraphe">
                   <Type size={14} />
@@ -107,6 +114,7 @@ export function ModernMarkdownEditor({
 
           <TabsContent value="write" className="mt-0 outline-none flex-1 flex">
             <Textarea 
+              id={fieldId}
               ref={textareaRef}
               className={`flex-1 border-0 rounded-none bg-transparent font-mono text-[13px] leading-relaxed focus-visible:ring-0 text-foreground resize-none selection:bg-primary/20 ${compact ? "min-h-[230px] p-4" : "min-h-[380px] p-8"}`}
               placeholder={placeholder}

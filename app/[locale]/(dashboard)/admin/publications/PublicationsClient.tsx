@@ -30,9 +30,11 @@ import {
   ListOrdered,
   Quote,
   Code,
-  Loader2
+  Loader2,
+  Table as TableIcon
 } from "lucide-react";
 import { cn } from "@/lib/utils";
+import SidePanel, { StepFooter, FormSection } from "@/components/admin/shared/SidePanel";
 
 // ─── Types ──────────────────────────────────────────────────────────────────
 
@@ -262,7 +264,22 @@ export default function PublicationsClient({ locale, initialData, userRole }: { 
     setIsFormOpen(true);
   };
 
+  const [showErrors, setShowErrors] = useState(false);
+  const missingInfo = !formData.title.trim() || !formData.categorySlug.trim();
+
+  const goToStep = (next: number) => {
+    if (next > 1 && missingInfo) {
+      setShowErrors(true);
+      setFormStep(1);
+      showToast("Renseignez le titre et la catégorie avant de continuer.", "error");
+      return;
+    }
+    setShowErrors(false);
+    setFormStep(Math.min(3, Math.max(1, next)) as 1 | 2 | 3);
+  };
+
   const handleSubmit = () => {
+    if (missingInfo) return goToStep(2);
     startTransition(async () => {
       const payload = {
         title: formData.title,
@@ -271,8 +288,8 @@ export default function PublicationsClient({ locale, initialData, userRole }: { 
         shortDescription: formData.shortDescription,
         content: formData.content,
         status: formData.status,
-        imageUrl: formData.imageUrl || undefined,
-        pdfUrl: formData.pdfUrl || undefined,
+        imageUrl: formData.imageUrl || null,
+        pdfUrl: formData.pdfUrl || null,
         publishedAt: formData.publishedAt || null
       };
       try {
@@ -329,7 +346,7 @@ export default function PublicationsClient({ locale, initialData, userRole }: { 
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 50, scale: 0.95 }}
             className={cn(
-              "fixed bottom-6 right-6 z-[100] flex items-center gap-3 px-5 py-3.5 rounded-2xl shadow-xl text-sm font-bold border",
+              "fixed right-6 top-6 z-[130] flex items-center gap-3 px-5 py-3.5 rounded-2xl shadow-xl text-sm font-bold border",
               toast.type === "success"
                 ? "bg-green-700 text-white border-green-600"
                 : "bg-red-600 text-white border-red-500"
@@ -522,7 +539,7 @@ export default function PublicationsClient({ locale, initialData, userRole }: { 
                       </span>
                     </td>
                     <td className="p-4 text-right">
-                      <div className="flex items-center justify-end gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+                      <div className="flex items-center justify-end gap-2 opacity-0 group-hover:opacity-100 focus-within:opacity-100 focus-visible:opacity-100 pointer-coarse:opacity-100 transition-opacity">
                         <button 
                           onClick={() => setPreviewItem(item)}
                           className="p-1.5 text-slate-400 hover:text-green-600 hover:bg-green-50 dark:hover:bg-green-900/20 rounded-lg transition-colors"
@@ -566,53 +583,32 @@ export default function PublicationsClient({ locale, initialData, userRole }: { 
       </div>
 
       {/* ─── Create/Edit Slide-over Form ─── */}
-      <AnimatePresence>
-        {isFormOpen && (
-          <>
-            <motion.div 
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              className="fixed inset-0 bg-slate-900/40 dark:bg-black/60 backdrop-blur-sm z-40"
-              onClick={() => setIsFormOpen(false)}
-            />
-            <motion.div
-              initial={{ x: "100%" }}
-              animate={{ x: 0 }}
-              exit={{ x: "100%" }}
-              transition={{ type: "spring", stiffness: 300, damping: 30 }}
-              className="fixed inset-y-0 right-0 w-full md:w-[600px] bg-white dark:bg-zinc-950 shadow-2xl z-50 flex flex-col border-l border-slate-200 dark:border-zinc-800"
-            >
-              {/* Header */}
-              <div className="flex items-center justify-between p-6 border-b border-slate-200 dark:border-zinc-800 bg-slate-50 dark:bg-zinc-900/50">
-                <div>
-                  <h2 className="text-xl font-black text-slate-900 dark:text-white uppercase tracking-tight">
-                    {editingItem ? "Modifier la Publication" : "Nouvelle Publication"}
-                  </h2>
-                  <p className="text-xs text-slate-500 font-bold uppercase tracking-wider mt-1">
-                    Étape {formStep} sur 3
-                  </p>
-                </div>
-                <button 
-                  onClick={() => setIsFormOpen(false)}
-                  className="p-2 text-slate-400 hover:text-slate-600 dark:hover:text-zinc-300 hover:bg-slate-200 dark:hover:bg-zinc-800 rounded-full transition-colors"
-                >
-                  <X className="w-5 h-5" />
-                </button>
-              </div>
-
-              {/* Progress Bar */}
-              <div className="w-full h-1 bg-slate-100 dark:bg-zinc-800">
-                <motion.div 
-                  className="h-full bg-green-600"
-                  initial={{ width: 0 }}
-                  animate={{ width: `${(formStep / 3) * 100}%` }}
-                  transition={{ duration: 0.3 }}
-                />
-              </div>
-
-              {/* Form Content */}
-              <div className="flex-1 overflow-y-auto p-6">
+      <SidePanel
+        open={isFormOpen}
+        onClose={() => setIsFormOpen(false)}
+        title={editingItem ? "Modifier la publication" : "Nouvelle publication"}
+        subtitle="Les champs marqués d'un * sont obligatoires."
+        image="/images/hero/profKenedyWithEtudiant2.jpeg"
+        help="Rien n'est visible sur le site tant que la publication reste en brouillon."
+        steps={[
+          { label: "Informations", hint: "Titre, type et résumé" },
+          { label: "Texte", hint: "Le contenu complet" },
+          { label: "Fichiers et diffusion", hint: "Image, PDF, date et statut" },
+        ]}
+        step={formStep}
+        onStep={goToStep}
+        footer={
+          <StepFooter
+            step={formStep}
+            total={3}
+            onPrev={() => (formStep > 1 ? goToStep(formStep - 1) : setIsFormOpen(false))}
+            onNext={() => goToStep(formStep + 1)}
+            onSubmit={handleSubmit}
+            pending={isPending || isUploadingImage || isUploadingPdf}
+            submitLabel={formData.status === ContentStatus.PUBLISHED ? "Publier" : "Enregistrer le brouillon"}
+          />
+        }
+      >
                 <AnimatePresence mode="wait">
                   {formStep === 1 && (
                     <motion.div 
@@ -624,20 +620,20 @@ export default function PublicationsClient({ locale, initialData, userRole }: { 
                       
                       <div className="space-y-4">
                         <div>
-                          <label className="block text-xs font-bold text-slate-700 dark:text-zinc-300 uppercase tracking-wider mb-2">Titre de la publication *</label>
-                          <input
+                          <label htmlFor="pub-title" className="block text-xs font-bold text-slate-700 dark:text-zinc-300 uppercase tracking-wider mb-2">Titre de la publication *</label>
+                          <input id="pub-title" aria-required="true" aria-invalid={showErrors && !formData.title.trim()}
                             type="text"
                             value={formData.title}
                             onChange={(e) => setField("title", e.target.value)}
                             placeholder="Ex: Rapport annuel 2026..."
-                            className="w-full px-4 py-3 bg-slate-50 dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-xl text-sm focus:ring-2 focus:ring-green-600/20 focus:border-green-600 transition-all dark:text-white outline-none"
+                            className="w-full px-4 py-3 bg-slate-50 dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-xl text-sm focus:ring-2 focus:ring-green-600/20 focus:border-green-600 transition-all dark:text-white outline-none aria-[invalid=true]:border-red-600 aria-[invalid=true]:bg-red-50 dark:aria-[invalid=true]:bg-red-950/20"
                           />
                         </div>
                         
-                        <div className="grid grid-cols-2 gap-4">
+                        <div className="grid gap-4 sm:grid-cols-2">
                           <div>
-                            <label className="block text-xs font-bold text-slate-700 dark:text-zinc-300 uppercase tracking-wider mb-2">Type *</label>
-                            <select
+                            <label htmlFor="pub-type" className="block text-xs font-bold text-slate-700 dark:text-zinc-300 uppercase tracking-wider mb-2">Type *</label>
+                            <select id="pub-type"
                               value={formData.type}
                               onChange={(e) => setField("type", e.target.value as Domain)}
                               className="w-full px-4 py-3 bg-slate-50 dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-xl text-sm focus:ring-2 focus:ring-green-600/20 focus:border-green-600 transition-all dark:text-white outline-none appearance-none"
@@ -647,20 +643,20 @@ export default function PublicationsClient({ locale, initialData, userRole }: { 
                             </select>
                           </div>
                           <div>
-                            <label className="block text-xs font-bold text-slate-700 dark:text-zinc-300 uppercase tracking-wider mb-2">Catégorie *</label>
-                            <input
+                            <label htmlFor="pub-categorySlug" className="block text-xs font-bold text-slate-700 dark:text-zinc-300 uppercase tracking-wider mb-2">Catégorie *</label>
+                            <input id="pub-categorySlug" aria-required="true" aria-invalid={showErrors && !formData.categorySlug.trim()}
                               type="text"
                               value={formData.categorySlug}
                               onChange={(e) => setField("categorySlug", e.target.value)}
                               placeholder="Ex: Droit foncier"
-                              className="w-full px-4 py-3 bg-slate-50 dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-xl text-sm focus:ring-2 focus:ring-green-600/20 focus:border-green-600 transition-all dark:text-white outline-none"
+                              className="w-full px-4 py-3 bg-slate-50 dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-xl text-sm focus:ring-2 focus:ring-green-600/20 focus:border-green-600 transition-all dark:text-white outline-none aria-[invalid=true]:border-red-600 aria-[invalid=true]:bg-red-50 dark:aria-[invalid=true]:bg-red-950/20"
                             />
                           </div>
                         </div>
 
                         <div>
-                          <label className="block text-xs font-bold text-slate-700 dark:text-zinc-300 uppercase tracking-wider mb-2">Description courte / Accroche</label>
-                          <textarea
+                          <label htmlFor="pub-shortDescription" className="block text-xs font-bold text-slate-700 dark:text-zinc-300 uppercase tracking-wider mb-2">Description courte / Accroche</label>
+                          <textarea id="pub-shortDescription"
                             rows={3}
                             value={formData.shortDescription}
                             onChange={(e) => setField("shortDescription", e.target.value)}
@@ -735,6 +731,9 @@ export default function PublicationsClient({ locale, initialData, userRole }: { 
                                 <button onClick={(e) => { e.preventDefault(); insertMarkdown("[", "](url)"); }} className="p-1.5 text-slate-500 hover:text-green-700 hover:bg-green-50 dark:hover:bg-zinc-800 dark:hover:text-green-400 rounded transition-colors" title="Lien">
                                   <LinkIcon className="w-4 h-4" />
                                 </button>
+                                <button type="button" onClick={() => insertMarkdown("\n| Colonne 1 | Colonne 2 |\n| --- | --- |\n| ", " |  |\n")} className="p-1.5 text-slate-500 hover:text-green-700 hover:bg-green-50 dark:hover:bg-zinc-800 dark:hover:text-green-400 rounded transition-colors" title="Tableau">
+                                  <TableIcon className="w-4 h-4" />
+                                </button>
                                 <button onClick={(e) => { e.preventDefault(); insertMarkdown("![Description](", ")"); }} className="p-1.5 text-slate-500 hover:text-green-700 hover:bg-green-50 dark:hover:bg-zinc-800 dark:hover:text-green-400 rounded transition-colors" title="Image">
                                   <ImageIcon className="w-4 h-4" />
                                 </button>
@@ -773,8 +772,7 @@ export default function PublicationsClient({ locale, initialData, userRole }: { 
                       
                       <div className="space-y-6">
                         {/* Image Dropzone & Preview */}
-                        <div>
-                          <label className="block text-xs font-bold text-slate-700 dark:text-zinc-300 uppercase tracking-wider mb-2">Image de couverture</label>
+                        <FormSection title="Image de couverture" hint="Affichée dans la liste et en tête de l'article">
                           <input 
                             type="file" 
                             accept="image/*" 
@@ -786,7 +784,7 @@ export default function PublicationsClient({ locale, initialData, userRole }: { 
                           {formData.imageUrl ? (
                             <div className="relative border-2 border-slate-200 dark:border-zinc-800 rounded-2xl overflow-hidden group">
                               <img src={formData.imageUrl} alt="Couverture" className="w-full h-48 object-cover" />
-                              <div className="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 flex items-center justify-center transition-opacity">
+                              <div className="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 focus-within:opacity-100 focus-visible:opacity-100 pointer-coarse:opacity-100 flex items-center justify-center transition-opacity">
                                 <button onClick={() => setField("imageUrl", "")} className="px-4 py-2 bg-red-600 text-white font-bold rounded-lg text-sm hover:bg-red-700">Retirer l'image</button>
                               </div>
                             </div>
@@ -812,11 +810,10 @@ export default function PublicationsClient({ locale, initialData, userRole }: { 
                               <p className="text-xs text-slate-500 mt-1">PNG, JPG, WEBP jusqu'à 5MB</p>
                             </div>
                           )}
-                        </div>
+                        </FormSection>
 
                         {/* PDF Upload & Preview */}
-                        <div>
-                          <label className="block text-xs font-bold text-slate-700 dark:text-zinc-300 uppercase tracking-wider mb-2">Document Joint (Optionnel)</label>
+                        <FormSection title="Document PDF" hint="Facultatif : rapport ou étude à télécharger">
                           <input 
                             type="file" 
                             accept="application/pdf" 
@@ -865,11 +862,10 @@ export default function PublicationsClient({ locale, initialData, userRole }: { 
                               </div>
                             </div>
                           )}
-                        </div>
+                        </FormSection>
 
-                        <div className="pt-4 border-t border-slate-100 dark:border-zinc-800">
-                           <label className="block text-xs font-bold text-slate-700 dark:text-zinc-300 uppercase tracking-wider mb-3">Statut de la publication</label>
-                           <div className="flex gap-4">
+                        <FormSection title="Diffusion" hint="Statut et date affichée">
+                           <div role="radiogroup" aria-label="Statut de la publication" className="flex flex-wrap gap-4">
                              <label className="flex items-center gap-2 cursor-pointer">
                                <input
                                  type="radio"
@@ -893,9 +889,8 @@ export default function PublicationsClient({ locale, initialData, userRole }: { 
                                <span className="text-sm font-medium dark:text-zinc-300">Garder en brouillon</span>
                              </label>
                            </div>
-                        </div>
 
-                        <div className="pt-4 border-t border-slate-100 dark:border-zinc-800">
+                        <div className="mt-5">
                            <label htmlFor="pub-date" className="block text-xs font-bold text-slate-700 dark:text-zinc-300 uppercase tracking-wider mb-3">
                              Date de publication
                            </label>
@@ -907,47 +902,16 @@ export default function PublicationsClient({ locale, initialData, userRole }: { 
                              className="w-full sm:w-auto rounded-xl border border-slate-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 px-4 py-2.5 text-sm text-slate-900 dark:text-zinc-100 focus:border-green-600 focus:outline-none focus:ring-2 focus:ring-green-600/20"
                            />
                            <p className="mt-2 text-xs text-slate-500 dark:text-zinc-500">
-                             Laisser vide pour conserver la date de creation. Cette date est celle affichee sur le site et sert au classement.
+                             Laisser vide pour conserver la date de création. Cette date est celle affichée sur le site et sert au classement.
                            </p>
                         </div>
+                        </FormSection>
 
                       </div>
                     </motion.div>
                   )}
                 </AnimatePresence>
-              </div>
-
-              {/* Footer Actions */}
-              <div className="p-6 border-t border-slate-200 dark:border-zinc-800 bg-slate-50 dark:bg-zinc-900/50 flex items-center justify-between">
-                <button 
-                  onClick={() => formStep > 1 ? setFormStep((s) => (s - 1) as 1 | 2 | 3) : setIsFormOpen(false)}
-                  disabled={isPending}
-                  className="px-6 py-2.5 rounded-xl text-sm font-bold text-slate-600 dark:text-zinc-400 hover:bg-slate-200 dark:hover:bg-zinc-800 transition-colors disabled:opacity-50"
-                >
-                  {formStep === 1 ? "Annuler" : "Précédent"}
-                </button>
-                
-                <button 
-                  onClick={() => {
-                    if (formStep < 3) setFormStep((s) => (s + 1) as 1 | 2 | 3);
-                    else handleSubmit();
-                  }}
-                  disabled={isPending}
-                  className="px-6 py-2.5 rounded-xl text-sm font-bold bg-green-700 hover:bg-green-800 text-white shadow-sm flex items-center gap-2 transition-all active:scale-95 disabled:opacity-60 disabled:pointer-events-none"
-                >
-                  {isPending && formStep === 3 ? (
-                    <><Loader2 className="w-4 h-4 animate-spin" /> Enregistrement...</>
-                  ) : formStep < 3 ? (
-                    <>Suivant <ChevronRight className="w-4 h-4" /></>
-                  ) : (
-                    <><CheckCircle2 className="w-4 h-4" /> Enregistrer</>
-                  )}
-                </button>
-              </div>
-            </motion.div>
-          </>
-        )}
-      </AnimatePresence>
+      </SidePanel>
 
       {/* ─── Delete Confirmation Modal ─── */}
       <AnimatePresence>

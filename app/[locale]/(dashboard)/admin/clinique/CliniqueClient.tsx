@@ -5,6 +5,7 @@ import { m as motion, AnimatePresence } from "framer-motion";
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
 import CaseDetailPanel from "./CaseDetailPanel";
+import SidePanel, { StepFooter } from "@/components/admin/shared/SidePanel";
 import { deleteClinicalCase, updateCaseStatus, createClinicalCase, updateClinicalCase } from "./actions";
 import { UrgencyLevel, CaseStatus } from "@prisma/client";
 
@@ -151,6 +152,17 @@ export default function CliniqueClient({ locale, initialData, userRole }: { loca
     return sortDir === "asc" ? <ChevronUp className="w-3 h-3 text-green-800" /> : <ChevronDown className="w-3 h-3 text-green-800" />;
   };
 
+  const [showErrors, setShowErrors] = useState(false);
+
+  const goToStep = (next: number) => {
+    const missing1 = !formData.title.trim() || !formData.problemType.trim() || !formData.location.trim();
+    const missing2 = !formData.beneficiaryName.trim() || !formData.description.trim();
+    const blocked = next > 1 && missing1 ? 1 : next > 2 && missing2 ? 2 : 0;
+    setShowErrors(blocked > 0);
+    if (blocked) showToast("Remplissez les champs marqués en rouge avant de continuer.", "error");
+    setFormStep((blocked || Math.min(3, Math.max(1, next))) as 1 | 2 | 3);
+  };
+
   const handleSave = async () => {
     if (!formData.title || !formData.problemType || !formData.location || !formData.description || !formData.beneficiaryName) {
       showToast("Veuillez remplir tous les champs obligatoires.", "error");
@@ -218,7 +230,7 @@ export default function CliniqueClient({ locale, initialData, userRole }: { loca
       <AnimatePresence>
         {toast && (
           <motion.div initial={{ opacity: 0, y: -20 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}
-            className={cn("fixed top-6 right-6 z-50 px-5 py-3 rounded-2xl shadow-xl font-bold text-white text-sm flex items-center gap-2",
+            className={cn("fixed top-6 right-6 z-[130] px-5 py-3 rounded-2xl shadow-xl font-bold text-white text-sm flex items-center gap-2",
               toast.type === "success" ? "bg-emerald-600" : "bg-red-600")}>
             {toast.msg}
           </motion.div>
@@ -383,37 +395,31 @@ export default function CliniqueClient({ locale, initialData, userRole }: { loca
         )}
       </AnimatePresence>
       {/* ── Form Slide-over ── */}
-      <AnimatePresence>
-        {isFormOpen && (
-          <>
-            <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
-              onClick={() => setIsFormOpen(false)} className="fixed inset-0 bg-black/60 backdrop-blur-sm z-40" />
-            <motion.div initial={{ x: "100%" }} animate={{ x: 0 }} exit={{ x: "100%" }}
-              transition={{ type: "spring", damping: 25, stiffness: 200 }}
-              className="fixed inset-y-0 right-0 w-full max-w-lg bg-white dark:bg-zinc-950 z-50 flex flex-col border-l border-slate-200 dark:border-zinc-800 shadow-2xl">
-              <div className="flex items-center justify-between p-5 border-b border-slate-100 dark:border-zinc-800 bg-slate-50 dark:bg-zinc-900">
-                <div>
-                  <h2 className="text-lg font-black text-slate-900 dark:text-white">
-                    {editingId ? "Modifier le Cas Clinique" : "Nouveau Cas Clinique"}
-                  </h2>
-                  <p className="text-xs text-slate-400">Étape {formStep} / 3</p>
-                </div>
-                <button onClick={() => setIsFormOpen(false)} className="p-2 rounded-full bg-white dark:bg-zinc-800 text-slate-400 hover:text-slate-700"><X className="w-5 h-5" /></button>
-              </div>
-
-              {/* Steps bar */}
-              <div className="flex items-center px-6 py-4 gap-2 border-b border-slate-100 dark:border-zinc-800">
-                {[1,2,3].map(s => (
-                  <React.Fragment key={s}>
-                    <div className={cn("w-8 h-8 rounded-full flex items-center justify-center text-sm font-black border-2 cursor-pointer transition-colors",
-                      formStep >= s ? "border-green-800 bg-green-800 text-white" : "border-slate-200 dark:border-zinc-700 text-slate-400")}
-                      onClick={() => setFormStep(s as 1|2|3)}>{s}</div>
-                    {s < 3 && <div className={cn("flex-1 h-0.5 rounded", formStep > s ? "bg-green-800" : "bg-slate-200 dark:bg-zinc-700")} />}
-                  </React.Fragment>
-                ))}
-              </div>
-
-              <div className="flex-1 overflow-y-auto p-6">
+      <SidePanel
+        open={isFormOpen}
+        onClose={() => setIsFormOpen(false)}
+        title={editingId ? "Modifier le dossier" : "Nouveau dossier"}
+        subtitle="Les champs marqués d'un * sont obligatoires."
+        image="/images/hero/profKenedyWithEtudiant6.jpeg"
+        help="Ces informations sont confidentielles. Elles ne sont jamais affichées sur le site public."
+        steps={[
+          { label: "Dossier", hint: "Affaire, lieu et urgence" },
+          { label: "Personne et faits", hint: "Qui demande de l'aide, et pourquoi" },
+          { label: "Attentes", hint: "Le résultat souhaité" },
+        ]}
+        step={formStep}
+        onStep={goToStep}
+        footer={
+          <StepFooter
+            step={formStep}
+            total={3}
+            onPrev={() => (formStep > 1 ? goToStep(formStep - 1) : setIsFormOpen(false))}
+            onNext={() => goToStep(formStep + 1)}
+            onSubmit={handleSave}
+            pending={isSaving}
+          />
+        }
+      >
                 <AnimatePresence mode="wait">
                   {formStep === 1 && (
                     <motion.div key="s1" initial={{ opacity:0,x:20 }} animate={{ opacity:1,x:0 }} exit={{ opacity:0,x:-20 }} className="space-y-4">
@@ -424,18 +430,18 @@ export default function CliniqueClient({ locale, initialData, userRole }: { loca
                         { label: "Localisation", key: "location", placeholder: "Ex: Goma, Nord-Kivu" },
                       ].map(f => (
                         <div key={f.key}>
-                          <label className="block text-xs font-bold text-slate-600 dark:text-zinc-400 uppercase tracking-wider mb-1.5">{f.label}</label>
-                          <input value={formData[f.key as keyof FormData] as string} onChange={e => setField(f.key as keyof FormData, e.target.value)} placeholder={f.placeholder}
-                            className="w-full px-4 py-3 bg-slate-50 dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-green-800/20 focus:border-green-800 transition-all" />
+                          <label htmlFor={`cas-${f.key}`} className="block text-xs font-bold text-slate-600 dark:text-zinc-400 uppercase tracking-wider mb-1.5">{f.label} <span className="text-red-600">*</span></label>
+                          <input id={`cas-${f.key}`} aria-required="true" aria-invalid={showErrors && !(formData[f.key as keyof FormData] as string).trim()} value={formData[f.key as keyof FormData] as string} onChange={e => setField(f.key as keyof FormData, e.target.value)} placeholder={f.placeholder}
+                            className="w-full px-4 py-3 bg-slate-50 dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-green-800/20 focus:border-green-800 transition-all aria-[invalid=true]:border-red-600 aria-[invalid=true]:bg-red-50 dark:aria-[invalid=true]:bg-red-950/20" />
                         </div>
                       ))}
                       <div>
                         <label className="block text-xs font-bold text-slate-600 dark:text-zinc-400 uppercase tracking-wider mb-1.5">Urgence</label>
-                        <div className="grid grid-cols-4 gap-2">
+                        <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
                           {["LOW","MEDIUM","HIGH","CRITICAL"].map(u => (
-                            <button key={u} onClick={() => setField("urgency", u as UrgencyLevel)}
+                            <button type="button" key={u} aria-pressed={formData.urgency === u} onClick={() => setField("urgency", u as UrgencyLevel)}
                               className={cn("px-3 py-2 rounded-xl border text-xs font-bold transition-all",
-                                formData.urgency === u ? "bg-green-800 border-green-800 text-white" : "bg-white dark:bg-zinc-900 border-slate-200 dark:border-zinc-700 text-slate-500")}>{u}</button>
+                                formData.urgency === u ? "bg-green-800 border-green-800 text-white" : "bg-white dark:bg-zinc-900 border-slate-200 dark:border-zinc-700 text-slate-600 dark:text-zinc-300")}>{{ LOW: "Faible", MEDIUM: "Moyenne", HIGH: "Élevée", CRITICAL: "Critique" }[u]}</button>
                           ))}
                         </div>
                       </div>
@@ -444,27 +450,27 @@ export default function CliniqueClient({ locale, initialData, userRole }: { loca
                   {formStep === 2 && (
                     <motion.div key="s2" initial={{ opacity:0,x:20 }} animate={{ opacity:1,x:0 }} exit={{ opacity:0,x:-20 }} className="space-y-4">
                       <h3 className="font-bold text-slate-700 dark:text-zinc-300">Bénéficiaire & Faits</h3>
-                      <div className="grid grid-cols-2 gap-3">
+                      <div className="grid gap-3 sm:grid-cols-2">
                         <div>
-                          <label className="block text-xs font-bold text-slate-600 dark:text-zinc-400 uppercase tracking-wider mb-1.5">Nom du bénéficiaire <span className="text-red-500">*</span></label>
-                          <input value={formData.beneficiaryName} onChange={e => setField("beneficiaryName", e.target.value)} placeholder="Nom complet ou organisation"
-                            className="w-full px-3 py-2.5 bg-slate-50 dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-green-800/20 focus:border-green-800 transition-all" />
+                          <label htmlFor="cas-beneficiaryName" className="block text-xs font-bold text-slate-600 dark:text-zinc-400 uppercase tracking-wider mb-1.5">Nom du bénéficiaire <span className="text-red-500">*</span></label>
+                          <input id="cas-beneficiaryName" aria-required="true" aria-invalid={showErrors && !formData.beneficiaryName.trim()} value={formData.beneficiaryName} onChange={e => setField("beneficiaryName", e.target.value)} placeholder="Nom complet ou organisation"
+                            className="w-full px-3 py-2.5 bg-slate-50 dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-green-800/20 focus:border-green-800 transition-all aria-[invalid=true]:border-red-600 aria-[invalid=true]:bg-red-50 dark:aria-[invalid=true]:bg-red-950/20" />
                         </div>
                         <div>
-                          <label className="block text-xs font-bold text-slate-600 dark:text-zinc-400 uppercase tracking-wider mb-1.5">Téléphone</label>
-                          <input value={formData.beneficiaryPhone} onChange={e => setField("beneficiaryPhone", e.target.value)} placeholder="+243…"
+                          <label htmlFor="cas-beneficiaryPhone" className="block text-xs font-bold text-slate-600 dark:text-zinc-400 uppercase tracking-wider mb-1.5">Téléphone</label>
+                          <input id="cas-beneficiaryPhone" value={formData.beneficiaryPhone} onChange={e => setField("beneficiaryPhone", e.target.value)} placeholder="+243…"
                             className="w-full px-3 py-2.5 bg-slate-50 dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-green-800/20 focus:border-green-800 transition-all" />
                         </div>
                       </div>
                       <div>
-                        <label className="block text-xs font-bold text-slate-600 dark:text-zinc-400 uppercase tracking-wider mb-1.5">Description des faits <span className="text-red-500">*</span></label>
-                        <textarea value={formData.description} onChange={e => setField("description", e.target.value)}
-                          className="w-full min-h-[120px] px-4 py-3 bg-slate-50 dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-green-800/20 focus:border-green-800 transition-all resize-none"
+                        <label htmlFor="cas-description" className="block text-xs font-bold text-slate-600 dark:text-zinc-400 uppercase tracking-wider mb-1.5">Description des faits <span className="text-red-500">*</span></label>
+                        <textarea id="cas-description" aria-required="true" aria-invalid={showErrors && !formData.description.trim()} value={formData.description} onChange={e => setField("description", e.target.value)}
+                          className="w-full min-h-[120px] px-4 py-3 bg-slate-50 dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-green-800/20 focus:border-green-800 transition-all resize-none aria-[invalid=true]:border-red-600 aria-[invalid=true]:bg-red-50 dark:aria-[invalid=true]:bg-red-950/20"
                           placeholder="Décrivez les violations environnementales constatées…" />
                       </div>
                       <div>
-                        <label className="block text-xs font-bold text-slate-600 dark:text-zinc-400 uppercase tracking-wider mb-1.5">Actions engagées</label>
-                        <textarea value={formData.actionsTaken} onChange={e => setField("actionsTaken", e.target.value)}
+                        <label htmlFor="cas-actionsTaken" className="block text-xs font-bold text-slate-600 dark:text-zinc-400 uppercase tracking-wider mb-1.5">Actions engagées</label>
+                        <textarea id="cas-actionsTaken" value={formData.actionsTaken} onChange={e => setField("actionsTaken", e.target.value)}
                           className="w-full min-h-[80px] px-4 py-3 bg-slate-50 dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-green-800/20 focus:border-green-800 transition-all resize-none"
                           placeholder="Démarches ou mesures déjà prises…" />
                       </div>
@@ -474,34 +480,15 @@ export default function CliniqueClient({ locale, initialData, userRole }: { loca
                     <motion.div key="s3" initial={{ opacity:0,x:20 }} animate={{ opacity:1,x:0 }} exit={{ opacity:0,x:-20 }} className="space-y-4">
                       <h3 className="font-bold text-slate-700 dark:text-zinc-300">Attentes & Stratégie</h3>
                       <div>
-                        <label className="block text-xs font-bold text-slate-600 dark:text-zinc-400 uppercase tracking-wider mb-1.5">Attentes du bénéficiaire</label>
-                        <textarea value={formData.expectations} onChange={e => setField("expectations", e.target.value)}
+                        <label htmlFor="cas-expectations" className="block text-xs font-bold text-slate-600 dark:text-zinc-400 uppercase tracking-wider mb-1.5">Attentes du bénéficiaire</label>
+                        <textarea id="cas-expectations" value={formData.expectations} onChange={e => setField("expectations", e.target.value)}
                           className="w-full min-h-[120px] px-4 py-3 bg-slate-50 dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-green-800/20 focus:border-green-800 transition-all resize-none"
                           placeholder="Qu'est-ce que le bénéficiaire espère obtenir…" />
                       </div>
                     </motion.div>
                   )}
                 </AnimatePresence>
-              </div>
-
-              <div className="p-5 border-t border-slate-100 dark:border-zinc-800 bg-slate-50/50 dark:bg-zinc-950 flex justify-between items-center">
-                <button onClick={() => setFormStep(s => Math.max(1, s-1) as 1|2|3)} disabled={formStep === 1}
-                  className="px-5 py-2.5 text-slate-500 font-bold disabled:opacity-30 hover:bg-slate-100 dark:hover:bg-zinc-800 rounded-xl transition-colors">Précédent</button>
-                {formStep < 3
-                  ? <button onClick={() => setFormStep(s => Math.min(3, s+1) as 1|2|3)}
-                      className="px-6 py-2.5 bg-green-800 hover:bg-green-900 text-white font-bold rounded-xl flex items-center gap-2">
-                      Suivant <ChevronRight className="w-4 h-4" />
-                    </button>
-                  : <button onClick={handleSave} disabled={isSaving}
-                      className="px-8 py-2.5 bg-emerald-600 hover:bg-emerald-700 disabled:opacity-60 text-white font-bold rounded-xl flex items-center gap-2">
-                      {isSaving ? "Enregistrement…" : "Sauvegarder"}
-                    </button>
-                }
-              </div>
-            </motion.div>
-          </>
-        )}
-      </AnimatePresence>
+      </SidePanel>
     </div>
   );
 }

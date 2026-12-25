@@ -105,7 +105,7 @@ export default function AdminMediaCard({
         </div>
 
         {/* Overlay hover actions */}
-        <div className="absolute inset-0 bg-black/70 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col items-center justify-center gap-4 p-4">
+        <div className="absolute inset-0 bg-black/70 opacity-0 group-hover:opacity-100 focus-within:opacity-100 focus-visible:opacity-100 pointer-coarse:opacity-100 transition-opacity duration-300 flex flex-col items-center justify-center gap-4 p-4">
           <div className="text-center space-y-1 mb-2">
             <h3 className="text-white text-sm font-bold line-clamp-2">{media.title}</h3>
             <p className="text-white/60 text-xs">{formattedDate}</p>
