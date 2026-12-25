@@ -1,6 +1,7 @@
 "use server"
 
 import { db } from "@/lib/db";
+import { requireRole, EDITOR_ROLES } from "@/lib/authz";
 import { revalidatePath } from "next/cache";
 import { ApiResponse } from "@/types/api";
 import { withSafeAction } from "@/lib/safe-action";
@@ -9,6 +10,7 @@ import { GalleryImage } from "@prisma/client";
 
 export async function createGalleryImage(rawData: unknown): Promise<ApiResponse<GalleryImage>> {
   return withSafeAction("createGalleryImage", async () => {
+    await requireRole(EDITOR_ROLES);
     const data = galleryImageSchema.parse(rawData);
     const { src, category, featured, translations, files } = data;
 
@@ -35,6 +37,7 @@ export async function createGalleryImage(rawData: unknown): Promise<ApiResponse<
 
 export async function updateGalleryImage(rawData: unknown): Promise<ApiResponse<GalleryImage>> {
   return withSafeAction("updateGalleryImage", async () => {
+    await requireRole(EDITOR_ROLES);
     const data = updateGalleryImageSchema.parse(rawData);
     const { id, src, category, featured, translations, files } = data;
 
@@ -63,6 +66,7 @@ export async function updateGalleryImage(rawData: unknown): Promise<ApiResponse<
 
 export async function deleteGalleryImage(id: string): Promise<ApiResponse<{ id: string }>> {
   return withSafeAction("deleteGalleryImage", async () => {
+    await requireRole(EDITOR_ROLES);
     await db.galleryImage.delete({ where: { id } });
     revalidatePath("/[locale]/admin/gallery", "layout");
     revalidatePath("/[locale]/gallery", "layout");

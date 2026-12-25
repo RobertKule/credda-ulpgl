@@ -3,19 +3,34 @@ import { NextResponse } from "next/server";
 import { logger } from "@/lib/logger";
 import { db as prisma } from "@/lib/db";
 import bcrypt from "bcryptjs";
+import { z } from "zod";
+import { rateLimit, clientIp } from "@/lib/rate-limit";
 import { sendNewRequestAlert } from "@/services/mail-service";
+
+const registerSchema = z.object({
+  email: z.string().email().max(200),
+  password: z.string().min(8).max(200),
+  name: z.string().trim().min(2).max(120),
+  phone: z.string().max(40).nullish(),
+  organization: z.string().max(200).nullish(),
+  bio: z.string().max(5000).nullish(),
+});
 
 export async function POST(req: Request) {
   try {
-    const body = await req.json();
-    const { email, password, name, phone, organization, bio, requestedRole } = body;
-
-    if (!email || !password || !name) {
+    const limit = await rateLimit(`register:${clientIp(req.headers)}`, 5);
+    if (!limit.success) {
       return NextResponse.json(
-        { message: "Missing required fields" },
-        { status: 400 }
+        { message: "Trop de demandes. Veuillez réessayer dans 15 minutes." },
+        { status: 429 }
       );
     }
+
+    const parsed = registerSchema.safeParse(await req.json().catch(() => null));
+    if (!parsed.success) {
+      return NextResponse.json({ message: "Informations invalides ou incomplètes" }, { status: 400 });
+    }
+    const { email, password, name, phone, organization, bio } = parsed.data;
 
     // Check if user already exists
     const existingUser = await prisma.user.findUnique({

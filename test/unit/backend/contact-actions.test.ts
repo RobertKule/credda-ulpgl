@@ -11,9 +11,14 @@ vi.mock('@/services/mail-service', () => ({
   sendReplyNotification: vi.fn(),
 }));
 
+const session = vi.hoisted(() => ({ current: null as null | { user: { id: string; role: string } } }));
+vi.mock('@/lib/auth', () => ({ auth: async () => session.current }));
+vi.mock('next/headers', () => ({ headers: async () => new Headers() }));
+
 describe('Contact Actions', () => {
   beforeEach(() => {
     vi.clearAllMocks();
+    session.current = { user: { id: 'u1', role: 'ADMIN' } };
   });
 
   it('fails safely if zod parsing rejects contact payload', async () => {

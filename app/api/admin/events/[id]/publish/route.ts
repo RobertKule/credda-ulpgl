@@ -1,13 +1,14 @@
 import { NextRequest, NextResponse } from "next/server";
 import { revalidatePath } from "next/cache";
 import { auth } from "@/lib/auth";
+import { hasRole, EDITOR_ROLES } from "@/lib/authz";
 import { db } from "@/lib/db";
 
 type Props = { params: Promise<{ id: string }> };
 
 export async function PATCH(req: NextRequest, { params }: Props) {
   const session = await auth();
-  if (!session) {
+  if (!hasRole(session, EDITOR_ROLES)) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
 
@@ -33,6 +34,6 @@ export async function PATCH(req: NextRequest, { params }: Props) {
     return NextResponse.json(event);
   } catch (e: any) {
     console.error("PATCH event publish", e);
-    return NextResponse.json({ error: e.message || "Erreur serveur" }, { status: 500 });
+    return NextResponse.json({ error: "Erreur serveur" }, { status: 500 });
   }
 }

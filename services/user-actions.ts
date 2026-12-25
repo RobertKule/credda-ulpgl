@@ -10,6 +10,8 @@ import { SafeUser, Role, AccountStatus } from "@/types/user";
 import { auth } from "@/lib/auth";
 import bcrypt from "bcryptjs";
 import { uploadFile } from "@/lib/storage";
+import { requireSelf, requireRole } from "@/lib/authz";
+import { readUpload } from "@/lib/upload-validation";
 
 export async function createUser(rawData: unknown): Promise<ApiResponse<SafeUser>> {
   const session = await auth();
@@ -112,6 +114,7 @@ export async function updateUserRole(id: string, rawRole: unknown): Promise<ApiR
 
 export async function updateUserProfile(id: string, rawData: unknown): Promise<ApiResponse<SafeUser>> {
   return withSafeAction("updateUserProfile", async () => {
+    await requireSelf(id);
     const data = updateUserProfileSchema.parse(rawData);
     const updatedUser = await db.user.update({
       where: { id },
@@ -125,6 +128,7 @@ export async function updateUserProfile(id: string, rawData: unknown): Promise<A
 
 export async function updateUserPassword(id: string, rawData: unknown): Promise<ApiResponse<void>> {
   return withSafeAction("updateUserPassword", async () => {
+    await requireSelf(id);
     const { currentPassword, newPassword } = updateUserPasswordSchema.parse(rawData);
     const user = await db.user.findUnique({ where: { id } });
     if (!user) throw new Error("Utilisateur non trouvé");
@@ -142,11 +146,9 @@ export async function updateUserPassword(id: string, rawData: unknown): Promise<
 
 export async function uploadUserProfileImage(formData: FormData): Promise<{ url?: string; error?: string }> {
   try {
-    const file = formData.get("file") as File;
-    if (!file) return { error: "Aucun fichier sélectionné" };
-
-    const buffer = Buffer.from(await file.arrayBuffer());
-    const url = await uploadFile(buffer, file.name, file.type, "team");
+    await requireRole(["USER", "EDITOR", "ADMIN", "SUPERADMIN"]);
+    const file = await readUpload(formData.get("file"), ["image"]);
+    const url = await uploadFile(file.buffer, file.fileName, file.mimeType, "team");
     return { url };
   } catch (error: unknown) {
     return { error: error instanceof Error ? error.message : "Erreur inconnue" };

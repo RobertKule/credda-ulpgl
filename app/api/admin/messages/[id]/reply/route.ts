@@ -2,6 +2,8 @@
 import { NextRequest, NextResponse } from "next/server";
 import { db } from "@/lib/db";
 import { auth } from "@/lib/auth";
+import { hasRole, ADMIN_ROLES } from "@/lib/authz";
+import { escapeHtml } from "@/lib/escape";
 import { transporter, getMailSender } from "@/lib/mail";
 export const runtime = "nodejs";
 
@@ -11,7 +13,7 @@ export async function POST(
 ) {
   try {
     const session = await auth();
-    if (!session) {
+    if (!hasRole(session, ADMIN_ROLES)) {
       return NextResponse.json({ error: "Non autorisé" }, { status: 401 });
     }
 
@@ -74,15 +76,15 @@ export async function POST(
                 </div>
                 
                 <div class="content">
-                  <p>Bonjour <strong>${originalMessage.name}</strong>,</p>
+                  <p>Bonjour <strong>${escapeHtml(originalMessage.name)}</strong>,</p>
                   
                   <div class="message-box">
-                    <p style="margin:0;">${replyMessage.replace(/\n/g, '<br>')}</p>
+                    <p style="margin:0;">${escapeHtml(replyMessage).replace(/\n/g, '<br>')}</p>
                   </div>
                   
                   <div class="original">
                     <p style="margin:0 0 10px;"><strong>Votre message original :</strong></p>
-                    <p style="margin:0;">${originalMessage.message.replace(/\n/g, '<br>')}</p>
+                    <p style="margin:0;">${escapeHtml(originalMessage.message).replace(/\n/g, '<br>')}</p>
                   </div>
                   
                   <hr style="border:none; border-top:1px solid #e2e8f0; margin:30px 0;" />

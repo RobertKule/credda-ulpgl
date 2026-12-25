@@ -994,11 +994,14 @@ export default function UsersClient({
                       type="password"
                       value={userFormData.password}
                       onChange={e => setUserField("password", e.target.value)}
-                      placeholder="Laisser vide pour la valeur par défaut"
+                      required
+                      minLength={8}
+                      autoComplete="new-password"
+                      placeholder="8 caractères minimum"
                       className="w-full px-3.5 py-3 bg-slate-50 dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500/20 dark:text-white font-medium"
                     />
                     <span className="text-[10px] text-slate-400 mt-1 block">
-                      Valeur par défaut : <code>credda2026admin</code>
+                      À transmettre à la personne, qui le changera depuis son profil.
                     </span>
                   </div>
                 )}

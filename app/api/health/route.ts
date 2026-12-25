@@ -17,10 +17,10 @@ export async function GET() {
       provider: 'supabase',
       timestamp: new Date().toISOString(),
     })
-  } catch (e: any) {
+  } catch (e) {
+    console.error("[HEALTH]", e);
     return NextResponse.json({
       status: 'error',
-      message: e.message,
     }, { status: 500 })
   }
 }

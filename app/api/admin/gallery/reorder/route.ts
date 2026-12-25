@@ -2,13 +2,14 @@
 import { NextResponse } from "next/server";
 import { db } from "@/lib/db";
 import { auth } from "@/lib/auth";
+import { hasRole, EDITOR_ROLES } from "@/lib/authz";
 
 export const runtime = 'nodejs';
 
 export async function POST(request: Request) {
   try {
     const session = await auth();
-    if (!session) {
+    if (!hasRole(session, EDITOR_ROLES)) {
       return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
     }
 

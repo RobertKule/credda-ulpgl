@@ -5,16 +5,17 @@ import { revalidatePath } from "next/cache";
 import { uploadFile } from "@/lib/storage";
 import { optimizeImageBuffer } from "@/lib/optimize-image-server";
 import { Domain, ContentStatus } from "@prisma/client";
+import { z } from "zod";
+import { requireRole, EDITOR_ROLES } from "@/lib/authz";
+import { readUpload } from "@/lib/upload-validation";
 
 // ─── File Upload ─────────────────────────────────────────────────────────────
 export async function uploadPublicationMedia(formData: FormData): Promise<{ url?: string; error?: string }> {
   try {
-    const file = formData.get("file") as File;
-    if (!file) return { error: "Aucun fichier sélectionné" };
-
-    const buffer = Buffer.from(await file.arrayBuffer());
+    await requireRole(EDITOR_ROLES);
+    const file = await readUpload(formData.get("file"), ["image", "pdf"]);
     // Les images sont redimensionnées (1920 px max) et converties en WebP avant stockage.
-    const img = await optimizeImageBuffer(buffer, file.name, file.type);
+    const img = await optimizeImageBuffer(file.buffer, file.fileName, file.mimeType);
     const url = await uploadFile(img.buffer, img.fileName, img.mimeType, "publications");
     return { url };
   } catch (error: unknown) {
@@ -35,6 +36,18 @@ export interface PublicationFormData {
   /** Date de publication choisie dans l'administration (AAAA-MM-JJ). */
   publishedAt?: string | null;
 }
+
+const publicationSchema = z.object({
+  title: z.string().trim().min(1, "Titre requis").max(300),
+  type: z.nativeEnum(Domain),
+  categorySlug: z.string().trim().min(1, "Catégorie requise").max(120),
+  shortDescription: z.string().max(2000),
+  content: z.string().max(500_000),
+  status: z.nativeEnum(ContentStatus),
+  imageUrl: z.string().max(2000).regex(/^(https?:\/\/|\/)/).optional(),
+  pdfUrl: z.string().max(2000).regex(/^(https?:\/\/|\/)/).optional(),
+  publishedAt: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).nullish(),
+});
 
 // ─── Helpers ─────────────────────────────────────────────────────────────────
 function slugify(text: string): string {
@@ -68,7 +81,9 @@ async function findOrCreateCategory(slug: string, name: string) {
 }
 
 // ─── Create Article ──────────────────────────────────────────────────────────
-export async function createArticleAction(data: PublicationFormData) {
+export async function createArticleAction(input: PublicationFormData) {
+  await requireRole(EDITOR_ROLES);
+  const data = publicationSchema.parse(input);
   const slug = `${slugify(data.title)}-${Date.now()}`;
   const catSlug = slugify(data.categorySlug);
 
@@ -118,8 +133,10 @@ export async function createArticleAction(data: PublicationFormData) {
 // ─── Update Article ──────────────────────────────────────────────────────────
 export async function updateArticleAction(
   id: string,
-  data: PublicationFormData
+  input: PublicationFormData
 ) {
+  await requireRole(EDITOR_ROLES);
+  const data = publicationSchema.parse(input);
   const catSlug = slugify(data.categorySlug);
   const category = await findOrCreateCategory(catSlug, data.categorySlug);
 
@@ -163,6 +180,7 @@ export async function updateArticleAction(
 
 // ─── Delete Article ──────────────────────────────────────────────────────────
 export async function deleteArticleAction(id: string) {
+  await requireRole(EDITOR_ROLES);
   await db.article.delete({ where: { id } });
   revalidatePath("/", "layout");
   return { success: true };

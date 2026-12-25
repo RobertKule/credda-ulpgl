@@ -1,7 +1,9 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { auth } from "@/lib/auth";
+import { hasRole, EDITOR_ROLES } from "@/lib/authz";
 import { uploadFile } from "@/lib/storage";
+import { detectMime } from "@/lib/upload-validation";
 
 // --- Configuration de la Route ---
 // Sur Vercel Free, la limite de taille du corps de la requête est de 4.5MB.
@@ -15,7 +17,8 @@ const ACCEPTED_IMAGE_TYPES = ["image/jpeg", "image/png", "image/webp", "image/gi
 const ACCEPTED_PDF_TYPES = ["application/pdf"];
 
 // Définition du type attendu par uploadFile pour éviter l'erreur TS
-type AllowedFolders = "articles" | "events" | "gallery" | "team" | "publications";
+const ALLOWED_FOLDERS = ["articles", "events", "gallery", "team", "publications"] as const;
+type AllowedFolders = (typeof ALLOWED_FOLDERS)[number];
 
 // --- Zod schemas ---
 const imageSchema = z.object({
@@ -48,7 +51,7 @@ const pdfSchema = z.object({
 
 export async function POST(request: Request): Promise<NextResponse> {
   const session = await auth();
-  if (!session) {
+  if (!hasRole(session, EDITOR_ROLES)) {
     return NextResponse.json({ error: "Non autorisé. Veuillez vous connecter." }, { status: 401 });
   }
 
@@ -92,9 +95,14 @@ export async function POST(request: Request): Promise<NextResponse> {
     const file = validation.data.file;
     const arrayBuffer = await file.arrayBuffer();
     const buffer = Buffer.from(arrayBuffer);
+    if (detectMime(buffer) !== file.type) {
+      return NextResponse.json({ error: "Le contenu du fichier ne correspond pas à son format." }, { status: 400 });
+    }
 
     // 3. Correction de l'erreur TS2345 (Le Type Casting)
-    const targetFolder = (isPdf ? "publications" : folder) as AllowedFolders;
+    const targetFolder: AllowedFolders = isPdf
+      ? "publications"
+      : ALLOWED_FOLDERS.find((name) => name === folder) ?? "gallery";
 
     const url = await uploadFile(
       buffer,

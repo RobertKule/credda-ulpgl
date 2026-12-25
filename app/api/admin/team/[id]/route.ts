@@ -2,11 +2,12 @@
 import { db } from "@/lib/db";
 import { NextResponse } from "next/server";
 import { auth } from "@/lib/auth";
+import { hasRole, ADMIN_ROLES } from "@/lib/authz";
 
 export async function PATCH(req: Request, { params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
   const session = await auth();
-  if (!session) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  if (!hasRole(session, ADMIN_ROLES)) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
 
   try {
     const { email, image, translations } = await req.json();
@@ -40,7 +41,7 @@ export async function PATCH(req: Request, { params }: { params: Promise<{ id: st
 export async function DELETE(req: Request, { params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
   const session = await auth();
-  if (!session) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  if (!hasRole(session, ADMIN_ROLES)) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
 
   try {
     await db.member.delete({ where: { id } });

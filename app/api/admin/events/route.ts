@@ -1,11 +1,12 @@
 import { NextResponse } from "next/server";
 import { revalidatePath } from "next/cache";
 import { auth } from "@/lib/auth";
+import { hasRole, EDITOR_ROLES } from "@/lib/authz";
 import { db } from "@/lib/db";
 
 export async function GET() {
   const session = await auth();
-  if (!session) {
+  if (!hasRole(session, EDITOR_ROLES)) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
 
@@ -18,7 +19,7 @@ export async function GET() {
 
 export async function POST(req: Request) {
   const session = await auth();
-  if (!session) {
+  if (!hasRole(session, EDITOR_ROLES)) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
 
@@ -57,6 +58,6 @@ export async function POST(req: Request) {
     return NextResponse.json(event, { status: 201 });
   } catch (e: any) {
     console.error("POST /api/admin/events", e);
-    return NextResponse.json({ error: e.message || "Erreur serveur" }, { status: 500 });
+    return NextResponse.json({ error: "Erreur serveur" }, { status: 500 });
   }
 }

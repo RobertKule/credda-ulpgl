@@ -9,6 +9,19 @@ import bcrypt from "bcryptjs";
 const ALLOWED_ROLES = ["ADMIN", "SUPERADMIN"];
 
 import { Role, AccountStatus } from "@prisma/client";
+import { requireRole, ADMIN_ROLES } from "@/lib/authz";
+import { readUpload } from "@/lib/upload-validation";
+
+/** Seul un SUPERADMIN peut créer, modifier ou supprimer un compte SUPERADMIN. */
+async function assertCanManage(actorRole: string, target: { userId?: string; role?: string }) {
+  if (actorRole === "SUPERADMIN") return;
+  const current = target.userId
+    ? await db.user.findUnique({ where: { id: target.userId }, select: { role: true } })
+    : null;
+  if (target.role === "SUPERADMIN" || current?.role === "SUPERADMIN") {
+    throw new Error("Accès non autorisé");
+  }
+}
 
 export async function getUsersAndTeam() {
   const session = await auth();
@@ -43,14 +56,17 @@ export async function createUserAccount(data: {
   if (!session?.user || !ALLOWED_ROLES.includes(session.user.role)) {
     throw new Error("Accès non autorisé");
   }
+  await assertCanManage(session.user.role, { role: data.role });
 
   const exists = await db.user.findUnique({ where: { email: data.email } });
   if (exists) {
     throw new Error("Cette adresse e-mail est déjà utilisée.");
   }
 
-  const rawPassword = data.password || "credda2026admin";
-  const hashedPassword = await bcrypt.hash(rawPassword, 10);
+  if (!data.password || data.password.length < 8) {
+    throw new Error("Choisissez un mot de passe d'au moins 8 caractères.");
+  }
+  const hashedPassword = await bcrypt.hash(data.password, 12);
 
   await db.user.create({
     data: {
@@ -76,6 +92,7 @@ export async function updateUserAccount(userId: string, data: {
   if (!session?.user || !ALLOWED_ROLES.includes(session.user.role)) {
     throw new Error("Accès non autorisé");
   }
+  await assertCanManage(session.user.role, { userId, role: data.role });
 
   await db.user.update({
     where: { id: userId },
@@ -96,6 +113,7 @@ export async function updateUserRole(userId: string, role: "SUPERADMIN" | "ADMIN
   if (!session?.user || !ALLOWED_ROLES.includes(session.user.role)) {
     throw new Error("Accès non autorisé");
   }
+  await assertCanManage(session.user.role, { userId, role });
 
   await db.user.update({
     where: { id: userId },
@@ -111,6 +129,7 @@ export async function updateUserStatus(userId: string, status: "PENDING" | "APPR
   if (!session?.user || !ALLOWED_ROLES.includes(session.user.role)) {
     throw new Error("Accès non autorisé");
   }
+  await assertCanManage(session.user.role, { userId });
 
   await db.user.update({
     where: { id: userId },
@@ -132,6 +151,7 @@ export async function deleteUserAccount(userId: string) {
   if (!session?.user || !ALLOWED_ROLES.includes(session.user.role)) {
     throw new Error("Accès non autorisé");
   }
+  await assertCanManage(session.user.role, { userId });
 
   if (session.user.id === userId) {
     throw new Error("Vous ne pouvez pas supprimer votre propre compte");
@@ -147,11 +167,9 @@ export async function deleteUserAccount(userId: string) {
 
 export async function uploadTeamMemberImage(formData: FormData): Promise<{ url?: string; error?: string }> {
   try {
-    const file = formData.get("file") as File;
-    if (!file) return { error: "Aucun fichier sélectionné" };
-
-    const buffer = Buffer.from(await file.arrayBuffer());
-    const url = await uploadFile(buffer, file.name, file.type, "team");
+    await requireRole(ADMIN_ROLES);
+    const file = await readUpload(formData.get("file"), ["image"]);
+    const url = await uploadFile(file.buffer, file.fileName, file.mimeType, "team");
     return { url };
   } catch (error: unknown) {
     return { error: error instanceof Error ? error.message : "Erreur inconnue" };

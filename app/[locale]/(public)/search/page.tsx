@@ -4,12 +4,13 @@ import { Badge } from "@/components/ui/badge";
 import { Link } from "@/navigation";
 import { FileText, BookOpen, User, ChevronRight, SearchX } from "lucide-react";
 import { getTranslations } from "next-intl/server";
+import { escapeHtml, escapeRegExp } from "@/lib/escape";
 import { FormattedHTML } from "@/components/ui/FormattedHTML";
 
 // Fonction utilitaire pour surligner le texte
 function Highlight({ text, query }: { text: string; query: string }) {
   if (!query) return <span>{text}</span>;
-  const parts = text.split(new RegExp(`(${query})`, "gi"));
+  const parts = text.split(new RegExp(`(${escapeRegExp(query)})`, "gi"));
   return (
     <span>
       {parts.map((part, i) =>
@@ -26,10 +27,11 @@ export default async function SearchResultsPage({
   searchParams
 }: {
   params: Promise<{ locale: string }>;
-  searchParams: Promise<{ q: string }>;
+  searchParams: Promise<{ q?: string | string[] }>;
 }) {
   const { locale } = await params;
-  const { q: query } = await searchParams;
+  const { q } = await searchParams;
+  const query = (Array.isArray(q) ? q[0] : q ?? "").slice(0, 100);
   const t = await getTranslations({ locale, namespace: 'SearchPage' });
 
   const results = await searchEverything(query, locale);
@@ -43,7 +45,7 @@ export default async function SearchResultsPage({
             {t('header.badge')}
           </Badge>
           <FormattedHTML
-            html={t.raw('header.title').replace('{query}', query)}
+            html={t.raw('header.title').replace('{query}', () => escapeHtml(query))}
             as="h1"
             className="text-4xl md:text-6xl font-serif font-bold text-slate-900"
           />

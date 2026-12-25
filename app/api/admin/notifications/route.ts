@@ -1,10 +1,11 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/db";
 import { auth } from "@/lib/auth";
+import { hasRole, ADMIN_ROLES } from "@/lib/authz";
 
 export async function GET() {
   const session = await auth();
-  if (!session) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  if (!hasRole(session, ADMIN_ROLES)) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
 
   try {
     const unreadMessagesCount = await prisma.contactMessage.count({
