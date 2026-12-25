@@ -230,6 +230,7 @@ export default function CreddaIdentityScene() {
   const rootRef = useRef<HTMLDivElement>(null);
   const flyerRef = useRef<HTMLDivElement>(null);
   const cardRef = useRef<HTMLDivElement>(null);
+  const solidRef = useRef<HTMLDivElement>(null);
   const personRef = useRef<HTMLDivElement>(null);
   const guideRef = useRef<SVGSVGElement>(null);
   const bubbleRef = useRef<HTMLDivElement>(null);
@@ -311,6 +312,15 @@ export default function CreddaIdentityScene() {
 
       /* --- Progression dans la scène épinglée --- */
       const P = clamp(-rc.top / Math.max(1, rc.height - vh));
+
+      /* --- La carte en volume : un tour complet en venant du hero, un autre quand
+             la réponse arrive, et un léger balancement entre les deux --- */
+      if (solidRef.current) {
+        const S = Math.max(1, sy + rc.top);
+        const spin = 360 * seg(sy / S, 0.12, 0.92) + 360 * seg(P, 0.12, 0.25);
+        const sway = Math.sin(P * Math.PI * 4) * 16 * (1 - seg(P, 0.96, 1));
+        solidRef.current.style.transform = `rotateX(${Math.sin(clamp(sy / S) * Math.PI) * 14}deg) rotateY(${spin + sway}deg)`;
+      }
 
       // Anneaux derrière la carte
       if (ringsRef.current) ringsRef.current.style.opacity = String(seg(P, 0, 0.06) * (1 - seg(P, 0.94, 1)));
@@ -558,7 +568,22 @@ export default function CreddaIdentityScene() {
 
       {/* La carte voyageuse : même composant que celui du hero, positionnée au défilement */}
       <div ref={flyerRef} style={{ visibility: "hidden" }} className="pointer-events-none fixed left-0 top-0 z-[26] will-change-transform">
-        <IdentityCard ref={cardRef} />
+        {/* Un vrai objet : une face, un dos, et des couches qui font l'épaisseur */}
+        <div className="[perspective:900px]">
+          <div ref={solidRef} className="relative [transform-origin:50%_50%_-9px] [transform-style:preserve-3d]">
+            {[-18, -15, -12, -9, -6, -3].map((z) => (
+              <span key={z} aria-hidden className="absolute inset-0 rounded-md bg-[#14532D]" style={{ transform: `translateZ(${z}px)` }} />
+            ))}
+            <span
+              aria-hidden
+              className="absolute inset-0 flex items-center justify-center rounded-md bg-[#166534] font-serif text-3xl font-semibold tracking-[-0.03em] text-white [backface-visibility:hidden]"
+              style={{ transform: "translateZ(-19px) rotateY(180deg)" }}
+            >
+              CREDDA
+            </span>
+            <IdentityCard ref={cardRef} className="relative !bg-background" />
+          </div>
+        </div>
       </div>
     </section>
   );
