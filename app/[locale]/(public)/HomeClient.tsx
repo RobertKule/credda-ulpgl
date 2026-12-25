@@ -9,6 +9,7 @@ const PartnerSection = dynamic(() => import("@/components/home/PartnerSection"))
 const CreddaIdentityScene = dynamic(() => import("@/components/home/CreddaIdentityScene"));
 const StatsSection = dynamic(() => import("@/components/home/StatsSection"));
 const PiliersSection = dynamic(() => import("@/components/home/PiliersSection"));
+const FilmSection = dynamic(() => import("@/components/home/FilmSection"));
 const FeaturedResearch = dynamic(() => import("@/components/home/FeaturedResearch"));
 const GalleryGrid = dynamic(() => import("@/components/home/GalleryGrid"));
 const AboutJourney = dynamic(() => import("@/components/about/AboutJourney"));
@@ -94,10 +95,11 @@ export default function HomeClient({
           />
         </div>
 
-        {/* 3. NOS 4 PILIERS D'ACTION */}
-        <section className="relative z-20">
+        {/* 3. LES SERVICES, racontés au fil du défilement, puis le film */}
+        <div className="relative z-20">
           <PiliersSection />
-        </section>
+          <FilmSection />
+        </div>
 
         {/* 4. PUBLICATIONS & TRAVAUX DE RECHERCHE */}
         <section

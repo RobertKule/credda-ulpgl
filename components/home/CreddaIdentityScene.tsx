@@ -1,9 +1,9 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { useReducedMotion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import { useTranslations } from "next-intl";
+import { usePrefersReducedMotion } from "@/lib/use-reduced-motion";
 import { Link } from "@/navigation";
 import IdentityCard from "@/components/home/IdentityCard";
 
@@ -206,7 +206,7 @@ export function Guide({ svgRef }: { svgRef: React.Ref<SVGSVGElement> }) {
 
 export default function CreddaIdentityScene() {
   const t = useTranslations("HomePage.scene");
-  const reduce = useReducedMotion();
+  const reduce = usePrefersReducedMotion();
 
   const rootRef = useRef<HTMLDivElement>(null);
   const flyerRef = useRef<HTMLDivElement>(null);
@@ -406,7 +406,7 @@ export default function CreddaIdentityScene() {
       <p className="sr-only">{t("sr")}</p>
 
       {/* Hauteur de défilement de la scène : le contenu reste épinglé pendant ce temps */}
-      <div ref={rootRef} className="relative h-[620vh]">
+      <div ref={rootRef} className="relative h-[480vh]">
         <div className="sticky top-0 h-screen overflow-hidden border-y border-border/60 bg-gradient-to-b from-background via-primary/[0.05] to-background dark:border-border/15">
           {/* Fond : trame fine et halos verts */}
           <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(rgba(22,101,52,0.06)_1px,transparent_1px),linear-gradient(90deg,rgba(22,101,52,0.06)_1px,transparent_1px)] bg-[size:64px_64px] [mask-image:radial-gradient(ellipse_at_50%_45%,black,transparent_75%)]" />

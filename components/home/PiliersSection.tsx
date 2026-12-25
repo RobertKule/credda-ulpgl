@@ -1,72 +1,170 @@
 "use client";
 
+import { useRef } from "react";
 import Image from "next/image";
-import { m as motion } from "framer-motion";
+import { m as motion, useScroll, useSpring, useTransform, type MotionValue } from "framer-motion";
 import { useTranslations } from "next-intl";
-import { FolderKanban, BarChart3, GraduationCap, Network } from "lucide-react";
-import OrbitDiagram from "@/components/shared/OrbitDiagram";
+import { usePrefersReducedMotion } from "@/lib/use-reduced-motion";
 
-const EASE = [0.22, 1, 0.36, 1] as const;
-const ICONS = [FolderKanban, BarChart3, GraduationCap, Network];
+interface Pilier {
+  title: string;
+  desc: string;
+}
+
+/** Une vraie photo du centre par service, dans l'ordre des textes. */
+const PHOTOS = [
+  { src: "/images/foret.jpeg", position: "50% 35%" },
+  { src: "/images/recheche.webp", position: "60% 40%" },
+  { src: "/images/about/gouvernement1.jpg", position: "50% 45%" },
+  { src: "/images/hero/surlaClinique.jpg", position: "45% 60%" },
+];
+
+/** Part du défilement réservée à l'ouverture de la photo ; le reste se partage entre les services. */
+const OPEN = 0.18;
+const startOf = (i: number, n: number) => OPEN + (i * (1 - OPEN)) / n;
 
 /**
- * Les quatre services du CREDDA, présentés sur le diagramme rotatif.
- * La photographie reste en fond mais elle est floutée et assombrie : les
- * textes blancs posés dessus restent lisibles. Au centre du cercle, le
- * texte « 4 piliers » remplace les logos.
+ * « Concrètement, ils font quoi ? » : la photo s'ouvre jusqu'à remplir l'écran,
+ * puis chaque service prend sa place au fil du défilement. Le défilement reste
+ * celui du navigateur ; seules l'opacité, l'échelle et la découpe changent.
  */
 export default function PiliersSection() {
   const t = useTranslations("HomePage.piliers");
-  const items = t.raw("items") as { title: string; desc: string }[];
+  const items = (t.raw("items") as Pilier[]).slice(0, PHOTOS.length);
+  const reduce = usePrefersReducedMotion();
+
+  return reduce ? <StaticPiliers items={items} title={t("title")} subtitle={t("subtitle")} /> : (
+    <PiliersScene items={items} title={t("title")} subtitle={t("subtitle")} />
+  );
+}
+
+function PiliersScene({ items, title, subtitle }: { items: Pilier[]; title: string; subtitle: string }) {
+  const ref = useRef<HTMLElement>(null);
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end end"] });
+  // Progression amortie : le mouvement glisse sans que le défilement soit détourné.
+  // Elle évite aussi que le navigateur anime seul l'opacité, mal calée sur une zone épinglée.
+  const p = useSpring(scrollYProgress, { stiffness: 220, damping: 40, mass: 0.4 });
+
+  const clip = useTransform(p, [0, OPEN * 0.85], ["inset(44% 14% 8% 14% round 20px)", "inset(0% 0% 0% 0% round 0px)"]);
+  const zoom = useTransform(p, [0, OPEN], [1.25, 1]);
+  const headOpacity = useTransform(p, [0, OPEN * 0.45], [1, 0]);
+  const headY = useTransform(p, [0, OPEN * 0.45], [0, -60]);
+  const shade = useTransform(p, [OPEN * 0.5, OPEN], [0, 1]);
+
+  const goTo = (i: number) => {
+    const el = ref.current;
+    if (!el) return;
+    const top = el.getBoundingClientRect().top + window.scrollY;
+    const at = startOf(i, items.length) + (0.5 * (1 - OPEN)) / items.length;
+    window.scrollTo({ top: top + at * (el.offsetHeight - window.innerHeight), behavior: "smooth" });
+  };
 
   return (
-    <section id="services" className="relative overflow-hidden border-y border-border py-24 dark:border-border/15 lg:py-36">
-      {/* Photographie floutée, puis voile sombre. Elle dépasse en bas : la bande de
-          légende incrustée dans la photo reste hors de la section. */}
-      <div className="pointer-events-none absolute inset-x-0 top-0 -bottom-24" aria-hidden>
-        <Image
-          src="/images/arbres/arbresl.jpg"
-          alt=""
-          fill
-          sizes="100vw"
-          quality={60}
-          className="scale-110 object-cover blur-[7px]"
-        />
-        <div className="absolute inset-0 bg-[#08150E]/65 dark:bg-[#040D06]/78" />
-      </div>
-
-      <div className="container relative z-10 mx-auto max-w-6xl px-6">
-        {/* En-tête centré */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.7, ease: EASE }}
-          className="mx-auto mb-14 flex max-w-3xl flex-col items-center text-center"
-        >
-          <span className="rounded-full bg-primary px-4 py-1.5 text-[12px] font-bold uppercase tracking-[0.18em] text-white shadow-lg shadow-black/40">
-            {t("badge")}
-          </span>
-          <h2 className="mt-6 font-serif text-4xl font-bold leading-tight text-white md:text-5xl lg:text-6xl">{t("title")}</h2>
-          <p className="mt-5 max-w-2xl text-base font-light leading-relaxed text-white/75 md:text-lg">{t("subtitle")}</p>
+    <section ref={ref} id="services" aria-labelledby="services-titre" className="relative h-[480vh] bg-background">
+      <div className="sticky top-0 h-svh overflow-hidden">
+        <motion.div style={{ opacity: headOpacity, y: headY }} className="absolute inset-x-0 top-[16%] z-0 px-6 text-center">
+          <h2 id="services-titre" className="font-serif text-4xl font-bold leading-tight text-foreground sm:text-5xl lg:text-7xl">
+            {title}
+          </h2>
+          <p className="mx-auto mt-4 max-w-xl text-base leading-relaxed text-muted-foreground lg:text-lg">{subtitle}</p>
         </motion.div>
 
-        <OrbitDiagram
-          onImage
-          items={items}
-          icons={ICONS}
-          idleTitle={t("idleTitle")}
-          idleHint={t("hint")}
-          headingLevel="h3"
-          hub={
-            <>
-              <span className="font-serif text-5xl font-black leading-none sm:text-6xl">{t("hubNumber")}</span>
-              <span className="mt-1 max-w-[80%] text-[10px] font-bold uppercase leading-tight tracking-[0.18em] text-white/85 sm:text-[11px]">
-                {t("hubLabel")}
-              </span>
-            </>
-          }
-        />
+        <motion.div style={{ clipPath: clip }} className="absolute inset-0 z-10 bg-[#07150C]">
+          <motion.div style={{ scale: zoom }} className="absolute inset-0">
+            {items.map((item, i) => (
+              <Photo key={item.title} index={i} count={items.length} progress={p} />
+            ))}
+          </motion.div>
+          <motion.div
+            aria-hidden
+            style={{ opacity: shade }}
+            className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/50 to-black/10 lg:bg-gradient-to-r lg:from-black/85 lg:via-black/55 lg:to-black/5"
+          />
+        </motion.div>
+
+        <motion.div style={{ opacity: shade }} className="absolute inset-0 z-20 text-white">
+          <div className="mx-auto flex h-full max-w-7xl flex-col justify-end px-6 pb-24 lg:justify-center lg:px-16 lg:pb-0">
+            <ol className="grid">
+              {items.map((item, i) => (
+                <Texte key={item.title} item={item} index={i} count={items.length} progress={p} />
+              ))}
+            </ol>
+            <div className="mt-8 flex max-w-xl gap-3 lg:mt-12">
+              {items.map((item, i) => (
+                <Repere key={item.title} label={item.title} index={i} count={items.length} progress={p} onClick={() => goTo(i)} />
+              ))}
+            </div>
+          </div>
+        </motion.div>
+      </div>
+    </section>
+  );
+}
+
+function Photo({ index, count, progress }: { index: number; count: number; progress: MotionValue<number> }) {
+  const start = startOf(index, count);
+  const end = startOf(index + 1, count);
+  // Chaque photo recouvre la précédente, puis recule doucement tant que son texte est lu.
+  const opacity = useTransform(progress, [start - 0.03, start + 0.03], [index === 0 ? 1 : 0, 1]);
+  const scale = useTransform(progress, [start - 0.03, end], [1.14, 1]);
+  return (
+    <motion.div style={{ opacity, scale }} className="absolute inset-0 will-change-transform">
+      <Image src={PHOTOS[index].src} alt="" fill sizes="(orientation: portrait) 180vw, 100vw" className="object-cover" style={{ objectPosition: PHOTOS[index].position }} />
+    </motion.div>
+  );
+}
+
+function Texte({ item, index, count, progress }: { item: Pilier; index: number; count: number; progress: MotionValue<number> }) {
+  const start = startOf(index, count);
+  const end = startOf(index + 1, count);
+  const last = index === count - 1;
+  const range = [start - 0.005, start + 0.04, end - 0.04, end - 0.005];
+  const opacity = useTransform(progress, range, [0, 1, 1, last ? 1 : 0]);
+  const y = useTransform(progress, range, [48, 0, 0, last ? 0 : -48]);
+  return (
+    <motion.li style={{ opacity, y }} className="col-start-1 row-start-1 max-w-2xl self-end">
+      <h3 className="font-serif text-3xl font-bold leading-[1.12] sm:text-4xl lg:text-6xl">{item.title}</h3>
+      <p className="mt-4 max-w-xl text-base leading-relaxed text-white/90 lg:mt-6 lg:text-xl">{item.desc}</p>
+    </motion.li>
+  );
+}
+
+function Repere({ label, index, count, progress, onClick }: { label: string; index: number; count: number; progress: MotionValue<number>; onClick: () => void }) {
+  const scaleX = useTransform(progress, [startOf(index, count), startOf(index + 1, count)], [0, 1]);
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      aria-label={label}
+      className="group flex-1 py-4 focus:outline-none"
+    >
+      <span className="block h-1 overflow-hidden rounded-full bg-white/30 transition-colors group-hover:bg-white/50 group-focus-visible:ring-2 group-focus-visible:ring-white">
+        <motion.span style={{ scaleX }} className="block h-full origin-left bg-white" />
+      </span>
+    </button>
+  );
+}
+
+/** Mouvement réduit : les mêmes photos et textes, simplement l'un après l'autre. */
+function StaticPiliers({ items, title, subtitle }: { items: Pilier[]; title: string; subtitle: string }) {
+  return (
+    <section id="services" aria-labelledby="services-titre" className="bg-background px-6 py-20 lg:py-28">
+      <div className="mx-auto max-w-6xl">
+        <h2 id="services-titre" className="font-serif text-4xl font-bold text-foreground lg:text-6xl">{title}</h2>
+        <p className="mt-4 max-w-xl text-lg text-muted-foreground">{subtitle}</p>
+        <ol className="mt-12 space-y-12">
+          {items.map((item, i) => (
+            <li key={item.title} className="grid items-center gap-6 md:grid-cols-2 md:gap-12">
+              <div className="relative aspect-[3/2] overflow-hidden rounded-2xl">
+                <Image src={PHOTOS[i].src} alt="" fill sizes="(max-width: 768px) 100vw, 50vw" className="object-cover" />
+              </div>
+              <div>
+                <h3 className="font-serif text-2xl font-bold text-foreground lg:text-3xl">{item.title}</h3>
+                <p className="mt-3 leading-relaxed text-muted-foreground">{item.desc}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
       </div>
     </section>
   );

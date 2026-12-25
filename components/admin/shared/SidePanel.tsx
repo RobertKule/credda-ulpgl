@@ -123,7 +123,6 @@ export default function SidePanel({
             animate={{ x: 0 }}
             exit={{ x: "100%" }}
             transition={{ type: "tween", duration: 0.42, ease: [0.22, 1, 0.36, 1] }}
-            data-lenis-prevent
             className="fixed inset-y-0 right-0 z-[111] flex w-full flex-col bg-white shadow-2xl outline-none dark:bg-zinc-950 lg:w-[70vw]"
           >
             <header className="flex shrink-0 items-center justify-between gap-4 border-b border-slate-200 px-5 py-4 dark:border-zinc-800 sm:px-8">

@@ -6,6 +6,7 @@ import SafeImage from "@/components/ui/SafeImage";
 import { stripMarkdown } from "@/lib/markdown-text";
 import { Link } from "@/navigation";
 import { useTranslations } from "next-intl";
+import { usePrefersReducedMotion } from "@/lib/use-reduced-motion";
 import { ArrowRight, ChevronDown } from "lucide-react";
 import {
   m as motion,
@@ -110,7 +111,34 @@ function Header() {
  * sens inverse. Sans animation (mouvement réduit), c'est une simple grille.
  */
 export default function TeamSection({ team }: { team: TeamMember[] }) {
-  const reduce = useReducedMotion();
+  const reduce = usePrefersReducedMotion();
+  if (!team || team.length === 0) return null;
+  const displayTeam = team.slice(0, 4);
+
+  if (reduce) {
+    return (
+      <div className="w-full">
+        <Header />
+        <div className="mt-12 grid grid-cols-2 gap-6 lg:grid-cols-4 lg:gap-8">
+          {displayTeam.map((member, idx) => (
+            <Link key={member.slug ?? idx} href={`/team/${member.slug}`} className="group block">
+              <div className="relative aspect-[4/5] overflow-hidden rounded-lg bg-muted/50">
+                <SafeImage src={member.image} fallbackSrc="/images/director3.webp" alt={member.name} fill sizes="25vw" className="object-cover object-top" />
+              </div>
+              <p className="mt-3 font-medium text-foreground">{member.name}</p>
+              <p className="line-clamp-2 break-words text-[13px] text-muted-foreground">{stripMarkdown(member.translations?.[0]?.role)}</p>
+            </Link>
+          ))}
+        </div>
+      </div>
+    );
+  }
+
+  return <TeamScene displayTeam={displayTeam} />;
+}
+
+/** À part : le suivi du défilement exige que son élément soit toujours affiché. */
+function TeamScene({ displayTeam }: { displayTeam: TeamMember[] }) {
   const tCue = useTranslations("HomePage.hero");
   const ref = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end end"] });
@@ -138,28 +166,6 @@ export default function TeamSection({ team }: { team: TeamMember[] }) {
     document
       .getElementById("testimonials")
       ?.scrollIntoView({ behavior: "smooth", block: "start" });
-
-  if (!team || team.length === 0) return null;
-  const displayTeam = team.slice(0, 4);
-
-  if (reduce) {
-    return (
-      <div className="w-full">
-        <Header />
-        <div className="mt-12 grid grid-cols-2 gap-6 lg:grid-cols-4 lg:gap-8">
-          {displayTeam.map((member, idx) => (
-            <Link key={member.slug ?? idx} href={`/team/${member.slug}`} className="group block">
-              <div className="relative aspect-[4/5] overflow-hidden rounded-lg bg-muted/50">
-                <SafeImage src={member.image} fallbackSrc="/images/director3.webp" alt={member.name} fill sizes="25vw" className="object-cover object-top" />
-              </div>
-              <p className="mt-3 font-medium text-foreground">{member.name}</p>
-              <p className="line-clamp-2 break-words text-[13px] text-muted-foreground">{stripMarkdown(member.translations?.[0]?.role)}</p>
-            </Link>
-          ))}
-        </div>
-      </div>
-    );
-  }
 
   return (
     <div ref={ref} data-team-scene className="relative h-[280vh]">
