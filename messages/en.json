@@ -1343,75 +1343,54 @@
     }
   },
   "RequestAccessPage": {
-    "header": {
-      "title": "Request Access",
-      "subtitle": "Institutional Portal"
-    },
-    "stepper": {
-      "step1": "Welcome",
-      "step2": "Information",
-      "step3": "Security",
-      "step4": "Review"
-    },
-    "step_welcome": {
-      "title": "Access Request",
-      "subtitle": "Welcome to the CREDDA-ULPGL institutional space",
-      "description": "Your account request will be analyzed and validated by our administration.",
-      "continue": "Continue"
-    },
-    "step_personal": {
-      "title": "Personal Information",
-      "fullName": "Full Name",
-      "fullNamePlaceholder": "Enter your full name",
-      "email": "Email Address",
-      "emailPlaceholder": "name@example.com",
-      "phone": "Phone Number",
-      "phonePlaceholder": "+243 9...",
-      "roleLabel": "Requested Role",
-      "roles": {
-        "researcher": "Researcher",
-        "student": "Student",
-        "admin": "Administration",
-        "partner": "Partner",
-        "clinic": "Legal Clinic",
-        "guest": "Guest"
+    "title": "Request access",
+    "intro": "Researchers, students, legal clinic members and partners can ask for an account to work with CREDDA.",
+    "photo": "CREDDA members around a work table",
+    "steps": [
+      {
+        "title": "You send your request",
+        "text": "A few lines are enough."
       },
-      "continue": "Next Step",
-      "validation_error": "Please fill in all required fields."
+      {
+        "title": "The team reads it",
+        "text": "An administrator checks every request."
+      },
+      {
+        "title": "You get the answer by email",
+        "text": "If it is accepted, you log in with the password chosen here."
+      }
+    ],
+    "name": "Full name",
+    "email": "Email address",
+    "email_example": "name@example.org",
+    "role": "You are",
+    "choose": "Choose…",
+    "roles": {
+      "researcher": "Researcher or teacher",
+      "student": "Student",
+      "clinic": "Legal clinic member",
+      "partner": "Partner organisation",
+      "other": "Other"
     },
-    "step_security": {
-      "title": "Security",
-      "password": "Password",
-      "passwordPlaceholder": "Enter a strong password",
-      "confirmPassword": "Confirm Password",
-      "confirmPasswordPlaceholder": "Re-enter the password",
-      "strength": "Password Strength",
-      "strength_weak": "Weak",
-      "strength_medium": "Medium",
-      "strength_strong": "Strong",
-      "password_mismatch": "Passwords do not match",
-      "continue": "Next Step",
-      "back": "Back",
-      "validation_error": "Password must be at least 8 characters and match."
-    },
-    "step_review": {
-      "title": "Review Data",
-      "disclaimer": "Please verify your information before submission.",
-      "terms": "I confirm that the information provided is accurate.",
-      "submit": "Submit Request",
-      "back": "Back",
-      "submitting": "Submitting..."
-    },
-    "success": {
-      "title": "Request Sent",
-      "text1": "We have successfully received your access request.",
-      "text2": "Our team will analyze your information before validating your account.",
-      "text3": "A response will be sent to you by email to confirm your registration.",
-      "back": "Back to Home"
-    },
+    "organization": "University or organisation",
+    "optional": "(optional)",
+    "why": "Why are you asking for access?",
+    "why_hint": "For example: publish research, follow a case, prepare a partnership.",
+    "password": "Choose a password",
+    "password_hint": "At least 8 characters. You will use it once your account is accepted.",
+    "submit": "Send my request",
+    "sending": "Sending…",
+    "have_account": "Already have an account?",
+    "login": "Log in",
     "errors": {
-      "title": "Error",
-      "retry": "Retry"
+      "invalid": "Something is missing or not valid. Check the fields and try again.",
+      "limited": "Too many requests. Try again in 15 minutes.",
+      "connection": "Your request was not sent. Check your internet connection and try again."
+    },
+    "sent": {
+      "title": "Request sent",
+      "text": "Thank you. An administrator will read your request and you will get the answer by email. Remember to check your spam folder too.",
+      "back": "Back to home"
     }
   },
   "LoginPage": {
@@ -1425,19 +1404,24 @@
     "sending": "Logging in…",
     "success": "Welcome! Opening your workspace…",
     "no_account": "No account yet?",
-    "write_us": "Write to us",
     "errors": {
       "invalid": "Wrong email or password. Check both and try again.",
       "pending": "Your account is waiting for an administrator’s approval.",
       "rejected": "Your account request was not accepted. Write to us if you think this is a mistake.",
       "limited": "Too many attempts. Try again in 15 minutes.",
-      "connection": "The site is not responding. Check your internet connection and try again."
+      "connection": "The site is not responding. Check your internet connection and try again.",
+      "email": "This email address is not valid.",
+      "password": "Choose a password of at least 8 characters."
     },
     "forgot": {
       "link": "Forgot password?",
       "title": "Forgot password",
-      "text": "Write to us from the Contact page, giving the email address of your account. The team will help you get back in.",
-      "contact": "Write to the team",
+      "text": "Enter the email address of your account. We will send you a link to choose a new password.",
+      "submit": "Send me the link",
+      "sending": "Sending…",
+      "sent": "If an account exists for <b>{email}</b>, a link is on its way. It is valid for 30 minutes.",
+      "nothing": "Nothing received? Check your spam folder, then try again.",
+      "contact": "Write to us",
       "back": "Back to login"
     },
     "showcase": {
@@ -1445,6 +1429,19 @@
       "read": "Read the publication",
       "pause": "Stop the slideshow",
       "play": "Resume the slideshow"
+    },
+    "request": "Request access",
+    "reset": {
+      "title": "New password",
+      "label": "Your new password",
+      "hint": "At least 8 characters.",
+      "submit": "Save",
+      "saving": "Saving…",
+      "done_title": "All done",
+      "done": "Your new password is saved. You can log in.",
+      "expired_title": "Link expired",
+      "expired": "This link has already been used or is more than 30 minutes old. Ask for a new one from the login page.",
+      "again": "Go to login"
     }
   },
   "RegisterPage": {

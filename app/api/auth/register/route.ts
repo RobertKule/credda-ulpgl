@@ -1,11 +1,12 @@
 // app/api/auth/register/route.ts
-import { NextResponse } from "next/server";
+import { NextResponse, after } from "next/server";
 import { logger } from "@/lib/logger";
 import { db as prisma } from "@/lib/db";
 import bcrypt from "bcryptjs";
 import { z } from "zod";
 import { rateLimit, clientIp } from "@/lib/rate-limit";
-import { sendNewRequestAlert } from "@/services/mail-service";
+import { REQUESTED_ROLES } from "@/lib/requested-roles";
+import { sendExistingAccountNotice, sendNewRequestAlert } from "@/services/mail-service";
 
 const registerSchema = z.object({
   email: z.string().email().max(200),
@@ -14,6 +15,8 @@ const registerSchema = z.object({
   phone: z.string().max(40).nullish(),
   organization: z.string().max(200).nullish(),
   bio: z.string().max(5000).nullish(),
+  requestedRole: z.enum(REQUESTED_ROLES).nullish(),
+  website: z.string().max(500).nullish(), // piège à robots : toujours vide pour une personne
 });
 
 export async function POST(req: Request) {
@@ -30,7 +33,12 @@ export async function POST(req: Request) {
     if (!parsed.success) {
       return NextResponse.json({ message: "Informations invalides ou incomplètes" }, { status: 400 });
     }
-    const { email, password, name, phone, organization, bio } = parsed.data;
+    const { email, password, name, phone, organization, bio, requestedRole, website } = parsed.data;
+    // Même réponse dans tous les cas : elle ne dit ni qu'un robot est repéré, ni que l'adresse a déjà un compte.
+    const received = () => NextResponse.json({ message: "Demande reçue" }, { status: 201 });
+    if (website) return received();
+
+    const hashedPassword = await bcrypt.hash(password, 12);
 
     // Check if user already exists
     const existingUser = await prisma.user.findUnique({
@@ -38,16 +46,12 @@ export async function POST(req: Request) {
     });
 
     if (existingUser) {
-      return NextResponse.json(
-        { message: "User already exists" },
-        { status: 409 }
-      );
+      after(() => sendExistingAccountNotice(email, existingUser.name));
+      return received();
     }
 
-    const hashedPassword = await bcrypt.hash(password, 12);
-
     // Create user with PENDING status
-    const user = await prisma.user.create({
+    await prisma.user.create({
       data: {
         email,
         password: hashedPassword,
@@ -55,18 +59,16 @@ export async function POST(req: Request) {
         phone,
         organization,
         bio,
+        requestedRole,
         role: "USER", // Default role, can be updated by admin based on requestedRole
         status: "PENDING",
       },
     });
 
     // Notify Admins
-    await sendNewRequestAlert(name, email);
+    after(() => sendNewRequestAlert(name, email));
 
-    return NextResponse.json(
-      { message: "User created successfully", userId: user.id },
-      { status: 201 }
-    );
+    return received();
   } catch (error: any) {
     const isConnError = error.code === 'P1017' || error.message?.includes('closed the connection');
 

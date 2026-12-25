@@ -954,75 +954,54 @@
     }
   },
   "RequestAccessPage": {
-    "header": {
-      "title": "Demande d'accès",
-      "subtitle": "Portail Institutionnel"
-    },
-    "stepper": {
-      "step1": "Bienvenue",
-      "step2": "Informations",
-      "step3": "Sécurité",
-      "step4": "Révision"
-    },
-    "step_welcome": {
-      "title": "Demande d'accès",
-      "subtitle": "Bienvenue dans l'espace institutionnel du CREDDA-ULPGL",
-      "description": "Votre demande de compte sera analysée et validée par notre administration.",
-      "continue": "Continuer"
-    },
-    "step_personal": {
-      "title": "Informations Personnelles",
-      "fullName": "Nom complet",
-      "fullNamePlaceholder": "Entrez votre nom",
-      "email": "Adresse Email",
-      "emailPlaceholder": "nom@exemple.com",
-      "phone": "Téléphone",
-      "phonePlaceholder": "+243 9...",
-      "roleLabel": "Rôle demandé",
-      "roles": {
-        "researcher": "Chercheur",
-        "student": "Étudiant",
-        "admin": "Administration",
-        "partner": "Partenaire",
-        "clinic": "Clinique Juridique",
-        "guest": "Invité"
+    "title": "Demander un accès",
+    "intro": "Chercheurs, étudiants, membres de la clinique juridique et partenaires peuvent demander un compte pour travailler avec le CREDDA.",
+    "photo": "Des membres du CREDDA autour d’une table de travail",
+    "steps": [
+      {
+        "title": "Vous envoyez votre demande",
+        "text": "Quelques lignes suffisent."
       },
-      "continue": "Étape Suivante",
-      "validation_error": "Veuillez remplir tous les champs requis."
+      {
+        "title": "L’équipe la lit",
+        "text": "Un administrateur vérifie chaque demande."
+      },
+      {
+        "title": "Vous recevez la réponse par e-mail",
+        "text": "Si elle est acceptée, vous vous connectez avec le mot de passe choisi ici."
+      }
+    ],
+    "name": "Nom complet",
+    "email": "Adresse e-mail",
+    "email_example": "nom@exemple.org",
+    "role": "Vous êtes",
+    "choose": "Choisir…",
+    "roles": {
+      "researcher": "Chercheur ou enseignant",
+      "student": "Étudiant",
+      "clinic": "Membre de la clinique juridique",
+      "partner": "Organisation partenaire",
+      "other": "Autre"
     },
-    "step_security": {
-      "title": "Sécurité",
-      "password": "Mot de passe",
-      "passwordPlaceholder": "Saisissez un mot de passe fort",
-      "confirmPassword": "Confirmer le mot de passe",
-      "confirmPasswordPlaceholder": "Retapez le mot de passe",
-      "strength": "Force du mot de passe",
-      "strength_weak": "Faible",
-      "strength_medium": "Moyen",
-      "strength_strong": "Fort",
-      "password_mismatch": "Les mots de passe ne correspondent pas",
-      "continue": "Étape Suivante",
-      "back": "Retour",
-      "validation_error": "Le mot de passe doit contenir au moins 8 caractères et correspondre."
-    },
-    "step_review": {
-      "title": "Vérification",
-      "disclaimer": "Veuillez vérifier vos informations avant de soumettre.",
-      "terms": "Je confirme que les informations fournies sont exactes.",
-      "submit": "Valider ma demande",
-      "back": "Retour",
-      "submitting": "Validation en cours..."
-    },
-    "success": {
-      "title": "Demande envoyée",
-      "text1": "Nous avons bien reçu votre demande d'accès.",
-      "text2": "Notre équipe analysera vos informations avant validation de votre compte.",
-      "text3": "Une réponse vous sera envoyée par email pour confirmer votre inscription.",
-      "back": "Retour à l'accueil"
-    },
+    "organization": "Université ou organisation",
+    "optional": "(facultatif)",
+    "why": "Pourquoi demandez-vous un accès ?",
+    "why_hint": "Par exemple : publier une recherche, suivre un dossier, préparer un partenariat.",
+    "password": "Choisissez un mot de passe",
+    "password_hint": "8 caractères au minimum. Il servira quand votre compte sera accepté.",
+    "submit": "Envoyer ma demande",
+    "sending": "Envoi en cours…",
+    "have_account": "Déjà un compte ?",
+    "login": "Se connecter",
     "errors": {
-      "title": "Erreur",
-      "retry": "Réessayer"
+      "invalid": "Une information manque ou n’est pas valide. Vérifiez les champs et réessayez.",
+      "limited": "Trop de demandes. Réessayez dans 15 minutes.",
+      "connection": "Votre demande n’est pas partie. Vérifiez votre connexion internet et réessayez."
+    },
+    "sent": {
+      "title": "Demande envoyée",
+      "text": "Merci. Un administrateur va lire votre demande et vous recevrez la réponse par e-mail. Pensez à regarder aussi dans les courriers indésirables.",
+      "back": "Retour à l’accueil"
     }
   },
   "LoginPage": {
@@ -1036,19 +1015,24 @@
     "sending": "Connexion en cours…",
     "success": "Bienvenue ! Ouverture de votre espace…",
     "no_account": "Pas encore de compte ?",
-    "write_us": "Écrivez-nous",
     "errors": {
       "invalid": "E-mail ou mot de passe incorrect. Vérifiez les deux et réessayez.",
       "pending": "Votre compte attend la validation d’un administrateur.",
       "rejected": "Votre demande de compte n’a pas été acceptée. Écrivez-nous si vous pensez à une erreur.",
       "limited": "Trop d’essais. Réessayez dans 15 minutes.",
-      "connection": "Le site ne répond pas. Vérifiez votre connexion internet et réessayez."
+      "connection": "Le site ne répond pas. Vérifiez votre connexion internet et réessayez.",
+      "email": "Cette adresse e-mail n’est pas valide.",
+      "password": "Choisissez un mot de passe d’au moins 8 caractères."
     },
     "forgot": {
       "link": "Mot de passe oublié ?",
       "title": "Mot de passe oublié",
-      "text": "Écrivez-nous depuis la page Contact, avec l’adresse e-mail de votre compte. L’équipe vous aidera à retrouver l’accès.",
-      "contact": "Écrire à l’équipe",
+      "text": "Donnez l’adresse e-mail de votre compte. Nous vous enverrons un lien pour choisir un nouveau mot de passe.",
+      "submit": "Recevoir le lien",
+      "sending": "Envoi en cours…",
+      "sent": "Si un compte existe avec <b>{email}</b>, un lien vient de partir. Il est valable 30 minutes.",
+      "nothing": "Rien reçu ? Regardez dans les courriers indésirables, puis réessayez.",
+      "contact": "Écrivez-nous",
       "back": "Revenir à la connexion"
     },
     "showcase": {
@@ -1056,6 +1040,19 @@
       "read": "Lire la publication",
       "pause": "Arrêter le défilement",
       "play": "Reprendre le défilement"
+    },
+    "request": "Demander un accès",
+    "reset": {
+      "title": "Nouveau mot de passe",
+      "label": "Votre nouveau mot de passe",
+      "hint": "8 caractères au minimum.",
+      "submit": "Enregistrer",
+      "saving": "Enregistrement…",
+      "done_title": "C’est fait",
+      "done": "Votre nouveau mot de passe est enregistré. Vous pouvez vous connecter.",
+      "expired_title": "Lien expiré",
+      "expired": "Ce lien a déjà servi ou a plus de 30 minutes. Demandez-en un nouveau depuis la page de connexion.",
+      "again": "Aller à la connexion"
     }
   },
   "RegisterPage": {

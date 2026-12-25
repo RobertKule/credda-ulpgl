@@ -1,6 +1,8 @@
 // services/mail-service.ts
 import { escapeHtml } from "@/lib/escape";
 import { transporter, getMailSender } from "@/lib/mail";
+import { RESET_MINUTES } from "@/lib/password-reset";
+import { getSiteUrl } from "@/lib/site-url";
 
 const FROM_EMAIL = getMailSender();
 
@@ -171,4 +173,73 @@ export async function sendReplyNotification(
     console.error("Error sending reply notification:", error);
     return { success: false, error };
   }
+}
+
+/** Gabarit simple : un message, un bouton, et l'adresse en clair pour les messageries sans bouton. */
+async function sendLinkMail(to: string, subject: string, paragraphs: string[], button: string, link: string, note: string) {
+  try {
+    await transporter.sendMail({
+      from: `CREDDA-ULPGL <${FROM_EMAIL}>`,
+      to,
+      subject,
+      text: [...paragraphs, `${button} : ${link}`, note].join("\n\n"),
+      html: `
+        <div style="font-family: Georgia, serif; max-width: 560px; margin: 0 auto; color: #0f172a; font-size: 16px; line-height: 1.6;">
+          <p style="border-bottom: 2px solid #166534; padding-bottom: 10px; color: #166534; font-size: 22px; font-weight: bold;">CREDDA-ULPGL</p>
+          ${paragraphs.map((p) => `<p>${escapeHtml(p)}</p>`).join("")}
+          <p style="margin: 28px 0;">
+            <a href="${escapeHtml(link)}" style="background-color: #166534; color: #ffffff; padding: 14px 26px; text-decoration: none; font-weight: bold; border-radius: 6px; display: inline-block;">${escapeHtml(button)}</a>
+          </p>
+          <p style="font-size: 13px; color: #475569; word-break: break-all;">${escapeHtml(link)}</p>
+          <p style="font-size: 14px; color: #475569; border-top: 1px solid #e2e8f0; padding-top: 16px;">${escapeHtml(note)}</p>
+        </div>
+      `,
+    });
+    return { success: true };
+  } catch (error) {
+    console.error("Error sending link email:", error);
+    return { success: false, error };
+  }
+}
+
+const RESET_TEXT = {
+  fr: {
+    subject: "Choisir un nouveau mot de passe - CREDDA",
+    hello: "Bonjour",
+    text: `Vous avez demandé un nouveau mot de passe pour votre compte CREDDA. Ce lien est valable ${RESET_MINUTES} minutes et ne sert qu'une fois.`,
+    button: "Choisir un nouveau mot de passe",
+    note: "Vous n'avez rien demandé ? Ignorez ce message : votre mot de passe ne change pas.",
+  },
+  en: {
+    subject: "Choose a new password - CREDDA",
+    hello: "Hello",
+    text: `You asked for a new password for your CREDDA account. This link is valid for ${RESET_MINUTES} minutes and works only once.`,
+    button: "Choose a new password",
+    note: "Didn't ask for this? Ignore this message: your password stays the same.",
+  },
+  sw: {
+    subject: "Chagua nenosiri jipya - CREDDA",
+    hello: "Habari",
+    text: `Umeomba nenosiri jipya la akaunti yako ya CREDDA. Kiungo hiki kinafanya kazi kwa dakika ${RESET_MINUTES} na mara moja tu.`,
+    button: "Chagua nenosiri jipya",
+    note: "Hukuomba? Puuza ujumbe huu: nenosiri lako halibadiliki.",
+  },
+};
+
+/** Lien « mot de passe oublié », dans la langue de la page. */
+export async function sendPasswordResetLink(to: string, name: string | null, link: string, locale: "fr" | "en" | "sw") {
+  const m = RESET_TEXT[locale];
+  return sendLinkMail(to, m.subject, [`${m.hello}${name ? ` ${name}` : ""},`, m.text], m.button, link, m.note);
+}
+
+/** Une demande d'accès a été faite avec une adresse qui a déjà un compte : seule cette personne l'apprend. */
+export async function sendExistingAccountNotice(to: string, name: string | null) {
+  return sendLinkMail(
+    to,
+    "Vous avez déjà un compte CREDDA",
+    [`Bonjour${name ? ` ${name}` : ""},`, "Une demande d'accès vient d'être faite avec votre adresse, mais vous avez déjà un compte ou une demande en cours. Rien n'a été modifié."],
+    "Aller à la connexion",
+    `${getSiteUrl()}/fr/login`,
+    "Mot de passe oublié ? Vous pouvez en choisir un nouveau depuis la page de connexion."
+  );
 }

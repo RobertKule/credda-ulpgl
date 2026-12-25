@@ -1341,75 +1341,54 @@
     }
   },
   "RequestAccessPage": {
-    "header": {
-      "title": "Ombi la Ufikiaji",
-      "subtitle": "Portal ya Taasisi"
-    },
-    "stepper": {
-      "step1": "Karibu",
-      "step2": "Taarifa",
-      "step3": "Usalama",
-      "step4": "Mapitio"
-    },
-    "step_welcome": {
-      "title": "Ombi la Ufikiaji",
-      "subtitle": "Karibu kwenye nafasi ya kitaasisi ya CREDDA-ULPGL",
-      "description": "Ombi lako la akaunti litachanganuliwa na kuidhinishwa na utawala.",
-      "continue": "Endelea"
-    },
-    "step_personal": {
-      "title": "Taarifa Binafsi",
-      "fullName": "Jina Kamili",
-      "fullNamePlaceholder": "Ingiza jina lako",
-      "email": "Barua pepe",
-      "emailPlaceholder": "jina@ulpgl.ac.cd",
-      "phone": "Nambari ya Simu",
-      "phonePlaceholder": "+243 9...",
-      "roleLabel": "Aina ya Ufikiaji",
-      "roles": {
-        "researcher": "Mtafiti",
-        "student": "Mwanafunzi",
-        "admin": "Utawala",
-        "partner": "Mshirika",
-        "clinic": "Kliniki ya Kisheria",
-        "guest": "Mgeni"
+    "title": "Omba ufikiaji",
+    "intro": "Watafiti, wanafunzi, wanachama wa kliniki ya kisheria na washirika wanaweza kuomba akaunti ili kufanya kazi na CREDDA.",
+    "photo": "Wanachama wa CREDDA kwenye meza ya kazi",
+    "steps": [
+      {
+        "title": "Unatuma ombi lako",
+        "text": "Mistari michache inatosha."
       },
-      "continue": "Hatua Inayofuata",
-      "validation_error": "Jaza shamba zote zinazohitajika."
+      {
+        "title": "Timu inalisoma",
+        "text": "Msimamizi anakagua kila ombi."
+      },
+      {
+        "title": "Unapata jibu kwa barua pepe",
+        "text": "Likikubaliwa, unaingia kwa nenosiri ulilochagua hapa."
+      }
+    ],
+    "name": "Jina kamili",
+    "email": "Barua pepe",
+    "email_example": "jina@mfano.org",
+    "role": "Wewe ni",
+    "choose": "Chagua…",
+    "roles": {
+      "researcher": "Mtafiti au mwalimu",
+      "student": "Mwanafunzi",
+      "clinic": "Mwanachama wa kliniki ya kisheria",
+      "partner": "Shirika mshirika",
+      "other": "Nyingine"
     },
-    "step_security": {
-      "title": "Usalama",
-      "password": "Nenosiri",
-      "passwordPlaceholder": "Ingiza nenosiri jipya",
-      "confirmPassword": "Thibitisha Nenosiri",
-      "confirmPasswordPlaceholder": "Ingiza nenosiri tena",
-      "strength": "Nguvu ya Nenosiri",
-      "strength_weak": "Dhaifu",
-      "strength_medium": "Wastani",
-      "strength_strong": "Nguvu",
-      "password_mismatch": "Nenosiri hazifanani",
-      "continue": "Hatua Inayofuata",
-      "back": "Rudi",
-      "validation_error": "Nenosiri lazima iwe angalau herufi 8 na zifanane."
-    },
-    "step_review": {
-      "title": "Mapitio",
-      "disclaimer": "Tafadhali kagua taarifa zako.",
-      "terms": "Ninathibitisha kuwa taarifa zilizotolewa ni sahihi.",
-      "submit": "Kamilisha Ombi",
-      "back": "Rudi",
-      "submitting": "Inawasilisha..."
-    },
-    "success": {
-      "title": "Ombi Limetumwa",
-      "text1": "Tumepokea ombi lako la ufikiaji kikamilifu.",
-      "text2": "Timu yetu itachanganua taarifa zako.",
-      "text3": "Majibu yatatumwa kwako kupitia barua pepe.",
-      "back": "Rudi Nyumbani"
-    },
+    "organization": "Chuo kikuu au shirika",
+    "optional": "(si lazima)",
+    "why": "Kwa nini unaomba ufikiaji?",
+    "why_hint": "Kwa mfano: kuchapisha utafiti, kufuatilia kesi, kuandaa ushirikiano.",
+    "password": "Chagua nenosiri",
+    "password_hint": "Angalau herufi 8. Utalitumia akaunti yako ikikubaliwa.",
+    "submit": "Tuma ombi langu",
+    "sending": "Inatuma…",
+    "have_account": "Una akaunti tayari?",
+    "login": "Ingia",
     "errors": {
-      "title": "Hitilafu",
-      "retry": "Jaribu tena"
+      "invalid": "Kuna taarifa inayokosekana au isiyo sahihi. Kagua sehemu zote kisha ujaribu tena.",
+      "limited": "Maombi ni mengi mno. Jaribu tena baada ya dakika 15.",
+      "connection": "Ombi lako halijatumwa. Kagua intaneti yako kisha ujaribu tena."
+    },
+    "sent": {
+      "title": "Ombi limetumwa",
+      "text": "Asante. Msimamizi atasoma ombi lako na utapata jibu kwa barua pepe. Kumbuka kuangalia pia barua taka.",
+      "back": "Rudi mwanzo"
     }
   },
   "LoginPage": {
@@ -1423,19 +1402,24 @@
     "sending": "Inaingia…",
     "success": "Karibu! Tunafungua nafasi yako…",
     "no_account": "Huna akaunti bado?",
-    "write_us": "Tuandikie",
     "errors": {
       "invalid": "Barua pepe au nenosiri si sahihi. Kagua yote mawili kisha ujaribu tena.",
       "pending": "Akaunti yako inasubiri kuidhinishwa na msimamizi.",
       "rejected": "Ombi lako la akaunti halikukubaliwa. Tuandikie ukidhani ni kosa.",
       "limited": "Umejaribu mara nyingi mno. Jaribu tena baada ya dakika 15.",
-      "connection": "Tovuti haijibu. Kagua intaneti yako kisha ujaribu tena."
+      "connection": "Tovuti haijibu. Kagua intaneti yako kisha ujaribu tena.",
+      "email": "Barua pepe hii si sahihi.",
+      "password": "Chagua nenosiri lenye angalau herufi 8."
     },
     "forgot": {
       "link": "Umesahau nenosiri?",
       "title": "Umesahau nenosiri",
-      "text": "Tuandikie kupitia ukurasa wa Mawasiliano, ukitaja barua pepe ya akaunti yako. Timu itakusaidia kuingia tena.",
-      "contact": "Andikia timu",
+      "text": "Andika barua pepe ya akaunti yako. Tutakutumia kiungo cha kuchagua nenosiri jipya.",
+      "submit": "Nitumie kiungo",
+      "sending": "Inatuma…",
+      "sent": "Kama kuna akaunti yenye <b>{email}</b>, kiungo kimetumwa. Kinafanya kazi kwa dakika 30.",
+      "nothing": "Hujapokea kitu? Angalia barua taka, kisha ujaribu tena.",
+      "contact": "Tuandikie",
       "back": "Rudi kwenye kuingia"
     },
     "showcase": {
@@ -1443,6 +1427,19 @@
       "read": "Soma chapisho",
       "pause": "Simamisha onyesho",
       "play": "Endeleza onyesho"
+    },
+    "request": "Omba ufikiaji",
+    "reset": {
+      "title": "Nenosiri jipya",
+      "label": "Nenosiri lako jipya",
+      "hint": "Angalau herufi 8.",
+      "submit": "Hifadhi",
+      "saving": "Inahifadhi…",
+      "done_title": "Imekamilika",
+      "done": "Nenosiri lako jipya limehifadhiwa. Unaweza kuingia.",
+      "expired_title": "Kiungo kimeisha muda",
+      "expired": "Kiungo hiki kimeshatumika au kimepita dakika 30. Omba kingine kwenye ukurasa wa kuingia.",
+      "again": "Nenda kwenye kuingia"
     }
   },
   "AdminDashboard": {
