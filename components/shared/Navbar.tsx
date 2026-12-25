@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { Link, usePathname } from "./../../navigation";
 import { useLocale, useTranslations } from "next-intl";
-import { Menu, X, ArrowUpRight, Sun, Moon, ChevronDown, ArrowRight, LayoutDashboard, UserCircle, LogOut } from "lucide-react";
+import { Menu, X, Sun, Moon, ChevronDown, LayoutDashboard, UserCircle, LogOut } from "lucide-react";
 import { useState, useEffect } from "react";
 import { m as motion, AnimatePresence } from "framer-motion";
 import { useSession, signOut } from "next-auth/react";
@@ -23,6 +23,7 @@ export default function Navbar({ announcements = [] }: { announcements?: Announc
   const pathname = usePathname();
   const t = useTranslations("Navigation");
   const [isOpen, setIsOpen] = useState(false);
+  const [isHidden, setIsHidden] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
   const [isLangOpen, setIsLangOpen] = useState(false);
   const [isMoreOpen, setIsMoreOpen] = useState(false);
@@ -37,12 +38,19 @@ export default function Navbar({ announcements = [] }: { announcements?: Announc
     // qu'en dessous de 40 px. Sans cette hysteresis, un defilement autour de
     // 80 px faisait basculer la mise en page d'avant en arriere.
     let raf = 0;
+    let last = window.scrollY;
     const handleScroll = () => {
       if (raf) return;
       raf = window.requestAnimationFrame(() => {
         raf = 0;
         const y = window.scrollY;
         setIsScrolled((prev) => (prev ? y > 40 : y > 80));
+        // La barre s'efface quand on descend, pour laisser la page respirer,
+        // et revient des qu'on remonte.
+        if (Math.abs(y - last) > 6) {
+          setIsHidden(y > last && y > 400);
+          last = y;
+        }
       });
     };
     handleScroll();
@@ -105,48 +113,44 @@ export default function Navbar({ announcements = [] }: { announcements?: Announc
   return (
     <>
       <header
-        className={`fixed top-0 left-0 right-0 z-[100] transition-all duration-700 ease-[cubic-bezier(0.23,1,0.32,1)] ${
-          isScrolled
-            ? "top-4 lg:top-6 px-4 md:px-10 pointer-events-none border-b border-transparent"
-            : `top-0 px-0 pointer-events-auto border-b ${overlay ? "border-transparent" : "bg-background/95 backdrop-blur-xl border-border/40"}`
-        }`}
+        onFocusCapture={() => setIsHidden(false)}
+        className={`fixed inset-x-0 top-0 z-[100] border-b transition-[transform,background-color,border-color] duration-500 ease-[cubic-bezier(0.23,1,0.32,1)] motion-reduce:transition-none ${
+          overlay ? "border-transparent" : "border-foreground/10 bg-background"
+        } ${isHidden && !isMoreOpen && !isLangOpen && !isProfileOpen ? "-translate-y-full" : ""}`}
       >
-        <div 
-          className={`container mx-auto flex items-center justify-between transition-all duration-700 pointer-events-auto ${
-            isScrolled
-              ? "max-w-5xl bg-background/80 backdrop-blur-2xl rounded-full px-6 py-2 border border-border/50 shadow-[0_8px_30px_rgb(0,0,0,0.04)] dark:shadow-[0_20px_50px_rgba(0,0,0,0.3)]"
-              : "max-w-full bg-transparent py-5 lg:py-8 px-6 lg:px-12"
-          }`}
+        <div
+          className={`flex items-center justify-between gap-8 px-6 transition-[padding] duration-500 lg:px-12 ${isScrolled ? "py-3" : "py-5 lg:py-7"}`}
         >
           {/* LOGO */}
           <Link href="/" className="flex items-center gap-3 group">
-            <div className={`relative transition-all duration-500 ${isScrolled ? "w-7 h-7" : "w-8 h-8 lg:w-10 lg:h-10"}`}>
+            <div className={`relative transition-all duration-500 ${isScrolled ? "w-8 h-8" : "w-8 h-8 lg:w-10 lg:h-10"}`}>
               <Image
                 src="/logocredda.png"
                 alt="CREDDA Logo"
                 fill
                 sizes="40px"
-                className={`object-contain group-hover:rotate-6 transition-all duration-500 ${overlay ? "brightness-0 invert" : ""}`}
+                className={`object-contain transition-all duration-500 ${overlay ? "brightness-0 invert" : ""}`}
                 priority
               />
             </div>
-            <span className={`font-serif font-black tracking-tighter ${overlay ? "text-white" : "text-foreground"} transition-all duration-500 ${isScrolled ? "text-lg" : "text-xl lg:text-3xl"}`}>
+            <span className={`font-serif font-semibold tracking-[-0.03em] ${overlay ? "text-white" : "text-foreground"} transition-all duration-500 ${isScrolled ? "text-xl lg:text-2xl" : "text-xl lg:text-3xl"}`}>
               CREDDA
             </span>
           </Link>
 
           {/* DESKTOP NAV */}
-          <nav className="hidden lg:flex items-center gap-8 xl:gap-10">
+          <nav className="hidden items-center gap-7 lg:flex xl:gap-9">
             {primaryLinks.map((link) => (
               <Link
                 key={link.href}
                 href={link.href}
-                className={`text-[13px] font-bold transition-all duration-300 relative group px-2 py-1 ${
-                    overlay ? "text-white" : pathname === link.href ? "text-primary" : "text-foreground/70 hover:text-foreground"
+                aria-current={pathname === link.href ? "page" : undefined}
+                className={`group relative py-1 text-[15px] font-medium focus:outline-none focus-visible:ring-2 focus-visible:ring-current ${
+                    overlay ? "text-white" : "text-foreground"
                 }`}
               >
                 {link.label}
-                <span className={`absolute bottom-0 left-0 h-[2px] ${overlay ? "bg-white" : "bg-primary"} transition-all duration-300 ${pathname === link.href ? "w-full" : "w-0 group-hover:w-full"}`} />
+                <span className={`absolute inset-x-0 bottom-0 h-px bg-current transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${pathname === link.href ? "" : "origin-right scale-x-0 group-hover:origin-left group-hover:scale-x-100"}`} />
               </Link>
             ))}
 
@@ -161,7 +165,7 @@ export default function Navbar({ announcements = [] }: { announcements?: Announc
                     onClick={() => setIsMoreOpen((o) => !o)}
                     aria-expanded={isMoreOpen}
                     aria-haspopup="menu"
-                    className={`flex items-center gap-1.5 text-[13px] font-bold ${overlay ? "text-white" : "text-foreground/70 hover:text-foreground"} transition-all py-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded`}
+                    className={`flex items-center gap-1.5 py-1 text-[15px] font-medium ${overlay ? "text-white" : "text-foreground"} focus:outline-none focus-visible:ring-2 focus-visible:ring-current`}
                 >
                     {t("more")} <ChevronDown size={14} className={`transition-transform duration-300 ${isMoreOpen ? 'rotate-180' : ''}`} />
                 </button>
@@ -169,18 +173,18 @@ export default function Navbar({ announcements = [] }: { announcements?: Announc
                 <AnimatePresence>
                     {isMoreOpen && (
                         <motion.div
-                            initial={{ opacity: 0, y: 10, scale: 0.95 }}
+                            initial={{ opacity: 0, y: 10, scale: 1 }}
                             animate={{ opacity: 1, y: 0, scale: 1 }}
-                            exit={{ opacity: 0, y: 10, scale: 0.95 }}
+                            exit={{ opacity: 0, y: 10, scale: 1 }}
                             transition={{ duration: 0.2 }}
-                            className="absolute top-full left-1/2 -translate-x-1/2 pt-4 w-52"
+                            className="absolute -left-5 top-full w-60 pt-4"
                         >
-                            <div role="menu" className="bg-popover/90 dark:bg-card/95 backdrop-blur-3xl rounded-md border border-border/50 shadow-2xl p-2 flex flex-col gap-1">
+                            <div role="menu" className="flex flex-col border border-foreground/10 bg-background py-2 shadow-lg shadow-black/5">
                                 {secondaryLinks.map((link) => (
                                     <Link
                                         key={link.href}
                                         href={link.href}
-                                        className="px-4 py-2.5 rounded-md text-[12px] font-semibold text-foreground/80 hover:text-primary hover:bg-primary/5 transition-all text-center"
+                                        className="px-5 py-2.5 text-[15px] text-foreground decoration-1 underline-offset-4 hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary"
                                     >
                                         {link.label}
                                     </Link>
@@ -206,32 +210,29 @@ export default function Navbar({ announcements = [] }: { announcements?: Announc
                     aria-expanded={isLangOpen}
                     aria-haspopup="menu"
                     aria-label={t("changeLanguage")}
-                    className={`flex items-center gap-2 px-3 py-1.5 rounded-full border border-border/20 transition-all duration-500 font-black text-[11px] uppercase focus:outline-none focus-visible:ring-2 focus-visible:ring-primary ${isScrolled ? "bg-muted/40" : "bg-white/5"}`}
+                    className={`flex h-9 items-center gap-1.5 text-[15px] font-medium uppercase focus:outline-none focus-visible:ring-2 focus-visible:ring-current ${overlay ? "text-white" : "text-foreground"}`}
                 >
-                    {(() => { const Flag = FLAGS[currentLang.code]; return Flag ? <Flag className="w-5" title={currentLang.label} /> : null; })()}
-                    <span className={overlay ? "text-white" : "text-foreground/80"}>{currentLang.code}</span>
-                    <ChevronDown size={12} className={`${overlay ? "text-white" : ""} transition-transform duration-300 ${isLangOpen ? 'rotate-180' : ''}`} />
+                    <span>{currentLang.code}</span>
+                    <ChevronDown size={14} className={`transition-transform duration-300 ${isLangOpen ? 'rotate-180' : ''}`} />
                 </button>
 
                 <AnimatePresence>
                     {isLangOpen && (
                         <motion.div
-                            initial={{ opacity: 0, y: 10, scale: 0.95 }}
+                            initial={{ opacity: 0, y: 10, scale: 1 }}
                             animate={{ opacity: 1, y: 0, scale: 1 }}
-                            exit={{ opacity: 0, y: 10, scale: 0.95 }}
+                            exit={{ opacity: 0, y: 10, scale: 1 }}
                             transition={{ duration: 0.2 }}
-                            className="absolute top-full right-0 pt-4 w-40"
+                            className="absolute right-0 top-full w-48 pt-4"
                         >
-                            <div role="menu" className="bg-popover/90 dark:bg-card/95 backdrop-blur-3xl rounded-md border border-border/50 shadow-2xl p-2 flex flex-col gap-1">
+                            <div role="menu" className="flex flex-col border border-foreground/10 bg-background py-2 shadow-lg shadow-black/5">
                                 {languages.map((l) => (
                                     <Link
                                         key={l.code}
                                         href={pathname}
                                         locale={l.code}
-                                        className={`flex items-center gap-3 px-4 py-2.5 rounded-md text-[11px] font-bold transition-all ${
-                                            locale === l.code 
-                                            ? "bg-primary text-white" 
-                                            : "text-foreground/70 hover:bg-primary/5 hover:text-primary"
+                                        className={`flex items-center gap-3 px-5 py-2.5 text-[15px] text-foreground decoration-1 underline-offset-4 hover:underline ${
+                                            locale === l.code ? "font-semibold" : ""
                                         }`}
                                     >
                                         {(() => { const Flag = FLAGS[l.code]; return Flag ? <Flag className="w-5" title={l.label} /> : null; })()}
@@ -244,19 +245,17 @@ export default function Navbar({ announcements = [] }: { announcements?: Announc
                 </AnimatePresence>
             </div>
 
-            <div className="w-[1px] h-4 bg-border/20 mx-1" />
-
             {/* Announcement Bell */}
-            <div className={overlay ? "contents [&>button]:border-white/30 [&>button]:bg-white/10 [&>button]:text-white" : "contents"}>
+            <div className={`contents [&>button]:h-9 [&>button]:w-9 [&>button]:border-transparent [&>button]:bg-transparent ${overlay ? "[&>button]:text-white" : "[&>button]:text-foreground"}`}>
               <AnnouncementBell announcements={announcements} />
             </div>
 
             <button
                 onClick={toggleTheme}
                 aria-label={t("changeTheme")}
-                className={`w-8 h-8 flex items-center justify-center rounded-full transition-colors border ${overlay ? "border-white/30 bg-white/10 text-white" : "border-border/10 bg-muted/40 text-muted-foreground hover:text-primary"}`}
+                className={`flex h-9 w-9 items-center justify-center focus:outline-none focus-visible:ring-2 focus-visible:ring-current ${overlay ? "text-white" : "text-foreground"}`}
             >
-                {theme === "dark" ? <Sun size={14} /> : <Moon size={14} />}
+                {theme === "dark" ? <Sun size={17} /> : <Moon size={17} />}
             </button>
 
             {/* Auth Action */}
@@ -289,9 +288,9 @@ export default function Navbar({ announcements = [] }: { announcements?: Announc
                   <AnimatePresence>
                     {isProfileOpen && (
                       <motion.div
-                        initial={{ opacity: 0, y: 10, scale: 0.95 }}
+                        initial={{ opacity: 0, y: 10, scale: 1 }}
                         animate={{ opacity: 1, y: 0, scale: 1 }}
-                        exit={{ opacity: 0, y: 10, scale: 0.95 }}
+                        exit={{ opacity: 0, y: 10, scale: 1 }}
                         transition={{ duration: 0.15 }}
                         className="absolute top-full right-0 mt-3 w-56 bg-popover/95 backdrop-blur-3xl border border-border/50 rounded-md shadow-2xl p-2 z-50 flex flex-col gap-1"
                       >
@@ -323,13 +322,11 @@ export default function Navbar({ announcements = [] }: { announcements?: Announc
               ) : (
                 <Link
                   href="/login"
-                  className={`flex items-center gap-2 font-bold transition-all duration-500 overflow-hidden ${
-                    isScrolled 
-                      ? "w-8 h-8 rounded-full bg-primary text-white justify-center hover:scale-105" 
-                      : "px-6 py-2.5 rounded-full text-[13px] bg-primary text-white hover:opacity-90 shadow-md"
+                  className={`ml-2 rounded-md px-5 py-2.5 text-[15px] font-semibold transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-primary ${
+                    overlay ? "bg-white text-[#0E3B22] hover:bg-[#DCFCE7]" : "bg-primary text-primary-foreground hover:bg-primary/90"
                   }`}
                 >
-                  {isScrolled ? <ArrowUpRight size={16} /> : t("login")}
+                  {t("login")}
                 </Link>
               )}
             </div>
@@ -339,105 +336,100 @@ export default function Navbar({ announcements = [] }: { announcements?: Announc
           <button
             onClick={() => setIsOpen(true)}
             aria-label={t("openMenu")}
-            className={`lg:hidden flex items-center justify-center rounded-full transition-all duration-500 ${
-              isScrolled ? "w-9 h-9 bg-primary text-white" : overlay ? "w-10 h-10 border border-white/35 bg-white/10 text-white" : "w-10 h-10 bg-muted text-foreground border border-border"
-            }`}
+            className={`-mr-2.5 flex h-11 w-11 items-center justify-center focus:outline-none focus-visible:ring-2 focus-visible:ring-current lg:hidden ${overlay ? "text-white" : "text-foreground"}`}
           >
-            <Menu size={18} />
+            <Menu size={26} strokeWidth={1.75} />
           </button>
         </div>
       </header>
 
-      {/* MOBILE MENU */}
+      {/* MENU TELEPHONE : plein ecran, dans le vert du site */}
       <AnimatePresence>
         {isOpen && (
           <motion.div
-            initial={{ opacity: 0, clipPath: 'circle(0% at top right)' }}
-            animate={{ opacity: 1, clipPath: 'circle(150% at top right)' }}
-            exit={{ opacity: 0, clipPath: 'circle(0% at top right)' }}
-            transition={{ duration: 0.7, ease: [0.19, 1, 0.22, 1] }}
+            initial={{ clipPath: "inset(0% 0% 100% 0%)" }}
+            animate={{ clipPath: "inset(0% 0% 0% 0%)" }}
+            exit={{ clipPath: "inset(0% 0% 100% 0%)" }}
+            transition={{ duration: 0.6, ease: [0.76, 0, 0.24, 1] }}
             role="dialog"
             aria-modal="true"
-            aria-label={t("openMenu")}
-            className="fixed inset-0 z-[200] bg-background/95 backdrop-blur-3xl lg:hidden flex flex-col"
+            aria-label="Menu"
+            className="fixed inset-0 z-[200] flex flex-col overflow-y-auto bg-[#0E3B22] px-6 pb-8 text-white dark:bg-[#07150C] lg:hidden"
           >
-            {/* Mobile Header */}
-            <div className="flex items-center justify-between p-6 border-b border-border/50">
-               <span className="font-serif font-black text-2xl tracking-tighter text-primary">CREDDA</span>
-               <button 
-                  onClick={() => setIsOpen(false)}
-                  aria-label={t("closeMenu")}
-                  className="w-12 h-12 flex items-center justify-center bg-muted rounded-full text-foreground"
-               >
-                  <X size={24} />
-               </button>
+            <div className="flex items-center justify-between py-4">
+              <span className="font-serif text-xl font-semibold tracking-[-0.03em]">CREDDA</span>
+              <button
+                autoFocus
+                type="button"
+                onClick={() => setIsOpen(false)}
+                aria-label={t("closeMenu")}
+                className="-mr-2.5 flex h-11 w-11 items-center justify-center focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
+              >
+                <X size={28} strokeWidth={1.75} />
+              </button>
             </div>
-            
-            {/* Mobile Nav Links */}
-            <nav className="flex-1 overflow-y-auto px-6 py-8 flex flex-col gap-1">
-              {[...primaryLinks, ...secondaryLinks].map((link, idx) => (
-                <motion.div
-                    key={link.href}
-                    initial={{ x: -20, opacity: 0 }}
-                    animate={{ x: 0, opacity: 1 }}
-                    transition={{ delay: 0.1 + idx * 0.05 }}
-                >
+
+            <nav className="flex flex-1 flex-col justify-center py-6">
+              {primaryLinks.map((link, i) => (
+                <span key={link.href} className="block overflow-hidden">
+                  <motion.span
+                    initial={{ y: "110%" }}
+                    animate={{ y: 0 }}
+                    transition={{ delay: 0.25 + i * 0.06, duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+                    className="block"
+                  >
                     <Link
-                        href={link.href}
-                        onClick={() => setIsOpen(false)}
-                        className={`text-base font-semibold tracking-wide py-3.5 flex items-center justify-between border-b border-border/20 group ${
-                            pathname === link.href ? "text-primary" : "text-foreground/70 hover:text-foreground"
-                        }`}
+                      href={link.href}
+                      onClick={() => setIsOpen(false)}
+                      aria-current={pathname === link.href ? "page" : undefined}
+                      className={`block py-1.5 font-serif text-[2.6rem] font-semibold leading-[1.1] tracking-[-0.025em] decoration-1 underline-offset-8 ${pathname === link.href ? "underline" : ""}`}
                     >
-                        {link.label}
-                        <ArrowRight size={16} className={`transition-all duration-300 ${pathname === link.href ? "opacity-100 text-primary" : "opacity-0 group-hover:opacity-60 group-hover:translate-x-1"}`} />
+                      {link.label}
                     </Link>
-                </motion.div>
+                  </motion.span>
+                </span>
               ))}
+              <div className="mt-8 grid grid-cols-2 gap-x-6">
+                {secondaryLinks.map((link) => (
+                  <Link
+                    key={link.href}
+                    href={link.href}
+                    onClick={() => setIsOpen(false)}
+                    aria-current={pathname === link.href ? "page" : undefined}
+                    className="py-2.5 text-base text-white/90 aria-[current=page]:underline aria-[current=page]:underline-offset-4"
+                  >
+                    {link.label}
+                  </Link>
+                ))}
+              </div>
             </nav>
 
-            {/* Mobile Footer Actions */}
-            <div className="p-8 border-t border-border/50 flex flex-col gap-6 bg-muted/30">
-               <div className="flex items-center justify-between">
-                  {/* Theme Switch */}
-                  <button
-                    onClick={toggleTheme}
-                    className="flex items-center gap-3 font-bold text-sm text-foreground/80"
+            <div className="flex items-center justify-between border-t border-white/20 py-3">
+              <div className="flex gap-1">
+                {languages.map((l) => (
+                  <Link
+                    key={l.code}
+                    href={pathname}
+                    locale={l.code}
+                    aria-label={l.label}
+                    className={`flex h-11 min-w-11 items-center text-base uppercase underline-offset-4 ${locale === l.code ? "font-semibold underline" : "text-white/80"}`}
                   >
-                    <div className="w-10 h-10 rounded-full bg-card flex items-center justify-center border border-border shadow-sm">
-                        {theme === "dark" ? <Sun size={18}/> : <Moon size={18}/>}
-                    </div>
-                    {theme === "dark" ? t("lightMode") : t("darkMode")}
-                  </button>
-
-                  {/* Lang Switch */}
-                  <div className="flex gap-1.5 p-1 bg-card border border-border rounded-full">
-                    {languages.map((l) => (
-                      <Link
-                        key={l.code}
-                        href={pathname}
-                        locale={l.code}
-                        className={`w-10 h-10 flex items-center justify-center rounded-full transition-all ${
-                          locale === l.code ? "bg-primary text-white shadow-md scale-110" : "text-muted-foreground hover:bg-muted"
-                        }`}
-                        title={l.label}
-                        aria-label={l.label}
-                      >
-                        {(() => { const Flag = FLAGS[l.code]; return Flag ? <Flag className="w-6" title={l.label} /> : null; })()}
-                      </Link>
-                    ))}
-                  </div>
-               </div>
-
-               <Link
-                href={session ? "/admin" : "/login"}
-                onClick={() => setIsOpen(false)}
-                className="w-full h-16 bg-primary text-white rounded-md flex items-center justify-center gap-4 font-black text-lg shadow-xl shadow-primary/20 transition-transform active:scale-95"
-              >
-                {session ? t("dashboard") : t("institutionalLogin")}
-                <ArrowRight size={24} />
-              </Link>
+                    {l.code}
+                  </Link>
+                ))}
+              </div>
+              <button type="button" onClick={toggleTheme} className="flex h-11 items-center gap-2 text-base">
+                {theme === "dark" ? <Sun size={18} /> : <Moon size={18} />}
+                {theme === "dark" ? t("lightMode") : t("darkMode")}
+              </button>
             </div>
+            <Link
+              href={session ? "/admin" : "/login"}
+              onClick={() => setIsOpen(false)}
+              className="mt-2 flex h-14 shrink-0 items-center justify-center rounded-md bg-white text-base font-semibold text-[#0E3B22]"
+            >
+              {session ? t("dashboard") : t("institutionalLogin")}
+            </Link>
           </motion.div>
         )}
       </AnimatePresence>
