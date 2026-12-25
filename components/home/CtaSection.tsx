@@ -24,7 +24,7 @@ export default function CtaSection() {
       </motion.div>
       <div
         aria-hidden
-        className="absolute inset-0 bg-[linear-gradient(to_top,rgba(10,42,24,1)_0%,rgba(8,30,17,0.86)_30%,rgba(6,20,12,0.4)_62%,rgba(6,20,12,0.1)_100%)]"
+        className="absolute inset-0 bg-[linear-gradient(to_top,rgba(10,42,24,1)_0%,rgba(8,30,17,0.86)_30%,rgba(6,20,12,0.4)_62%,rgba(6,20,12,0.1)_100%)] dark:bg-[linear-gradient(to_top,rgba(5,10,7,1)_0%,rgba(5,12,8,0.86)_30%,rgba(5,12,8,0.4)_62%,rgba(5,12,8,0.15)_100%)]"
       />
       <div className="relative flex flex-col gap-10 px-6 pb-16 pt-[45svh] lg:flex-row lg:items-end lg:justify-between lg:px-12 lg:pb-24">
         <RiseTitle text={t.markup("title", { span: (c) => c })} className="max-w-[11ch] text-5xl sm:text-6xl lg:text-[8.2vw]" />

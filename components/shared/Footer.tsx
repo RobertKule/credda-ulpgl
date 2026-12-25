@@ -11,7 +11,7 @@ export default function Footer() {
   const resources = t.raw("resources.items") as { label: string; href: string }[];
 
   return (
-    <footer className="relative overflow-hidden bg-[#0A2A18] px-6 pt-20 text-white lg:px-12 lg:pt-28">
+    <footer className="relative overflow-hidden bg-[#0A2A18] px-6 pt-20 transition-colors duration-500 dark:bg-[#050A07] text-white lg:px-12 lg:pt-28">
       <div className="grid gap-x-12 gap-y-14 md:grid-cols-2 lg:grid-cols-12">
         <div className="lg:col-span-5">
           <p className="max-w-[30ch] font-serif text-2xl font-medium leading-snug lg:text-3xl">{t("identity.description")}</p>
@@ -67,7 +67,7 @@ export default function Footer() {
       </div>
 
       {/* Le nom, d'un bord à l'autre. La marge basse laisse la place au bandeau d'annonces. */}
-      <p aria-hidden className="mt-6 select-none whitespace-nowrap pb-12 text-center font-serif text-[22.4vw] font-semibold leading-[0.86] tracking-[-0.045em] text-white">
+      <p aria-hidden className="mt-6 select-none whitespace-nowrap pb-12 text-center font-serif text-[22.4vw] font-semibold leading-[0.86] tracking-[-0.045em] text-white dark:text-[#1D6B40]">
         CREDDA
       </p>
     </footer>
