@@ -1,92 +1,77 @@
-// components/home/FeaturedResearch.tsx
 "use client";
 
-import React from "react";
-import { Link } from "@/navigation";
-import { ArrowRight, BookOpen } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
-import GSAPReveal from "@/components/shared/GSAPReveal";
-import PublicationCard from "@/components/ui/PublicationCard";
-import type { EditorialItem } from "@/types/editorial";
+import { Link } from "@/navigation";
+import SafeImage from "@/components/ui/SafeImage";
+import { stripMarkdown } from "@/lib/markdown-text";
+import { ClipReveal, RiseTitle, TEXT_LINK } from "@/components/home/motion";
 import type { ResearchArticle } from "@/components/home/ResearchSection";
 
-interface FeaturedResearchProps {
-  research: ResearchArticle[];
-}
-
-export default function FeaturedResearch({ research }: FeaturedResearchProps) {
-  const t = useTranslations('HomePage');
-
+/** Publications en « une » : la plus récente en grand, les suivantes en liste. */
+export default function FeaturedResearch({ research }: { research: ResearchArticle[] }) {
+  const t = useTranslations("HomePage.research");
   const locale = useLocale();
+  const [lead, ...rest] = (research ?? []).filter((r) => r.translations?.[0]?.title).slice(0, 4);
+  if (!lead) return null;
 
-  // Mêmes données, présentées par la carte commune du site.
-  const docs: EditorialItem[] = (research ?? []).slice(0, 3).map((item) => ({
-    id: String(item.id),
-    title: item.translations?.[0]?.title ?? "",
-    slug: item.slug ?? "",
-    excerpt: item.translations?.[0]?.excerpt ?? undefined,
-    coverImage: item.mainImage ?? undefined,
-    featured: true,
-    published: true,
-    category: item.category?.translations?.[0]?.name,
-    createdAt: item.createdAt ? new Date(item.createdAt) : new Date(),
-    type: "article",
-  }));
+  const date = (d?: string | Date) =>
+    d ? new Date(d).toLocaleDateString(locale, { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }) : "";
+  const meta = (r: ResearchArticle) => [r.category?.translations?.[0]?.name, date(r.createdAt)].filter(Boolean).join(" · ");
 
   return (
-    <div className="w-full relative transition-colors duration-500">
-      <div className="max-w-7xl mx-auto px-6 md:px-12 lg:px-16">
-        {/* HEADER SECTION */}
-        <div className="flex flex-col items-center text-center mx-auto mb-20 lg:mb-24 space-y-6">
-          <GSAPReveal direction="up">
-            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-primary/10 border border-primary/20">
-              <BookOpen size={14} className="text-primary" />
-              <span className="text-[10px] font-black uppercase tracking-[0.2em] text-primary">
-                {t('research.badge') || "OUR RESEARCH"}
-              </span>
-            </div>
-          </GSAPReveal>
+    <div className="px-6 lg:px-12">
+      <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+        <RiseTitle text={t.markup("title_insight", { span: (c) => c })} className="max-w-[12ch] text-5xl text-foreground lg:text-8xl" />
+        <Link href="/publications" className={`${TEXT_LINK} text-foreground md:mb-3`}>
+          {t("cta_view_all")}
+          <ArrowUpRight size={17} />
+        </Link>
+      </div>
 
-          <GSAPReveal direction="up" delay={0.2}>
-            <h2 className="text-4xl md:text-6xl lg:text-7xl font-serif font-black tracking-tighter leading-[1.1] text-foreground">
-              {t.rich('research.title_insight', {
-                  span: (chunks) => <span className="text-primary italic font-light">{chunks}</span>
-              }) || (
-                  <>
-                      Explorez notre <span className="text-primary italic font-light">Recherche</span>
-                  </>
-              )}
-            </h2>
-          </GSAPReveal>
+      <div className="mt-12 grid gap-x-12 gap-y-14 lg:mt-20 lg:grid-cols-12">
+        <Link href={`/publications/${lead.id}`} className="group focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-4 lg:col-span-7">
+          <ClipReveal className="relative aspect-[4/3] bg-muted lg:aspect-[16/11]">
+            <SafeImage
+              src={lead.mainImage}
+              alt=""
+              fill
+              sizes="(max-width: 1024px) 100vw, 58vw"
+              className="object-cover transition-transform duration-[1400ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.04]"
+            />
+          </ClipReveal>
+          <p className="mt-6 text-sm text-muted-foreground">{meta(lead)}</p>
+          <h3 className="mt-2 max-w-[28ch] font-serif text-2xl font-semibold leading-[1.18] tracking-[-0.015em] text-foreground decoration-1 underline-offset-[6px] group-hover:underline lg:text-[2.6rem]">
+            {lead.translations![0].title}
+          </h3>
+          {lead.translations![0].excerpt && (
+            <p className="mt-4 line-clamp-3 max-w-[60ch] text-base leading-relaxed text-muted-foreground">{stripMarkdown(lead.translations![0].excerpt)}</p>
+          )}
+        </Link>
 
-          <GSAPReveal direction="up" delay={0.3}>
-            <p className="text-muted-foreground text-lg md:text-xl font-light max-w-2xl leading-relaxed">
-              {t('research.description') || "Explore our latest scientific contributions and legal investigations across the African continent."}
-            </p>
-          </GSAPReveal>
-        </div>
-
-        {/* Cartes : le même composant que sur la page Publications */}
-        <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3 lg:gap-8">
-          {docs.map((doc, idx) => (
-            <PublicationCard key={doc.id} doc={doc} locale={locale} delay={idx * 0.1} />
-          ))}
-        </div>
-
-        {/* BOTTOM CTA */}
-        <GSAPReveal direction="up" delay={0.5}>
-          <div className="mt-20 flex justify-center">
-              <Link 
-                  href="/publications" 
-                  className="group flex items-center gap-6 px-12 py-5 bg-foreground text-background rounded-full transition-all duration-500 hover:scale-105 shadow-xl"
-              >
-                  <span className="text-[10px] font-bold uppercase tracking-widest leading-none">
-                      {t('research.cta_view_all') || "Explore all research"}
+        <ul className="lg:col-span-5">
+          {rest.map((r) => (
+            <li key={r.id} className="border-t border-foreground/15 last:border-b">
+              <Link href={`/publications/${r.id}`} className="group flex items-start gap-6 py-7 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary lg:py-8">
+                <span className="min-w-0 flex-1">
+                  <span className="block text-sm text-muted-foreground">{meta(r)}</span>
+                  <span className="mt-2 line-clamp-4 block font-serif text-lg font-semibold leading-snug text-foreground decoration-1 underline-offset-4 group-hover:underline lg:text-xl">
+                    {r.translations![0].title}
                   </span>
-                  <ArrowRight size={18} className="transition-transform duration-500 group-hover:translate-x-2" />
+                </span>
+                <span className="relative aspect-[4/5] w-24 shrink-0 overflow-hidden bg-muted lg:w-32">
+                  <SafeImage
+                    src={r.mainImage}
+                    alt=""
+                    fill
+                    sizes="128px"
+                    className="object-cover transition-transform duration-[1400ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.07]"
+                  />
+                </span>
               </Link>
-          </div>
-        </GSAPReveal>
+            </li>
+          ))}
+        </ul>
       </div>
     </div>
   );

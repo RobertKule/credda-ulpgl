@@ -383,14 +383,13 @@ export default function CreddaIdentityScene() {
       <section aria-labelledby="qui-sommes-nous" className="relative z-[25] border-b border-border bg-background px-6 py-20 text-center lg:py-28">
         <div className="mx-auto flex max-w-2xl flex-col items-center gap-6">
           <IdentityCard />
-          <p className="text-xs font-bold uppercase tracking-[0.25em] text-primary">{t("kicker")}</p>
           <h2 id="qui-sommes-nous" className="font-serif text-2xl font-bold leading-snug text-foreground sm:text-3xl">
             {t("answerName")}
           </h2>
           <p className="text-lg text-muted-foreground">{t("answerAffil")}</p>
           <Link
             href="/about"
-            className="inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3.5 text-xs font-bold uppercase tracking-widest text-primary-foreground shadow-lg shadow-primary/25"
+            className="inline-flex items-center gap-2 rounded-md bg-primary px-5 py-3.5 text-sm font-bold text-primary-foreground"
           >
             {t("cta")}
             <ArrowRight size={16} />
@@ -407,11 +406,7 @@ export default function CreddaIdentityScene() {
 
       {/* Hauteur de défilement de la scène : le contenu reste épinglé pendant ce temps */}
       <div ref={rootRef} className="relative h-[480vh]">
-        <div className="sticky top-0 h-screen overflow-hidden border-y border-border/60 bg-gradient-to-b from-background via-primary/[0.05] to-background dark:border-border/15">
-          {/* Fond : trame fine et halos verts */}
-          <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(rgba(22,101,52,0.06)_1px,transparent_1px),linear-gradient(90deg,rgba(22,101,52,0.06)_1px,transparent_1px)] bg-[size:64px_64px] [mask-image:radial-gradient(ellipse_at_50%_45%,black,transparent_75%)]" />
-          <div className="pointer-events-none absolute left-1/2 top-[40%] h-[420px] w-[620px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-primary/10 blur-[110px]" />
-
+        <div className="sticky top-0 h-screen overflow-hidden bg-background">
           {/* Cercles qui s'élargissent autour de la carte */}
           <div ref={ringsRef} aria-hidden className="pointer-events-none absolute left-1/2 top-[31%] h-0 w-0 opacity-0 lg:top-1/2">
             {[0, 1.5, 3].map((d) => (
@@ -430,25 +425,23 @@ export default function CreddaIdentityScene() {
               style={{ opacity: 0, visibility: "hidden" }}
               className="absolute left-1/2 top-[43%] w-[min(680px,calc(100%-2rem))] origin-bottom -translate-x-1/2 lg:top-[11%] lg:origin-bottom-left"
             >
-              <div className="relative rounded-[28px] border border-primary/25 bg-card/90 p-5 text-center shadow-2xl shadow-black/10 backdrop-blur-xl dark:shadow-black/40 sm:p-7">
+              <div className="relative rounded-3xl bg-[#0E3B22] p-6 text-center text-white sm:p-9">
                 <div className="grid">
                   {/* 1. La question */}
                   <div ref={q1Ref} style={{ opacity: 0, visibility: "hidden" }} className="col-start-1 row-start-1 flex flex-col items-center justify-center gap-2">
-                    <span className="text-[11px] font-bold uppercase tracking-[0.25em] text-primary">{t("kicker")}</span>
-                    <p className="font-serif text-3xl font-bold leading-tight text-foreground sm:text-4xl">{t("q1")}</p>
+                    <p className="font-serif text-3xl font-semibold leading-tight tracking-[-0.02em] sm:text-5xl">{t("q1")}</p>
                   </div>
 
                   {/* 2. La réponse, mot après mot */}
                   <div ref={aRef} style={{ opacity: 0, visibility: "hidden" }} className="col-start-1 row-start-1 flex flex-col items-center justify-center gap-3">
-                    <span className="text-[11px] font-bold uppercase tracking-[0.25em] text-primary">CREDDA</span>
-                    <p ref={nameRef} className="text-center font-serif text-xl font-bold leading-snug text-foreground sm:text-[1.7rem]">
+                    <p ref={nameRef} className="text-center font-serif text-xl font-semibold leading-snug sm:text-3xl">
                       {nameWords.map((w, i) => (
                         <span key={i} className="inline-block" style={{ opacity: 0, marginRight: "0.28em" }}>
                           {w}
                         </span>
                       ))}
                     </p>
-                    <p ref={affilRef} className="text-center text-sm leading-relaxed text-muted-foreground sm:text-base">
+                    <p ref={affilRef} className="text-center text-sm leading-relaxed text-white/85 sm:text-lg">
                       {affilWords.map((w, i) => (
                         <span key={i} className="inline-block" style={{ opacity: 0, marginRight: "0.28em" }}>
                           {w}
@@ -459,10 +452,10 @@ export default function CreddaIdentityScene() {
 
                   {/* 3. La question suivante, et la porte vers À propos */}
                   <div ref={q2Ref} style={{ opacity: 0, visibility: "hidden" }} className="col-start-1 row-start-1 flex flex-col items-center justify-center gap-4">
-                    <p className="font-serif text-2xl font-bold leading-tight text-foreground sm:text-3xl">{t("q2")}</p>
+                    <p className="font-serif text-2xl font-semibold leading-tight sm:text-4xl">{t("q2")}</p>
                     <Link
                       href="/about"
-                      className="group/cta inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3.5 text-xs font-bold uppercase tracking-widest text-primary-foreground shadow-lg shadow-primary/30 transition hover:brightness-110 focus:outline-none focus-visible:ring-4 focus-visible:ring-primary/40"
+                      className="group/cta inline-flex items-center gap-2 rounded-md bg-white px-5 py-3.5 text-sm font-bold text-[#0E3B22] transition-colors hover:bg-[#DCFCE7] focus:outline-none focus-visible:ring-4 focus-visible:ring-primary/40"
                     >
                       {t("cta")}
                       <ArrowRight size={16} className="transition-transform group-hover/cta:translate-x-1" />
@@ -492,9 +485,9 @@ export default function CreddaIdentityScene() {
             >
               <Guide svgRef={guideRef} />
               <div ref={dotsRef} aria-hidden className="pointer-events-none absolute inset-0">
-                <span className="absolute left-[74%] top-[-4%] h-2.5 w-2.5 rounded-full border border-primary/30 bg-card shadow-md lg:h-3 lg:w-3" style={{ opacity: 0 }} />
-                <span className="absolute left-[86%] top-[-12%] h-3.5 w-3.5 rounded-full border border-primary/30 bg-card shadow-md lg:h-5 lg:w-5" style={{ opacity: 0 }} />
-                <span className="absolute left-[100%] top-[-22%] h-5 w-5 rounded-full border border-primary/30 bg-card shadow-md lg:h-7 lg:w-7" style={{ opacity: 0 }} />
+                <span className="absolute left-[74%] top-[-4%] h-2.5 w-2.5 rounded-full bg-[#0E3B22] lg:h-3 lg:w-3" style={{ opacity: 0 }} />
+                <span className="absolute left-[86%] top-[-12%] h-3.5 w-3.5 rounded-full bg-[#0E3B22] lg:h-5 lg:w-5" style={{ opacity: 0 }} />
+                <span className="absolute left-[100%] top-[-22%] h-5 w-5 rounded-full bg-[#0E3B22] lg:h-7 lg:w-7" style={{ opacity: 0 }} />
               </div>
             </div>
           </div>

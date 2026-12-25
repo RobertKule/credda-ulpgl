@@ -6,15 +6,18 @@ import { m as motion, animate, useAnimationFrame, useInView, useMotionValue, use
 import { ArrowUpRight, ChevronLeft, ChevronRight, Images, Loader2, Play, ZoomIn } from "lucide-react";
 import { Link } from "@/navigation";
 import { useTranslations } from "next-intl";
+import { RiseTitle, TEXT_LINK } from "@/components/home/motion";
 import MediaLightbox from "@/components/media/MediaLightbox";
 import MediaPreview from "@/components/media/MediaPreview";
 import { useMediaDeepLink } from "@/components/media/useMediaDeepLink";
 
 /** Nombre de photos montrées : les plus récentes. */
-const VISIBLE_COUNT = 5;
+const VISIBLE_COUNT = 8;
 /** Vitesse du défilement automatique, en pixels par seconde. */
-const SPEED_PX_PER_S = 90;
-const CARD_GAP = 20;
+const SPEED_PX_PER_S = 45;
+const CARD_GAP = 12;
+/** Même hauteur pour toutes, largeurs variées : un ruban de photos, pas une rangée de cartes. */
+const FORMATS = ["aspect-[4/3]", "aspect-[3/4]", "aspect-[3/2]", "aspect-square"];
 
 export interface GalleryImage {
   id?: string | number;
@@ -41,7 +44,7 @@ export default function GalleryGrid({
   const [focused, setFocused] = useState(false);
   const [nudged, setNudged] = useState(false);
 
-  // Les cinq plus récentes (la requête les renvoie de la plus récente à la plus ancienne).
+  // Les plus récentes (la requête les renvoie de la plus récente à la plus ancienne).
   const allImages = (images as GalleryImage[])
     .filter((img) => img.src || img.imageUrl)
     .slice(0, VISIBLE_COUNT)
@@ -81,11 +84,11 @@ export default function GalleryGrid({
   const measure = useCallback(() => {
     const track = trackRef.current;
     if (!track || seriesLength === 0) return;
-    // Première carte de la première copie (et non la copie entière).
-    const first = track.children[0]?.children[0] as HTMLElement | undefined;
-    if (!first) return;
-    cardStep.current = first.offsetWidth + CARD_GAP;
-    setWidth.current = cardStep.current * seriesLength;
+    // Une copie entière, marge comprise ; le pas des boutons est une largeur moyenne.
+    const copy = track.children[0] as HTMLElement | undefined;
+    if (!copy) return;
+    setWidth.current = copy.offsetWidth;
+    cardStep.current = copy.offsetWidth / seriesLength;
     // Position de départ : début de la copie du milieu.
     if (x.get() === 0) x.set(-setWidth.current);
   }, [seriesLength, x]);
@@ -187,26 +190,25 @@ export default function GalleryGrid({
             setSelectedMediaIndex(idx);
           }
         }}
-        className="group relative aspect-[4/3] w-[280px] shrink-0 cursor-pointer overflow-hidden rounded-xl border border-border/20 bg-card shadow-md transition-shadow duration-300 hover:shadow-2xl focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 dark:border-border/10 sm:w-[340px] lg:w-[400px]"
+        className="group w-min shrink-0 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
       >
+        <div className={`relative h-[300px] overflow-hidden bg-muted lg:h-[clamp(380px,56vh,560px)] ${FORMATS[pos % FORMATS.length]}`}>
         {isVideo ? (
           <MediaPreview
             url={img.url}
             thumbnailUrl={img.thumbnailUrl}
             title={img.title}
-            sizes="(max-width: 640px) 280px, (max-width: 1024px) 340px, 400px"
+            sizes="(max-width: 1024px) 450px, 760px"
           />
         ) : (
           <Image
             src={thumbnailUrl}
             alt={img.title || "Galerie CREDDA"}
             fill
-            sizes="(max-width: 640px) 280px, (max-width: 1024px) 340px, 400px"
-            className="object-cover object-center transition-transform duration-700 group-hover:scale-105"
+            sizes="(max-width: 1024px) 450px, 760px"
+            className="object-cover object-center transition-transform duration-[1400ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.04]"
           />
         )}
-
-        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent" />
 
         {/* Survol : icône d'action au centre */}
         <div className="absolute inset-0 flex items-center justify-center bg-black/25 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
@@ -225,46 +227,21 @@ export default function GalleryGrid({
           )}
         </div>
 
-        {img.category && (
-          <span className="absolute left-3 top-3 rounded-full border border-white/15 bg-black/45 px-2.5 py-1 text-[9px] font-black uppercase tracking-widest text-white/90 backdrop-blur-sm">
-            {img.category}
-          </span>
-        )}
-        {isAlbum && (
-          <span className="absolute right-3 top-3 flex items-center gap-1.5 rounded-md border border-white/10 bg-black/60 px-2 py-1 text-white backdrop-blur-md">
-            <Images size={12} />
-            <span className="text-[9px] font-bold">{img.files?.length}</span>
-          </span>
-        )}
-        {img.title && (
-          <p className="pointer-events-none absolute bottom-3 left-4 right-4 line-clamp-1 text-[11px] font-bold uppercase tracking-widest text-white">
-            {img.title}
-          </p>
-        )}
+        </div>
+        <p className="mt-4 line-clamp-2 min-h-[2.8em] pr-4 text-sm leading-[1.4] text-foreground">{img.title}</p>
       </div>
     );
   };
 
   return (
-    <div className="w-full py-16 lg:py-24">
-      {/* En-tête */}
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        className="mx-auto mb-10 flex max-w-7xl flex-col items-start justify-between gap-6 px-5 sm:flex-row sm:items-end sm:px-8 lg:px-16"
-      >
-        <div>
-          <p className="mb-3 text-[11px] font-black uppercase tracking-[0.35em] text-primary">{t("Gallery.badge")}</p>
-          <h2 className="font-serif text-3xl font-black leading-tight tracking-tighter text-foreground md:text-4xl lg:text-5xl">
-            {t("Gallery.title")} <span className="italic text-primary">{t("Gallery.title_highlight")}</span>
-          </h2>
-        </div>
-        <span className="flex items-center gap-2 text-xs font-medium text-muted-foreground">
-          <Images size={14} className="text-primary" />
-          {displayTotal}+
-        </span>
-      </motion.div>
+    <div className="w-full pb-24 lg:pb-36">
+      <div className="mb-10 flex flex-col gap-6 px-6 md:flex-row md:items-end md:justify-between lg:mb-16 lg:px-12">
+        <RiseTitle text={`${t("Gallery.title")} ${t("Gallery.title_highlight")}`} className="max-w-[14ch] text-4xl text-foreground lg:text-7xl" />
+        <Link href="/media-center" className={`${TEXT_LINK} text-foreground md:mb-2`}>
+          {t("Gallery.cta_view_all")} ({displayTotal})
+          <ArrowUpRight size={17} />
+        </Link>
+      </div>
 
       {/* Bande unique : défile seule, s'arrête au survol et montre ses boutons */}
       <div
@@ -286,10 +263,6 @@ export default function GalleryGrid({
           ))}
         </motion.div>
 
-        {/* Dégradés de bord : la bande semble sortir de la page */}
-        <div aria-hidden className="pointer-events-none absolute inset-y-0 left-0 w-16 bg-gradient-to-r from-muted/80 to-transparent dark:from-background/80 sm:w-24" />
-        <div aria-hidden className="pointer-events-none absolute inset-y-0 right-0 w-16 bg-gradient-to-l from-muted/80 to-transparent dark:from-background/80 sm:w-24" />
-
         {/* Boutons : visibles au survol, au focus clavier, et en permanence sur écran tactile */}
         {(["prev", "next"] as const).map((dir) => (
           <button
@@ -297,7 +270,7 @@ export default function GalleryGrid({
             type="button"
             onClick={() => slide(dir === "next" ? 1 : -1)}
             aria-label={t(dir === "next" ? "Gallery.next" : "Gallery.prev")}
-            className={`absolute top-1/2 z-10 flex h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full border border-border/60 bg-background/95 text-foreground shadow-xl backdrop-blur-md transition-all duration-300 hover:bg-primary hover:text-primary-foreground focus:opacity-100 focus-visible:ring-2 focus-visible:ring-primary group-hover/strip:opacity-100 [@media(hover:none)]:opacity-100 opacity-0 ${
+            className={`absolute top-[45%] z-10 flex h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full border border-border/60 bg-background/95 text-foreground shadow-xl backdrop-blur-md transition-all duration-300 hover:bg-primary hover:text-primary-foreground focus:opacity-100 focus-visible:ring-2 focus-visible:ring-primary group-hover/strip:opacity-100 [@media(hover:none)]:opacity-100 opacity-0 ${
               dir === "next" ? "right-3 sm:right-6" : "left-3 sm:left-6"
             }`}
           >
@@ -305,25 +278,6 @@ export default function GalleryGrid({
           </button>
         ))}
       </div>
-
-      {/* CTA */}
-      <motion.div
-        initial={{ opacity: 0, y: 16 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        transition={{ delay: 0.3 }}
-        className="mt-12 flex justify-center px-5"
-      >
-        <Link
-          href="/media-center"
-          className="group inline-flex items-center gap-3 px-8 py-4 bg-primary text-primary-foreground rounded-full font-black text-sm uppercase tracking-widest transition-all duration-500 hover:scale-105 hover:shadow-lg hover:shadow-primary/20"
-        >
-          <span>{t("Gallery.cta_view_all")}</span>
-          <div className="w-8 h-8 rounded-full bg-primary-foreground/20 flex items-center justify-center transition-transform duration-500 group-hover:rotate-45">
-            <ArrowUpRight size={16} />
-          </div>
-        </Link>
-      </motion.div>
 
       {/* LIGHTBOX */}
       <MediaLightbox

@@ -62,11 +62,11 @@ function PiliersScene({ items, title, subtitle }: { items: Pilier[]; title: stri
   return (
     <section ref={ref} id="services" aria-labelledby="services-titre" className="relative h-[480vh] bg-background">
       <div className="sticky top-0 h-svh overflow-hidden">
-        <motion.div style={{ opacity: headOpacity, y: headY }} className="absolute inset-x-0 top-[16%] z-0 px-6 text-center">
-          <h2 id="services-titre" className="font-serif text-4xl font-bold leading-tight text-foreground sm:text-5xl lg:text-7xl">
+        <motion.div style={{ opacity: headOpacity, y: headY }} className="absolute inset-x-0 top-[13%] z-0 flex flex-col gap-3 lg:top-[14%] px-6 lg:flex-row lg:items-end lg:justify-between lg:gap-16 lg:px-12">
+          <h2 id="services-titre" className="font-serif text-4xl font-semibold leading-[1.04] tracking-[-0.025em] text-foreground sm:text-5xl lg:text-8xl">
             {title}
           </h2>
-          <p className="mx-auto mt-4 max-w-xl text-base leading-relaxed text-muted-foreground lg:text-lg">{subtitle}</p>
+          <p className="max-w-md text-base leading-relaxed text-muted-foreground lg:pb-3 lg:text-lg">{subtitle}</p>
         </motion.div>
 
         <motion.div style={{ clipPath: clip }} className="absolute inset-0 z-10 bg-[#07150C]">
@@ -83,7 +83,7 @@ function PiliersScene({ items, title, subtitle }: { items: Pilier[]; title: stri
         </motion.div>
 
         <motion.div style={{ opacity: shade }} className="absolute inset-0 z-20 text-white">
-          <div className="mx-auto flex h-full max-w-7xl flex-col justify-end px-6 pb-24 lg:justify-center lg:px-16 lg:pb-0">
+          <div className="flex h-full flex-col justify-end px-6 pb-24 lg:px-12">
             <ol className="grid">
               {items.map((item, i) => (
                 <Texte key={item.title} item={item} index={i} count={items.length} progress={p} />
@@ -122,8 +122,8 @@ function Texte({ item, index, count, progress }: { item: Pilier; index: number; 
   const opacity = useTransform(progress, range, [0, 1, 1, last ? 1 : 0]);
   const y = useTransform(progress, range, [48, 0, 0, last ? 0 : -48]);
   return (
-    <motion.li style={{ opacity, y }} className="col-start-1 row-start-1 max-w-2xl self-end">
-      <h3 className="font-serif text-3xl font-bold leading-[1.12] sm:text-4xl lg:text-6xl">{item.title}</h3>
+    <motion.li style={{ opacity, y }} className="col-start-1 row-start-1 max-w-2xl self-end lg:max-w-4xl">
+      <h3 className="font-serif text-3xl font-semibold leading-[1.08] tracking-[-0.02em] sm:text-4xl lg:text-7xl">{item.title}</h3>
       <p className="mt-4 max-w-xl text-base leading-relaxed text-white/90 lg:mt-6 lg:text-xl">{item.desc}</p>
     </motion.li>
   );
@@ -149,13 +149,13 @@ function Repere({ label, index, count, progress, onClick }: { label: string; ind
 function StaticPiliers({ items, title, subtitle }: { items: Pilier[]; title: string; subtitle: string }) {
   return (
     <section id="services" aria-labelledby="services-titre" className="bg-background px-6 py-20 lg:py-28">
-      <div className="mx-auto max-w-6xl">
-        <h2 id="services-titre" className="font-serif text-4xl font-bold text-foreground lg:text-6xl">{title}</h2>
+      <div className="lg:px-6">
+        <h2 id="services-titre" className="font-serif text-5xl font-semibold tracking-[-0.025em] text-foreground lg:text-7xl">{title}</h2>
         <p className="mt-4 max-w-xl text-lg text-muted-foreground">{subtitle}</p>
         <ol className="mt-12 space-y-12">
           {items.map((item, i) => (
             <li key={item.title} className="grid items-center gap-6 md:grid-cols-2 md:gap-12">
-              <div className="relative aspect-[3/2] overflow-hidden rounded-2xl">
+              <div className="relative aspect-[3/2] overflow-hidden">
                 <Image src={PHOTOS[i].src} alt="" fill sizes="(max-width: 768px) 100vw, 50vw" className="object-cover" />
               </div>
               <div>

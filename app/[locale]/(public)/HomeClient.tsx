@@ -12,16 +12,15 @@ const PiliersSection = dynamic(() => import("@/components/home/PiliersSection"))
 const FilmSection = dynamic(() => import("@/components/home/FilmSection"));
 const FeaturedResearch = dynamic(() => import("@/components/home/FeaturedResearch"));
 const GalleryGrid = dynamic(() => import("@/components/home/GalleryGrid"));
-const AboutJourney = dynamic(() => import("@/components/about/AboutJourney"));
-const ConfianceZone = dynamic(() => import("@/components/home/ConfianceZone"));
+const HomeJourney = dynamic(() => import("@/components/home/HomeJourney"));
+const TeamSection = dynamic(() => import("@/components/home/TeamSection"));
+const TestimonialSection = dynamic(() => import("@/components/home/TestimonialSection"));
 const FAQSection = dynamic(() => import("@/components/home/FAQSection"));
 const CtaSection = dynamic(() => import("@/components/home/CtaSection"));
 
 const Hero = dynamic(() => import("@/components/home/Hero"), {
   loading: () => <HeroSkeleton />,
 });
-
-const SECTION_PAD = "w-full max-w-7xl mx-auto px-6 md:px-12 lg:px-16";
 
 export default function HomeClient({
   locale,
@@ -87,10 +86,11 @@ export default function HomeClient({
               desormais toute valeur nulle et ne se rend pas si rien ne reste. */}
           <StatsSection
             data={[
-              { id: "years" as const, label: t("stats.years"), value: new Date().getFullYear() - 2008, suffix: "" },
-              { id: "pubs" as const, label: t("stats.pubs"), value: dbStats?.totalResources ?? 0, suffix: "+" },
-              { id: "partners" as const, label: t("stats.partners"), value: (partners ?? []).length, suffix: "" },
-              { id: "cases" as const, label: t("stats.cases"), value: dbStats?.clinicalCases ?? 0, suffix: "+" },
+              { id: "years" as const, label: t("stats.years"), value: new Date().getFullYear() - 2008 },
+              { id: "pubs" as const, label: t("stats.pubs"), value: dbStats?.totalResources ?? 0 },
+              { id: "partners" as const, label: t("stats.partners"), value: (partners ?? []).length },
+              // Tant qu'il y a moins de dix demandes, le chiffre n'est pas parlant.
+              { id: "cases" as const, label: t("stats.cases"), value: (dbStats?.clinicalCases ?? 0) >= 10 ? dbStats.clinicalCases : 0 },
             ]}
           />
         </div>
@@ -101,37 +101,26 @@ export default function HomeClient({
           <FilmSection />
         </div>
 
-        {/* 4. PUBLICATIONS & TRAVAUX DE RECHERCHE */}
-        <section
-          id="publications"
-          className="relative z-20 w-full py-20 lg:py-28 bg-background/80 dark:bg-background/70 backdrop-blur-sm border-y border-border dark:border-border/15"
-        >
+        {/* 4. PUBLICATIONS */}
+        <section id="publications" className="relative z-20 bg-background py-24 lg:py-36">
           <FeaturedResearch research={featuredResearch} />
         </section>
 
-        {/* 5. GALERIE D'IMAGES DU TERRAIN */}
-        <div className="relative z-20 bg-muted/40 dark:bg-muted/20 backdrop-blur-sm border-b border-border dark:border-border/15">
-          <GalleryGrid images={galleryImages.slice(0, 5)} totalCount={totalGalleryImages} />
+        {/* 5. GALERIE */}
+        <div className="relative z-20 bg-background">
+          <GalleryGrid images={galleryImages.slice(0, 8)} totalCount={totalGalleryImages} />
         </div>
 
-        {/* 6. PARCOURS : même frise animée que sur la page À propos */}
-        <section id="history" className="relative z-20 border-b border-primary/30 bg-primary/[0.04] backdrop-blur-sm dark:border-primary/15 dark:bg-primary/[0.08]">
-          <AboutJourney next={null} />
-        </section>
-
-        {/* 7. ÉQUIPE, puis 8. TÉMOIGNAGES : une zone commune, traversée par le mot CREDDA */}
-        <div className="relative z-20 border-b border-border dark:border-border/15">
-          <ConfianceZone team={team} testimonials={testimonials} />
+        {/* 6. PARCOURS, 7. ÉQUIPE, 8. TÉMOIGNAGES */}
+        <div className="relative z-20">
+          <HomeJourney />
+          <TeamSection team={team} />
+          <TestimonialSection testimonials={testimonials} />
         </div>
 
-        {/* 9. FAQ SECTION */}
-        <section
-          id="faq"
-          className="relative z-20 py-20 lg:py-32 bg-background/90 dark:bg-background/80 backdrop-blur-sm border-b border-border dark:border-border/15"
-        >
-          <div className={SECTION_PAD}>
-            <FAQSection />
-          </div>
+        {/* 9. FAQ */}
+        <section id="faq" className="relative z-20 bg-background px-6 py-24 lg:px-12 lg:py-36">
+          <FAQSection />
         </section>
 
         {/* 10. CTA FINAL */}

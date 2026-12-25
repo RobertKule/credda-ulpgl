@@ -25,14 +25,14 @@ export default function FilmSection() {
   const imageScale = useTransform(progress, [0, 1], [1.25, 1]);
 
   return (
-    <section id="film" aria-labelledby="film-titre" className="relative overflow-hidden bg-[#07150C] px-4 py-20 text-white sm:px-6 lg:py-32">
-      <div className="mx-auto max-w-6xl">
+    <section id="film" aria-labelledby="film-titre" className="relative overflow-hidden bg-[#07150C] px-6 py-24 text-white lg:px-12 lg:py-36">
+      <div>
         <div className="mb-10 flex flex-col gap-3 lg:mb-14 lg:flex-row lg:items-end lg:justify-between lg:gap-16">
-          <h2 id="film-titre" className="font-serif text-4xl font-bold leading-tight sm:text-5xl lg:text-6xl">{t("q.film.question")}</h2>
+          <h2 id="film-titre" className="font-serif text-5xl font-semibold leading-[1.04] tracking-[-0.025em] lg:text-8xl">{t("q.film.question")}</h2>
           <p className="max-w-sm text-base leading-relaxed text-white/80 lg:text-lg">{t("q.film.answer")}</p>
         </div>
 
-        <motion.div ref={ref} style={reduce ? undefined : { scale }} className="relative aspect-video w-full overflow-hidden rounded-2xl bg-black">
+        <motion.div ref={ref} style={reduce ? undefined : { scale }} className="relative aspect-video w-full overflow-hidden bg-black">
           {playing ? (
             <iframe
               src={`https://www.youtube-nocookie.com/embed/${PRESENTATION_VIDEO_ID}?autoplay=1&rel=0`}
@@ -53,7 +53,7 @@ export default function FilmSection() {
                   src={`https://img.youtube.com/vi/${PRESENTATION_VIDEO_ID}/maxresdefault.jpg`}
                   alt=""
                   fill
-                  sizes="(max-width: 1200px) 100vw, 1152px"
+                  sizes="100vw"
                   className="object-cover"
                 />
               </motion.span>
