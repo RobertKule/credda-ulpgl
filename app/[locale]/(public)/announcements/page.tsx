@@ -64,6 +64,7 @@ export default async function AnnouncementsPage({
           WHERE t."announcementId" = a.id)
       ) AS translations
     FROM "announcements" a
+    WHERE a.status <> 'SCHEDULED'
     ORDER BY a."createdAt" DESC
   `.catch((e) => {
     console.error("[ANNOUNCEMENTS] requête échouée :", e instanceof Error ? e.message : e);

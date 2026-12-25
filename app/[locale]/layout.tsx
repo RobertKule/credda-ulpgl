@@ -73,13 +73,14 @@ export default async function RootLayout({
     SELECT a.id, a.priority, t.title, t.content
     FROM "announcements" a
     JOIN "AnnouncementTranslation" t ON t."announcementId" = a.id
-    WHERE a."isActive" = true AND t.language = ${locale}
+    WHERE a."isActive" = true AND a.status = 'ACTIVE' AND t.language = ${locale}
+      AND (a."expiresAt" IS NULL OR a."expiresAt" > NOW())
     ORDER BY a."createdAt" DESC
-  `.catch(() => [])) as { id: string; level: string; title: string | null; content: string }[];
+  `.catch(() => [])) as { id: string; priority: string; title: string | null; content: string }[];
 
   const announcements = announcementsRaw.map(a => ({
     id: a.id,
-    level: (a.level === "URGENT" ? "URGENT" : a.level === "WARNING" ? "WARNING" : "INFO") as "INFO" | "WARNING" | "URGENT",
+    level: (a.priority === "CRITICAL" ? "URGENT" : a.priority === "WARNING" ? "WARNING" : "INFO") as "INFO" | "WARNING" | "URGENT",
     title: a.title,
     content: a.content,
   }));
