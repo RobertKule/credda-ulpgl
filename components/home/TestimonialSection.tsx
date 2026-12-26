@@ -60,13 +60,13 @@ export default function TestimonialSection({ testimonials = [] }: { testimonials
       <NomVoyageur className="text-white/15" />
 
       {/* Le visage, en grand, fondu dans le décor */}
-      <div aria-hidden className="temoin-visage absolute inset-x-0 top-24 -z-10 aspect-square max-h-[64svh] w-full lg:inset-x-auto lg:right-[7vw] lg:top-0 lg:h-full lg:max-h-none lg:w-auto">
+      <div aria-hidden className="temoin-visage absolute -z-10">
         {list.map((item, i) => (
           <div
             key={item.name}
             className={`absolute inset-0 transition-[opacity,transform] duration-[1400ms] ease-[cubic-bezier(0.16,1,0.3,1)] motion-reduce:transition-none ${i === active ? "scale-[1.06] opacity-100" : "scale-[1.16] opacity-0"}`}
           >
-            <Image src={item.image} alt="" fill sizes="(max-width: 1024px) 100vw, 65vw" className="object-cover object-top" />
+            <Image src={item.image} alt="" fill sizes="(max-width: 1024px) 100vw, 64vw" className="object-cover object-top" />
           </div>
         ))}
       </div>
@@ -86,18 +86,18 @@ export default function TestimonialSection({ testimonials = [] }: { testimonials
         )}
       </div>
 
-      <div className="mt-[min(74vw,48svh)] flex flex-1 flex-col gap-8 lg:mt-0 lg:flex-row lg:items-center lg:justify-between">
+      <div className="temoin-suite flex flex-1 flex-col gap-8 lg:flex-row lg:items-center lg:justify-between">
         {/* Les bulles partagent la même case : la page ne bouge pas quand on change. */}
-        <div className="grid lg:w-[42vw] lg:max-w-[46rem]" aria-live={auto ? "off" : "polite"} {...hold}>
+        <div className="grid lg:w-[36vw]" aria-live={auto ? "off" : "polite"} {...hold}>
           {list.map((item, i) => (
             <figure
               key={item.name}
               aria-hidden={i !== active}
-              className={`temoin-bulle relative col-start-1 row-start-1 self-start rounded-[2rem] bg-white p-6 text-[#0B2415] shadow-[0_24px_70px_rgba(0,0,0,0.4)] lg:self-center lg:rounded-[3rem] lg:p-[clamp(2rem,3vw,3.25rem)] ${
+              className={`temoin-bulle relative col-start-1 row-start-1 self-start rounded-[2rem] bg-white p-6 text-[#0B2415] shadow-[0_24px_70px_rgba(0,0,0,0.4)] lg:self-center lg:rounded-[3rem] lg:p-[clamp(1.5rem,2.6vw,3.25rem)] ${
                 i === active ? "visible scale-100 opacity-100 delay-300" : "invisible scale-75 opacity-0"
               }`}
             >
-              <blockquote className="font-serif text-lg font-medium leading-[1.4] tracking-[-0.01em] lg:text-[clamp(1.3rem,1.85vw,2.1rem)] lg:leading-[1.35]">
+              <blockquote className="font-serif text-lg font-medium leading-[1.4] tracking-[-0.01em] lg:text-[clamp(1.1rem,1.55vw,2.1rem)] lg:leading-[1.35]">
                 {item.text.split(" ").map((word, k) => (
                   <span key={k} className={i === active && !reduce ? "temoin-mot" : undefined} style={{ animationDelay: `${0.6 + k * 0.055}s` }}>
                     {word}{" "}
