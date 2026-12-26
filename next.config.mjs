@@ -35,6 +35,9 @@ const nextConfig = {
     return config;
   },
 
+  // Le guide et ses captures sont lus sur le disque au moment de la demande.
+  outputFileTracingIncludes: { '/**': ['./docs/**/*'] },
+
   compress: true,
   poweredByHeader: false,
   reactStrictMode: true,
