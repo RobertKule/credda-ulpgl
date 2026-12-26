@@ -2,7 +2,7 @@
 
 import { useRef, useState } from "react";
 import Image from "next/image";
-import { m as motion, useInView, useMotionValueEvent, useScroll, useSpring, useTransform, type MotionValue } from "framer-motion";
+import { m as motion, useInView, useMotionValueEvent, useScroll, useTransform, type MotionValue } from "framer-motion";
 import { useTranslations } from "next-intl";
 import Pilier3D from "@/components/home/Pilier3D";
 import { usePrefersReducedMotion } from "@/lib/use-reduced-motion";
@@ -20,14 +20,17 @@ const PHOTOS = [
   { src: "/images/hero/surlaClinique.jpg", position: "45% 60%" },
 ];
 
-/** Part du défilement réservée à l'ouverture de la photo ; le reste se partage entre les services. */
-const OPEN = 0.18;
-const startOf = (i: number, n: number) => OPEN + (i * (1 - OPEN)) / n;
+/** Pause, en hauteurs d'écran, pendant laquelle un panneau reste seul avant l'arrivée du suivant. */
+const HOLD = 0.45;
+const STEP = 1 + HOLD;
+const clamp = (v: number) => Math.min(1, Math.max(0, v));
+/** Où en est le panneau `i` : 0 quand il touche le bas de l'écran, 1 quand il s'accroche en haut. */
+const arrival = (p: number, i: number, n: number) => clamp(p * n * STEP - i * STEP);
 
 /**
- * « Concrètement, ils font quoi ? » : la photo s'ouvre jusqu'à remplir l'écran,
- * puis chaque service balaie le précédent en oblique, tantôt depuis la droite,
- * tantôt depuis la gauche. Le défilement reste celui du navigateur.
+ * « Concrètement, ils font quoi ? » : chaque service est un panneau plein écran
+ * qui monte avec la page en s'élargissant, comme un zoom, puis s'accroche en haut
+ * par-dessus le précédent. Tout suit le défilement réel.
  */
 export default function PiliersSection() {
   const t = useTranslations("HomePage.piliers");
@@ -40,117 +43,98 @@ export default function PiliersSection() {
 }
 
 function PiliersScene({ items, title, subtitle }: { items: Pilier[]; title: string; subtitle: string }) {
-  const ref = useRef<HTMLElement>(null);
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end end"] });
-  // Progression amortie : le mouvement glisse sans que le défilement soit détourné.
-  // Elle évite aussi que le navigateur anime seul l'opacité, mal calée sur une zone épinglée.
-  const p = useSpring(scrollYProgress, { stiffness: 220, damping: 40, mass: 0.4 });
-
-  const clip = useTransform(p, [0, OPEN * 0.85], ["polygon(14% 51%, 86% 43%, 86% 88%, 14% 96%)", "polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%)"]);
-  const zoom = useTransform(p, [0, OPEN], [1.25, 1]);
-  const headOpacity = useTransform(p, [0, OPEN * 0.45], [1, 0]);
-  const headY = useTransform(p, [0, OPEN * 0.45], [0, -60]);
-  const shade = useTransform(p, [OPEN * 0.5, OPEN], [0, 1]);
+  const ref = useRef<HTMLDivElement>(null);
+  const n = items.length;
+  const { scrollYProgress: p } = useScroll({ target: ref, offset: ["start end", "end end"] });
 
   // Le service en cours : il déclenche son texte et son dessin animé.
   const [current, setCurrent] = useState(-1);
   const inView = useInView(ref);
   const active = inView ? current : -1;
   useMotionValueEvent(p, "change", (v) => {
-    const n = items.length;
-    const i = v < OPEN * 0.8 ? -1 : Math.min(n - 1, Math.max(0, Math.floor(((v + 0.012 - OPEN) / (1 - OPEN)) * n)));
+    let i = -1;
+    while (i + 1 < n && arrival(v, i + 1, n) > 0.6) i++;
     setCurrent(i);
+  });
+  // Les repères s'effacent quand un panneau passe, pour ne jamais barrer son titre.
+  const marks = useTransform(() => {
+    const now = p.get() * n * STEP;
+    const k = arrival(p.get(), Math.min(n - 1, Math.floor(now / STEP)), n);
+    return now < 0.5 ? 0 : Math.max(1 - k / 0.15, clamp((k - 0.9) / 0.1));
   });
 
   const goTo = (i: number) => {
     const el = ref.current;
     if (!el) return;
     const top = el.getBoundingClientRect().top + window.scrollY;
-    const at = startOf(i, items.length) + (0.5 * (1 - OPEN)) / items.length;
-    window.scrollTo({ top: top + at * (el.offsetHeight - window.innerHeight), behavior: "smooth" });
+    window.scrollTo({ top: top + (el.offsetHeight / (n * STEP)) * (i * STEP + HOLD / 3), behavior: "smooth" });
   };
 
   return (
-    <section ref={ref} id="services" aria-labelledby="services-titre" className="relative h-[480vh] bg-background">
-      <div className="sticky top-0 h-svh overflow-hidden">
-        <motion.div style={{ opacity: headOpacity, y: headY }} className="absolute inset-x-0 top-[13%] z-0 flex flex-col gap-3 lg:top-[14%] px-6 lg:flex-row lg:items-end lg:justify-between lg:gap-16 lg:px-12">
-          <h2 id="services-titre" className="font-serif text-4xl font-semibold leading-[1.04] tracking-[-0.025em] text-foreground sm:text-5xl lg:text-8xl">
-            {title}
-          </h2>
-          <p className="max-w-md text-base leading-relaxed text-muted-foreground lg:pb-3 lg:text-lg">{subtitle}</p>
-        </motion.div>
+    <section id="services" aria-labelledby="services-titre" className="relative bg-background">
+      <div className="flex flex-col gap-4 px-6 pb-10 pt-24 lg:flex-row lg:items-end lg:justify-between lg:gap-16 lg:px-12 lg:pt-36">
+        <h2 id="services-titre" className="font-serif text-4xl font-semibold leading-[1.04] tracking-[-0.025em] text-foreground sm:text-5xl lg:text-8xl">
+          {title}
+        </h2>
+        <p className="max-w-md text-base leading-relaxed text-muted-foreground lg:pb-3 lg:text-lg">{subtitle}</p>
+      </div>
 
-        <motion.div style={{ clipPath: clip }} className="absolute inset-0 z-10 bg-[#07150C]">
-          <motion.div style={{ scale: zoom }} className="absolute inset-0">
-            {items.map((item, i) => (
-              <Photo key={item.title} index={i} count={items.length} progress={p} active={i === active} />
-            ))}
-          </motion.div>
-          <motion.div
-            aria-hidden
-            style={{ opacity: shade }}
-            className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/50 to-black/10 lg:bg-gradient-to-r lg:from-black/85 lg:via-black/55 lg:to-black/5"
-          />
-        </motion.div>
-
-        <motion.div style={{ opacity: shade }} className="absolute inset-0 z-20 text-white">
-          <div className="flex h-full flex-col justify-end px-6 pb-24 lg:px-12">
-            <ol className="grid">
+      <div ref={ref} className="relative">
+        <ol>
+          {items.map((item, i) => (
+            <Panneau key={item.title} item={item} index={i} count={n} progress={p} active={i === active} />
+          ))}
+        </ol>
+        <div className="pointer-events-none absolute inset-0 z-20">
+          <motion.div style={{ opacity: marks }} className="sticky top-0 flex h-svh items-end px-6 pb-20 lg:px-12">
+            <div className={`flex w-full max-w-xl gap-3 ${current >= 0 ? "pointer-events-auto" : "invisible"}`}>
               {items.map((item, i) => (
-                <Texte key={item.title} item={item} index={i} active={i === active} />
-              ))}
-            </ol>
-            <div className="mt-8 flex max-w-xl gap-3 lg:mt-12">
-              {items.map((item, i) => (
-                <Repere key={item.title} label={item.title} index={i} count={items.length} progress={p} onClick={() => goTo(i)} />
+                <Repere key={item.title} label={item.title} index={i} count={n} progress={p} onClick={() => goTo(i)} />
               ))}
             </div>
-          </div>
-        </motion.div>
+          </motion.div>
+        </div>
       </div>
     </section>
   );
 }
 
-/** Inclinaison du bord, en % de la largeur. */
-const SLANT = 30;
-/** Découpe en oblique : `k` va de 0 (rien) à 1 (plein écran), depuis la droite ou la gauche. */
-function wipe(k: number, fromLeft: boolean) {
-  const low = 100 - k * (100 + SLANT);
-  const top = low + SLANT;
-  const x = (v: number) => `${(fromLeft ? 100 - v : v).toFixed(2)}%`;
-  return `polygon(${x(top)} 0%, ${x(100 + SLANT)} 0%, ${x(100 + SLANT)} 100%, ${x(low)} 100%)`;
-}
+function Panneau({ item, index, count, progress, active }: { item: Pilier; index: number; count: number; progress: MotionValue<number>; active: boolean }) {
+  const enter = () => arrival(progress.get(), index, count);
+  const leave = () => (index + 1 < count ? arrival(progress.get(), index + 1, count) : 0);
+  // La photo avance moins vite que son panneau, puis s'éloigne quand le suivant la recouvre.
+  const y = useTransform(() => `${((1 - enter()) * -10 - leave() * 8).toFixed(2)}%`);
+  const scale = useTransform(() => 1.12 - 0.12 * enter());
+  // Le panneau entier arrive étroit et s'élargit. Agrandi depuis son bord haut, il couvre toujours le bas de l'écran.
+  const zoom = useTransform(() => 0.55 + 0.45 * enter());
+  const dim = useTransform(() => leave() * 0.65);
+  const textOpacity = useTransform(() => 1 - clamp((leave() - 0.1) / 0.45));
+  const textY = useTransform(() => leave() * -90);
 
-function Photo({ index, count, progress, active }: { index: number; count: number; progress: MotionValue<number>; active: boolean }) {
-  const start = startOf(index, count);
-  const first = index === 0;
-  const fromLeft = index % 2 === 0;
-  const k = useTransform(progress, [start - 0.06, start + 0.035], [first ? 1 : 0, 1]);
-  const clipPath = useTransform(k, (v) => wipe(v, fromLeft));
-  // Une lame verte précède la photo de quelques pour cent.
-  const blade = useTransform(k, (v) => wipe(v === 0 ? 0 : Math.min(1, v + 0.045), fromLeft));
-  // La photo glisse à contresens pendant que la découpe avance.
-  const x = useTransform(k, [0, 1], [fromLeft ? "-14%" : "14%", "0%"]);
-  const rotateY = useTransform(k, [0, 1], [fromLeft ? -16 : 16, 0]);
-  const scale = useTransform(k, [0, 1], [1.4, 1]);
   return (
     <>
-      {!first && <motion.div aria-hidden style={{ clipPath: blade }} className="absolute inset-0 bg-[#22804A]" />}
-      <motion.div style={first ? undefined : { clipPath }} className="absolute inset-0 overflow-hidden">
-        <motion.div style={first ? undefined : { x, rotateY, scale, transformPerspective: 1600 }} className="absolute inset-0">
-          <div data-on={active ? "1" : "0"} className="pilier-drift absolute inset-0">
-            <Image src={PHOTOS[index].src} alt="" fill sizes="(orientation: portrait) 180vw, 110vw" className="object-cover" style={{ objectPosition: PHOTOS[index].position }} />
-          </div>
-        </motion.div>
-      </motion.div>
+      <motion.li style={{ scale: zoom, transformOrigin: "50% 0%" }} className="sticky top-0 h-svh bg-[#07150C] text-white shadow-[0_0_90px_rgba(0,0,0,0.55)]">
+        <div className="absolute inset-0 overflow-hidden">
+          <motion.div style={{ y, scale }} className="absolute inset-x-0 -inset-y-[14%]">
+            <div data-on={active ? "1" : "0"} className="pilier-drift absolute inset-0">
+              <Image src={PHOTOS[index].src} alt="" fill sizes="(orientation: portrait) 200vw, 120vw" className="object-cover" style={{ objectPosition: PHOTOS[index].position }} />
+            </div>
+          </motion.div>
+          <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/50 to-black/10 lg:bg-gradient-to-r lg:from-black/85 lg:via-black/55 lg:to-black/5" />
+          <motion.div style={{ opacity: textOpacity, y: textY }} className="absolute inset-0 flex flex-col justify-end px-6 pb-40 lg:px-12">
+            <Texte item={item} index={index} active={active} />
+          </motion.div>
+          <motion.div aria-hidden style={{ opacity: dim }} className="pointer-events-none absolute inset-0 bg-black" />
+        </div>
+      </motion.li>
+      <li aria-hidden style={{ height: `${HOLD * 100}svh` }} />
     </>
   );
 }
 
 function Texte({ item, index, active }: { item: Pilier; index: number; active: boolean }) {
   return (
-    <li data-on={active ? "1" : "0"} className="col-start-1 row-start-1 max-w-2xl self-end lg:max-w-4xl">
+    <div data-on={active ? "1" : "0"} className="max-w-2xl lg:max-w-4xl">
       <Pilier3D index={index} active={active} />
       <h3 className="mt-3 font-serif text-3xl font-semibold leading-[1.08] tracking-[-0.02em] sm:text-4xl lg:mt-4 lg:text-7xl">
         <span className="sr-only">{item.title}</span>
@@ -163,12 +147,12 @@ function Texte({ item, index, active }: { item: Pilier; index: number; active: b
         </span>
       </h3>
       <p className="pilier-desc mt-4 max-w-xl text-base leading-relaxed text-white/90 lg:mt-6 lg:text-xl">{item.desc}</p>
-    </li>
+    </div>
   );
 }
 
 function Repere({ label, index, count, progress, onClick }: { label: string; index: number; count: number; progress: MotionValue<number>; onClick: () => void }) {
-  const scaleX = useTransform(progress, [startOf(index, count), startOf(index + 1, count)], [0, 1]);
+  const scaleX = useTransform(() => clamp((progress.get() * count * STEP - index * STEP - 0.6) / (index + 1 < count ? STEP : HOLD + 0.4)));
   return (
     <button
       type="button"
