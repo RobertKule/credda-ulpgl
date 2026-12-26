@@ -4,6 +4,7 @@ import { usePathname as useNextPathname } from "next/navigation";
 import { useTranslations } from "next-intl";
 import Navbar from "./Navbar";
 import Footer from "./Footer";
+import ClickWait from "./ClickWait";
 import dynamic from "next/dynamic";
 import FooterTickerBar from "./FooterTickerBar";
 
@@ -40,6 +41,7 @@ export default function MainLayoutWrapper({
         {t("skipToContent")}
       </a>
       <Navbar announcements={announcements} />
+      <ClickWait key={pathname} />
       <div id="contenu-principal" className="relative z-10 m-0 p-0 mt-20 min-h-screen bg-transparent text-foreground transition-all duration-500 overflow-x-clip">
         {children}
       </div>

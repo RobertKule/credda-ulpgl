@@ -1,1 +1,1 @@
-export { default } from "@/components/publications/LibraryLoading";
+export { default } from "@/components/shared/GlobalLoader";

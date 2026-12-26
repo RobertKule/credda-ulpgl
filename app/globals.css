@@ -379,14 +379,21 @@
   }
 }
 
-/* Filet d'attente entre deux pages (GlobalLoader) */
-@keyframes page-loading {
-  from { transform: translateX(-100%); }
-  to { transform: translateX(250%); }
+/* Attente entre deux pages (GlobalLoader) : le logo se remplit, les points rebondissent */
+.chargement { animation: hero-fade 0.4s 0.2s ease both; }
+.chargement-logo { animation: chargement-logo 2.4s cubic-bezier(0.65, 0, 0.35, 1) infinite; }
+.chargement-point { animation: chargement-point 1.2s cubic-bezier(0.45, 0, 0.55, 1) infinite; }
+@keyframes chargement-logo {
+  0% { clip-path: inset(100% 0 0 0); }
+  55%, 80% { clip-path: inset(0); opacity: 1; }
+  100% { clip-path: inset(0); opacity: 0; }
 }
-.page-loading-bar { animation: page-loading 1.1s cubic-bezier(0.65, 0, 0.35, 1) infinite; }
+@keyframes chargement-point {
+  0%, 60%, 100% { transform: none; opacity: 0.45; }
+  30% { transform: translateY(-0.7rem); opacity: 1; }
+}
 @media (prefers-reduced-motion: reduce) {
-  .page-loading-bar { animation: none; width: 100%; }
+  .chargement, .chargement-logo, .chargement-point { animation: none; }
 }
 
 /* ── Hero de l'accueil ─────────────────────────────────────────────── */
