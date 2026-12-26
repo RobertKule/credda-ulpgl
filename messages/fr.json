@@ -1076,30 +1076,7 @@
       "affiliation": "Affilié à l'université ULPGL"
     }
   },
-  "GalleryPage": {
-    "back": "Retour à l'accueil",
-    "badge": "Photothèque",
-    "title": "Galerie <span>Institutionnelle</span>",
-    "description": "Plongez au cœur des activités du CREDDA à travers une sélection de clichés capturant nos recherches, nos travaux cliniques et nos collaborations.",
-    "stats": {
-      "total": "Images",
-      "categories": "Catégories",
-      "featured": "En Vedette"
-    },
-    "filters": {
-      "all": "Toutes"
-    },
-    "results": "Image {count} sur {total}",
-    "featured": "À la une",
-    "download": "Télécharger",
-    "share": "Partager",
-    "like": "Aimer",
-    "liked": "Déjà aimé",
-    "empty": {
-      "title": "La galerie s'enrichit",
-      "description": "Nos équipes préparent une sélection de photos. Revenez bientôt pour découvrir nos activités en images."
-    }
-  },
+  "GalleryPage": {},
   "CDEPage": {
     "header": {
       "badge": "Programme Spécial CDE",
@@ -1814,122 +1791,89 @@
   },
   "MediaCenter": {
     "hero": {
-      "badge": "Multimédia",
-      "title": "Galerie & Événements",
-      "subtitle": "Un voyage visuel à travers l'impact du CREDDA en RDC et à l'international.",
-      "stats": {
-        "events": "Événements Documentés",
-        "media": "Contenus Multimédias",
-        "videos": "Reportages Vidéo",
-        "see_all": "Tout voir",
-        "see_videos": "Voir les reportages",
-        "photos": "Photos",
-        "see_photos": "Voir les photos"
-      },
-      "cta": "Explorer la médiathèque",
-      "prev": "Image précédente",
-      "next": "Image suivante",
-      "slides": [
-        {
-          "kicker": "Médiathèque",
-          "title": "Le CREDDA <span>en images</span>",
-          "desc": "Conférences, descentes sur le terrain, formations : retrouvez en photos et en vidéos l'action du centre."
-        },
-        {
-          "kicker": "Reportages vidéo",
-          "title": "Des reportages <span>sur le vif</span>",
-          "desc": "Interviews, ateliers et séances de travail filmés au plus près des communautés et des chercheurs."
-        },
-        {
-          "kicker": "Archive vivante",
-          "title": "Une mémoire <span>institutionnelle</span>",
-          "desc": "Chaque image documente des années de recherche, de clinique juridique et de partenariats en RDC et à l'international."
-        },
-        {
-          "kicker": "À partager",
-          "title": "Une image, <span>un lien direct</span>",
-          "desc": "Ouvrez un média et copiez son lien : il s'ouvre directement sur la bonne image ou la bonne vidéo."
-        }
-      ]
+      "title": "Médiathèque : photos et vidéos",
+      "subtitle": "Conférences, cours et journées sur le terrain : les photos et les vidéos du CREDDA, à Goma et ailleurs.",
+      "heading": "Le CREDDA en images",
+      "lead": "Voici notre planche-contact : des cours, des conférences, des journées sur le terrain. Touchez une vue pour l’agrandir.",
+      "photos": "{photos, plural, one {# photo} other {# photos}} en {series, plural, one {# série} other {# séries}}",
+      "videos": "{count, plural, one {# vidéo} other {# vidéos}}",
+      "sheet_label": "Planche-contact : choisir une vue",
+      "pick_photo": "Vue {n} : {title}",
+      "pick_video": "Vue {n}, vidéo : {title}"
     },
     "filters": {
       "all": "Tout",
-      "events": "Événements",
       "videos": "Vidéos",
-      "gallery": "Galerie",
       "photos": "Photos",
       "category": "Catégorie",
       "allCategories": "Toutes les catégories",
-      "results": "{count} médias"
-    },
-    "explorer": {
-      "itemsPerPage": "Afficher :",
-      "back": "Retour à la Galerie",
-      "events_title": "Événements Académiques",
-      "videos_title": "Reportages vidéo",
-      "gallery_title": "Galerie Institutionnelle",
-      "narrative_events": "Plus de {count} événements académiques et activités scientifiques documentés.",
-      "narrative_videos": "{count} reportages et documentaires sur l'impact du CREDDA.",
-      "narrative_gallery": "Une archive visuelle vivante des activités du CREDDA.",
-      "empty_videos": "Aucun reportage vidéo disponible.",
-      "empty_gallery": "Aucun média disponible dans la galerie.",
-      "empty_filtered": "Aucun média dans cette catégorie.",
-      "prev": "Précédent",
-      "next": "Suivant",
-      "page": "Page {page} sur {total}",
-      "featured": "À la une",
-      "watch": "Regarder le reportage",
-      "scroll": "Parcourir",
-      "latest_videos": "Autres reportages"
-    },
-    "eventCard": {
-      "viewMore": "Voir les détails",
-      "location": "Lieu",
-      "organizer": "Organisé par"
+      "results": "{count, plural, one {# média trouvé} other {# médias trouvés}}",
+      "label": "Chercher dans la médiathèque",
+      "kind": "Photos ou vidéos",
+      "search": "Chercher un lieu, un sujet…",
+      "clear_search": "Effacer la recherche",
+      "sort": "Trier",
+      "sort_default": "Notre ordre",
+      "sort_recent": "Les plus récents",
+      "sort_oldest": "Les plus anciens",
+      "sort_title": "Par titre, de A à Z",
+      "none": "Aucun média ne correspond.",
+      "reset": "Tout réafficher"
     },
     "modal": {
       "next": "Suivant",
       "prev": "Précédent",
       "close": "Fermer",
-      "info": "Détails de l'image",
       "copy_link": "Copier le lien",
       "link_copied": "Lien copié",
       "share": "Partager",
-      "album_content": "Contenu de l'album",
-      "back_cover": "Retour à la couverture",
+      "album_content": "Toutes les photos de la série",
       "play": "Lire la vidéo",
-      "badge_video": "Vidéo",
-      "badge_photo": "Photo",
-      "badge_album": "Album",
-      "counter": "{index} / {total}",
-      "file": "Fichier {n}",
-      "prev_file": "Image précédente",
-      "next_file": "Image suivante",
+      "counter": "{index} sur {total}",
+      "file": "Photo {n}",
+      "prev_file": "Photo précédente",
+      "next_file": "Photo suivante",
       "link_label": "Lien direct",
-      "read_more": "Lire plus",
-      "read_less": "Réduire"
+      "download": "Télécharger",
+      "fullscreen": "Plein écran"
     },
-    "Dashboard": {
-      "dashboard_title": "Tableau de Bord",
-      "welcome_message": "Bienvenue sur l'espace d'administration CREDDA-ULPGL.",
-      "stats": {
-        "articles": "Articles",
-        "publications": "Publications",
-        "clinical_cases": "Dossiers Cliniques",
-        "audit_logs": "Actions Audit"
-      },
-      "recent_activity": "Activité Récente",
-      "infrastructure": "Infrastructure",
-      "stable": "Stable",
-      "connected": "Connecté",
-      "access_gallery": "Accéder à la Galerie",
-      "no_activity": "Aucune activité récente enregistrée."
+    "gallery": {
+      "title": "Les photos",
+      "show": "{count, plural, one {Montrer la série} other {Montrer les # séries}}",
+      "more": "{count, plural, one {Voir la série suivante} other {Voir # autres séries}}",
+      "empty": "Aucune photo pour le moment."
     },
-    "card": {
-      "album": "Voir l'album",
-      "video": "Vidéo",
-      "open": "Ouvrir"
-    }
+    "strip": {
+      "photos": "{count, plural, one {# photo} other {# photos}}",
+      "online": "En ligne depuis le {date}",
+      "open_frame": "Ouvrir la photo {n} sur {total} : {title}",
+      "open_one": "Ouvrir : {title}",
+      "frame_alt": "Photo {n} : {title}",
+      "back": "Faire reculer la bande",
+      "forward": "Faire avancer la bande",
+      "position": "Photo {n} sur {total}"
+    },
+    "video": {
+      "title": "Les vidéos",
+      "one": "vidéo",
+      "watch": "Regarder",
+      "watch_title": "Regarder : {title}",
+      "shot": "Plan {n}",
+      "show": "{count, plural, one {Montrer la vidéo} other {Montrer les # vidéos}}",
+      "more": "{count, plural, one {Voir la vidéo suivante} other {Voir # autres vidéos}}",
+      "empty": "Aucune vidéo pour le moment."
+    },
+    "categories": {
+      "conference": "Conférence",
+      "field": "Descente sur le terrain",
+      "research": "Recherche",
+      "lab": "Laboratoire KuleLab",
+      "training": "Formation",
+      "event": "Événement",
+      "other": "Autre"
+    },
+    "untitled": "Sans titre",
+    "unavailable": "Photo indisponible"
   },
   "AnnouncementsPage": {
     "title": "Annonces & Alertes",

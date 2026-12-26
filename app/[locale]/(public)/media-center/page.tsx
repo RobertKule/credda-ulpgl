@@ -2,43 +2,13 @@
 import type { Metadata } from "next";
 import { db } from "@/lib/db";
 import { getTranslations } from "next-intl/server";
-import MediaCenterHero from "@/components/media/MediaCenterHero";
-import MediaCenterExplorer from "@/components/media/MediaCenterExplorer";
+import Mediatheque from "@/components/media/Mediatheque";
+import { readPosters, readRatios } from "@/components/media/probe";
+import type { ContactItem } from "@/components/media/types";
 import { absoluteUrl, getRequestSiteUrl, FALLBACK_OG_IMAGE } from "@/lib/site-url";
-import { isDirectVideoFile, isImageUrl, getVideoPreviewSource } from "@/lib/media-preview";
-import type { MediaItem } from "@/lib/mediatheque/types";
+import { isDirectVideoFile, isImageUrl, getVideoPreviewSource, getVimeoId, getYouTubeId } from "@/lib/media-preview";
 
-// Photos de l'institution : repli du carrousel si la galerie n'a pas assez d'images.
-const FALLBACK_HERO = [
-  "/images/hero/onSiteCredda.jpeg",
-  "/images/hero/seanceCredda.jpg",
-  "/images/hero/surlaClinique.jpg",
-  "/images/hero/bureauCredda.jpg",
-];
-
-/** next/image n'accepte que les domaines déclarés : on ne garde que le local et Supabase. */
-const canUseInHero = (src: string) =>
-  src.startsWith("/") || /^https:\/\/[^/]+\.supabase\.co\//.test(src);
-
-interface GalleryImageTranslation {
-  language: string;
-  title: string;
-  description: string | null;
-  galleryImageId: string;
-}
-
-interface GalleryImage {
-  id: string;
-  src: string;
-  category: string;
-  order: number;
-  featured: boolean;
-  eventId: string | null;
-  createdAt: Date;
-  updatedAt: Date;
-  translations: GalleryImageTranslation[] | null;
-  files?: { url: string; fileType: string }[] | null;
-}
+const DATE_LOCALE: Record<string, string> = { fr: "fr-FR", en: "en-GB", sw: "sw-TZ" };
 
 export async function generateMetadata({
   params,
@@ -112,94 +82,75 @@ export async function generateMetadata({
 
 export default async function MediaCenterPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
+  const t = await getTranslations({ locale, namespace: "MediaCenter" });
 
-  // FETCH GALLERY IMAGES WITH TRANSLATIONS
-  const galleryImagesData = await db.galleryImage.findMany({
-    include: {
-      translations: {
-        where: { language: locale },
-      },
-      files: true,
-    },
-    orderBy: [
-      { order: 'asc' },
-      { createdAt: 'desc' },
-    ],
+  const rows = await db.galleryImage.findMany({
+    include: { translations: true, files: true },
+    orderBy: [{ order: "asc" }, { createdAt: "desc" }],
   });
 
-  const galleryImages = galleryImagesData as unknown as GalleryImage[];
+  const isVideoUrl = (url: string) => !!getYouTubeId(url) || !!getVimeoId(url) || isDirectVideoFile(url);
+  const videoFileOf = (row: (typeof rows)[number]) =>
+    row.files.find((f) => f.fileType === "VIDEO" || isDirectVideoFile(f.url))?.url ?? null;
 
-  // MAPPING DATA FOR EXPLORER
-  const mappedMedia: MediaItem[] = galleryImages.map((gi) => {
-    const isVideo = !!(
-      gi.src?.includes("youtube.com") ||
-      gi.src?.includes("youtu.be") ||
-      gi.src?.includes("vimeo.com") ||
-      isDirectVideoFile(gi.src) ||
-      gi.files?.some((f) => f.fileType === "VIDEO" || isDirectVideoFile(f.url))
-    );
-    
-    const media: MediaItem = {
-      id: gi.id,
-      title: gi.translations?.[0]?.title || `Média ${gi.category}`,
+  const drafts = rows.map((row) => {
+    const isVideo = isVideoUrl(row.src) || videoFileOf(row) !== null;
+    return {
+      row,
+      isVideo,
+      url: isVideo && !isVideoUrl(row.src) ? videoFileOf(row) ?? row.src : row.src,
+      // Une photo déposée seule n'a pas de fichier d'album : c'est une série d'une vue.
+      photos: isVideo ? [] : row.files.length > 0 ? row.files.map((f) => f.url) : [row.src],
+    };
+  });
+
+  const [ratios, posters] = await Promise.all([
+    readRatios(drafts.flatMap((d) => (d.isVideo ? (isImageUrl(d.row.src) ? [d.row.src] : []) : [d.row.src, ...d.photos]))),
+    readPosters(drafts.filter((d) => d.isVideo).map((d) => d.url)),
+  ]);
+
+  const items: ContactItem[] = drafts.map(({ row, isVideo, url, photos }) => {
+    // Texte dans la langue de la page, sinon en français, sinon ce qui existe.
+    const text =
+      row.translations.find((tr) => tr.language === locale) ??
+      row.translations.find((tr) => tr.language === "fr") ??
+      row.translations[0];
+    const youtube = getYouTubeId(url);
+    const cover = isImageUrl(row.src) ? row.src : null;
+    const poster = isVideo ? cover ?? (youtube ? posters.get(youtube) ?? `https://img.youtube.com/vi/${youtube}/hqdefault.jpg` : null) : row.src;
+    return {
+      id: row.id,
+      title: text?.title.trim().replace(/\s+([:;?!])/g, "\u00a0$1") || t("untitled"),
+      description: text?.description?.trim() || undefined,
       type: isVideo ? "VIDEO" : "IMAGE",
       source: "LOCAL",
-      url: isVideo
-        ? (isDirectVideoFile(gi.src) ? gi.src : gi.files?.find((f) => isDirectVideoFile(f.url))?.url) ||
-          gi.files?.[0]?.url ||
-          gi.src
-        : gi.src,
-      thumbnailUrl: gi.src,
-      category: gi.category || "General",
-      createdAt: gi.createdAt ? new Date(gi.createdAt).toISOString() : new Date().toISOString(),
-      files: gi.files || []
+      url,
+      thumbnailUrl: row.src,
+      coverImageUrl: isVideo && cover ? cover : undefined,
+      category: row.category || "General",
+      createdAt: row.createdAt.toISOString(),
+      dateLabel: row.createdAt.toLocaleDateString(DATE_LOCALE[locale] ?? "fr-FR", {
+        day: "numeric",
+        month: "long",
+        year: "numeric",
+        timeZone: "Africa/Lubumbashi",
+      }),
+      files: photos.map((photo) => ({ url: photo, fileType: "IMAGE", ratio: ratios.get(photo) })),
+      poster,
+      // Un « short » est filmé debout ; toute autre vidéo est en 16/9.
+      posterRatio: isVideo
+        ? (cover && ratios.get(cover)) || (/youtube\.com\/shorts\//.test(url) ? 9 / 16 : 16 / 9)
+        : ratios.get(row.src),
     };
-
-    if (gi.translations?.[0]?.description) {
-      media.description = gi.translations[0].description;
-    }
-    // Une couverture n'a de sens que si c'est bien une image.
-    if (isVideo && isImageUrl(gi.src)) {
-      media.coverImageUrl = gi.src;
-    }
-
-    return media;
   });
 
-  const stats = {
-    media: galleryImages.length,
-    videos: mappedMedia.filter(m => m.type === "VIDEO").length
-  };
-
-  // Carrousel : photos mises en avant d'abord, puis les plus récentes.
-  const heroImages = [
-    ...mappedMedia.filter((m, i) => m.type === "IMAGE" && galleryImages[i].featured),
-    ...mappedMedia.filter((m, i) => m.type === "IMAGE" && !galleryImages[i].featured),
-  ]
-    .map((m) => m.url)
-    .filter((u) => canUseInHero(u));
-  const heroSources = Array.from(new Set([...heroImages.slice(0, 4), ...FALLBACK_HERO])).slice(0, 4);
-
-  // Images révélées au survol des cartes de chiffres : la plus récente photo et un aperçu de reportage.
-  const firstVideo = mappedMedia.find((m) => m.type === "VIDEO");
-  const videoSource = firstVideo
-    ? getVideoPreviewSource({ url: firstVideo.url, thumbnailUrl: firstVideo.thumbnailUrl, coverImageUrl: firstVideo.coverImageUrl })
-    : null;
-  const previews = {
-    media: mappedMedia.find((m) => m.type === "IMAGE")?.thumbnailUrl ?? null,
-    photos: mappedMedia.filter((m) => m.type === "IMAGE")[1]?.thumbnailUrl ?? mappedMedia.find((m) => m.type === "IMAGE")?.thumbnailUrl ?? null,
-    videos: videoSource?.kind === "image" ? videoSource.src : null,
-  };
+  // Tirage d'ouverture : la photo mise en avant par l'équipe, sinon la plus récente.
+  const first =
+    items.find((m, i) => m.type === "IMAGE" && rows[i].featured) ?? items.find((m) => m.type === "IMAGE") ?? items[0];
 
   return (
-    <main className="min-h-screen bg-background selection:bg-primary selection:text-primary-foreground relative">
-      {/* HERO SECTION - Premium Immersive */}
-      <MediaCenterHero stats={stats} images={heroSources} previews={previews} />
-
-      {/* EXPLORER SECTION - Filters, Grid, Pagination */}
-      <section className="relative pt-2 bg-background">
-        <MediaCenterExplorer media={mappedMedia} />
-      </section>
-    </main>
+    <div className="min-h-screen bg-background">
+      <Mediatheque items={items} firstId={first?.id ?? null} />
+    </div>
   );
 }

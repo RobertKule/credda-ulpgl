@@ -1405,30 +1405,7 @@
       "affiliation": "Inashirikiana na Chuo Kikuu cha ULPGL"
     }
   },
-  "GalleryPage": {
-    "back": "Rudi Nyumbani",
-    "badge": "Photothèque",
-    "title": "Nyumba ya Sanaa ya <span>Kitaasisi</span>",
-    "description": "Ingia ndani ya shughuli za CREDDA kupitia uteuzi wa picha zinazonasa utafiti wetu, kazi ya kliniki na ushirikiano.",
-    "stats": {
-      "total": "Picha",
-      "categories": "Jamii",
-      "featured": "Zilizochaguliwa"
-    },
-    "filters": {
-      "all": "Zote"
-    },
-    "results": "Picha {count} kati ya {total}",
-    "featured": "Iliyoangaziwa",
-    "download": "Pakua",
-    "share": "Shiriki",
-    "like": "Penda",
-    "liked": "Imependwa",
-    "empty": {
-      "title": "Uboreshaji wa nyumba ya sanaa",
-      "description": "Timu zetu zinaandaa uteuzi wa picha. Rudi hivi karibuni kugundua shughuli zetu katika picha."
-    }
-  },
+  "GalleryPage": {},
   "CDEPage": {
     "header": {
       "badge": "Mpango Maalum wa CDE",
@@ -1842,122 +1819,89 @@
   },
   "MediaCenter": {
     "hero": {
-      "badge": "Multimédia",
-      "title": "Galerie & Matukio",
-      "subtitle": "Safari ya picha kupitia athari za CREDDA katika RDC na kimataifa.",
-      "stats": {
-        "events": "Matukio Yaliyoandikwa",
-        "media": "Maudhui ya Multimédia",
-        "videos": "Ripoti za Video",
-        "see_all": "Tazama yote",
-        "see_videos": "Tazama ripoti",
-        "photos": "Picha",
-        "see_photos": "Tazama picha"
-      },
-      "cta": "Chunguza maktaba ya picha",
-      "prev": "Picha iliyotangulia",
-      "next": "Picha inayofuata",
-      "slides": [
-        {
-          "kicker": "Maktaba ya picha",
-          "title": "CREDDA <span>kwa picha</span>",
-          "desc": "Makongamano, ziara za nyanjani, mafunzo: tazama kazi ya kituo kwa picha na video."
-        },
-        {
-          "kicker": "Ripoti za video",
-          "title": "Ripoti <span>kutoka nyanjani</span>",
-          "desc": "Mahojiano, warsha na vikao vya kazi vilivyorekodiwa karibu na jamii na watafiti."
-        },
-        {
-          "kicker": "Kumbukumbu hai",
-          "title": "Kumbukumbu <span>ya taasisi</span>",
-          "desc": "Kila picha inaandika miaka ya utafiti, kliniki ya sheria na ushirikiano nchini DRC na kimataifa."
-        },
-        {
-          "kicker": "Shiriki",
-          "title": "Picha moja, <span>kiungo cha moja kwa moja</span>",
-          "desc": "Fungua kipengee na unakili kiungo chake: kinafunguka moja kwa moja kwenye picha au video sahihi."
-        }
-      ]
+      "title": "Maktaba ya picha na video",
+      "subtitle": "Makongamano, kozi na siku za kazi nyanjani: picha na video za CREDDA, kutoka Goma na kwingineko.",
+      "heading": "CREDDA kwa picha",
+      "lead": "Hizi hapa picha zetu kwa pamoja: kozi, makongamano na siku za kazi nyanjani. Gusa picha moja ili kuikuza.",
+      "photos": "{photos, plural, one {Picha #} other {Picha #}} katika {series, plural, one {mfululizo #} other {mifululizo #}}",
+      "videos": "{count, plural, one {Video #} other {Video #}}",
+      "sheet_label": "Picha zote kwa pamoja: chagua moja",
+      "pick_photo": "Picha {n}: {title}",
+      "pick_video": "Picha {n}, video: {title}"
     },
     "filters": {
-      "all": "Vyote",
-      "events": "Matukio",
+      "all": "Zote",
       "videos": "Video",
-      "gallery": "Galerie",
       "photos": "Picha",
-      "category": "Kategoria",
-      "allCategories": "Kategoria zote",
-      "results": "Vipengee {count}"
-    },
-    "explorer": {
-      "itemsPerPage": "Onyesha:",
-      "back": "Rudi kwenye Galerie",
-      "events_title": "Matukio ya Kitaaluma",
-      "videos_title": "Ripoti za video",
-      "gallery_title": "Galerie ya Kitaasisi",
-      "narrative_events": "Zaidi ya {count} matukio ya kitaaluma na shughuli za kisayansi zilizoandikwa.",
-      "narrative_videos": "{count} ripoti na makala kuhusu athari za CREDDA.",
-      "narrative_gallery": "Kumbukumbu ya picha ya shughuli za CREDDA.",
-      "empty_videos": "Hakuna ripoti ya video.",
-      "empty_gallery": "Hakuna kipengee kwenye matunzio.",
-      "empty_filtered": "Hakuna kipengee katika kategoria hii.",
-      "prev": "Iliyotangulia",
-      "next": "Inayofuata",
-      "page": "Ukurasa {page} wa {total}",
-      "featured": "Kuu",
-      "watch": "Tazama ripoti",
-      "scroll": "Vinjari",
-      "latest_videos": "Ripoti zaidi"
-    },
-    "eventCard": {
-      "viewMore": "Angalia maelezo",
-      "location": "Mahali",
-      "organizer": "Iliyoandaliwa na"
+      "category": "Aina",
+      "allCategories": "Aina zote",
+      "results": "{count, plural, one {Kimepatikana kipengee #} other {Vimepatikana vipengee #}}",
+      "label": "Tafuta katika maktaba",
+      "kind": "Picha au video",
+      "search": "Tafuta mahali au mada…",
+      "clear_search": "Futa utafutaji",
+      "sort": "Panga",
+      "sort_default": "Mpangilio wetu",
+      "sort_recent": "Mpya kwanza",
+      "sort_oldest": "Za zamani kwanza",
+      "sort_title": "Kwa kichwa, A hadi Z",
+      "none": "Hakuna kinacholingana.",
+      "reset": "Onyesha zote"
     },
     "modal": {
       "next": "Inayofuata",
       "prev": "Iliyotangulia",
       "close": "Funga",
-      "info": "Maelezo ya Picha",
       "copy_link": "Nakili kiungo",
       "link_copied": "Kiungo kimenakiliwa",
       "share": "Shiriki",
-      "album_content": "Yaliyomo kwenye albamu",
-      "back_cover": "Rudi kwenye jalada",
+      "album_content": "Picha zote za mfululizo huu",
       "play": "Cheza video",
-      "badge_video": "Video",
-      "badge_photo": "Picha",
-      "badge_album": "Albamu",
-      "counter": "{index} / {total}",
-      "file": "Faili {n}",
+      "counter": "{index} kati ya {total}",
+      "file": "Picha {n}",
       "prev_file": "Picha iliyotangulia",
       "next_file": "Picha inayofuata",
       "link_label": "Kiungo cha moja kwa moja",
-      "read_more": "Soma zaidi",
-      "read_less": "Punguza"
+      "download": "Pakua",
+      "fullscreen": "Skrini nzima"
     },
-    "Dashboard": {
-      "dashboard_title": "Dashibodi",
-      "welcome_message": "Karibu kwenye eneo la utawala la CREDDA-ULPGL.",
-      "stats": {
-        "articles": "Makala",
-        "publications": "Machapisho",
-        "clinical_cases": "Kesi za Kliniki",
-        "audit_logs": "Hatua za Ukaguzi"
-      },
-      "recent_activity": "Shughuli za hivi karibuni",
-      "infrastructure": "Miundombinu",
-      "stable": "Thabiti",
-      "connected": "Imeunganishwa",
-      "access_gallery": "Fungua Matunzio",
-      "no_activity": "Hakuna shughuli ya hivi karibuni iliyorekodiwa."
+    "gallery": {
+      "title": "Picha",
+      "show": "{count, plural, one {Onyesha mfululizo} other {Onyesha mifululizo #}}",
+      "more": "{count, plural, one {Tazama mfululizo unaofuata} other {Tazama mifululizo mingine #}}",
+      "empty": "Bado hakuna picha."
     },
-    "card": {
-      "album": "Tazama albamu",
-      "video": "Video",
-      "open": "Fungua"
-    }
+    "strip": {
+      "photos": "{count, plural, one {Picha #} other {Picha #}}",
+      "online": "Mtandaoni tangu {date}",
+      "open_frame": "Fungua picha {n} kati ya {total}: {title}",
+      "open_one": "Fungua: {title}",
+      "frame_alt": "Picha {n}: {title}",
+      "back": "Rudisha ukanda nyuma",
+      "forward": "Sogeza ukanda mbele",
+      "position": "Picha {n} kati ya {total}"
+    },
+    "video": {
+      "title": "Video",
+      "one": "video",
+      "watch": "Tazama",
+      "watch_title": "Tazama: {title}",
+      "shot": "Video {n}",
+      "show": "{count, plural, one {Onyesha video} other {Onyesha video #}}",
+      "more": "{count, plural, one {Tazama video inayofuata} other {Tazama video nyingine #}}",
+      "empty": "Bado hakuna video."
+    },
+    "categories": {
+      "conference": "Kongamano",
+      "field": "Ziara ya nyanjani",
+      "research": "Utafiti",
+      "lab": "Maabara ya KuleLab",
+      "training": "Mafunzo",
+      "event": "Tukio",
+      "other": "Nyingine"
+    },
+    "untitled": "Bila kichwa",
+    "unavailable": "Picha haipatikani"
   },
   "AnnouncementsPage": {
     "title": "Matangazo na Tahadhari",

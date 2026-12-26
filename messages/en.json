@@ -1321,30 +1321,7 @@
       "affiliation": "Affiliated with ULPGL University"
     }
   },
-  "GalleryPage": {
-    "back": "Back to Home",
-    "badge": "Photothèque",
-    "title": "Institutional <span>Gallery</span>",
-    "description": "Dive into heart of CREDDA's activities through selection of photos capturing our research, clinical work and collaborations.",
-    "stats": {
-      "total": "Images",
-      "categories": "Categories",
-      "featured": "Featured"
-    },
-    "filters": {
-      "all": "All"
-    },
-    "results": "Image {count} out of {total}",
-    "featured": "Featured",
-    "download": "Download",
-    "share": "Share",
-    "like": "Like",
-    "liked": "Liked",
-    "empty": {
-      "title": "Gallery enrichment",
-      "description": "Our teams prepare selection of photos. Come back soon to discover our activities in images."
-    }
-  },
+  "GalleryPage": {},
   "CDEPage": {
     "header": {
       "badge": "Special CDE Program",
@@ -1844,122 +1821,89 @@
   },
   "MediaCenter": {
     "hero": {
-      "badge": "Multimedia",
-      "title": "Gallery & Events",
-      "subtitle": "A visual journey through CREDDA's impact in DRC and internationally.",
-      "stats": {
-        "events": "Documented Events",
-        "media": "Multimedia Content",
-        "videos": "Video Reports",
-        "see_all": "See all",
-        "see_videos": "See the reports",
-        "photos": "Photos",
-        "see_photos": "See the photos"
-      },
-      "cta": "Explore the media library",
-      "prev": "Previous image",
-      "next": "Next image",
-      "slides": [
-        {
-          "kicker": "Media library",
-          "title": "CREDDA <span>in pictures</span>",
-          "desc": "Conferences, field visits, training sessions: see the centre's work in photos and videos."
-        },
-        {
-          "kicker": "Video reports",
-          "title": "Reports <span>from the field</span>",
-          "desc": "Interviews, workshops and working sessions filmed close to communities and researchers."
-        },
-        {
-          "kicker": "Living archive",
-          "title": "An <span>institutional memory</span>",
-          "desc": "Every image documents years of research, legal clinic work and partnerships in the DRC and abroad."
-        },
-        {
-          "kicker": "Share",
-          "title": "One image, <span>one direct link</span>",
-          "desc": "Open a media item and copy its link: it opens straight on the right image or video."
-        }
-      ]
+      "title": "Media library: photos and videos",
+      "subtitle": "Conferences, courses and days in the field: CREDDA’s photos and videos, from Goma and beyond.",
+      "heading": "CREDDA in pictures",
+      "lead": "This is our contact sheet: courses, conferences, days in the field. Tap a frame to enlarge it.",
+      "photos": "{photos, plural, one {# photo} other {# photos}} in {series, plural, one {# series} other {# series}}",
+      "videos": "{count, plural, one {# video} other {# videos}}",
+      "sheet_label": "Contact sheet: choose a frame",
+      "pick_photo": "Frame {n}: {title}",
+      "pick_video": "Frame {n}, video: {title}"
     },
     "filters": {
       "all": "All",
-      "events": "Events",
       "videos": "Videos",
-      "gallery": "Gallery",
       "photos": "Photos",
       "category": "Category",
       "allCategories": "All categories",
-      "results": "{count} items"
-    },
-    "explorer": {
-      "itemsPerPage": "Show:",
-      "back": "Back to Gallery",
-      "events_title": "Academic Events",
-      "videos_title": "Video reports",
-      "gallery_title": "Institutional Gallery",
-      "narrative_events": "More than {count} documented academic events and scientific activities.",
-      "narrative_videos": "{count} reports and documentaries on CREDDA's impact.",
-      "narrative_gallery": "A living visual archive of CREDDA's activities.",
-      "empty_videos": "No video report available.",
-      "empty_gallery": "No media available in the gallery.",
-      "empty_filtered": "No media in this category.",
-      "prev": "Previous",
-      "next": "Next",
-      "page": "Page {page} of {total}",
-      "featured": "Featured",
-      "watch": "Watch the report",
-      "scroll": "Browse",
-      "latest_videos": "More reports"
-    },
-    "eventCard": {
-      "viewMore": "View Details",
-      "location": "Location",
-      "organizer": "Organized by"
+      "results": "{count, plural, one {# item found} other {# items found}}",
+      "label": "Search the media library",
+      "kind": "Photos or videos",
+      "search": "Search a place, a topic…",
+      "clear_search": "Clear search",
+      "sort": "Sort",
+      "sort_default": "Our order",
+      "sort_recent": "Newest first",
+      "sort_oldest": "Oldest first",
+      "sort_title": "By title, A to Z",
+      "none": "No match.",
+      "reset": "Show everything"
     },
     "modal": {
       "next": "Next",
       "prev": "Previous",
       "close": "Close",
-      "info": "Image Details",
       "copy_link": "Copy link",
       "link_copied": "Link copied",
       "share": "Share",
-      "album_content": "Album contents",
-      "back_cover": "Back to cover",
+      "album_content": "All photos in this series",
       "play": "Play video",
-      "badge_video": "Video",
-      "badge_photo": "Photo",
-      "badge_album": "Album",
-      "counter": "{index} / {total}",
-      "file": "File {n}",
-      "prev_file": "Previous image",
-      "next_file": "Next image",
+      "counter": "{index} of {total}",
+      "file": "Photo {n}",
+      "prev_file": "Previous photo",
+      "next_file": "Next photo",
       "link_label": "Direct link",
-      "read_more": "Read more",
-      "read_less": "Show less"
+      "download": "Download",
+      "fullscreen": "Full screen"
     },
-    "Dashboard": {
-      "dashboard_title": "Dashboard",
-      "welcome_message": "Welcome to the CREDDA-ULPGL administration area.",
-      "stats": {
-        "articles": "Articles",
-        "publications": "Publications",
-        "clinical_cases": "Clinical Cases",
-        "audit_logs": "Audit Actions"
-      },
-      "recent_activity": "Recent Activity",
-      "infrastructure": "Infrastructure",
-      "stable": "Stable",
-      "connected": "Connected",
-      "access_gallery": "Access Gallery",
-      "no_activity": "No recent activity recorded."
+    "gallery": {
+      "title": "Photos",
+      "show": "{count, plural, one {Show the series} other {Show the # series}}",
+      "more": "{count, plural, one {See the next series} other {See # more series}}",
+      "empty": "No photos yet."
     },
-    "card": {
-      "album": "View album",
-      "video": "Video",
-      "open": "Open"
-    }
+    "strip": {
+      "photos": "{count, plural, one {# photo} other {# photos}}",
+      "online": "Online since {date}",
+      "open_frame": "Open photo {n} of {total}: {title}",
+      "open_one": "Open: {title}",
+      "frame_alt": "Photo {n}: {title}",
+      "back": "Move the strip back",
+      "forward": "Move the strip forward",
+      "position": "Photo {n} of {total}"
+    },
+    "video": {
+      "title": "Videos",
+      "one": "video",
+      "watch": "Watch",
+      "watch_title": "Watch: {title}",
+      "shot": "Shot {n}",
+      "show": "{count, plural, one {Show the video} other {Show the # videos}}",
+      "more": "{count, plural, one {See the next video} other {See # more videos}}",
+      "empty": "No videos yet."
+    },
+    "categories": {
+      "conference": "Conference",
+      "field": "Field visit",
+      "research": "Research",
+      "lab": "KuleLab laboratory",
+      "training": "Training",
+      "event": "Event",
+      "other": "Other"
+    },
+    "untitled": "Untitled",
+    "unavailable": "Photo unavailable"
   },
   "AnnouncementsPage": {
     "title": "Announcements & Alerts",
