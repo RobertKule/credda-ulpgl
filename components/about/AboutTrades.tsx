@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { getTranslations } from "next-intl/server";
+import AboutDomains from "@/components/about/AboutDomains";
 import { PAD, Stop, TITLE, Way } from "@/components/about/Way";
 
 interface Trade {
@@ -9,7 +10,7 @@ interface Trade {
   tools?: string[];
 }
 
-/** Étape 2 : la question reste à gauche, les cinq métiers défilent le long de la route, puis les sujets d'étude. */
+/** Étape 2 : la question reste à gauche, les cinq métiers défilent le long de la route, puis les grands domaines et les sujets d'étude. */
 export default async function AboutTrades() {
   const t = await getTranslations("AboutPage");
   const trades = t.raw("mission.items") as Trade[];
@@ -43,7 +44,9 @@ export default async function AboutTrades() {
         </ul>
       </div>
 
-      <div className="relative mt-20 lg:mt-36 lg:grid lg:grid-cols-12 lg:pt-20">
+      <AboutDomains />
+
+      <div className="relative mt-20 lg:mt-28 lg:grid lg:grid-cols-12 lg:pt-20">
         <Way className="left-[62.5%] top-0 hidden lg:block" />
         <div className="relative -mr-5 aspect-[4/3] overflow-hidden sm:-mr-8 lg:col-span-7 lg:-ml-12 lg:mr-0 lg:aspect-auto lg:min-h-[38rem]">
           <Image src="/images/hero/profKenedyWithEtudiant3.jpeg" alt={t("alt.youth")} fill sizes="(min-width:1024px) 58vw, 90vw" className="object-cover" />
