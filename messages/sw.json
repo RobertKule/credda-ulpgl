@@ -876,8 +876,20 @@
     },
     "toc": "Yaliyomo",
     "document": {
-      "title": "Makala hii ina hati ya PDF",
-      "download": "Pakua PDF"
+      "title": "Hati iliyoambatishwa",
+      "download": "Pakua",
+      "read": "Soma hapa",
+      "open": "Fungua kwenye kichupo",
+      "close": "Funga",
+      "previous": "Uliotangulia",
+      "next": "Unaofuata",
+      "page": "Ukurasa {page} kati ya {total}",
+      "pages": "{count, plural, one {PDF, ukurasa #} other {PDF, kurasa #}}",
+      "size": "PDF, MB {size}",
+      "larger": "Kuza",
+      "smaller": "Punguza",
+      "loading": "Hati inapakiwa…",
+      "error": "Hati haionekani hapa. Ifungue kwenye kichupo au uipakue."
     },
     "missing": {
       "title": "Makala inapatikana kwa lugha nyingine",

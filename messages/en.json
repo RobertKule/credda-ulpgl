@@ -878,8 +878,20 @@
     },
     "toc": "Contents",
     "document": {
-      "title": "A PDF document comes with this article",
-      "download": "Download the PDF"
+      "title": "The attached document",
+      "download": "Download",
+      "read": "Read it here",
+      "open": "Open in a tab",
+      "close": "Close",
+      "previous": "Previous",
+      "next": "Next",
+      "page": "Page {page} of {total}",
+      "pages": "{count, plural, one {PDF, # page} other {PDF, # pages}}",
+      "size": "PDF, {size} MB",
+      "larger": "Zoom in",
+      "smaller": "Zoom out",
+      "loading": "Loading the document…",
+      "error": "The document can’t be shown here. Open it in a tab or download it."
     },
     "missing": {
       "title": "Article available in another language",

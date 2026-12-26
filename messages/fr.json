@@ -633,8 +633,20 @@
     },
     "toc": "Sommaire",
     "document": {
-      "title": "Un document PDF accompagne cet article",
-      "download": "Télécharger le PDF"
+      "title": "Le document joint",
+      "download": "Télécharger",
+      "read": "Lire ici",
+      "open": "Ouvrir dans un onglet",
+      "close": "Fermer",
+      "previous": "Précédente",
+      "next": "Suivante",
+      "page": "Page {page} sur {total}",
+      "pages": "{count, plural, one {PDF, # page} other {PDF, # pages}}",
+      "size": "PDF, {size} Mo",
+      "larger": "Agrandir",
+      "smaller": "Réduire",
+      "loading": "Chargement du document…",
+      "error": "Le document ne s’affiche pas ici. Ouvrez-le dans un onglet ou téléchargez-le."
     },
     "missing": {
       "title": "Article à lire dans une autre langue",

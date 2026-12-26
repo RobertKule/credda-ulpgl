@@ -5,6 +5,8 @@ export interface LibraryDoc {
   title: string;
   excerpt: string;
   image: string | null;
+  /** Un PDF accompagne le texte. */
+  pdf: boolean;
   category: string;
   categoryKey: string;
   year: string;

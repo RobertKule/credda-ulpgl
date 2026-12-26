@@ -1,0 +1,164 @@
+/* Le document joint : une feuille posée, qu'on ouvre pour lire sur place. */
+.boite {
+  display: grid;
+  grid-template-columns: 7.5rem minmax(0, 1fr);
+  gap: 1.5rem;
+  align-items: center;
+  max-width: var(--colonne);
+  margin-top: 2.25rem;
+  padding-block: 1.75rem;
+  border-block: 1px solid var(--filet);
+  scroll-margin-top: 5.5rem;
+}
+.boite[data-ouvert] {
+  display: block;
+  max-width: min(100%, 58rem);
+}
+
+.apercu {
+  display: block;
+  cursor: pointer;
+}
+.couverture {
+  display: block;
+  overflow: hidden;
+  background: #fff;
+  box-shadow: 0 1px 2px rgb(4 17 8 / 0.25), 0 14px 28px -14px rgb(4 17 8 / 0.45);
+  transform: rotate(-2deg);
+  transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.apercu:hover .couverture,
+.boite:focus-within .couverture {
+  transform: rotate(0) translateY(-4px);
+}
+.couverture canvas,
+.cadre canvas {
+  display: block;
+  max-width: none;
+  background: #fff;
+}
+.vierge {
+  display: grid;
+  place-items: end start;
+  aspect-ratio: 1.414 / 1;
+  padding: 0.75rem;
+  background: #166534;
+  color: #fff;
+  font-weight: 700;
+}
+
+.infos h2 {
+  font-family: var(--font-serif);
+  font-size: 1.375rem;
+  font-weight: 600;
+  line-height: 1.25;
+}
+.infos p {
+  margin-top: 0.35rem;
+  color: var(--doux);
+}
+.lire {
+  margin-top: 1rem;
+  min-height: 3rem;
+  padding-inline: 1.5rem;
+  background: #166534;
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+.lire:hover {
+  background: #14532d;
+}
+.liens {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.5rem;
+  margin-top: 0.75rem;
+}
+.liens a {
+  padding-block: 0.4rem;
+  color: var(--lien);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.3em;
+}
+
+.barre {
+  position: sticky;
+  top: 5rem;
+  z-index: 5;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 1.5rem;
+  margin-bottom: 1rem;
+  background: var(--background);
+}
+.pages {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-right: auto;
+}
+.pages span {
+  font-variant-numeric: tabular-nums;
+}
+.barre button {
+  min-height: 3rem;
+  color: var(--lien);
+  font-weight: 600;
+  cursor: pointer;
+}
+.barre button:hover:not(:disabled) {
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
+}
+.barre button:disabled {
+  color: var(--doux);
+  opacity: 0.55;
+  cursor: default;
+}
+.cadre {
+  overflow-x: auto;
+  background: #fff;
+  box-shadow: 0 0 0 1px var(--filet), 0 24px 48px -28px rgb(4 17 8 / 0.5);
+}
+.attente {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1 / 1.414;
+  max-height: 70vh;
+  width: 100%;
+  padding: 2rem;
+  color: #3f4d45;
+  text-align: center;
+}
+
+@media (min-width: 1024px) {
+  .boite {
+    grid-template-columns: 15rem minmax(0, 1fr);
+    gap: 2.5rem;
+    max-width: 44rem;
+  }
+}
+@media (max-width: 480px) {
+  .boite {
+    grid-template-columns: 5.5rem minmax(0, 1fr);
+    gap: 1.125rem;
+  }
+  .pages {
+    width: 100%;
+    justify-content: space-between;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .couverture {
+    transition: none;
+  }
+}
+@media print {
+  .boite {
+    display: none;
+  }
+}

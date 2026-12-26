@@ -35,7 +35,7 @@ function PlatePhoto({ doc, reveal }: { doc: LibraryDoc; reveal: boolean }) {
 
 function Row({ doc, words, onShow }: { doc: LibraryDoc; words: string[]; onShow: (doc: LibraryDoc) => void }) {
   const t = useTranslations("PublicationsPage.register");
-  const minutes = doc.minutes ? t("minutes", { count: doc.minutes }) : "";
+  const minutes = [doc.minutes && t("minutes", { count: doc.minutes }), doc.pdf && "PDF"].filter(Boolean).join(" · ");
   return (
     <li className="border-t border-border dark:border-white/15">
       <Link

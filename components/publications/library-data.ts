@@ -7,6 +7,7 @@ import { keyOf, type LibraryDoc, type LibraryPdf, type LibraryPerson } from "./l
 interface RawArticle {
   id: string;
   mainImage: string | null;
+  videoUrl: string | null;
   createdAt: Date;
   publishedAt: Date | null;
   title: string | null;
@@ -19,7 +20,7 @@ const GOMA = "Africa/Lubumbashi";
 
 export async function getLibrary(locale: string): Promise<LibraryDoc[]> {
   const rows = (await sql`
-    SELECT a.id, a."mainImage", a."createdAt", a."publishedAt", t.title, t.excerpt, t.content,
+    SELECT a.id, a."mainImage", a."videoUrl", a."createdAt", a."publishedAt", t.title, t.excerpt, t.content,
       (SELECT ct.name FROM "CategoryTranslation" ct WHERE ct."categoryId" = a."categoryId" AND ct.language = ${locale} LIMIT 1) as "categoryName"
     FROM "Article" a
     JOIN "ArticleTranslation" t ON t."articleId" = a.id AND t.language = ${locale} AND t.status::text = 'PUBLISHED'
@@ -44,6 +45,8 @@ export async function getLibrary(locale: string): Promise<LibraryDoc[]> {
       title: a.title?.trim() || "CREDDA",
       excerpt: a.excerpt?.trim() ?? "",
       image: a.mainImage,
+      // L'administration enregistre le PDF joint dans `videoUrl`.
+      pdf: /\.pdf($|[?#])/i.test(a.videoUrl ?? ""),
       category,
       categoryKey: keyOf(category),
       year: year(date),

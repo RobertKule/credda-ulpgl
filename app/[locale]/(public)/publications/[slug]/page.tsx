@@ -10,6 +10,7 @@ import CitationButton from "@/components/public/CitationButton";
 import Avancement from "@/components/lecture/Avancement";
 import { SommaireMarge, SommairePliant } from "@/components/lecture/Sommaire";
 import { composerArticle } from "@/components/lecture/composer";
+import LecteurPdf from "@/components/lecture/LecteurPdf";
 import styles from "@/components/lecture/lecture.module.css";
 import { Link } from "@/navigation";
 import { getReadingTime } from "@/lib/reading-time";
@@ -243,17 +244,14 @@ export default async function PublicationDetailPage({
           <div className={styles.colonne}>
             {content?.excerpt && <p className={styles.chapeau}>{content.excerpt}</p>}
 
-            {pdfFile && (
-              <a href={pdfFile} target="_blank" rel="noopener noreferrer" className={styles.document}>
-                <span aria-hidden className={styles.feuille}>
-                  PDF
-                </span>
-                <span>
-                  <span>{t("document.title")}</span>
-                  <strong>{t("document.download")}</strong>
-                </span>
-              </a>
-            )}
+            {pdfFile &&
+              (/\.pdf($|[?#])/i.test(pdfFile) ? (
+                <LecteurPdf url={pdfFile} />
+              ) : (
+                <a href={pdfFile} target="_blank" rel="noopener noreferrer" className={styles.document}>
+                  <strong>{t("document.title")}</strong>
+                </a>
+              ))}
 
             {sommaire.length > 0 && <SommairePliant entrees={sommaire} titre={t("toc")} />}
 

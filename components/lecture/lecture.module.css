@@ -209,25 +209,6 @@
   text-decoration-thickness: 1px;
   text-underline-offset: 0.25em;
 }
-/* Une feuille au coin coupé. */
-.feuille {
-  flex: none;
-  display: grid;
-  place-items: end center;
-  width: 3.5rem;
-  height: 4.5rem;
-  padding-bottom: 0.6rem;
-  background: #166534;
-  color: #fff;
-  font-size: 0.9375rem;
-  font-weight: 700;
-  clip-path: polygon(0 0, calc(100% - 1rem) 0, 100% 1rem, 100% 100%, 0 100%);
-  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
-}
-.document:hover .feuille {
-  transform: translateY(-4px);
-}
-
 /* ── Le texte ── */
 .article {
   margin-top: 2.5rem;
