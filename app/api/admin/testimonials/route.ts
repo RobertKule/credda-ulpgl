@@ -2,10 +2,11 @@
 import { db } from "@/lib/db";
 import { NextResponse } from "next/server";
 import { auth } from "@/lib/auth";
+import { hasRole, EDITOR_ROLES } from "@/lib/authz";
 
 export async function GET() {
   const session = await auth();
-  if (!session) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  if (!hasRole(session, EDITOR_ROLES)) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
 
   try {
     const testimonials = await db.testimonial.findMany({
@@ -20,7 +21,7 @@ export async function GET() {
 
 export async function POST(req: Request) {
   const session = await auth();
-  if (!session) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  if (!hasRole(session, EDITOR_ROLES)) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
 
   try {
     const { authorName, authorRole, isPublished, translations } = await req.json();

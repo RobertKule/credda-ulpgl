@@ -1,158 +1,79 @@
-// components/shared/Footer.tsx
 "use client";
 
-import { Link, usePathname } from "../../navigation"; 
-import { Mail, Phone, MapPin, Globe, Facebook, Twitter, Linkedin, ArrowUpRight } from "lucide-react";
 import { useTranslations } from "next-intl";
+import { Link } from "@/navigation";
+import NomVoyageur, { NOM, NOM_FINAL, useTrajet } from "@/components/home/NomVoyageur";
+
+const LINK = "text-white/80 underline-offset-4 transition-colors hover:text-white hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-white";
 
 export default function Footer() {
-  const currentYear = new Date().getFullYear();
-  const t = useTranslations('Footer');
-  
-  const expertiseItems = t.raw('expertise.items');
-  const resourceItems = t.raw('resources.items');
+  const t = useTranslations("Footer");
+  const voyage = useTrajet() !== null;
+  const expertise = t.raw("expertise.items") as string[];
+  const resources = t.raw("resources.items") as { label: string; href: string }[];
 
   return (
-    <footer className="bg-background text-foreground pt-32 pb-12 border-t border-border overflow-hidden relative">
-      <div className="container mx-auto px-6 relative z-10">
-        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-16 mb-24">
-          
-          {/* Column 1: Identity */}
-          <div className="space-y-10">
-            <div className="space-y-6">
-              <Link href="/" className="flex flex-col group" aria-label="CREDDA CDE Home">
-                <span className="font-extrabold text-3xl tracking-tighter text-foreground">
-                  CREDDA<span className="text-primary">·</span>CDE
-                </span>
-                <span className="text-xs uppercase tracking-[0.4em] font-medium text-muted-foreground mt-2">
-                  {t('identity.badge')}
-                </span>
-              </Link>
-              <p className="text-muted-foreground text-sm leading-relaxed font-light max-w-xs">
-                {t('identity.description')}
-              </p>
-            </div>
-            <div className="flex gap-4">
-              {[
-                { Icon: Facebook, label: "Facebook" },
-                { Icon: Twitter, label: "Twitter" },
-                { Icon: Linkedin, label: "LinkedIn" }
-              ].map(({ Icon, label }, i) => (
-                <a 
-                  key={i}
-                  href="#" 
-                  className="w-12 h-12 border border-border flex items-center justify-center hover:bg-primary hover:border-primary hover:text-primary-foreground transition-all duration-500 group"
-                  aria-label={`Suivez-nous sur ${label}`}
-                >
-                  <Icon size={18} className="transition-transform group-hover:scale-110" />
-                </a>
-              ))}
-            </div>
-          </div>
-
-          {/* Column 2: Expertise */}
-          <div className="space-y-10">
-            <h2 className="text-[11px] font-bold uppercase tracking-[0.3em] text-primary">
-              {t('expertise.title')}
-            </h2>
-    <ul className="space-y-5">
-      {Array.isArray(expertiseItems) && expertiseItems.map((item: string) => (
-        <li key={item} className="group">
-          <Link href="/publications" className="text-sm text-muted-foreground hover:text-primary transition-all flex items-center gap-3">
-            <span className="w-1.5 h-1.5 bg-primary rounded-md scale-0 group-hover:scale-100 transition-transform duration-300" />
-            {item}
-          </Link>
-        </li>
-      ))}
-    </ul>
-  </div>
-
-  {/* Column 3: Resources */}
-  <div className="space-y-10">
-    <h2 className="text-[11px] font-bold uppercase tracking-[0.3em] text-primary">
-      {t('resources.title')}
-    </h2>
-    <ul className="space-y-5 text-sm text-muted-foreground">
-      {Array.isArray(resourceItems) && resourceItems.map((item: { label: string; href: string }, index: number) => (
-        <li key={index}>
-          <Link 
-            href={item.href} 
-            className="hover:text-primary flex items-center justify-between group transition-all"
-          >
-            <span className="font-light">{item.label}</span>
-            <ArrowUpRight size={14} className="opacity-0 group-hover:opacity-100 group-hover:translate-x-1 group-hover:-translate-y-1 transition-all" />
-          </Link>
-        </li>
-      ))}
-              <li className="pt-4">
-                <Link href="/login" className="inline-flex items-center gap-2 px-6 py-3 border border-primary/20 text-xs font-bold uppercase tracking-widest text-primary hover:bg-primary hover:text-primary-foreground transition-all">
-                  {t('resources.admin')}
-                </Link>
-              </li>
-            </ul>
-          </div>
-
-          {/* Column 4: Contact */}
-          <div className="space-y-10">
-            <h2 className="text-[11px] font-bold uppercase tracking-[0.3em] text-primary">
-              {t('contact.title')}
-            </h2>
-            <div className="space-y-8">
-              <div className="flex items-start gap-4 group">
-                <div className="w-12 h-12 bg-muted flex items-center justify-center shrink-0 group-hover:bg-primary transition-all duration-500">
-                  <MapPin size={18} className="text-primary group-hover:text-primary-foreground transition-colors" />
-                </div>
-                <p className="text-sm text-muted-foreground font-light leading-relaxed">
-                  {t('contact.address.line1')} <br /> {t('contact.address.line2')}
-                </p>
-              </div>
-              <div className="flex items-center gap-4 group">
-                <div className="w-12 h-12 bg-muted flex items-center justify-center shrink-0 group-hover:bg-primary transition-all duration-500">
-                  <Phone size={18} className="text-primary group-hover:text-primary-foreground transition-colors" />
-                </div>
-                <a href={`tel:${t('contact.phone')}`} className="text-sm text-muted-foreground font-light hover:text-foreground transition-colors">
-                  {t('contact.phone')}
-                </a>
-              </div>
-              <div className="flex items-center gap-4 group">
-                <div className="w-12 h-12 bg-muted flex items-center justify-center shrink-0 group-hover:bg-primary transition-all duration-500">
-                  <Mail size={18} className="text-primary group-hover:text-primary-foreground transition-colors" />
-                </div>
-                <a href={`mailto:${t('contact.email')}`} className="text-sm text-muted-foreground font-light hover:text-foreground transition-colors">
-                  {t('contact.email')}
-                </a>
-              </div>
-              <div className="flex items-center gap-4 group">
-                <div className="w-12 h-12 bg-muted flex items-center justify-center shrink-0 group-hover:bg-primary transition-all duration-500">
-                  <Globe size={18} className="text-primary group-hover:text-primary-foreground transition-colors" />
-                </div>
-                <a href={t('contact.website')} target="_blank" rel="noopener noreferrer" className="text-sm text-muted-foreground font-light hover:text-foreground transition-colors break-all">
-                  {t('contact.website').replace('https://', '')}
-                </a>
-              </div>
-            </div>
-          </div>
+    <footer className="relative isolate overflow-hidden bg-[#0A2A18] px-6 pt-20 transition-colors duration-500 dark:bg-[#050A07] text-white lg:px-12 lg:pt-28">
+      <NomVoyageur final className="text-white dark:text-[#1D6B40]" />
+      <div className="grid gap-x-12 gap-y-14 md:grid-cols-2 lg:grid-cols-12">
+        <div className="lg:col-span-5">
+          <p className="max-w-[30ch] font-serif text-2xl font-medium leading-snug lg:text-3xl">{t("identity.description")}</p>
+          <a href={`mailto:${t("contact.email")}`} className="mt-8 inline-block break-all text-lg underline decoration-white/40 decoration-1 underline-offset-[6px] transition-colors hover:decoration-white">
+            {t("contact.email")}
+          </a>
         </div>
 
-        {/* Bottom Bar */}
-        <div className="pt-12 border-t border-border flex flex-col lg:flex-row justify-between items-center gap-8">
-          <div className="flex flex-col md:flex-row items-center gap-12">
-            <p className="text-xs text-muted-foreground uppercase tracking-[0.2em] font-medium">
-              {t('bottom.copyright', { year: currentYear })}
+        <div className="lg:col-span-3">
+          <h2 className="font-semibold">{t("expertise.title")}</h2>
+          <ul className="mt-5 space-y-3 text-[15px]">
+            {expertise.map((item) => (
+              <li key={item}>
+                <Link href="/publications" className={LINK}>{item}</Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div className="lg:col-span-2">
+          <h2 className="font-semibold">{t("resources.title")}</h2>
+          <ul className="mt-5 space-y-3 text-[15px]">
+            {resources.map((item) => (
+              <li key={item.label}>
+                <Link href={item.href} className={LINK}>{item.label}</Link>
+              </li>
+            ))}
+            <li>
+              <Link href="/login" className={LINK}>{t("resources.admin")}</Link>
+            </li>
+          </ul>
+        </div>
+
+        <div className="lg:col-span-2">
+          <h2 className="font-semibold">{t("contact.title")}</h2>
+          <address className="mt-5 space-y-3 text-[15px] not-italic text-white/80">
+            <p>
+              {t("contact.address.line1")}
+              <br />
+              {t("contact.address.line2")}
             </p>
-            <div className="flex gap-8 text-[11px] uppercase font-bold text-muted-foreground/40 tracking-[0.3em]">
-              <Link href="/legal" className="hover:text-primary transition-colors">{t('bottom.legal')}</Link>
-              <Link href="/privacy" className="hover:text-primary transition-colors">{t('bottom.privacy')}</Link>
-            </div>
-          </div>
-          
-          <div className="flex items-center gap-6">
-            <div className="text-xs font-medium text-muted-foreground/40 uppercase tracking-widest">
-              {t('bottom.affiliation')}
-            </div>
-          </div>
+            <p><a href={`tel:${t("contact.phone")}`} className={LINK}>{t("contact.phone")}</a></p>
+            <p><a href={t("contact.website")} target="_blank" rel="noopener noreferrer" className={LINK}>{t("contact.website").replace("https://", "")}</a></p>
+          </address>
         </div>
       </div>
+
+      <div className="mt-20 flex flex-wrap items-baseline gap-x-8 gap-y-2 text-sm text-white/75 lg:mt-28">
+        <p>{t("bottom.copyright", { year: new Date().getFullYear() })}</p>
+        <Link href="/legal" className={LINK}>{t("bottom.legal")}</Link>
+        <Link href="/privacy" className={LINK}>{t("bottom.privacy")}</Link>
+        <p className="lg:ml-auto">{t("bottom.affiliation")}</p>
+      </div>
+
+      {/* Le nom, d'un bord à l'autre. La marge basse laisse la place au bandeau d'annonces. */}
+      <p aria-hidden className="-mx-6 mt-6 pb-12 text-white dark:text-[#1D6B40] lg:-mx-12">
+        {/* Sur l'accueil, la copie en voyage vient se poser ici. */}
+        <span id={NOM_FINAL} className={`${NOM} ${voyage ? "opacity-0" : ""}`}>CREDDA</span>
+      </p>
     </footer>
   );
 }

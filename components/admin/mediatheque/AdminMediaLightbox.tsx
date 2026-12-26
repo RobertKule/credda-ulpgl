@@ -152,7 +152,7 @@ export default function AdminMediaLightbox({
                   <button
                     type="button"
                     onClick={handlePrevFile}
-                    className="absolute left-4 top-1/2 -translate-y-1/2 p-2 bg-black/50 hover:bg-black text-white rounded-full opacity-0 group-hover:opacity-100 transition-opacity"
+                    className="absolute left-4 top-1/2 -translate-y-1/2 p-2 bg-black/50 hover:bg-black text-white rounded-full opacity-0 group-hover:opacity-100 focus-within:opacity-100 focus-visible:opacity-100 pointer-coarse:opacity-100 transition-opacity"
                     title="Média Précédent"
                   >
                     <ChevronLeft size={24} />
@@ -160,7 +160,7 @@ export default function AdminMediaLightbox({
                   <button
                     type="button"
                     onClick={handleNextFile}
-                    className="absolute right-4 top-1/2 -translate-y-1/2 p-2 bg-black/50 hover:bg-black text-white rounded-full opacity-0 group-hover:opacity-100 transition-opacity"
+                    className="absolute right-4 top-1/2 -translate-y-1/2 p-2 bg-black/50 hover:bg-black text-white rounded-full opacity-0 group-hover:opacity-100 focus-within:opacity-100 focus-visible:opacity-100 pointer-coarse:opacity-100 transition-opacity"
                     title="Média Suivant"
                   >
                     <ChevronRight size={24} />

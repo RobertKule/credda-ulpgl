@@ -1,9 +1,9 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { useReducedMotion } from "framer-motion";
-import { ArrowRight } from "lucide-react";
+import { ArrowDown, ArrowRight } from "lucide-react";
 import { useTranslations } from "next-intl";
+import { usePrefersReducedMotion } from "@/lib/use-reduced-motion";
 import { Link } from "@/navigation";
 import IdentityCard from "@/components/home/IdentityCard";
 
@@ -16,21 +16,27 @@ const smooth = (k: number) => k * k * (3 - 2 * k);
 const seg = (p: number, a: number, b: number) => smooth(clamp((p - a) / (b - a)));
 const lerp = (a: number, b: number, k: number) => a + (b - a) * k;
 
-/** Déroulé de la scène, en part du défilement épinglé (0 → 1). */
+/**
+ * Déroulé. `E` : arrivée de la scène à l'écran (0 → 1), avant l'épinglage.
+ * `P` : défilement pendant l'épinglage (0 → 1). Le personnage entre pendant
+ * l'arrivée et ne quitte plus la scène : il n'y a jamais d'écran vide.
+ */
+const E = { enter: [0.25, 0.85], q1In: [0.72, 0.98] } as const;
 const T = {
-  enter: [0.04, 0.14],
-  q1In: [0.14, 0.2],
-  q1Out: [0.36, 0.42],
-  exit: [0.4, 0.5],
-  reenter: [0.52, 0.6],
-  surprised: 0.6,
-  aIn: [0.6, 0.66],
-  name: [0.63, 0.73],
-  affil: [0.73, 0.83],
-  aOut: [0.85, 0.89],
-  confusedAgain: 0.87,
-  q2In: [0.89, 0.94],
+  q1Out: [0.16, 0.22],
+  surprised: 0.2,
+  aIn: [0.22, 0.28],
+  name: [0.24, 0.42],
+  affil: [0.42, 0.58],
+  aOut: [0.72, 0.77],
+  confusedAgain: 0.75,
+  q2In: [0.77, 0.84],
 } as const;
+
+/** Points d'arrêt du bouton : la réponse complète, la seconde question, la suite de la page. */
+const STEPS = [0.62, 0.9];
+/** Temps sans défiler au bout duquel le personnage montre qu'il faut continuer. */
+const IDLE_MS = 900;
 
 const OFFSCREEN = -175; // en % de la largeur du personnage
 
@@ -47,6 +53,8 @@ export const GUIDE_CSS = `
 @keyframes cp-blink{0%,92%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}
 @keyframes cp-scratch{from{transform:rotate(-4deg)}to{transform:rotate(5deg)}}
 @keyframes cp-pop{0%{transform:scale(0)}70%{transform:scale(1.25)}100%{transform:scale(1)}}
+@keyframes cp-point{from{transform:rotate(-3deg)}to{transform:rotate(7deg)}}
+@keyframes cp-down{0%,100%{transform:translateY(-3px)}50%{transform:translateY(5px)}}
 @keyframes cp-ring{0%{transform:translate(-50%,-50%) scale(.55);opacity:.45}100%{transform:translate(-50%,-50%) scale(2.1);opacity:0}}
 [data-walk="1"] .cp-leg-l{animation:cp-swing-a .55s ease-in-out infinite alternate}
 [data-walk="1"] .cp-leg-r{animation:cp-swing-b .55s ease-in-out infinite alternate}
@@ -60,10 +68,12 @@ export const GUIDE_CSS = `
 .cp-head{animation:cp-tilt 3.2s ease-in-out infinite alternate}
 .cp-eyes{animation:cp-blink 5s ease-in-out infinite}
 .cp-scratch{animation:cp-scratch .8s ease-in-out infinite alternate}
+.cp-point{animation:cp-point .7s ease-in-out infinite alternate}
+.cp-down{animation:cp-down 1.3s ease-in-out infinite}
 .cp-sym{animation:cp-bob 2.4s ease-in-out infinite}
 .cp-pop{animation:cp-pop .4s ease-out both}
 .cp-ringel{animation:cp-ring 4.5s ease-out infinite}
-@media (prefers-reduced-motion:reduce){.cp-head,.cp-eyes,.cp-scratch,.cp-sym,.cp-ringel,[data-walk="1"] *{animation:none!important}}
+@media (prefers-reduced-motion:reduce){.cp-head,.cp-eyes,.cp-scratch,.cp-point,.cp-down,.cp-sym,.cp-ringel,[data-walk="1"] *{animation:none!important}}
 `;
 
 const SKIN = "#B97A4B";
@@ -176,6 +186,15 @@ export function Guide({ svgRef }: { svgRef: React.Ref<SVGSVGElement> }) {
           <rect x="186.5" y="20" width="7" height="28" rx="3.5" fill={SKIN} />
         </g>
 
+        {/* Montre du doigt, vers le bas : « continuez par là » */}
+        <g className="hidden group-data-[arm=point]/p:inline">
+          <g className="cp-point" style={{ transformOrigin: "146px 148px" }}>
+            <path d="M146 148 L186 164 L212 204" {...arm} />
+            <circle cx="219" cy="214" r="11" fill={SKIN} />
+            <path d="M222 219 L235 240" stroke={SKIN} strokeWidth="7" strokeLinecap="round" />
+          </g>
+        </g>
+
         {/* Points d'interrogation */}
         <g className="cp-syms hidden text-primary group-data-[face=confused]/p:inline" fill="currentColor" fontWeight={800} fontFamily="Georgia, serif">
           <text className="cp-sym" x="52" y="20" fontSize="40" style={{ ["--r" as string]: "-14deg", transformBox: "fill-box", transformOrigin: "center" }}>?</text>
@@ -206,11 +225,12 @@ export function Guide({ svgRef }: { svgRef: React.Ref<SVGSVGElement> }) {
 
 export default function CreddaIdentityScene() {
   const t = useTranslations("HomePage.scene");
-  const reduce = useReducedMotion();
+  const reduce = usePrefersReducedMotion();
 
   const rootRef = useRef<HTMLDivElement>(null);
   const flyerRef = useRef<HTMLDivElement>(null);
   const cardRef = useRef<HTMLDivElement>(null);
+  const solidRef = useRef<HTMLDivElement>(null);
   const personRef = useRef<HTMLDivElement>(null);
   const guideRef = useRef<SVGSVGElement>(null);
   const bubbleRef = useRef<HTMLDivElement>(null);
@@ -222,6 +242,8 @@ export default function CreddaIdentityScene() {
   const affilRef = useRef<HTMLParagraphElement>(null);
   const arrowRef = useRef<HTMLDivElement>(null);
   const ringsRef = useRef<HTMLDivElement>(null);
+  const cueRef = useRef<HTMLButtonElement>(null);
+  const floorRef = useRef<HTMLSpanElement>(null);
 
   const nameWords = t("answerName").split(" ");
   const affilWords = t("answerAffil").split(" ");
@@ -233,6 +255,8 @@ export default function CreddaIdentityScene() {
     if (!root || !flyer) return;
 
     let raf = 0;
+    let idle = true;
+    let idleTimer = 0;
     let heroCard: HTMLElement | null = null;
     let lastFocus = "";
     let lastFace = "";
@@ -273,7 +297,7 @@ export default function CreddaIdentityScene() {
         const natW = flyer.offsetWidth || 1;
         const s0 = hr.width / natW;
         const sEnd = lg ? 1.4 : Math.min(1.1, (vw - 32) / natW);
-        const pinY = (lg ? 0.5 : 0.31) * vh;
+        const pinY = (lg ? 0.5 : 0.17) * vh;
         const S = Math.max(1, sy + rc.top);
         const e = smooth(clamp(sy / S));
         const targetY = rc.top > 0 ? rc.top + pinY : pinY - Math.max(0, vh - rc.bottom);
@@ -289,35 +313,43 @@ export default function CreddaIdentityScene() {
       /* --- Progression dans la scène épinglée --- */
       const P = clamp(-rc.top / Math.max(1, rc.height - vh));
 
+      /* --- La carte en volume : un tour complet en venant du hero, un autre quand
+             la réponse arrive, et un léger balancement entre les deux --- */
+      if (solidRef.current) {
+        const S = Math.max(1, sy + rc.top);
+        const spin = 360 * seg(sy / S, 0.12, 0.92) + 360 * seg(P, 0.12, 0.25);
+        const sway = Math.sin(P * Math.PI * 4) * 16 * (1 - seg(P, 0.96, 1));
+        solidRef.current.style.transform = `rotateX(${Math.sin(clamp(sy / S) * Math.PI) * 14}deg) rotateY(${spin + sway}deg)`;
+      }
+
       // Anneaux derrière la carte
       if (ringsRef.current) ringsRef.current.style.opacity = String(seg(P, 0, 0.06) * (1 - seg(P, 0.94, 1)));
 
-      // Personnage : entrée, sortie, retour
-      const enter = seg(P, T.enter[0], T.enter[1]);
-      const exit = seg(P, T.exit[0], T.exit[1]);
-      const reenter = seg(P, T.reenter[0], T.reenter[1]);
-      let x: number;
-      if (P < T.exit[0]) x = OFFSCREEN * (1 - enter);
-      else if (P < T.reenter[0]) x = OFFSCREEN * exit;
-      else x = OFFSCREEN * (1 - reenter);
-      const walking =
-        (P > T.enter[0] && P < T.enter[1]) || (P > T.exit[0] && P < T.exit[1]) || (P > T.reenter[0] && P < T.reenter[1]);
-      const leaving = P > T.exit[0] && P < T.exit[1];
-      if (personRef.current) personRef.current.style.transform = `translateX(${x}%)`;
+      // Arrivée de la scène, avant qu'elle ne s'épingle
+      const arrive = clamp((vh - rc.top) / vh);
+
+      // Personnage : il entre en marchant, puis reste
+      const enter = seg(arrive, E.enter[0], E.enter[1]);
+      const walking = !idle && enter > 0 && enter < 1;
+      if (personRef.current) personRef.current.style.transform = `translateX(${OFFSCREEN * (1 - enter)}%)`;
+
+      // Invitation à défiler : dès qu'on s'arrête, tant que la scène est à l'écran
+      const cue = idle && enter > 0.6 && rc.bottom > vh * 0.9;
+      if (cueRef.current) cueRef.current.dataset.show = cue ? "1" : "0";
+      if (floorRef.current) floorRef.current.style.transform = `scaleX(${P})`;
 
       const svg = guideRef.current;
       if (svg) {
         const face = P >= T.surprised && P < T.confusedAgain ? "surprised" : "confused";
-        const armPose = walking ? "rest" : face === "confused" ? "scratch" : "idea";
+        const armPose = cue ? "point" : walking ? "rest" : face === "confused" ? "scratch" : "idea";
         const walk = walking ? "1" : "0";
         if (face !== lastFace) svg.dataset.face = lastFace = face;
         if (armPose !== lastArm) svg.dataset.arm = lastArm = armPose;
         if (walk !== lastWalk) svg.dataset.walk = lastWalk = walk;
-        svg.style.transform = leaving ? "scaleX(-1)" : "scaleX(1)";
       }
 
       // Bulle : question, réponse, seconde question
-      const q1 = seg(P, T.q1In[0], T.q1In[1]) * (1 - seg(P, T.q1Out[0], T.q1Out[1]));
+      const q1 = seg(arrive, E.q1In[0], E.q1In[1]) * (1 - seg(P, T.q1Out[0], T.q1Out[1]));
       const a = seg(P, T.aIn[0], T.aIn[1]) * (1 - seg(P, T.aOut[0], T.aOut[1]));
       const q2 = seg(P, T.q2In[0], T.q2In[1]);
       setLayer(q1Ref.current, q1);
@@ -359,23 +391,44 @@ export default function CreddaIdentityScene() {
       }
     };
 
-    const onScroll = () => {
+    const refresh = () => {
       if (!raf) raf = requestAnimationFrame(apply);
+    };
+    const onScroll = () => {
+      idle = false;
+      window.clearTimeout(idleTimer);
+      idleTimer = window.setTimeout(() => {
+        idle = true;
+        refresh();
+      }, IDLE_MS);
+      refresh();
     };
     apply();
     window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll);
+    window.addEventListener("resize", refresh);
     // Les sections voisines se chargent à la demande : leur hauteur change, on remesure.
-    const ro = new ResizeObserver(onScroll);
+    const ro = new ResizeObserver(refresh);
     ro.observe(document.body);
     return () => {
       window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", onScroll);
+      window.removeEventListener("resize", refresh);
+      window.clearTimeout(idleTimer);
       ro.disconnect();
       if (raf) cancelAnimationFrame(raf);
       if (heroCard) heroCard.style.visibility = "visible";
     };
   }, [reduce]);
+
+  /** Le bouton avance jusqu'à l'étape suivante, puis jusqu'à la section d'après. */
+  const goNext = () => {
+    const root = rootRef.current;
+    if (!root) return;
+    const top = root.getBoundingClientRect().top + window.scrollY;
+    const course = root.offsetHeight - window.innerHeight;
+    const now = (window.scrollY - top) / course;
+    const step = STEPS.find((s) => s > now + 0.03);
+    window.scrollTo({ top: step === undefined ? top + root.offsetHeight : top + step * course, behavior: "smooth" });
+  };
 
   /* Mouvement réduit : une version fixe, sans voyage ni personnage animé. */
   if (reduce) {
@@ -383,14 +436,13 @@ export default function CreddaIdentityScene() {
       <section aria-labelledby="qui-sommes-nous" className="relative z-[25] border-b border-border bg-background px-6 py-20 text-center lg:py-28">
         <div className="mx-auto flex max-w-2xl flex-col items-center gap-6">
           <IdentityCard />
-          <p className="text-xs font-bold uppercase tracking-[0.25em] text-primary">{t("kicker")}</p>
           <h2 id="qui-sommes-nous" className="font-serif text-2xl font-bold leading-snug text-foreground sm:text-3xl">
             {t("answerName")}
           </h2>
           <p className="text-lg text-muted-foreground">{t("answerAffil")}</p>
           <Link
             href="/about"
-            className="inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3.5 text-xs font-bold uppercase tracking-widest text-primary-foreground shadow-lg shadow-primary/25"
+            className="inline-flex items-center gap-2 rounded-md bg-primary px-5 py-3.5 text-sm font-bold text-primary-foreground"
           >
             {t("cta")}
             <ArrowRight size={16} />
@@ -406,14 +458,10 @@ export default function CreddaIdentityScene() {
       <p className="sr-only">{t("sr")}</p>
 
       {/* Hauteur de défilement de la scène : le contenu reste épinglé pendant ce temps */}
-      <div ref={rootRef} className="relative h-[620vh]">
-        <div className="sticky top-0 h-screen overflow-hidden border-y border-border/60 bg-gradient-to-b from-background via-primary/[0.05] to-background dark:border-border/15">
-          {/* Fond : trame fine et halos verts */}
-          <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(rgba(22,101,52,0.06)_1px,transparent_1px),linear-gradient(90deg,rgba(22,101,52,0.06)_1px,transparent_1px)] bg-[size:64px_64px] [mask-image:radial-gradient(ellipse_at_50%_45%,black,transparent_75%)]" />
-          <div className="pointer-events-none absolute left-1/2 top-[40%] h-[420px] w-[620px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-primary/10 blur-[110px]" />
-
+      <div ref={rootRef} className="relative h-[360vh]">
+        <div className="sticky top-0 h-screen overflow-hidden bg-background">
           {/* Cercles qui s'élargissent autour de la carte */}
-          <div ref={ringsRef} aria-hidden className="pointer-events-none absolute left-1/2 top-[31%] h-0 w-0 opacity-0 lg:top-1/2">
+          <div ref={ringsRef} aria-hidden className="pointer-events-none absolute left-1/2 top-[17%] h-0 w-0 opacity-0 lg:top-1/2">
             {[0, 1.5, 3].map((d) => (
               <span
                 key={d}
@@ -423,32 +471,35 @@ export default function CreddaIdentityScene() {
             ))}
           </div>
 
-          <div className="relative mx-auto h-full max-w-[1100px] px-4">
+          {/* Le sol où marche le personnage : il se remplit à mesure qu'on avance */}
+          <div aria-hidden className="absolute inset-x-0 bottom-[calc(10%+var(--ph)*0.03)] h-0.5 bg-foreground/10 [--ph:clamp(165px,27svh,250px)] lg:[--ph:clamp(300px,50vh,460px)]">
+            <span ref={floorRef} style={{ transform: "scaleX(0)" }} className="block h-full origin-left bg-primary" />
+          </div>
+
+          <div className="relative mx-auto h-full max-w-[1100px] px-4 [--ph:clamp(165px,27svh,250px)] lg:[--ph:clamp(300px,50vh,460px)]">
             {/* Bulle de dialogue */}
             <div
               ref={bubbleRef}
               style={{ opacity: 0, visibility: "hidden" }}
-              className="absolute left-1/2 top-[43%] w-[min(680px,calc(100%-2rem))] origin-bottom -translate-x-1/2 lg:top-[11%] lg:origin-bottom-left"
+              className="absolute left-1/2 top-[26%] w-[min(680px,calc(100%-2rem))] origin-bottom -translate-x-1/2 lg:top-[11%] lg:origin-bottom-left"
             >
-              <div className="relative rounded-[28px] border border-primary/25 bg-card/90 p-5 text-center shadow-2xl shadow-black/10 backdrop-blur-xl dark:shadow-black/40 sm:p-7">
+              <div className="relative rounded-3xl bg-[#0E3B22] p-6 text-center text-white sm:p-9">
                 <div className="grid">
                   {/* 1. La question */}
                   <div ref={q1Ref} style={{ opacity: 0, visibility: "hidden" }} className="col-start-1 row-start-1 flex flex-col items-center justify-center gap-2">
-                    <span className="text-[11px] font-bold uppercase tracking-[0.25em] text-primary">{t("kicker")}</span>
-                    <p className="font-serif text-3xl font-bold leading-tight text-foreground sm:text-4xl">{t("q1")}</p>
+                    <p className="font-serif text-3xl font-semibold leading-tight tracking-[-0.02em] sm:text-5xl">{t("q1")}</p>
                   </div>
 
                   {/* 2. La réponse, mot après mot */}
                   <div ref={aRef} style={{ opacity: 0, visibility: "hidden" }} className="col-start-1 row-start-1 flex flex-col items-center justify-center gap-3">
-                    <span className="text-[11px] font-bold uppercase tracking-[0.25em] text-primary">CREDDA</span>
-                    <p ref={nameRef} className="text-center font-serif text-xl font-bold leading-snug text-foreground sm:text-[1.7rem]">
+                    <p ref={nameRef} className="text-center font-serif text-xl font-semibold leading-snug sm:text-3xl">
                       {nameWords.map((w, i) => (
                         <span key={i} className="inline-block" style={{ opacity: 0, marginRight: "0.28em" }}>
                           {w}
                         </span>
                       ))}
                     </p>
-                    <p ref={affilRef} className="text-center text-sm leading-relaxed text-muted-foreground sm:text-base">
+                    <p ref={affilRef} className="text-center text-sm leading-relaxed text-white/85 sm:text-lg">
                       {affilWords.map((w, i) => (
                         <span key={i} className="inline-block" style={{ opacity: 0, marginRight: "0.28em" }}>
                           {w}
@@ -459,10 +510,10 @@ export default function CreddaIdentityScene() {
 
                   {/* 3. La question suivante, et la porte vers À propos */}
                   <div ref={q2Ref} style={{ opacity: 0, visibility: "hidden" }} className="col-start-1 row-start-1 flex flex-col items-center justify-center gap-4">
-                    <p className="font-serif text-2xl font-bold leading-tight text-foreground sm:text-3xl">{t("q2")}</p>
+                    <p className="font-serif text-2xl font-semibold leading-tight sm:text-4xl">{t("q2")}</p>
                     <Link
                       href="/about"
-                      className="group/cta inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3.5 text-xs font-bold uppercase tracking-widest text-primary-foreground shadow-lg shadow-primary/30 transition hover:brightness-110 focus:outline-none focus-visible:ring-4 focus-visible:ring-primary/40"
+                      className="group/cta inline-flex items-center gap-2 rounded-md bg-white px-5 py-3.5 text-sm font-bold text-[#0E3B22] transition-colors hover:bg-[#DCFCE7] focus:outline-none focus-visible:ring-4 focus-visible:ring-primary/40"
                     >
                       {t("cta")}
                       <ArrowRight size={16} className="transition-transform group-hover/cta:translate-x-1" />
@@ -484,17 +535,31 @@ export default function CreddaIdentityScene() {
               </svg>
             </div>
 
+            {/* Invitation à défiler, là où pointe le doigt du personnage */}
+            <button
+              ref={cueRef}
+              type="button"
+              data-show="0"
+              onClick={goNext}
+              className="group/cue absolute bottom-[calc(10%+var(--ph)*0.03+1.25rem)] left-[calc(2%+var(--ph)*0.62)] flex max-w-[11rem] flex-col items-start gap-3 text-left font-serif text-lg font-semibold leading-snug text-foreground transition-[opacity,transform,visibility] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-4 focus-visible:ring-offset-background data-[show=0]:invisible data-[show=0]:translate-y-3 data-[show=0]:opacity-0 lg:max-w-none lg:text-2xl"
+            >
+              {t("scroll")}
+              <span className="flex h-12 w-12 items-center justify-center rounded-full bg-primary text-primary-foreground transition-transform duration-300 group-hover/cue:scale-110 lg:h-14 lg:w-14">
+                <ArrowDown aria-hidden className="cp-down h-6 w-6" />
+              </span>
+            </button>
+
             {/* Personnage + bulles de pensée */}
             <div
               ref={personRef}
               style={{ transform: `translateX(${OFFSCREEN}%)` }}
-              className="absolute bottom-[9%] left-[2%] aspect-[220/430] h-[clamp(190px,23vh,230px)] lg:bottom-[7%] lg:h-[clamp(300px,50vh,460px)]"
+              className="absolute bottom-[10%] left-[2%] aspect-[220/430] h-[var(--ph)]"
             >
               <Guide svgRef={guideRef} />
               <div ref={dotsRef} aria-hidden className="pointer-events-none absolute inset-0">
-                <span className="absolute left-[74%] top-[-4%] h-2.5 w-2.5 rounded-full border border-primary/30 bg-card shadow-md lg:h-3 lg:w-3" style={{ opacity: 0 }} />
-                <span className="absolute left-[86%] top-[-12%] h-3.5 w-3.5 rounded-full border border-primary/30 bg-card shadow-md lg:h-5 lg:w-5" style={{ opacity: 0 }} />
-                <span className="absolute left-[100%] top-[-22%] h-5 w-5 rounded-full border border-primary/30 bg-card shadow-md lg:h-7 lg:w-7" style={{ opacity: 0 }} />
+                <span className="absolute left-[74%] top-[-4%] h-2.5 w-2.5 rounded-full bg-[#0E3B22] lg:h-3 lg:w-3" style={{ opacity: 0 }} />
+                <span className="absolute left-[86%] top-[-12%] h-3.5 w-3.5 rounded-full bg-[#0E3B22] lg:h-5 lg:w-5" style={{ opacity: 0 }} />
+                <span className="absolute left-[100%] top-[-22%] h-5 w-5 rounded-full bg-[#0E3B22] lg:h-7 lg:w-7" style={{ opacity: 0 }} />
               </div>
             </div>
           </div>
@@ -503,7 +568,22 @@ export default function CreddaIdentityScene() {
 
       {/* La carte voyageuse : même composant que celui du hero, positionnée au défilement */}
       <div ref={flyerRef} style={{ visibility: "hidden" }} className="pointer-events-none fixed left-0 top-0 z-[26] will-change-transform">
-        <IdentityCard ref={cardRef} />
+        {/* Un vrai objet : une face, un dos, et des couches qui font l'épaisseur */}
+        <div className="[perspective:900px]">
+          <div ref={solidRef} className="relative [transform-origin:50%_50%_-9px] [transform-style:preserve-3d]">
+            {[-18, -15, -12, -9, -6, -3].map((z) => (
+              <span key={z} aria-hidden className="absolute inset-0 rounded-md bg-[#14532D]" style={{ transform: `translateZ(${z}px)` }} />
+            ))}
+            <span
+              aria-hidden
+              className="absolute inset-0 flex items-center justify-center rounded-md bg-[#166534] font-serif text-3xl font-semibold tracking-[-0.03em] text-white [backface-visibility:hidden]"
+              style={{ transform: "translateZ(-19px) rotateY(180deg)" }}
+            >
+              CREDDA
+            </span>
+            <IdentityCard ref={cardRef} className="relative !bg-background" />
+          </div>
+        </div>
       </div>
     </section>
   );

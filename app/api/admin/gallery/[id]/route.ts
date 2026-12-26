@@ -1,7 +1,16 @@
 // app/api/admin/gallery/[id]/route.ts
 import { NextResponse } from "next/server";
+import { z } from "zod";
 import { db } from "@/lib/db";
 import { auth } from "@/lib/auth";
+import { hasRole, EDITOR_ROLES } from "@/lib/authz";
+
+const patchSchema = z.object({
+  src: z.string().url().optional(),
+  category: z.string().min(1).optional(),
+  order: z.number().int().optional(),
+  featured: z.boolean().optional(),
+});
 
 // ✅ FORCER nodejs runtime
 export const runtime = 'nodejs';
@@ -13,7 +22,7 @@ interface Props {
 export async function GET(request: Request, { params }: Props) {
   try {
     const session = await auth();
-    if (!session) {
+    if (!hasRole(session, EDITOR_ROLES)) {
       return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
     }
 
@@ -43,16 +52,19 @@ export async function GET(request: Request, { params }: Props) {
 export async function PATCH(request: Request, { params }: Props) {
   try {
     const session = await auth();
-    if (!session) {
+    if (!hasRole(session, EDITOR_ROLES)) {
       return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
     }
 
     const { id } = await params;
-    const body = await request.json();
+    const parsed = patchSchema.safeParse(await request.json().catch(() => null));
+    if (!parsed.success) {
+      return NextResponse.json({ error: "Données invalides" }, { status: 400 });
+    }
 
     const image = await db.galleryImage.update({
       where: { id },
-      data: body
+      data: parsed.data
     });
 
     return NextResponse.json(image);
@@ -68,7 +80,7 @@ export async function PATCH(request: Request, { params }: Props) {
 export async function DELETE(request: Request, { params }: Props) {
   try {
     const session = await auth();
-    if (!session) {
+    if (!hasRole(session, EDITOR_ROLES)) {
       return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
     }
 

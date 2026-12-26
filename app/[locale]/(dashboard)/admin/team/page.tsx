@@ -15,6 +15,10 @@ export default async function TeamPage({ params }: { params: Promise<{ locale: s
     redirect(`/${locale}/login`);
   }
 
+  if (session.user.role !== "ADMIN" && session.user.role !== "SUPERADMIN") {
+    redirect(`/${locale}/admin`);
+  }
+
   // Fetch real users and team members from DB (with auto-seeding)
   const { users, members } = await getUsersAndTeam();
 

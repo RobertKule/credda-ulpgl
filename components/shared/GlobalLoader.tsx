@@ -1,66 +1,35 @@
-"use client";
-
-import React from "react";
 import Image from "next/image";
-import { motion } from "framer-motion";
+import { useTranslations } from "next-intl";
 
-export default function GlobalLoader() {
+/** Le dessin de l'attente : le logo se remplit et trois points rebondissent. */
+export function LoaderMark() {
+  const t = useTranslations("loading");
   return (
-    <div className="fixed inset-0 z-[999] flex flex-col items-center justify-center bg-background transition-colors duration-500">
-      {/* SHIMMER BACKGROUND EFFECT */}
-      <div className="absolute inset-0 z-0 opacity-[0.03] dark:opacity-[0.02] pointer-events-none"
-        style={{
-          backgroundImage: `radial-gradient(circle at center, var(--primary) 0%, transparent 70%)`,
-          backgroundSize: '100% 100%'
-        }}
-      />
-
-      <div className="relative z-10 flex flex-col items-center gap-8">
-        {/* LOGO */}
-        <motion.div
-          initial={{ opacity: 0, scale: 0.9, y: 10 }}
-          animate={{ opacity: 1, scale: 1, y: 0 }}
-          transition={{ duration: 0.8, ease: [0.19, 1, 0.22, 1] }}
-          className="relative w-24 h-24 md:w-32 md:h-32"
-        >
-          <Image
-            src="/logocredda.png"
-            alt="CREDDA"
-            fill
-            sizes="128px"
-            className="object-contain"
-          />
-        </motion.div>
-
-        {/* 3 DOTS ANIMATION */}
-        <div className="flex items-center gap-3">
-          {[0, 1, 2].map((idx) => (
-            <motion.div
-              key={idx}
-              initial={{ opacity: 0.2, y: 0 }}
-              animate={{ opacity: 1, y: -6 }}
-              transition={{
-                duration: 0.6,
-                repeat: Infinity,
-                repeatType: "reverse",
-                delay: idx * 0.15,
-                ease: "easeInOut"
-              }}
-              className="w-2.5 h-2.5 rounded-full bg-primary"
-            />
+    <>
+      <span className="sr-only">{t("label")}…</span>
+      <div aria-hidden className="chargement pointer-events-none fixed inset-0 z-[5] flex flex-col items-center justify-center gap-8">
+        <div className="relative h-36 w-[7.125rem] lg:h-44 lg:w-[8.7rem]">
+          <Image src="/logocredda.png" alt="" fill sizes="140px" loading="eager" className="object-contain opacity-20" />
+          <Image src="/logocredda.png" alt="" fill sizes="140px" loading="eager" className="chargement-logo object-contain" />
+        </div>
+        <div className="flex gap-2.5">
+          {[0, 1, 2].map((i) => (
+            <span key={i} className="chargement-point h-3 w-3 rounded-full bg-[#166534] dark:bg-[#86EFAC]" style={{ animationDelay: `${i * 0.16}s` }} />
           ))}
         </div>
-        
-        {/* SUBTLE BRAND TEXT */}
-        <motion.span
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 0.4 }}
-          transition={{ delay: 1, duration: 1 }}
-          className="text-[10px] font-bold tracking-[0.3em] uppercase text-foreground mt-2"
-        >
-          Research & Excellence
-        </motion.span>
       </div>
+    </>
+  );
+}
+
+/**
+ * Attente entre deux pages. Le dessin n'apparaît qu'après un court instant : une page
+ * rapide ne le montre pas. L'en-tête reste visible et utilisable.
+ */
+export default function GlobalLoader() {
+  return (
+    <div role="status" className="min-h-screen">
+      <LoaderMark />
     </div>
   );
 }

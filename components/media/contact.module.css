@@ -1,0 +1,98 @@
+/* La pellicule : un ruban sombre percé, posé sur la table lumineuse. */
+.film {
+  --film: #0b120d;
+  --light: #ffffff;
+  position: relative;
+  background: var(--film);
+  color: #d7e7da;
+}
+:global(.dark) .film {
+  --film: #14231a;
+  --light: #cfe3d4;
+}
+
+/* Perforations : la lumière de la table passe au travers. */
+.holes {
+  display: block;
+  height: 22px;
+  background: var(--light);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='30' height='22'%3E%3Crect x='8' y='5' width='14' height='11' rx='2.5'/%3E%3C/svg%3E") repeat-x 0 0 / 30px 22px;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='30' height='22'%3E%3Crect x='8' y='5' width='14' height='11' rx='2.5'/%3E%3C/svg%3E") repeat-x 0 0 / 30px 22px;
+}
+.small .holes {
+  height: 13px;
+  -webkit-mask-size: 17.7px 13px;
+  mask-size: 17.7px 13px;
+}
+
+/* Bande : défilement natif, au doigt, à la molette horizontale et au clavier. */
+.scroller {
+  container-type: inline-size;
+  /* Marges de la page et bords du film, à retirer pour qu'une vue seule tienne entière. */
+  --edge: 5.5rem;
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x proximity;
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, var(--foreground) 35%, transparent) transparent;
+}
+@media (min-width: 1024px) {
+  .scroller { --edge: 9.5rem; }
+}
+.frame {
+  scroll-snap-align: start;
+}
+
+.fromLeft { --from: -16vw; }
+
+/* La bande se déroule sur la table quand elle entre dans l'écran. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .unroll {
+      animation: unroll linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 90%;
+    }
+  }
+}
+@keyframes unroll {
+  from { transform: translateX(var(--from, 16vw)); }
+  to { transform: none; }
+}
+
+/* Cercle au crayon gras. */
+.ring {
+  position: absolute;
+  inset: 3%;
+  width: 94%;
+  height: 94%;
+  overflow: visible;
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ring { animation: draw 0.6s linear both; }
+  .develop { animation: develop 0.7s cubic-bezier(0.16, 1, 0.3, 1) both; }
+}
+@keyframes draw {
+  0% { clip-path: polygon(50% 50%, 50% -15%, 50% -15%, 50% -15%, 50% -15%, 50% -15%, 50% -15%); }
+  13% { clip-path: polygon(50% 50%, 50% -15%, -15% -15%, -15% -15%, -15% -15%, -15% -15%, -15% -15%); }
+  37% { clip-path: polygon(50% 50%, 50% -15%, -15% -15%, -15% 115%, -15% 115%, -15% 115%, -15% 115%); }
+  63% { clip-path: polygon(50% 50%, 50% -15%, -15% -15%, -15% 115%, 115% 115%, 115% 115%, 115% 115%); }
+  87% { clip-path: polygon(50% 50%, 50% -15%, -15% -15%, -15% 115%, 115% 115%, 115% -15%, 115% -15%); }
+  100% { clip-path: polygon(50% 50%, 50% -15%, -15% -15%, -15% 115%, 115% 115%, 115% -15%, 50% -15%); }
+}
+@keyframes develop {
+  from { clip-path: inset(0 100% 0 0); }
+  to { clip-path: inset(0 0 0 0); }
+}
+
+/* Vidéos : même hauteur dans une rangée, chaque plan garde ses proportions. */
+.shot { width: 100%; }
+@media (min-width: 768px) {
+  .shot {
+    width: auto;
+    flex: var(--r) 1 calc(var(--r) * 235px);
+    max-width: calc(var(--r) * 400px);
+  }
+}

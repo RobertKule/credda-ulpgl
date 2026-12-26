@@ -1,0 +1,149 @@
+/* ── Le livre ── */
+.book {
+  position: relative;
+}
+.stage {
+  position: absolute;
+  inset: 0;
+  perspective: 2400px;
+  pointer-events: none;
+}
+.spread {
+  position: relative;
+  display: grid;
+  min-height: 34rem;
+  grid-template-rows: auto 1fr;
+  /* La tranche : trois feuilles qui dépassent */
+  box-shadow: 3px 3px 0 #d5dfd8, 6px 6px 0 #a9bcae, 9px 9px 0 #d5dfd8;
+}
+:global(.dark) .spread {
+  box-shadow: 3px 3px 0 #1d6b40, 6px 6px 0 #0d1f12, 9px 9px 0 #1d6b40;
+}
+.left {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+}
+.right {
+  position: relative;
+  min-width: 0;
+}
+.leaf {
+  position: absolute;
+  inset: 0;
+  transform-origin: left center;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+.face {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  backface-visibility: hidden;
+}
+.back {
+  transform: rotateY(180deg);
+}
+.single .face {
+  display: flex;
+  flex-direction: column;
+}
+.single .face > .right,
+.single .face > :only-child {
+  flex: 1;
+}
+
+.forward {
+  animation: turnSingle 0.8s cubic-bezier(0.5, 0.05, 0.3, 1) both;
+}
+.backward {
+  animation: turnSingle 0.8s cubic-bezier(0.5, 0.05, 0.3, 1) reverse both;
+}
+.opening .leaf {
+  animation-delay: 0.45s;
+  animation-duration: 1.1s;
+}
+
+@media (min-width: 768px) {
+  .spread {
+    min-height: 31rem;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 1fr;
+  }
+  .left {
+    aspect-ratio: auto;
+  }
+  /* Le pli, seule ombre du livre */
+  .right::before {
+    content: "";
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 2.5rem;
+    background: linear-gradient(to right, rgb(4 17 8 / 0.16), transparent);
+    pointer-events: none;
+  }
+  .wide {
+    left: 50%;
+  }
+  .wide.forward,
+  .wide.backward {
+    animation-name: turnWide;
+    animation-duration: 1s;
+  }
+  /* Livre fermé : on ne voit que la couverture, au centre. */
+  .opening {
+    animation: slideOpen 1.3s cubic-bezier(0.5, 0.05, 0.3, 1) 0.45s both;
+  }
+  .opening .spread {
+    animation: uncover 1.3s linear 0.45s both;
+  }
+  .opening .wide {
+    animation-delay: 0.45s;
+    animation-duration: 1.3s;
+  }
+}
+@media (min-width: 1024px) {
+  .spread {
+    min-height: 36rem;
+  }
+}
+
+@keyframes turnWide {
+  from { transform: rotateY(0deg); }
+  to { transform: rotateY(-180deg); }
+}
+@keyframes turnSingle {
+  from { transform: rotateY(0deg); }
+  to { transform: rotateY(-100deg); }
+}
+@keyframes slideOpen {
+  from { transform: translateX(-25%); }
+  to { transform: translateX(0); }
+}
+/* La moitié gauche n'existe qu'une fois la feuille posée. */
+@keyframes uncover {
+  0%, 99% { clip-path: inset(-10px -10px -10px 50%); }
+  100% { clip-path: inset(-10px -10px -10px -10px); }
+}
+
+/* ── La photo du registre ── */
+.plate {
+  clip-path: inset(0 0 100% 0);
+}
+.plateOpen {
+  clip-path: inset(0);
+  transition: clip-path 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .leaf {
+    display: none;
+  }
+  .opening,
+  .opening .spread {
+    animation: none;
+  }
+  .plateOpen {
+    transition: none;
+  }
+}

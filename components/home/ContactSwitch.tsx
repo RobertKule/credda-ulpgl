@@ -54,11 +54,11 @@ export default function ContactSwitch({ label, onLabel, hint, href }: ContactSwi
   };
 
   return (
-    <div className="flex w-full flex-col items-center gap-3">
+    <div className="flex w-full flex-col items-start gap-3">
       <div
         ref={trackRef}
         className={`relative h-[72px] w-full max-w-md overflow-hidden rounded-full border transition-shadow duration-500 ${
-          on ? "border-primary shadow-[0_0_50px_-4px] shadow-primary/60" : "border-border bg-muted/60 shadow-inner dark:bg-white/5"
+          on ? "border-primary shadow-[0_0_50px_-4px] shadow-primary/60" : "border-white/35 bg-white/10 backdrop-blur-md"
         }`}
       >
         {/* Piste allumée : suit la manette */}
@@ -72,13 +72,13 @@ export default function ContactSwitch({ label, onLabel, hint, href }: ContactSwi
         <motion.span
           aria-hidden
           style={{ opacity: labelOpacity }}
-          className="pointer-events-none absolute inset-y-0 left-[84px] right-5 flex items-center justify-between gap-2 text-[11px] font-black uppercase tracking-[0.25em] text-foreground md:text-xs"
+          className="pointer-events-none absolute inset-y-0 left-[84px] right-5 flex items-center justify-between gap-2 text-base font-semibold text-white"
         >
           {label}
           <motion.span
             animate={{ x: [0, 6, 0], opacity: [0.4, 1, 0.4] }}
             transition={{ duration: 1.6, repeat: Infinity, ease: "easeInOut" }}
-            className="text-primary"
+            className="text-white"
           >
             <ChevronsRight size={20} />
           </motion.span>
@@ -88,7 +88,7 @@ export default function ContactSwitch({ label, onLabel, hint, href }: ContactSwi
         <motion.span
           aria-hidden
           style={{ opacity: onOpacity }}
-          className="pointer-events-none absolute inset-y-0 left-6 flex items-center text-[11px] font-black uppercase tracking-[0.25em] text-white md:text-xs"
+          className="pointer-events-none absolute inset-y-0 left-6 flex items-center text-base font-semibold text-white"
         >
           {onLabel}
         </motion.span>
@@ -122,7 +122,7 @@ export default function ContactSwitch({ label, onLabel, hint, href }: ContactSwi
           {on ? <Check size={26} strokeWidth={2.5} /> : <Mail size={24} strokeWidth={2} />}
         </motion.button>
       </div>
-      <p className="text-[10px] font-medium uppercase tracking-[0.25em] text-muted-foreground">{hint}</p>
+      <p className="text-sm text-white/80">{hint}</p>
     </div>
   );
 }

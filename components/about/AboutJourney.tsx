@@ -1,15 +1,7 @@
-"use client";
-
-import { useEffect, useRef, useState } from "react";
-import { m as motion, AnimatePresence, useInView, useReducedMotion } from "framer-motion";
-import { Pause, Play } from "lucide-react";
-import { useTranslations } from "next-intl";
-import AboutQuestion from "@/components/about/AboutQuestion";
-import SectionArrow from "@/components/about/SectionArrow";
-
-const EASE = [0.16, 1, 0.3, 1] as const;
-const STEP_MS = 3600; // durée d'une étape de l'animation
-const CARD_MAX = 340; // largeur maximale du message, en px
+import Image from "next/image";
+import { getTranslations } from "next-intl/server";
+import { ON_ROAD, PAD, Stop, TITLE, Way } from "@/components/about/Way";
+import s from "@/components/about/about.module.css";
 
 interface Milestone {
   year: string;
@@ -17,200 +9,80 @@ interface Milestone {
   desc: string;
 }
 
+/** Années accompagnées d'une photo. */
+const PHOTOS: Record<string, string> = { "2026": "/images/parcours/cours-makoki-2026.webp" };
+
+/** Nombre d'années sur chaque lacet ; les suivantes, s'il y en a, vont par deux. */
+const LACETS = [3, 3, 2, 2];
+
+/** Colonnes d'un lacet. Un lacet sur deux se lit de droite à gauche, dans le sens de la route. */
+const COLS: Record<number, string[]> = {
+  3: ["lg:col-start-1 lg:col-span-4", "lg:col-start-5 lg:col-span-4", "lg:col-start-9 lg:col-span-4"],
+  2: ["lg:col-start-1 lg:col-span-6", "lg:col-start-7 lg:col-span-6"],
+  1: ["lg:col-start-1 lg:col-span-12"],
+};
+const PHOTO_COLS = { photo: "lg:col-start-1 lg:col-span-8", other: "lg:col-start-9 lg:col-span-4" };
+
 /**
- * Parcours du centre : une ligne du temps qui avance d'elle-même, année après
- * année. Le message du jalon courant apparaît juste au-dessus de son point, sous
- * la forme d'une petite bulle, et glisse d'un point à l'autre. Le survol (ou le
- * focus, ou un appui) suspend l'animation sur l'année visée ; un bouton permet de
- * la suspendre ou de la reprendre. L'animation ne tourne que lorsque la section
- * est à l'écran, et pas du tout si la personne a demandé moins de mouvement.
+ * Étape 3 : la route monte en lacets, comme celles des collines. Chaque année
+ * est une borne qui s'allume quand la route, et le personnage, l'atteignent.
  */
-export default function AboutJourney({ next = "#cde", question = false }: { next?: string | null; question?: boolean } = {}) {
-  const t = useTranslations("AboutPage");
-  const q = useTranslations("AboutPage.q");
+export default async function AboutJourney() {
+  const t = await getTranslations("AboutPage");
   const items = t.raw("history.timeline") as Milestone[];
-  const reduce = useReducedMotion();
-
-  const wrapRef = useRef<HTMLDivElement>(null);
-  const inView = useInView(wrapRef, { margin: "-15% 0px" });
-
-  const [active, setActive] = useState(0);
-  const [hover, setHover] = useState(false);
-  const [paused, setPaused] = useState(false);
-  const [width, setWidth] = useState(900);
-
-  const count = items?.length ?? 0;
-  const playing = !reduce && inView && !hover && !paused && count > 1;
-
-  useEffect(() => {
-    if (!playing) return;
-    const id = setInterval(() => setActive((i) => (i + 1) % count), STEP_MS);
-    return () => clearInterval(id);
-  }, [playing, count]);
-
-  useEffect(() => {
-    const el = wrapRef.current;
-    if (!el) return;
-    const apply = () => setWidth(el.clientWidth);
-    apply();
-    const ro = new ResizeObserver(apply);
-    ro.observe(el);
-    return () => ro.disconnect();
-  }, []);
-
-  if (!count) return null;
-
-  const current = items[active];
-  const pct = count > 1 ? active / (count - 1) : 0;
-  const cardW = Math.min(CARD_MAX, width);
-  const nodeX = pct * width;
-  const cardX = Math.min(Math.max(nodeX - cardW / 2, 0), width - cardW);
-
-  const select = (i: number) => {
-    setActive(i);
-    setHover(true);
-  };
+  const rows: Milestone[][] = [];
+  for (let at = 0; at < items.length; ) {
+    const n = LACETS[rows.length] ?? 2;
+    rows.push(items.slice(at, at + n));
+    at += n;
+  }
 
   return (
-    <section className="px-6 pb-24 pt-16 lg:pb-32 lg:pt-20" id="parcours">
-      <div className="container mx-auto max-w-6xl">
-        {question ? (
-          <AboutQuestion n={3} question={q("since.question")} answer={q("since.answer")} className="mb-10 lg:mb-12">
-            <p className="mt-6 text-xs font-light text-muted-foreground">{t("journey.hint")}</p>
-          </AboutQuestion>
-        ) : (
-          <div className="mx-auto mb-14 flex max-w-3xl flex-col items-center text-center lg:mb-16">
-            <span className="text-[11px] font-black uppercase tracking-[0.3em] text-primary">{t("history.badge")}</span>
-            <motion.h2
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.8, ease: EASE }}
-              className="mt-5 font-serif text-3xl font-bold leading-[1.12] tracking-tight text-foreground md:text-5xl"
-            >
-              {t("journey.title")}
-            </motion.h2>
-            <p className="mt-5 text-sm font-light leading-relaxed text-muted-foreground md:text-base">{t("journey.hint")}</p>
-          </div>
-        )}
+    <section id="parcours" className={`relative mt-20 scroll-mt-16 pb-20 pt-20 lg:mt-24 lg:pb-28 lg:pt-28 ${PAD}`}>
+      <div aria-hidden className="absolute inset-0 -z-20 bg-[#EEF4EF] dark:bg-[#081A0E]" />
 
-        <div
-          ref={wrapRef}
-          className="relative mx-auto w-full max-w-5xl"
-          onMouseEnter={() => setHover(true)}
-          onMouseLeave={() => setHover(false)}
-          onFocusCapture={() => setHover(true)}
-          onBlurCapture={() => setHover(false)}
-        >
-          {/* Bulle du jalon courant : elle glisse d'un point à l'autre */}
-          <div className="relative h-[230px] sm:h-[210px]" aria-live="off">
-            <motion.div
-              animate={{ x: cardX }}
-              transition={reduce ? { duration: 0 } : { type: "spring", stiffness: 90, damping: 18 }}
-              style={{ width: cardW }}
-              className="absolute bottom-3 left-0"
-            >
-              <div className="relative rounded-2xl border border-primary/20 bg-card p-5 text-left shadow-xl shadow-black/10">
-                <AnimatePresence mode="wait">
-                  <motion.div
-                    key={current.year}
-                    initial={{ opacity: 0, y: 8 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: -6 }}
-                    transition={{ duration: 0.3 }}
-                  >
-                    <span className="inline-block rounded-full bg-primary px-3 py-0.5 font-serif text-sm font-bold tabular-nums text-primary-foreground">
-                      {current.year}
-                    </span>
-                    <h3 className="mt-3 font-serif text-lg font-bold leading-snug text-foreground">{current.title}</h3>
-                    <p className="mt-2 text-[13px] font-light leading-relaxed text-muted-foreground line-clamp-4">
-                      {current.desc}
-                    </p>
-                  </motion.div>
-                </AnimatePresence>
-                {/* Pointe de la bulle, alignée sur le point de l'année */}
-                {/* Le glissement (x) et la rotation sont sur deux éléments distincts : sur un
-                    seul, la rotation s'appliquerait après la translation et décalerait la pointe. */}
-                <motion.span
-                  animate={{ x: nodeX - cardX - 8 }}
-                  transition={reduce ? { duration: 0 } : { type: "spring", stiffness: 90, damping: 18 }}
-                  className="absolute -bottom-2 left-0 block h-4 w-4"
-                  aria-hidden
-                >
-                  <span className="block h-full w-full rotate-45 border-b border-r border-primary/20 bg-card" />
-                </motion.span>
-              </div>
-            </motion.div>
-          </div>
-
-          {/* Ligne du temps */}
-          <div className="relative mx-2 mt-2 h-10 sm:mx-0">
-            <div className="absolute left-0 right-0 top-[11px] h-1 rounded-full bg-border" />
-            <motion.div
-              className="absolute left-0 top-[11px] h-1 rounded-full bg-primary"
-              animate={{ width: `${pct * 100}%` }}
-              transition={reduce ? { duration: 0 } : { duration: 0.9, ease: EASE }}
-            />
-            {items.map((m, i) => {
-              const reached = i <= active;
-              const isActive = i === active;
-              return (
-                <button
-                  key={m.year}
-                  type="button"
-                  onMouseEnter={() => select(i)}
-                  onFocus={() => select(i)}
-                  onClick={() => {
-                    select(i);
-                    setPaused(true);
-                  }}
-                  aria-label={`${t("journey.year")} ${m.year} : ${m.title}`}
-                  aria-current={isActive}
-                  style={{ left: `${count > 1 ? (i / (count - 1)) * 100 : 0}%` }}
-                  className="group/node absolute top-0 flex -translate-x-1/2 flex-col items-center focus:outline-none"
-                >
-                  <span
-                    className={`relative flex h-6 w-6 items-center justify-center rounded-full border-2 transition-all duration-500 group-focus-visible/node:ring-4 group-focus-visible/node:ring-primary/30 ${
-                      reached ? "border-primary bg-primary" : "border-border bg-background group-hover/node:border-primary/50"
-                    } ${isActive ? "scale-125" : ""}`}
-                  >
-                    {isActive && !reduce && (
-                      <span className="absolute inset-0 animate-ping rounded-full bg-primary/40" aria-hidden />
-                    )}
-                    <span className={`h-2 w-2 rounded-full ${reached ? "bg-primary-foreground" : "bg-border"}`} />
-                  </span>
-                  <span
-                    className={`mt-2 font-serif text-[11px] font-bold tabular-nums transition-colors sm:text-sm ${
-                      isActive ? "text-primary" : reached ? "text-foreground/70" : "text-muted-foreground/50"
-                    }`}
-                  >
-                    {m.year}
-                  </span>
-                </button>
-              );
-            })}
-          </div>
-
-          {!reduce && (
-            <div className="mt-10 flex justify-center">
-              <button
-                type="button"
-                onClick={() => setPaused((p) => !p)}
-                aria-label={paused ? t("journey.play") : t("journey.pause")}
-                className="flex items-center gap-2 rounded-full border border-border/60 px-4 py-2 text-[11px] font-bold uppercase tracking-widest text-muted-foreground transition-colors hover:border-primary/50 hover:text-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
-              >
-                {paused ? <Play size={13} /> : <Pause size={13} />}
-                {paused ? t("journey.play") : t("journey.pause")}
-              </button>
-            </div>
-          )}
+      <div className="relative">
+        <Way className="left-0 top-0 hidden lg:block" />
+        <div className="lg:flex lg:items-end lg:justify-between lg:gap-16 lg:px-20 xl:px-24 lg:pb-52 lg:pt-10">
+          <h2 className={`${TITLE} text-5xl leading-[0.95] sm:text-6xl lg:text-[clamp(6rem,10vw,9rem)]`}>{t("q.since.question")}</h2>
+          <p className="mt-6 max-w-[26ch] text-lg leading-relaxed lg:mt-0 lg:pb-4 lg:text-xl">{t("q.since.answer")}</p>
         </div>
+      </div>
 
-        {next && (
-          <div className="mt-16 flex justify-center">
-            <SectionArrow href={next} />
-          </div>
-        )}
+      <div data-walk className="mt-14 lg:mt-0">
+        {rows.map((row, r) => {
+          const back = r % 2 === 1;
+          return (
+            <ol
+              key={row[0].year}
+              start={rows.slice(0, r).flat().length + 1}
+              className={`relative lg:grid lg:grid-cols-12 lg:gap-x-6 lg:px-20 xl:gap-x-12 xl:px-24 ${r < rows.length - 1 ? "lg:pb-52" : ""}`}
+            >
+              <Way className={`top-0 hidden lg:block ${back ? "left-0" : "left-full"}`} />
+              {row.map((m, i) => {
+                const photo = PHOTOS[m.year];
+                const withPhoto = row.some((q) => PHOTOS[q.year]);
+                const cols = withPhoto && back && row.length === 2 ? (photo ? PHOTO_COLS.photo : PHOTO_COLS.other) : COLS[row.length][back ? row.length - 1 - i : i];
+                return (
+                  <li key={m.year} className={`relative mb-14 lg:row-start-1 lg:mb-0 lg:pt-8 ${cols}`}>
+                    <Stop kind="year" className={`top-5 lg:-top-[11px] ${ON_ROAD}`} />
+                    <p className={`${s.year} font-serif font-semibold leading-none tracking-[-0.04em] lining-nums ${photo ? "text-[5.5rem] lg:text-[clamp(9rem,14.4vw,13rem)]" : "text-[4.5rem] lg:text-[clamp(5rem,8vw,7.5rem)]"}`}>
+                      {m.year}
+                      <span aria-hidden>{m.year}</span>
+                    </p>
+                    {photo && (
+                      <div className={`${s.opens} relative -mr-5 mt-4 aspect-[3/2] overflow-hidden sm:-mr-8 lg:mr-0 lg:mt-6 lg:aspect-[16/9]`}>
+                        <Image src={photo} alt={t("alt.makoki")} fill sizes="(min-width:1024px) 56vw, 90vw" className="object-cover" />
+                      </div>
+                    )}
+                    <h3 className={`mt-4 font-serif font-semibold leading-tight ${photo ? "text-3xl lg:mt-8 lg:text-4xl" : "text-2xl lg:text-[1.75rem]"}`}>{m.title}</h3>
+                    <p className="mt-3 max-w-[52ch] text-base leading-relaxed text-foreground/80 lg:text-[17px]">{m.desc}</p>
+                  </li>
+                );
+              })}
+            </ol>
+          );
+        })}
       </div>
     </section>
   );

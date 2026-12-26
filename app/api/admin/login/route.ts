@@ -27,7 +27,7 @@ export async function POST(req: NextRequest) {
     }
 
     // ✅ Vérifier que le secret JWT est défini
-    const jwtSecret = process.env.NEXTAUTH_SECRET;
+    const jwtSecret = process.env.NEXTAUTH_SECRET || process.env.AUTH_SECRET;
     if (!jwtSecret) {
       logger.error("❌ NEXTAUTH_SECRET non défini");
       return NextResponse.json(

@@ -5,6 +5,7 @@ import { redirect } from "next/navigation";
 import { db } from "@/lib/db";
 import PublicationsClient from "./PublicationsClient";
 import { Domain, ContentStatus } from "@prisma/client";
+import { readTexts, type ArticleTexts } from "@/lib/article-translations";
 
 export const dynamic = "force-dynamic";
 
@@ -20,6 +21,7 @@ interface PublicationItem {
   status: ContentStatus;
   createdAt: string;
   publishedAt?: string | null;
+  texts: ArticleTexts;
 }
 
 export default async function PublicationsPage({ params }: { params: Promise<{ locale: string }> }) {
@@ -43,13 +45,12 @@ export default async function PublicationsPage({ params }: { params: Promise<{ l
 
   // Map to the PublicationItem format expected by the frontend
   const initialData: PublicationItem[] = rawArticles.map(article => {
-    // Find the translation for the current locale, fallback to 'fr', then first available
-    const translation = article.translations.find(t => t.language === locale) 
-      || article.translations.find(t => t.language === "fr") 
+    // Le français est la langue de référence, quelle que soit la langue de l'administration :
+    // le formulaire enregistre ces champs comme texte français.
+    const translation = article.translations.find(t => t.language === "fr")
       || article.translations[0];
-      
-    const catTranslation = article.category.translations.find(t => t.language === locale)
-      || article.category.translations.find(t => t.language === "fr")
+
+    const catTranslation = article.category.translations.find(t => t.language === "fr")
       || article.category.translations[0];
 
     return {
@@ -63,7 +64,8 @@ export default async function PublicationsPage({ params }: { params: Promise<{ l
       pdfUrl: article.videoUrl || undefined,
       status: translation?.status === "PUBLISHED" ? "PUBLISHED" : "DRAFT",
       createdAt: (article.publishedAt ?? article.createdAt).toISOString(),
-      publishedAt: article.publishedAt ? article.publishedAt.toISOString() : null
+      publishedAt: article.publishedAt ? article.publishedAt.toISOString() : null,
+      texts: readTexts(article.translations)
     };
   });
 

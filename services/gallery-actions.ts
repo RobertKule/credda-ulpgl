@@ -1,6 +1,7 @@
 "use server"
 
 import { db } from "@/lib/db";
+import { requireRole, EDITOR_ROLES } from "@/lib/authz";
 import { revalidatePath } from "next/cache";
 import { ApiResponse } from "@/types/api";
 import { withSafeAction } from "@/lib/safe-action";
@@ -9,6 +10,7 @@ import { GalleryImage } from "@prisma/client";
 
 export async function createGalleryImage(rawData: unknown): Promise<ApiResponse<GalleryImage>> {
   return withSafeAction("createGalleryImage", async () => {
+    await requireRole(EDITOR_ROLES);
     const data = galleryImageSchema.parse(rawData);
     const { src, category, featured, translations, files } = data;
 
@@ -35,8 +37,19 @@ export async function createGalleryImage(rawData: unknown): Promise<ApiResponse<
 
 export async function updateGalleryImage(rawData: unknown): Promise<ApiResponse<GalleryImage>> {
   return withSafeAction("updateGalleryImage", async () => {
+    await requireRole(EDITOR_ROLES);
     const data = updateGalleryImageSchema.parse(rawData);
     const { id, src, category, featured, translations, files } = data;
+
+    // Le formulaire recopie le texte français dans les trois langues : une vraie
+    // traduction (différente de l'ancien français) ne doit pas être écrasée.
+    const existing = await db.galleryImageTranslation.findMany({ where: { galleryImageId: id } });
+    const oldFr = existing.find((t) => t.language === "fr");
+    const kept = (language: string) => {
+      const old = existing.find((t) => t.language === language);
+      return language !== "fr" && !!old && !!oldFr
+        && (old.title !== oldFr.title || (old.description ?? "") !== (oldFr.description ?? ""));
+    };
 
     const image = await db.galleryImage.update({
       where: { id },
@@ -45,8 +58,11 @@ export async function updateGalleryImage(rawData: unknown): Promise<ApiResponse<
         category,
         featured,
         translations: {
-          deleteMany: {},
-          create: translations
+          upsert: translations.filter((t) => !kept(t.language)).map((t) => ({
+            where: { galleryImageId_language: { galleryImageId: id, language: t.language } },
+            create: t,
+            update: { title: t.title, description: t.description },
+          })),
         },
         files: files?.length ? {
           deleteMany: {},
@@ -63,6 +79,7 @@ export async function updateGalleryImage(rawData: unknown): Promise<ApiResponse<
 
 export async function deleteGalleryImage(id: string): Promise<ApiResponse<{ id: string }>> {
   return withSafeAction("deleteGalleryImage", async () => {
+    await requireRole(EDITOR_ROLES);
     await db.galleryImage.delete({ where: { id } });
     revalidatePath("/[locale]/admin/gallery", "layout");
     revalidatePath("/[locale]/gallery", "layout");

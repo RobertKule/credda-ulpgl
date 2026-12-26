@@ -1,0 +1,139 @@
+/* Le dossier : couleurs du bureau et du papier, ouverture de la chemise, feuilles qui s'empilent. */
+
+.page {
+  --desk: #e6eee8;
+  --paper: #ffffff;
+  --ink-soft: #41504a;
+  --edge: rgba(5, 46, 22, 0.16);
+  --mark: #166534;
+}
+:global(.dark) .page {
+  --desk: #06120a;
+  --paper: #0f2417;
+  --ink-soft: #b9c8bd;
+  --edge: rgba(134, 239, 172, 0.2);
+  --mark: #86efac;
+}
+
+.paper {
+  background: var(--paper);
+  border: 1px solid var(--edge);
+}
+
+/* ── La chemise s'ouvre une fois, à l'arrivée ── */
+.scene {
+  perspective: 2400px;
+}
+.cover {
+  transform-style: preserve-3d;
+  transform-origin: center bottom;
+  animation: open-up 1.15s 0.15s cubic-bezier(0.45, 0.05, 0.2, 1) backwards;
+}
+.face {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  backface-visibility: hidden;
+}
+.outside {
+  transform: rotateX(180deg);
+}
+@keyframes open-up {
+  from {
+    transform: rotateX(-180deg);
+  }
+}
+@media (min-width: 1024px) {
+  .cover {
+    transform-origin: right center;
+    animation-name: open-left;
+  }
+  .outside {
+    transform: rotateY(180deg);
+  }
+  @keyframes open-left {
+    from {
+      transform: rotateY(180deg);
+    }
+  }
+}
+
+/* ── Feuilles qui s'empilent au défilement ── */
+.sheet {
+  min-height: 22rem;
+}
+@media (min-height: 600px) {
+  .sheet {
+    position: sticky;
+    top: calc(6rem + var(--i) * 4.25rem);
+    margin-bottom: calc((2 - var(--i)) * 4.25rem);
+  }
+  .sheet + .sheet {
+    margin-top: 22vh;
+  }
+}
+@media (min-width: 1024px) {
+  .sheet {
+    min-height: 25rem;
+  }
+}
+
+/* L'écriture avance quand la feuille arrive ; sans prise en charge, elle est déjà là. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .line {
+      animation: write linear both;
+      animation-timeline: view();
+      animation-range: entry 60% cover calc(22% + var(--l) * 2.5%);
+    }
+    .rise {
+      animation: rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 100%;
+    }
+  }
+}
+@keyframes write {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+@keyframes rise {
+  from {
+    transform: translateY(var(--from, 3rem));
+  }
+}
+
+/* ── Formulaire ── */
+/* Un champ atteint au clavier ne reste pas sous la barre du haut ni sous le bandeau du bas. */
+.form :is(input, textarea, button) {
+  scroll-margin-block: 6rem;
+}
+.question {
+  animation: arrive 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+@keyframes arrive {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+.slip {
+  animation: slip 1s cubic-bezier(0.45, 0.05, 0.2, 1) backwards;
+}
+@keyframes slip {
+  from {
+    transform: translateY(-62%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cover,
+  .question,
+  .slip {
+    animation: none;
+  }
+}

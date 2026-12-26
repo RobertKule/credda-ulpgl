@@ -35,6 +35,9 @@ const nextConfig = {
     return config;
   },
 
+  // Le guide et ses captures sont lus sur le disque au moment de la demande.
+  outputFileTracingIncludes: { '/**': ['./docs/**/*'] },
+
   compress: true,
   poweredByHeader: false,
   reactStrictMode: true,
@@ -48,7 +51,9 @@ const nextConfig = {
           { key: 'Strict-Transport-Security', value: 'max-age=63072000; includeSubDomains; preload' },
           { key: 'X-Frame-Options', value: 'SAMEORIGIN' },
           { key: 'X-Content-Type-Options', value: 'nosniff' },
-          { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' }
+          { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
+          { key: 'Permissions-Policy', value: 'camera=(), microphone=(), geolocation=()' },
+          { key: 'Content-Security-Policy', value: "base-uri 'self'; object-src 'none'; frame-ancestors 'self'; form-action 'self'" }
         ]
       }
     ];

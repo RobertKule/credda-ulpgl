@@ -1,54 +1,16 @@
 "use client";
 
-import { m as motion, AnimatePresence, useReducedMotion } from "framer-motion";
-import { useEffect, useState } from "react";
-import { Link } from "@/navigation";
-import { ArrowRight, ArrowUpRight, ChevronDown } from "lucide-react";
-import Image from "next/image";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { m as motion, useScroll, useSpring, useTransform } from "framer-motion";
+import { ArrowDown, ArrowRight, ArrowUpRight, Pause, Play } from "lucide-react";
 import { useTranslations } from "next-intl";
-
-// Import direct, et non plus dynamique avec ssr: false. Le carousel fait
-// partie du contenu au-dessus de la ligne de flottaison : il doit figurer
-// dans le HTML initial, sans quoi l'attribut priority de la premiere image
-// n'a aucun effet et le plus grand element de la page attend le JavaScript.
-import HeroCarousel from "@/components/home/HeroCarousel";
+import { Link } from "@/navigation";
+import HeroStage, { HERO_STAGE } from "@/components/home/HeroStage";
 import IdentityCard from "@/components/home/IdentityCard";
+import SafeImage from "@/components/ui/SafeImage";
+import { usePrefersReducedMotion } from "@/lib/use-reduced-motion";
 
-const WORD_ROTATION_MS = 6000;
-
-/**
- * Bord superieur en vague du panneau de contenu.
- *
- * Le panneau etait un rectangle opaque qui masquait toute la moitie basse de
- * chaque photographie. Le masque ci-dessous decoupe son bord haut en vague :
- * la bande du haut suit la courbe, le reste du panneau est plein. Comme c'est
- * un masque CSS et non un calque de couleur, le fond translucide et le flou
- * d'arriere-plan sont decoupes avec lui, sans raccord visible.
- *
- * La courbe monte de la gauche vers la droite : le bord gauche est plus bas
- * que le bord droit, ce qui degage davantage la photographie a gauche.
- */
-const WAVE_HEIGHT_PX = 52;
-const WAVE_SVG =
-  "data:image/svg+xml;utf8," +
-  encodeURIComponent(
-    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 52" preserveAspectRatio="none">` +
-      `<path fill="#fff" d="M0 46 C 46 51 84 34 134 29 C 184 24 214 34 264 25 C 314 16 352 8 400 4 L400 52 L0 52 Z"/>` +
-      `</svg>`
-  );
-
-const waveMask: React.CSSProperties = {
-  WebkitMaskImage: `url("${WAVE_SVG}"), linear-gradient(#000, #000)`,
-  maskImage: `url("${WAVE_SVG}"), linear-gradient(#000, #000)`,
-  WebkitMaskSize: `100% ${WAVE_HEIGHT_PX}px, 100% calc(100% - ${WAVE_HEIGHT_PX - 1}px)`,
-  maskSize: `100% ${WAVE_HEIGHT_PX}px, 100% calc(100% - ${WAVE_HEIGHT_PX - 1}px)`,
-  WebkitMaskPosition: "top center, bottom center",
-  maskPosition: "top center, bottom center",
-  WebkitMaskRepeat: "no-repeat, no-repeat",
-  maskRepeat: "no-repeat, no-repeat",
-};
-
-/** Publication mise en avant dans le panneau : un lien concret à lire. */
+/** Dernière publication : un lien concret à lire. */
 export interface HeroLatest {
   href: string;
   title: string;
@@ -59,198 +21,220 @@ export interface HeroLatest {
 /** Identifiant de la section qui suit le hero, cible du bouton de défilement. */
 export const AFTER_HERO_ID = "apres-hero";
 
+/**
+ * Hero de l'accueil : une photo plein écran et un grand titre dont le dernier
+ * mot change avec la photo. Les chapitres en bas servent à la fois de
+ * navigation et de minuterie (la barre pleine déclenche le chapitre suivant).
+ */
 export default function Hero({ latest }: { latest?: HeroLatest | null }) {
-  const t = useTranslations("HomePage");
-  const prefersReducedMotion = useReducedMotion();
+  const t = useTranslations("HomePage.hero");
+  const tCta = useTranslations("HomePage.cta");
+  const reduce = usePrefersReducedMotion();
 
-  const titleWords: string[] = t.raw("hero.title_carousel") || ["Excellence"];
-  const [titleWordIndex, setTitleWordIndex] = useState(0);
+  const words = t.raw("title_carousel") as string[];
+  const chapters = t.raw("chapters") as string[];
+  const alts = t.raw("slides_alt") as string[];
+  const count = Math.min(HERO_STAGE.length, words.length);
 
-  // Rotation du mot du titre. Remplace l'ancien effet machine a ecrire, qui
-  // retapait un mot lettre par lettre toutes les 4,5 secondes : le titre de
-  // niveau 1 n'etait jamais stable, ni pour l'oeil ni pour un lecteur d'ecran.
-  // Desactivee lorsque le systeme demande un mouvement reduit.
-  useEffect(() => {
-    if (prefersReducedMotion || titleWords.length < 2) return;
-    const interval = setInterval(() => {
-      setTitleWordIndex((p) => (p + 1) % titleWords.length);
-    }, WORD_ROTATION_MS);
-    return () => clearInterval(interval);
-  }, [titleWords.length, prefersReducedMotion]);
+  const [{ active, previous }, setSlide] = useState<{ active: number; previous: number | null }>({ active: 0, previous: null });
+  const [paused, setPaused] = useState(false);
+  const [inView, setInView] = useState(true);
+  const running = !paused && inView && !reduce;
 
-  const scrollToContent = () => {
-    document
-      .getElementById(AFTER_HERO_ID)
-      ?.scrollIntoView({ behavior: prefersReducedMotion ? "auto" : "smooth", block: "start" });
-  };
-
-  const longestWord = titleWords.reduce(
-    (a: string, b: string) => (a.length >= b.length ? a : b),
-    ""
+  const goTo = useCallback(
+    (i: number) => setSlide((s) => (s.active === i ? s : { active: (i + count) % count, previous: s.active })),
+    [count]
   );
 
+  // Hors de l'écran, le diaporama s'arrête : ni calcul ni téléchargement inutile.
+  const ref = useRef<HTMLElement>(null);
+  useEffect(() => {
+    if (!ref.current) return;
+    const io = new IntersectionObserver(([e]) => setInView(e.isIntersecting), { threshold: 0.25 });
+    io.observe(ref.current);
+    return () => io.disconnect();
+  }, []);
+
+  // Balayage du doigt.
+  const touch = useRef<{ x: number; y: number } | null>(null);
+  const onTouchEnd = (e: React.TouchEvent) => {
+    const start = touch.current;
+    touch.current = null;
+    if (!start) return;
+    const dx = e.changedTouches[0].clientX - start.x;
+    const dy = e.changedTouches[0].clientY - start.y;
+    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) goTo(active + (dx < 0 ? 1 : -1));
+  };
+
+  // Au défilement : la photo suit plus lentement et les deux lignes s'écartent.
+  // Le hero est en haut de page : la position de la page suffit.
+  const { scrollY } = useScroll();
+  const progress = useTransform(scrollY, (y) => Math.min(1, y / Math.max(1, typeof window === "undefined" ? 1 : window.innerHeight)));
+  const p = useSpring(progress, { stiffness: 220, damping: 40, mass: 0.4 });
+  const photoY = useTransform(p, [0, 1], ["0%", "22%"]);
+  const photoScale = useTransform(p, [0, 1], [1, 1.12]);
+  const veil = useTransform(p, [0, 0.9], [0, 0.6]);
+  const lineA = useTransform(p, [0, 1], ["0vw", "-7vw"]);
+  const lineB = useTransform(p, [0, 1], ["0vw", "9vw"]);
+
+  const scrollToContent = () =>
+    document.getElementById(AFTER_HERO_ID)?.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+
   return (
-    <section className="relative min-h-[90dvh] lg:min-h-[calc(100dvh-121px)] w-full flex flex-col justify-end overflow-hidden pt-32 lg:pt-36 group">
+    <section
+      ref={ref}
+      onTouchStart={(e) => (touch.current = { x: e.touches[0].clientX, y: e.touches[0].clientY })}
+      onTouchEnd={onTouchEnd}
+      className="relative -mt-20 flex min-h-svh w-full flex-col justify-end overflow-hidden bg-[#07150C] text-white"
+    >
+      <motion.div style={reduce ? undefined : { y: photoY, scale: photoScale }} className="absolute inset-0">
+        <HeroStage active={active} previous={previous} alts={alts} />
+      </motion.div>
 
-      {/* COUCHE PHOTOGRAPHIQUE */}
-      <div className="absolute inset-0 z-0 overflow-hidden">
-        <HeroCarousel />
+      {/* Contraste du menu et du texte, quelle que soit la photo */}
+      <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-48 bg-gradient-to-b from-black/65 to-transparent" />
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_top,rgba(4,14,8,0.94)_0%,rgba(4,14,8,0.8)_32%,rgba(4,14,8,0.5)_60%,transparent_90%)]"
+      />
+      <motion.div aria-hidden style={{ opacity: reduce ? 0 : veil }} className="pointer-events-none absolute inset-0 bg-[#07150C]" />
 
-        {/* Voile sombre */}
-        <div className="absolute inset-0 bg-black/35 z-[4] pointer-events-none" />
+      <div className="relative z-10 w-full px-6 pb-16 pt-28 lg:px-12 lg:pb-[4.5rem]">
+        <div className="hero-fade w-fit" style={{ animationDelay: "0.9s" }}>
+          <IdentityCard data-hero-card className="w-fit origin-left scale-[0.8] md:scale-90" />
+        </div>
 
-        {/* Trame institutionnelle */}
-        <div
-          className="absolute inset-0 opacity-[0.10] z-[5] pointer-events-none"
-          style={{
-            backgroundImage:
-              "linear-gradient(white 1px, transparent 1px), linear-gradient(90deg, white 1px, transparent 1px)",
-            backgroundSize: "100px 100px",
-          }}
-        />
-
-        {/* Degrade bas, qui garantit le contraste du texte sur n'importe quelle photographie */}
-        <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/15 to-transparent z-[6] pointer-events-none" />
-      </div>
-
-      {/* IDENTITE INSTITUTIONNELLE, ancree en bas a gauche et au-dessus du panneau */}
-      <div className="relative z-20 container mx-auto px-6 w-full flex items-end flex-grow pb-6 lg:pb-14 pointer-events-none">
-        <motion.div
-          initial={{ opacity: 0, x: -20 }}
-          animate={{ opacity: 1, x: 0 }}
-          className="flex items-center gap-6 pointer-events-auto scale-90 sm:scale-100 origin-left"
-        >
-          <IdentityCard data-hero-card />
-        </motion.div>
-      </div>
-
-      {/* BOUTON DE DÉFILEMENT : indique qu'il y a du contenu plus bas */}
-      <div className="pointer-events-none absolute inset-x-0 bottom-4 z-30 hidden justify-center lg:flex">
-        <button
-          type="button"
-          onClick={scrollToContent}
-          aria-label={t("hero.scroll")}
-          className="group/scroll pointer-events-auto flex flex-col items-center gap-2 text-white focus:outline-none"
-        >
-          <span className="rounded-full bg-black/35 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.25em] opacity-90 backdrop-blur-md transition-opacity group-hover/scroll:opacity-100">
-            {t("hero.scroll")}
-          </span>
-          <motion.span
-            animate={prefersReducedMotion ? undefined : { y: [0, 7, 0] }}
-            transition={{ duration: 1.6, repeat: Infinity, ease: "easeInOut" }}
-            className="flex h-12 w-12 items-center justify-center rounded-full border border-white/40 bg-white/15 shadow-lg shadow-black/30 backdrop-blur-md transition-colors group-hover/scroll:bg-primary group-hover/scroll:border-primary group-focus-visible/scroll:ring-4 group-focus-visible/scroll:ring-white/60"
-          >
-            <ChevronDown className="h-6 w-6" strokeWidth={2.25} />
-          </motion.span>
-        </button>
-      </div>
-
-      {/* PANNEAU DE CONTENU
-          Colle au coin bas droit du Hero : bottom 0 et right 0, sans marge ni
-          arrondi de ce cote, pour se marier exactement a l'angle de la section.
-          Sur petit ecran il occupe toute la largeur, toujours au ras du bas. */}
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        style={waveMask}
-        className="relative z-30 w-full self-end bg-background/85 backdrop-blur-2xl
-                   rounded-tl-[3.5rem]
-                   lg:absolute lg:bottom-0 lg:right-0 lg:w-[30rem] xl:w-[34rem]
-                   pointer-events-auto group/card"
-      >
-        <div className="relative z-10 px-7 md:px-9 pb-6 md:pb-7 pt-14 md:pt-16">
-          {/* ETIQUETTE */}
-          <div className="inline-flex items-center gap-2 bg-primary/15 px-3 py-1 md:px-4 md:py-1.5 rounded-full border border-primary/30 mb-3 md:mb-4">
-            <span className="w-1.5 h-1.5 rounded-full bg-primary" />
-            <span className="text-foreground text-[11px] font-bold uppercase tracking-widest">
-              {t("hero.badge", { year: new Date().getFullYear() })}
-            </span>
-          </div>
-
-          {/* TITRE */}
-          <h1 className="font-serif text-2xl md:text-[1.75rem] lg:text-[1.9rem] font-black leading-[1.12] text-foreground mb-2 md:mb-3">
-            <span>{t("hero.title_prefix")}</span>{" "}
-            {/*
-              Le mot invisible reserve la place du plus long de la liste :
-              la rotation ne provoque donc aucun deplacement de mise en page.
-            */}
-            <span className="text-primary inline-grid align-top max-w-full">
+        <h1 className="mt-4 font-serif lg:mt-6">
+          <span className="sr-only">{`${t("title_prefix")} ${words[0]}`}</span>
+          <span aria-hidden className="block">
+            <motion.span style={reduce ? undefined : { x: lineA }} className="hero-mask block">
               <span
-                aria-hidden
-                className="invisible select-none pointer-events-none col-start-1 row-start-1 break-words"
+                className="hero-rise block text-[clamp(1.5rem,3.5vw,3.5rem)] font-medium leading-[1.15] tracking-[-0.01em] text-white/90"
+                style={{ animationDelay: "0.25s" }}
               >
-                {longestWord}
+                {t("title_prefix")}
               </span>
-              <span className="col-start-1 row-start-1 break-words">
-                <AnimatePresence mode="wait">
-                  <motion.span
-                    key={titleWordIndex}
-                    initial={{ opacity: 0, y: prefersReducedMotion ? 0 : 6 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: prefersReducedMotion ? 0 : -6 }}
-                    transition={{ duration: prefersReducedMotion ? 0 : 0.45, ease: "easeOut" }}
-                  >
-                    {titleWords[titleWordIndex]}
-                  </motion.span>
-                </AnimatePresence>
-              </span>
-            </span>
-          </h1>
-
-          {/* ACCROCHE */}
-          <p className="text-muted-foreground font-medium text-[13px] md:text-sm mb-4 md:mb-5 leading-relaxed max-w-2xl">
-            {t("hero.institutional_description")}
-          </p>
-
-          {/* ACTIONS */}
-          <div className="flex flex-col sm:flex-row sm:w-fit sm:items-center gap-3 sm:gap-5">
-            <Link
-              href="/publications"
-              className="group/cta bg-primary text-primary-foreground px-6 py-3.5 whitespace-nowrap rounded-md text-[13px] font-bold shadow-lg shadow-primary/25 hover:bg-primary/90 hover:shadow-xl hover:shadow-primary/35 transition-all flex items-center justify-center gap-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+            </motion.span>
+            {/* Tous les mots occupent la même case : rien ne bouge autour quand il change. */}
+            <motion.span
+              style={reduce ? undefined : { x: lineB }}
+              className="grid text-[clamp(2.9rem,8.8vw,9.5rem)] font-semibold leading-[1.02] tracking-[-0.035em]"
             >
-              {t("hero.discover")}
-              <ArrowUpRight className="w-4 h-4 shrink-0 transition-transform duration-300 group-hover/cta:translate-x-0.5 group-hover/cta:-translate-y-0.5" />
-            </Link>
+              {words.slice(0, count).map((word, i) => (
+                <span
+                  key={word}
+                  data-state={i === active ? (previous === null ? "intro" : "in") : i === previous ? "out" : "off"}
+                  className="hero-word hero-mask col-start-1 row-start-1 self-start"
+                >
+                  <span className="block">{word}</span>
+                </span>
+              ))}
+            </motion.span>
+          </span>
+        </h1>
 
-            <Link
-              href="/about"
-              className="group/more inline-flex items-center justify-center gap-1.5 whitespace-nowrap rounded-md px-1 py-2 text-[13px] font-bold text-foreground underline-offset-4 hover:text-primary hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
-            >
-              {t("cta.about")}
-              <ArrowRight className="w-4 h-4 shrink-0 transition-transform duration-300 group-hover/more:translate-x-1" />
-            </Link>
+        <div className="hero-fade mt-5 flex flex-col gap-8 lg:mt-7 lg:flex-row lg:items-end lg:justify-between" style={{ animationDelay: "0.75s" }}>
+          <div className="flex flex-col gap-6 md:flex-row md:items-center md:gap-10">
+            <p className="max-w-md text-[15px] leading-relaxed text-white/85 text-pretty">{t("institutional_description")}</p>
+            <div className="flex shrink-0 flex-wrap items-center gap-x-6 gap-y-3">
+              <Link
+                href="/publications"
+                className="group/cta inline-flex items-center gap-2 whitespace-nowrap rounded-md bg-white px-5 py-3.5 text-[13px] font-bold text-[#0E3B22] transition-colors hover:bg-[#DCFCE7] focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-black"
+              >
+                {t("discover")}
+                <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover/cta:-translate-y-0.5 group-hover/cta:translate-x-0.5" />
+              </Link>
+              <Link
+                href="/about"
+                className="whitespace-nowrap py-2 text-[13px] font-bold text-white underline decoration-white/40 decoration-1 underline-offset-[6px] transition-colors hover:decoration-white focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
+              >
+                {tCta("about")}
+              </Link>
+            </div>
           </div>
 
-          {/* À LIRE : une publication concrète, plutôt qu'un simple slogan */}
           {latest && (
             <Link
               href={latest.href}
-              className="group/latest mt-5 flex items-center gap-4 rounded-xl border border-border/60 bg-card/70 p-3 transition-all hover:border-primary/50 hover:bg-card hover:shadow-md focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+              className="group/latest hidden w-full max-w-sm shrink-0 items-center gap-4 focus:outline-none focus-visible:ring-2 focus-visible:ring-white xl:flex"
             >
               {latest.image && (
-                <span className="relative h-14 w-14 shrink-0 overflow-hidden rounded-lg bg-muted">
-                  <Image src={latest.image} alt="" fill sizes="56px" className="object-cover transition-transform duration-500 group-hover/latest:scale-110" />
+                <span className="relative h-16 w-20 shrink-0 overflow-hidden rounded-md">
+                  <SafeImage src={latest.image} alt="" fill sizes="80px" className="object-cover transition-transform duration-700 group-hover/latest:scale-110" />
                 </span>
               )}
               <span className="min-w-0 flex-1">
-                <span className="flex items-center gap-2 text-[10px] font-black uppercase tracking-[0.2em] text-primary">
-                  <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-primary" aria-hidden />
-                  {t("hero.latest")}
-                  {latest.date && <span className="hidden font-medium normal-case tracking-normal text-muted-foreground sm:inline">· {latest.date}</span>}
+                <span className="block text-xs text-white/75">
+                  {t("latest")}
+                  {latest.date && <> · {latest.date}</>}
                 </span>
-                <span className="mt-1 block line-clamp-2 font-serif text-sm font-bold leading-snug text-foreground transition-colors group-hover/latest:text-primary">
+                <span className="mt-1 line-clamp-2 block font-serif text-[15px] font-semibold leading-snug underline-offset-4 group-hover/latest:underline">
                   {latest.title}
                 </span>
               </span>
-              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary transition-all group-hover/latest:bg-primary group-hover/latest:text-primary-foreground">
-                <ArrowRight className="h-4 w-4 transition-transform group-hover/latest:translate-x-0.5" />
-              </span>
+              <ArrowRight className="h-4 w-4 shrink-0 transition-transform duration-300 group-hover/latest:translate-x-1" />
             </Link>
           )}
         </div>
 
-        <div className="absolute bottom-0 right-0 w-32 h-32 bg-primary/20 blur-[60px] rounded-full translate-y-1/2 translate-x-1/2 pointer-events-none" />
-      </motion.div>
+        {/* Chapitres, pause et suite */}
+        <div className="hero-fade mt-6 flex items-end gap-4 lg:mt-9 lg:gap-8" style={{ animationDelay: "1s" }}>
+          <div role="group" aria-label={t("chapters_label")} className="flex flex-1 gap-2 lg:gap-4">
+            {chapters.slice(0, count).map((label, i) => (
+              <button
+                key={label}
+                type="button"
+                onClick={() => goTo(i)}
+                aria-label={label}
+                aria-current={i === active ? "true" : undefined}
+                className="group/ch flex min-h-11 flex-1 flex-col justify-end gap-2.5 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
+              >
+                <span
+                  className={`hidden text-[13px] font-medium transition-colors duration-500 md:block ${
+                    i === active ? "text-white" : "text-white/65 group-hover/ch:text-white"
+                  }`}
+                >
+                  {label}
+                </span>
+                <span className="relative mb-1 block h-0.5 w-full overflow-hidden bg-white/30">
+                  {i === active && (
+                    <span
+                      key={active}
+                      className="hero-timer absolute inset-0 origin-left bg-white"
+                      style={{ animationPlayState: running ? "running" : "paused" }}
+                      onAnimationEnd={() => {
+                        // `running` protège du cas « mouvement réduit », où une durée nulle ferait tout défiler.
+                        if (running) goTo(active + 1);
+                      }}
+                    />
+                  )}
+                </span>
+              </button>
+            ))}
+          </div>
+
+          <div className="flex shrink-0 gap-2">
+            {!reduce && (
+              <button
+                type="button"
+                onClick={() => setPaused((v) => !v)}
+                aria-label={paused ? t("play_slides") : t("pause_slides")}
+                className="flex h-11 w-11 items-center justify-center rounded-full border border-white/35 transition-colors hover:bg-white hover:text-[#0E3B22] focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
+              >
+                {paused ? <Play className="h-4 w-4" /> : <Pause className="h-4 w-4" />}
+              </button>
+            )}
+            <button
+              type="button"
+              onClick={scrollToContent}
+              aria-label={t("scroll")}
+              className="group/down flex h-11 w-11 items-center justify-center overflow-hidden rounded-full border border-white/35 transition-colors hover:bg-white hover:text-[#0E3B22] focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
+            >
+              <ArrowDown className="h-4 w-4 transition-transform duration-300 group-hover/down:translate-y-0.5" />
+            </button>
+          </div>
+        </div>
+      </div>
     </section>
   );
 }

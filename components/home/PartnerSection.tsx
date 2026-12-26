@@ -2,6 +2,7 @@
 
 import React from "react";
 import Image from "next/image";
+import { useTranslations } from "next-intl";
 
 /**
  * Transforme un nom de fichier en libellé lisible, pour le texte alternatif.
@@ -20,6 +21,7 @@ function labelFromFile(file: string): string {
 }
 
 export default function PartnerSection({ partners = [] }: { partners?: string[] }) {
+    const t = useTranslations("HomePage.partners");
     // L'ULPGL était ajoutée en tête alors que `ulpgl.webp` figure déjà dans le
     // dossier des partenaires : le logo apparaissait deux fois dans le bandeau.
     const seen = new Set<string>();
@@ -34,11 +36,12 @@ export default function PartnerSection({ partners = [] }: { partners?: string[] 
 
     return (
         <section
-            className="py-8 bg-background border-y border-border overflow-hidden w-full relative z-20 transition-colors duration-500"
-            aria-label="Partenaires institutionnels"
+            className="relative z-20 flex w-full flex-col gap-2 overflow-hidden bg-background py-8 pl-6 lg:flex-row lg:items-center lg:gap-12 lg:pl-12"
+            aria-labelledby="partenaires"
         >
-            <div className="container mx-auto px-6">
-                <div className="relative flex overflow-hidden">
+            <h2 id="partenaires" className="shrink-0 text-base font-semibold leading-snug text-foreground lg:max-w-[9rem]">{t("title")}</h2>
+            <div className="min-w-0 flex-1">
+                <div className="relative flex overflow-hidden [mask-image:linear-gradient(90deg,transparent,#000_6%,#000_94%,transparent)]">
                     {/* La liste est triplée, et l'animation se décale d'un tiers :
                         c'est ce qui permet une boucle sans saut. */}
                     <div className="flex animate-infinite-scroll gap-10 lg:gap-16 items-center whitespace-nowrap py-4">

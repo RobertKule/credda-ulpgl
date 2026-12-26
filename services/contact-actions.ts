@@ -3,7 +3,10 @@
 import { logger } from "@/lib/logger";
 
 import { db } from "@/lib/db";
+import { requireRole, ADMIN_ROLES } from "@/lib/authz";
 import { revalidatePath } from "next/cache";
+import { headers } from "next/headers";
+import { rateLimit, clientIp } from "@/lib/rate-limit";
 import { ApiResponse, PaginatedResponse } from "@/types/api";
 import { withSafeAction } from "@/lib/safe-action";
 import { sendContactNotification, sendReplyNotification } from "./mail-service";
@@ -16,6 +19,10 @@ import { ContactMessage, ContactStatus, ContactStats } from "@/types/contact";
  * Le message est sauvegardé en base même si la notification email échoue.
  */
 export async function sendContactMessage(rawData: unknown): Promise<ApiResponse<ContactMessage>> {
+  const limit = await rateLimit(`contact:${clientIp(await headers())}`, 10);
+  if (!limit.success) {
+    return { success: false, error: "Trop de messages envoyés. Veuillez réessayer dans 15 minutes." };
+  }
   return withSafeAction("sendContactMessage", async () => {
     const data = sendContactMessageSchema.parse(rawData);
     
@@ -47,6 +54,7 @@ export async function sendContactMessage(rawData: unknown): Promise<ApiResponse<
  */
 export async function replyToContactMessage(id: string, replyText: string): Promise<ApiResponse<ContactMessage>> {
   return withSafeAction("replyToContactMessage", async () => {
+    await requireRole(ADMIN_ROLES);
     const data = replyToContactMessageSchema.parse({ id, replyText });
     
     const message = await db.contactMessage.findUnique({ where: { id: data.id } });
@@ -82,6 +90,7 @@ export async function replyToContactMessage(id: string, replyText: string): Prom
  */
 export async function markMessageAsRead(id: string): Promise<ApiResponse<ContactMessage>> {
   return withSafeAction("markMessageAsRead", async () => {
+    await requireRole(ADMIN_ROLES);
     const res = await db.contactMessage.update({
       where: { id },
       data: { status: ContactStatus.READ }
@@ -96,6 +105,7 @@ export async function markMessageAsRead(id: string): Promise<ApiResponse<Contact
  */
 export async function archiveMessage(id: string): Promise<ApiResponse<ContactMessage>> {
   return withSafeAction("archiveMessage", async () => {
+    await requireRole(ADMIN_ROLES);
     const res = await db.contactMessage.update({
       where: { id },
       data: { status: ContactStatus.ARCHIVED }
@@ -110,6 +120,7 @@ export async function archiveMessage(id: string): Promise<ApiResponse<ContactMes
  */
 export async function getAllMessages(status?: string, limit: number = 20, cursor?: string): Promise<PaginatedResponse<ContactMessage>> {
   return withSafeAction("getAllMessages", async () => {
+    await requireRole(ADMIN_ROLES);
     const where: Record<string, unknown> = {};
     if (status && status !== "all") {
       where.status = status as ContactStatus;
@@ -141,6 +152,7 @@ export async function getAllMessages(status?: string, limit: number = 20, cursor
  */
 export async function getMessageStats(): Promise<ApiResponse<ContactStats>> {
   return withSafeAction("getMessageStats", async () => {
+    await requireRole(ADMIN_ROLES);
     const [total, unread, read, archived, replied] = await Promise.all([
       db.contactMessage.count(),
       db.contactMessage.count({ where: { status: ContactStatus.UNREAD } }),

@@ -35,13 +35,19 @@ export async function proxy(req: NextRequest) {
     const pathNoLocale = pathname.replace(/^\/[a-z]{2}/, '');
 
     if (role === 'RESEARCHER') {
-      const allowed = ['/admin', '/admin/researches', '/admin/profile'];
+      const allowed = ['/admin', '/admin/researches', '/admin/profile', '/admin/guide'];
       const isAllowed = allowed.some(p => pathNoLocale === p || pathNoLocale.startsWith(p + '/'));
       if (!isAllowed) return NextResponse.redirect(new URL(`/${locale}/admin`, req.url));
     }
     
+    if (role === 'USER') {
+      const allowed = ['/admin/publications', '/admin/clinique', '/admin/profile', '/admin/guide'];
+      const isAllowed = pathNoLocale === '/admin' || allowed.some(p => pathNoLocale === p || pathNoLocale.startsWith(p + '/'));
+      if (!isAllowed) return NextResponse.redirect(new URL(`/${locale}/admin`, req.url));
+    }
+
     if (role === 'EDITOR') {
-      const allowed = ['/admin', '/admin/articles', '/admin/gallery', '/admin/publications', '/admin/clinique', '/admin/resources', '/admin/profile'];
+      const allowed = ['/admin', '/admin/articles', '/admin/gallery', '/admin/publications', '/admin/clinique', '/admin/resources', '/admin/profile', '/admin/guide'];
       const isAllowed = allowed.some(p => pathNoLocale === p || pathNoLocale.startsWith(p + '/'));
       if (!isAllowed) return NextResponse.redirect(new URL(`/${locale}/admin`, req.url));
     }

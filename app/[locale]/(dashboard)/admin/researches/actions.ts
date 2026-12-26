@@ -2,6 +2,7 @@
 
 import { auth } from "@/lib/auth";
 import { db } from "@/lib/db";
+import { publicationBlocker, readTexts } from "@/lib/article-translations";
 import { revalidatePath, revalidateTag } from "next/cache";
 import { z } from "zod";
 
@@ -42,6 +43,18 @@ export async function upsertArticle(formData: Record<string, unknown>) {
   // S'assurer qu'au moins une langue est fournie
   if (Object.keys(translations).length === 0) {
     throw new Error("Au moins une langue doit être renseignée");
+  }
+
+  // Même règle que le formulaire des publications : trois langues, ou un brouillon.
+  if (Object.values(translations).some((t) => t.status === "PUBLISHED")) {
+    const existing = id ? await db.articleTranslation.findMany({ where: { articleId: id } }) : [];
+    const blocked = publicationBlocker(
+      readTexts([
+        ...Object.entries(translations).map(([language, t]) => ({ language, ...t })),
+        ...existing.filter((t) => !translations[t.language]),
+      ])
+    );
+    if (blocked) return { error: blocked };
   }
 
   try {

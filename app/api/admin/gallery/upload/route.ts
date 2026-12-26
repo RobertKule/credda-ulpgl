@@ -2,7 +2,9 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { auth } from "@/lib/auth";
+import { hasRole, EDITOR_ROLES } from "@/lib/authz";
 import { uploadFile } from "@/lib/storage";
+import { detectMime } from "@/lib/upload-validation";
 
 export const runtime = 'nodejs';
 
@@ -21,7 +23,7 @@ const imageSchema = z.object({
 export async function POST(request: Request) {
   try {
     const session = await auth();
-    if (!session) {
+    if (!hasRole(session, EDITOR_ROLES)) {
       return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
     }
 
@@ -46,13 +48,16 @@ export async function POST(request: Request) {
     }
 
     const buffer = Buffer.from(await file.arrayBuffer());
+    if (detectMime(buffer) !== file.type) {
+      return NextResponse.json({ error: "Le contenu du fichier ne correspond pas à son format." }, { status: 400 });
+    }
     const url = await uploadFile(buffer, file.name, file.type, "gallery");
 
     return NextResponse.json({ url, success: true });
   } catch (error: any) {
     console.error("Erreur upload:", error);
     return NextResponse.json(
-      { error: error.message || "Erreur lors de l'upload" },
+      { error: "Erreur lors de l'upload" },
       { status: 500 }
     );
   }

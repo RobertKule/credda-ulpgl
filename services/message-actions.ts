@@ -1,10 +1,12 @@
 "use server";
 
 import { db } from "@/lib/db";
+import { requireRole, ADMIN_ROLES } from "@/lib/authz";
 import { revalidatePath } from "next/cache";
 
 export async function getMessages() {
   try {
+    await requireRole(ADMIN_ROLES);
     const messages = await db.contactMessage.findMany({
       orderBy: { createdAt: "desc" },
     });
@@ -17,6 +19,7 @@ export async function getMessages() {
 
 export async function getMessage(id: string) {
   try {
+    await requireRole(ADMIN_ROLES);
     const message = await db.contactMessage.findUnique({
       where: { id },
     });
@@ -32,6 +35,7 @@ export async function getMessage(id: string) {
 
 export async function updateMessageStatus(id: string, status: string) {
   try {
+    await requireRole(ADMIN_ROLES);
     await db.contactMessage.update({
       where: { id },
       data: { status },
@@ -46,6 +50,7 @@ export async function updateMessageStatus(id: string, status: string) {
 
 export async function archiveMessage(id: string) {
   try {
+    await requireRole(ADMIN_ROLES);
     await db.contactMessage.update({
       where: { id },
       data: { status: "ARCHIVED" },
@@ -60,6 +65,7 @@ export async function archiveMessage(id: string) {
 
 export async function getUnreadCount() {
   try {
+    await requireRole(ADMIN_ROLES);
     const count = await db.contactMessage.count({
       where: { status: "UNREAD" },
     });

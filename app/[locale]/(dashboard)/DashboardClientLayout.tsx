@@ -22,7 +22,9 @@ import {
   ChevronDown,
   Globe,
   Mail,
-  Briefcase
+  Briefcase,
+  BookOpen,
+  FileCode
 } from "lucide-react";
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
@@ -50,6 +52,8 @@ const NAV_ITEMS: NavItem[] = [
   { name: "Messages", href: "/admin/messages", icon: Mail, roles: ["ADMIN", "SUPERADMIN"] },
   { name: "Équipe", href: "/admin/team", icon: Briefcase, roles: ["ADMIN", "SUPERADMIN"] },
   { name: "Gestion des Accès", href: "/admin/users", icon: Users, roles: ["SUPERADMIN"] },
+  { name: "Guide", href: "/admin/guide", icon: BookOpen, roles: ["USER", "ADMIN", "EDITOR", "SUPERADMIN"] },
+  { name: "Documentation", href: "/admin/docs", icon: FileCode, roles: ["ADMIN", "SUPERADMIN"] },
   { name: "Mon Profil", href: "/admin/profile", icon: UserCircle, roles: ["USER", "ADMIN", "EDITOR", "SUPERADMIN"] },
 ];
 
@@ -101,7 +105,7 @@ export default function DashboardClientLayout({
 
         <nav className="flex-1 px-4 space-y-2 mt-4 overflow-y-auto overflow-x-hidden scrollbar-none">
           {filteredNavItems.map((item) => {
-            const isActive = pathname.includes(item.href);
+            const isActive = item.href === "/admin" ? pathname.endsWith("/admin") : pathname.includes(item.href);
             return (
               <Link
                 key={item.name}
@@ -126,7 +130,7 @@ export default function DashboardClientLayout({
         </nav>
 
         <div className="p-4 border-t border-slate-200 dark:border-zinc-800">
-          <button className="flex items-center gap-3 p-3 w-full rounded-xl hover:bg-red-50 dark:hover:bg-red-500/10 text-slate-500 dark:text-zinc-400 hover:text-red-600 transition-colors">
+          <button onClick={() => signOut({ callbackUrl: `/${locale}/login` })} className="flex items-center gap-3 p-3 w-full rounded-xl hover:bg-red-50 dark:hover:bg-red-500/10 text-slate-500 dark:text-zinc-400 hover:text-red-600 transition-colors">
             <LogOut className="w-5 h-5" />
             {isSidebarOpen && <span className="text-sm">Déconnexion</span>}
           </button>
@@ -262,7 +266,7 @@ export default function DashboardClientLayout({
             ))}
           </nav>
           <div className="p-8 border-t border-slate-200 dark:border-zinc-800">
-            <button className="w-full p-4 rounded-2xl bg-red-50 dark:bg-red-500/10 text-red-600 font-bold flex items-center justify-center gap-2">
+            <button onClick={() => signOut({ callbackUrl: `/${locale}/login` })} className="w-full p-4 rounded-2xl bg-red-50 dark:bg-red-500/10 text-red-600 font-bold flex items-center justify-center gap-2">
               <LogOut className="w-5 h-5" />
               Déconnexion
             </button>

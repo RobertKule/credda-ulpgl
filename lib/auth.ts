@@ -6,7 +6,7 @@ import { db as prisma } from "@/lib/db";
 import bcrypt from "bcryptjs";
 import { z } from "zod";
 
-import { rateLimit, resetRateLimit } from "@/lib/rate-limit";
+import { clientIp, rateLimit, resetRateLimit } from "@/lib/rate-limit";
 
 const loginSchema = z.object({
   email: z.string().email("Format d'email invalide"),
@@ -21,23 +21,28 @@ export const authOptions: NextAuthOptions = {
         email: { label: "Email", type: "email" },
         password: { label: "Mot de passe", type: "password" }
       },
-      async authorize(credentials) {
+      async authorize(credentials, req) {
+        // Les erreurs sont des codes : LoginForm les traduit dans la langue de la page.
         // 1. Validation avec Zod
         const parsed = loginSchema.safeParse(credentials);
         
         if (!parsed.success) {
-          throw new Error(parsed.error.issues[0].message);
+          throw new Error("INVALID");
         }
 
         const { email, password } = parsed.data;
 
-        // 2. Rate Limiting
-        const limit = await rateLimit(email);
-        if (!limit.success) {
-          throw new Error("Trop de tentatives de connexion. Veuillez réessayer dans 15 minutes.");
+        // 2. Limite par adresse IP et par compte : un inconnu ne peut pas bloquer
+        // une personne en se trompant à sa place. Un plafond plus large par compte
+        // reste en place contre les essais venus de plusieurs adresses.
+        const account = email.toLowerCase();
+        const key = `login:${clientIp(new Headers(req?.headers as Record<string, string>))}:${account}`;
+        const perIp = await rateLimit(key);
+        if (!perIp.success || !(await rateLimit(`login:${account}`, 30)).success) {
+          throw new Error("RATE_LIMIT");
         }
 
-        // 2. Recherche en base de données uniquement
+        // 3. Recherche en base de données uniquement
         const user = await prisma.user.findUnique({
           where: { email },
           select: {
@@ -52,27 +57,22 @@ export const authOptions: NextAuthOptions = {
         });
 
         if (!user) {
-          // Message générique pour éviter le user enumeration
-          throw new Error("Email ou mot de passe incorrect");
-        }
-
-        // 3. Vérification du statut du compte
-        if (user.status === "PENDING") {
-          throw new Error("Votre compte est en attente de validation par un administrateur.");
-        }
-        if (user.status === "REJECTED") {
-          throw new Error("Votre demande de compte a été rejetée.");
+          // Même réponse que pour un mauvais mot de passe : on ne révèle pas quels comptes existent.
+          throw new Error("INVALID");
         }
 
         // 4. Comparaison du hash bcrypt
-        const isValid = await bcrypt.compare(password, user.password);
-
-        if (!isValid) {
-          throw new Error("Email ou mot de passe incorrect");
+        if (!(await bcrypt.compare(password, user.password))) {
+          throw new Error("INVALID");
         }
 
+        // 5. État du compte, révélé seulement à qui connaît le mot de passe
+        if (user.status === "PENDING") throw new Error("PENDING");
+        if (user.status === "REJECTED") throw new Error("REJECTED");
+
         // Reset rate limit on success
-        resetRateLimit(email);
+        resetRateLimit(key);
+        resetRateLimit(`login:${account}`);
 
         return {
           id: user.id,

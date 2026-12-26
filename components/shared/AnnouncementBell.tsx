@@ -2,11 +2,13 @@
 
 import React, { useState, useEffect } from "react";
 import { createPortal } from "react-dom";
-import { Bell, X, AlertTriangle, Info, ShieldAlert, ChevronLeft, ChevronRight, Calendar } from "lucide-react";
+import { Bell, X, AlertTriangle, Info, ShieldAlert, ChevronLeft, ChevronRight } from "lucide-react";
 import { m as motion, AnimatePresence } from "framer-motion";
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
+import { useTranslations } from "next-intl";
 import { stripMarkdown } from "@/lib/markdown-text";
+import { Link } from "@/navigation";
 
 function cn(...inputs: ClassValue[]) { return twMerge(clsx(inputs)); }
 
@@ -20,12 +22,11 @@ interface Announcement {
 const LEVEL_CONFIG = {
   INFO: {
     icon: Info,
-    bg: "from-blue-600 to-blue-700",
+    bg: "from-primary to-primary",
     light: "bg-blue-50 dark:bg-blue-950/20",
     border: "border-blue-200 dark:border-blue-800/40",
     text: "text-blue-700 dark:text-blue-400",
-    badge: "bg-blue-100 text-blue-800 dark:bg-blue-900/30 dark:text-blue-300",
-    label: "Information",
+    badge: "bg-green-100 text-green-900 dark:bg-green-900/40 dark:text-green-200",
   },
   WARNING: {
     icon: AlertTriangle,
@@ -34,7 +35,6 @@ const LEVEL_CONFIG = {
     border: "border-amber-200 dark:border-amber-800/40",
     text: "text-amber-700 dark:text-amber-400",
     badge: "bg-amber-100 text-amber-800 dark:bg-amber-900/30 dark:text-amber-300",
-    label: "Avertissement",
   },
   URGENT: {
     icon: ShieldAlert,
@@ -43,11 +43,11 @@ const LEVEL_CONFIG = {
     border: "border-red-200 dark:border-red-800/40",
     text: "text-red-700 dark:text-red-400",
     badge: "bg-red-100 text-red-800 dark:bg-red-900/30 dark:text-red-300",
-    label: "Urgent",
   },
 };
 
 export default function AnnouncementBell({ announcements }: { announcements: Announcement[] }) {
+  const t = useTranslations("AnnouncementBell");
   const [isOpen, setIsOpen] = useState(false);
   const [current, setCurrent] = useState(0);
   const [hasNew, setHasNew] = useState(false);
@@ -61,6 +61,13 @@ export default function AnnouncementBell({ announcements }: { announcements: Ann
     setHasNew(unseen.length > 0);
   }, [announcements]);
 
+  useEffect(() => {
+    if (!isOpen) return;
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setIsOpen(false);
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [isOpen]);
+
   const handleOpen = () => {
     setIsOpen(true);
     // Mark all as seen
@@ -72,7 +79,8 @@ export default function AnnouncementBell({ announcements }: { announcements: Ann
   if (announcements.length === 0) return null;
 
   const item = announcements[current];
-  const config = LEVEL_CONFIG[item?.level] ?? LEVEL_CONFIG.INFO;
+  const level = item?.level in LEVEL_CONFIG ? item.level : "INFO";
+  const config = LEVEL_CONFIG[level];
   const Icon = config.icon;
 
   const prev = () => setCurrent(c => (c - 1 + announcements.length) % announcements.length);
@@ -83,7 +91,7 @@ export default function AnnouncementBell({ announcements }: { announcements: Ann
       {/* Bell button */}
       <button
         onClick={handleOpen}
-        aria-label="Voir les annonces"
+        aria-label={t("open")}
         className="relative w-8 h-8 flex items-center justify-center rounded-full bg-muted/40 border border-border/20 text-muted-foreground hover:text-primary hover:border-primary/30 transition-all duration-300 hover:scale-105"
       >
         <Bell size={15} />
@@ -118,6 +126,9 @@ export default function AnnouncementBell({ announcements }: { announcements: Ann
                 animate={{ opacity: 1, scale: 1, y: 0 }}
                 exit={{ opacity: 0, scale: 0.95, y: -8 }}
                 transition={{ type: "spring", damping: 25, stiffness: 300 }}
+                role="dialog"
+                aria-modal="true"
+                aria-label={t("title")}
                 className="fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-[301] w-full max-w-md p-4 pointer-events-none"
               >
                 <div className="bg-white dark:bg-zinc-950 rounded-md shadow-2xl border border-border/50 overflow-hidden pointer-events-auto">
@@ -131,15 +142,16 @@ export default function AnnouncementBell({ announcements }: { announcements: Ann
                         </div>
                         <div>
                           <p className="text-[10px] font-bold uppercase tracking-widest text-white/70">
-                            Annonces Officielles
+                            {t("title")}
                           </p>
                           <p className="text-sm font-black">
-                            {announcements.length} annonce{announcements.length > 1 ? "s" : ""} active{announcements.length > 1 ? "s" : ""}
+                            {t("count", { count: announcements.length })}
                           </p>
                         </div>
                       </div>
                       <button
                         onClick={() => setIsOpen(false)}
+                        aria-label={t("close")}
                         className="w-8 h-8 rounded-full bg-white/20 hover:bg-white/30 flex items-center justify-center transition-colors"
                       >
                         <X size={16} />
@@ -153,6 +165,7 @@ export default function AnnouncementBell({ announcements }: { announcements: Ann
                           <button
                             key={i}
                             onClick={() => setCurrent(i)}
+                            aria-label={t("goTo", { number: i + 1 })}
                             className={cn(
                               "rounded-full transition-all duration-300",
                               i === current ? "w-6 h-1.5 bg-white" : "w-1.5 h-1.5 bg-white/40 hover:bg-white/60"
@@ -176,7 +189,7 @@ export default function AnnouncementBell({ announcements }: { announcements: Ann
                       {/* Level badge */}
                       <span className={cn("inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider", config.badge)}>
                         <Icon size={10} />
-                        {config.label}
+                        {t(`level.${level}`)}
                       </span>
 
                       {/* Title */}
@@ -190,6 +203,14 @@ export default function AnnouncementBell({ announcements }: { announcements: Ann
                       <p className="text-sm text-muted-foreground leading-relaxed">
                         {stripMarkdown(item.content)}
                       </p>
+
+                      <Link
+                        href={`/announcements#annonce-${item.id}`}
+                        onClick={() => setIsOpen(false)}
+                        className="inline-block text-sm font-semibold text-primary underline underline-offset-4 dark:text-[#86EFAC]"
+                      >
+                        {t("read")}
+                      </Link>
 
                       {/* Counter */}
                       {announcements.length > 1 && (
@@ -207,13 +228,13 @@ export default function AnnouncementBell({ announcements }: { announcements: Ann
                         onClick={prev}
                         className="flex-1 flex items-center justify-center gap-2 py-2.5 rounded-md border border-border/60 text-xs font-bold text-muted-foreground hover:text-foreground hover:border-border transition-all"
                       >
-                        <ChevronLeft size={14} /> Précédente
+                        <ChevronLeft size={14} /> {t("previous")}
                       </button>
                       <button
                         onClick={next}
                         className="flex-1 flex items-center justify-center gap-2 py-2.5 rounded-md bg-primary text-primary-foreground text-xs font-bold hover:opacity-90 transition-all"
                       >
-                        Suivante <ChevronRight size={14} />
+                        {t("next")} <ChevronRight size={14} />
                       </button>
                     </div>
                   )}
@@ -225,7 +246,7 @@ export default function AnnouncementBell({ announcements }: { announcements: Ann
                         onClick={() => setIsOpen(false)}
                         className="w-full py-2.5 rounded-md bg-primary text-primary-foreground text-xs font-bold hover:opacity-90 transition-all"
                       >
-                        Compris
+                        {t("done")}
                       </button>
                     </div>
                   )}

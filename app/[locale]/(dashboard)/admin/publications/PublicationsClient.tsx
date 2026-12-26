@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState, useMemo, useRef, useTransition, useEffect } from "react";
+import { createPortal } from "react-dom";
 import { m as motion, AnimatePresence } from "framer-motion";
 import ArticleMarkdown from "@/app/[locale]/(public)/publications/[slug]/ArticleMarkdown";
 import { useRouter, useSearchParams } from "next/navigation";
@@ -30,9 +31,12 @@ import {
   ListOrdered,
   Quote,
   Code,
-  Loader2
+  Loader2,
+  Table as TableIcon
 } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { ARTICLE_LANGS, ARTICLE_LANG_LABELS, missingParts, publicationBlocker, type ArticleLang, type ArticlePart, type ArticleTexts } from "@/lib/article-translations";
+import SidePanel, { StepFooter, FormSection } from "@/components/admin/shared/SidePanel";
 
 // ─── Types ──────────────────────────────────────────────────────────────────
 
@@ -48,38 +52,19 @@ interface PublicationItem {
   status: ContentStatus;
   createdAt: string;
   publishedAt?: string | null;
+  texts: ArticleTexts;
 }
+
+const emptyTexts = (): ArticleTexts => ({
+  fr: { title: "", excerpt: "", content: "" },
+  en: { title: "", excerpt: "", content: "" },
+  sw: { title: "", excerpt: "", content: "" },
+});
 
 export default function PublicationsClient({ locale, initialData, userRole }: { locale: string, initialData: PublicationItem[], userRole?: string }) {
   const router = useRouter();
   const searchParams = useSearchParams();
   const [isPending, startTransition] = useTransition();
-
-  useEffect(() => {
-    if (searchParams.get("action") === "new") {
-      if (userRole === "USER") {
-        setToast({ message: "Vous n'avez pas l'autorisation requise.", type: "error" });
-      } else {
-        setEditingItem(null);
-        setFormData({
-          title: "",
-          type: Domain.RESEARCH,
-          categorySlug: "",
-          shortDescription: "",
-          content: "",
-          status: ContentStatus.DRAFT,
-          imageUrl: "",
-          pdfUrl: "",
-          publishedAt: ""
-        });
-        setFormStep(1);
-        setEditorMode("WRITE");
-        setIsFormOpen(true);
-      }
-      window.history.replaceState(null, "", window.location.pathname);
-    }
-  // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [searchParams, userRole]);
 
   // Tabs & Search
   const [activeTab, setActiveTab] = useState<"ALL" | "RESEARCH" | "CLINICAL">("ALL");
@@ -89,7 +74,7 @@ export default function PublicationsClient({ locale, initialData, userRole }: { 
   const [toast, setToast] = useState<{ message: string; type: "success" | "error" } | null>(null);
   const showToast = (message: string, type: "success" | "error" = "success") => {
     setToast({ message, type });
-    setTimeout(() => setToast(null), 3500);
+    setTimeout(() => setToast(null), type === "error" ? 8000 : 3500);
   };
 
   // Modals & Forms
@@ -106,22 +91,16 @@ export default function PublicationsClient({ locale, initialData, userRole }: { 
 
   // Controlled Form Data
   type FormData = {
-    title: string;
     type: Domain;
     categorySlug: string;
-    shortDescription: string;
-    content: string;
     status: ContentStatus;
     imageUrl: string;
     pdfUrl: string;
     publishedAt: string;
   };
   const emptyForm = {
-    title: "",
     type: Domain.RESEARCH,
     categorySlug: "",
-    shortDescription: "",
-    content: "",
     status: ContentStatus.DRAFT,
     imageUrl: "",
     pdfUrl: "",
@@ -130,10 +109,34 @@ export default function PublicationsClient({ locale, initialData, userRole }: { 
   const [formData, setFormData] = useState<FormData>(emptyForm);
   const setField = (field: string, value: string | Domain | ContentStatus) => setFormData(prev => ({ ...prev, [field]: value }));
 
+  // Titre, accroche et texte existent dans les trois langues ; le reste est commun.
+  const [texts, setTexts] = useState<ArticleTexts>(emptyTexts);
+  const [lang, setLang] = useState<ArticleLang>("fr");
+  const setText = (part: ArticlePart, value: string) =>
+    setTexts((prev) => ({ ...prev, [lang]: { ...prev[lang], [part]: value } }));
+
   // Form Step & Editor
   const [formStep, setFormStep] = useState<1 | 2 | 3>(1);
   const [editorMode, setEditorMode] = useState<"WRITE" | "PREVIEW">("WRITE");
   const contentRef = useRef<HTMLTextAreaElement>(null);
+
+  useEffect(() => {
+    if (searchParams.get("action") === "new") {
+      if (userRole === "USER") {
+        setToast({ message: "Vous n'avez pas l'autorisation requise.", type: "error" });
+      } else {
+        setEditingItem(null);
+        setFormData(emptyForm);
+        setTexts(emptyTexts());
+        setLang("fr");
+        setFormStep(1);
+        setEditorMode("WRITE");
+        setIsFormOpen(true);
+      }
+      window.history.replaceState(null, "", window.location.pathname);
+    }
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [searchParams, userRole]);
 
   // Markdown Helper
   const insertMarkdown = (prefix: string, suffix: string = "") => {
@@ -146,7 +149,7 @@ export default function PublicationsClient({ locale, initialData, userRole }: { 
     const selected = text.substring(start, end);
     const after = text.substring(end);
     const newValue = `${before}${prefix}${selected}${suffix}${after}`;
-    setField("content", newValue);
+    setText("content", newValue);
     setTimeout(() => {
       textarea.focus();
       textarea.setSelectionRange(start + prefix.length, end + prefix.length);
@@ -243,46 +246,82 @@ export default function PublicationsClient({ locale, initialData, userRole }: { 
     if (item) {
       setEditingItem(item);
       setFormData({
-        title: item.title,
         type: item.type,
         categorySlug: item.category,
-        shortDescription: item.shortDescription || "",
-        content: item.content || "",
         status: item.status,
         imageUrl: item.imageUrl || "",
         pdfUrl: item.pdfUrl || "",
         publishedAt: item.publishedAt ? item.publishedAt.slice(0, 10) : ""
       });
+      setTexts(item.texts);
     } else {
       setEditingItem(null);
       setFormData(emptyForm);
+      setTexts(emptyTexts());
     }
+    setLang("fr");
     setFormStep(1);
     setEditorMode("WRITE");
     setIsFormOpen(true);
   };
 
+  const [showErrors, setShowErrors] = useState(false);
+  const missingInfo = !texts.fr.title.trim() || !formData.categorySlug.trim();
+
+  const goToStep = (next: number) => {
+    if (next > 1 && missingInfo) {
+      setShowErrors(true);
+      setLang("fr");
+      setFormStep(1);
+      showToast("Renseignez le titre français et la catégorie avant de continuer.", "error");
+      return;
+    }
+    setShowErrors(false);
+    setFormStep(Math.min(3, Math.max(1, next)) as 1 | 2 | 3);
+  };
+
+  /** Ouvre la langue incomplète, sur l'étape où il manque quelque chose. */
+  const completeLang = (target: ArticleLang) => {
+    const parts = missingParts(texts, target);
+    setLang(target);
+    setEditorMode("WRITE");
+    setShowErrors(true);
+    setFormStep(parts[0] === "content" ? 2 : 1);
+  };
+  // Le texte français a changé, mais pas ses traductions : elles sont peut-être dépassées.
+  const outdated = editingItem
+    ? (["en", "sw"] as const).filter(
+        (l) =>
+          texts.fr.content !== editingItem.texts.fr.content &&
+          editingItem.texts[l].content !== "" &&
+          texts[l].content === editingItem.texts[l].content
+      )
+    : [];
+
   const handleSubmit = () => {
+    if (missingInfo) return goToStep(2);
+    const blocked = formData.status === ContentStatus.PUBLISHED ? publicationBlocker(texts) : null;
+    if (blocked) {
+      showToast(blocked, "error");
+      return completeLang(ARTICLE_LANGS.find((l) => missingParts(texts, l).length > 0) ?? "fr");
+    }
     startTransition(async () => {
       const payload = {
-        title: formData.title,
+        title: texts.fr.title,
         type: formData.type,
         categorySlug: formData.categorySlug,
-        shortDescription: formData.shortDescription,
-        content: formData.content,
+        shortDescription: texts.fr.excerpt,
+        content: texts.fr.content,
+        translations: { en: texts.en, sw: texts.sw },
         status: formData.status,
-        imageUrl: formData.imageUrl || undefined,
-        pdfUrl: formData.pdfUrl || undefined,
+        imageUrl: formData.imageUrl || null,
+        pdfUrl: formData.pdfUrl || null,
         publishedAt: formData.publishedAt || null
       };
       try {
-        if (editingItem) {
-          await updateArticleAction(editingItem.id, payload);
-          showToast("Publication mise à jour avec succès !", "success");
-        } else {
-          await createArticleAction(payload);
-          showToast("Publication créée avec succès !", "success");
-        }
+        const result = editingItem ? await updateArticleAction(editingItem.id, payload) : await createArticleAction(payload);
+        if (!result.success) return showToast(result.error, "error");
+        showToast(editingItem ? "Publication mise à jour avec succès !" : "Publication créée avec succès !", "success");
         setIsFormOpen(false);
         router.refresh();
       } catch (err) {
@@ -322,14 +361,17 @@ export default function PublicationsClient({ locale, initialData, userRole }: { 
     <div className="flex flex-col space-y-6">
 
       {/* ─── Toast Notification ─── */}
+      {/* Rattachée au corps de la page, sinon le panneau du formulaire passe par-dessus. */}
+      {(toast || isFormOpen) && createPortal(
       <AnimatePresence>
         {toast && (
           <motion.div
+            role={toast.type === "error" ? "alert" : "status"}
             initial={{ opacity: 0, y: 50, scale: 0.95 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 50, scale: 0.95 }}
             className={cn(
-              "fixed bottom-6 right-6 z-[100] flex items-center gap-3 px-5 py-3.5 rounded-2xl shadow-xl text-sm font-bold border",
+              "fixed left-4 right-4 top-6 sm:left-auto sm:right-6 sm:max-w-md z-[130] flex items-center gap-3 px-5 py-3.5 rounded-2xl shadow-xl text-sm font-bold border",
               toast.type === "success"
                 ? "bg-green-700 text-white border-green-600"
                 : "bg-red-600 text-white border-red-500"
@@ -340,6 +382,7 @@ export default function PublicationsClient({ locale, initialData, userRole }: { 
           </motion.div>
         )}
       </AnimatePresence>
+      , document.body)}
 
       {/* ─── Top Actions & KPIs ─── */}
       <div className="flex flex-col md:flex-row gap-6">
@@ -522,7 +565,7 @@ export default function PublicationsClient({ locale, initialData, userRole }: { 
                       </span>
                     </td>
                     <td className="p-4 text-right">
-                      <div className="flex items-center justify-end gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+                      <div className="flex items-center justify-end gap-2 opacity-0 group-hover:opacity-100 focus-within:opacity-100 focus-visible:opacity-100 pointer-coarse:opacity-100 transition-opacity">
                         <button 
                           onClick={() => setPreviewItem(item)}
                           className="p-1.5 text-slate-400 hover:text-green-600 hover:bg-green-50 dark:hover:bg-green-900/20 rounded-lg transition-colors"
@@ -566,53 +609,44 @@ export default function PublicationsClient({ locale, initialData, userRole }: { 
       </div>
 
       {/* ─── Create/Edit Slide-over Form ─── */}
-      <AnimatePresence>
-        {isFormOpen && (
-          <>
-            <motion.div 
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              className="fixed inset-0 bg-slate-900/40 dark:bg-black/60 backdrop-blur-sm z-40"
-              onClick={() => setIsFormOpen(false)}
-            />
-            <motion.div
-              initial={{ x: "100%" }}
-              animate={{ x: 0 }}
-              exit={{ x: "100%" }}
-              transition={{ type: "spring", stiffness: 300, damping: 30 }}
-              className="fixed inset-y-0 right-0 w-full md:w-[600px] bg-white dark:bg-zinc-950 shadow-2xl z-50 flex flex-col border-l border-slate-200 dark:border-zinc-800"
-            >
-              {/* Header */}
-              <div className="flex items-center justify-between p-6 border-b border-slate-200 dark:border-zinc-800 bg-slate-50 dark:bg-zinc-900/50">
-                <div>
-                  <h2 className="text-xl font-black text-slate-900 dark:text-white uppercase tracking-tight">
-                    {editingItem ? "Modifier la Publication" : "Nouvelle Publication"}
-                  </h2>
-                  <p className="text-xs text-slate-500 font-bold uppercase tracking-wider mt-1">
-                    Étape {formStep} sur 3
-                  </p>
-                </div>
-                <button 
-                  onClick={() => setIsFormOpen(false)}
-                  className="p-2 text-slate-400 hover:text-slate-600 dark:hover:text-zinc-300 hover:bg-slate-200 dark:hover:bg-zinc-800 rounded-full transition-colors"
-                >
-                  <X className="w-5 h-5" />
-                </button>
-              </div>
-
-              {/* Progress Bar */}
-              <div className="w-full h-1 bg-slate-100 dark:bg-zinc-800">
-                <motion.div 
-                  className="h-full bg-green-600"
-                  initial={{ width: 0 }}
-                  animate={{ width: `${(formStep / 3) * 100}%` }}
-                  transition={{ duration: 0.3 }}
-                />
-              </div>
-
-              {/* Form Content */}
-              <div className="flex-1 overflow-y-auto p-6">
+      <SidePanel
+        open={isFormOpen}
+        onClose={() => setIsFormOpen(false)}
+        title={editingItem ? "Modifier la publication" : "Nouvelle publication"}
+        subtitle="Les champs marqués d'un * sont obligatoires."
+        image="/images/hero/profKenedyWithEtudiant2.jpeg"
+        help="Rien n'est visible sur le site tant que la publication reste en brouillon. Pour publier, il faut le français, l'anglais et le kiswahili."
+        steps={[
+          { label: "Informations", hint: "Titre, type et résumé" },
+          { label: "Texte", hint: "Le contenu complet" },
+          { label: "Fichiers et diffusion", hint: "Image, PDF, date et statut" },
+        ]}
+        step={formStep}
+        onStep={goToStep}
+        footer={
+          <StepFooter
+            step={formStep}
+            total={3}
+            onPrev={() => (formStep > 1 ? goToStep(formStep - 1) : setIsFormOpen(false))}
+            onNext={() => goToStep(formStep + 1)}
+            onSubmit={handleSubmit}
+            pending={isPending || isUploadingImage || isUploadingPdf}
+            submitLabel={formData.status === ContentStatus.PUBLISHED ? "Publier" : "Enregistrer le brouillon"}
+          />
+        }
+      >
+                {formStep < 3 && (
+                  <LangTabs
+                    lang={lang}
+                    texts={texts}
+                    onLang={(l) => { setLang(l); setEditorMode("WRITE"); }}
+                    onCopyFrench={() => setTexts((prev) => ({ ...prev, [lang]: {
+                      title: prev[lang].title || prev.fr.title,
+                      excerpt: prev[lang].excerpt || prev.fr.excerpt,
+                      content: prev[lang].content || prev.fr.content,
+                    } }))}
+                  />
+                )}
                 <AnimatePresence mode="wait">
                   {formStep === 1 && (
                     <motion.div 
@@ -624,20 +658,20 @@ export default function PublicationsClient({ locale, initialData, userRole }: { 
                       
                       <div className="space-y-4">
                         <div>
-                          <label className="block text-xs font-bold text-slate-700 dark:text-zinc-300 uppercase tracking-wider mb-2">Titre de la publication *</label>
-                          <input
+                          <label htmlFor="pub-title" className="block text-xs font-bold text-slate-700 dark:text-zinc-300 uppercase tracking-wider mb-2">Titre de la publication ({ARTICLE_LANG_LABELS[lang]}) *</label>
+                          <input id="pub-title" aria-required="true" aria-invalid={showErrors && !texts[lang].title.trim()} lang={lang}
                             type="text"
-                            value={formData.title}
-                            onChange={(e) => setField("title", e.target.value)}
+                            value={texts[lang].title}
+                            onChange={(e) => setText("title", e.target.value)}
                             placeholder="Ex: Rapport annuel 2026..."
-                            className="w-full px-4 py-3 bg-slate-50 dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-xl text-sm focus:ring-2 focus:ring-green-600/20 focus:border-green-600 transition-all dark:text-white outline-none"
+                            className="w-full px-4 py-3 bg-slate-50 dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-xl text-sm focus:ring-2 focus:ring-green-600/20 focus:border-green-600 transition-all dark:text-white outline-none aria-[invalid=true]:border-red-600 aria-[invalid=true]:bg-red-50 dark:aria-[invalid=true]:bg-red-950/20"
                           />
                         </div>
                         
-                        <div className="grid grid-cols-2 gap-4">
+                        <div className="grid gap-4 sm:grid-cols-2">
                           <div>
-                            <label className="block text-xs font-bold text-slate-700 dark:text-zinc-300 uppercase tracking-wider mb-2">Type *</label>
-                            <select
+                            <label htmlFor="pub-type" className="block text-xs font-bold text-slate-700 dark:text-zinc-300 uppercase tracking-wider mb-2">Type *</label>
+                            <select id="pub-type"
                               value={formData.type}
                               onChange={(e) => setField("type", e.target.value as Domain)}
                               className="w-full px-4 py-3 bg-slate-50 dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-xl text-sm focus:ring-2 focus:ring-green-600/20 focus:border-green-600 transition-all dark:text-white outline-none appearance-none"
@@ -647,25 +681,27 @@ export default function PublicationsClient({ locale, initialData, userRole }: { 
                             </select>
                           </div>
                           <div>
-                            <label className="block text-xs font-bold text-slate-700 dark:text-zinc-300 uppercase tracking-wider mb-2">Catégorie *</label>
-                            <input
+                            <label htmlFor="pub-categorySlug" className="block text-xs font-bold text-slate-700 dark:text-zinc-300 uppercase tracking-wider mb-2">Catégorie *</label>
+                            <input id="pub-categorySlug" aria-required="true" aria-invalid={showErrors && !formData.categorySlug.trim()}
                               type="text"
                               value={formData.categorySlug}
                               onChange={(e) => setField("categorySlug", e.target.value)}
                               placeholder="Ex: Droit foncier"
-                              className="w-full px-4 py-3 bg-slate-50 dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-xl text-sm focus:ring-2 focus:ring-green-600/20 focus:border-green-600 transition-all dark:text-white outline-none"
+                              className="w-full px-4 py-3 bg-slate-50 dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-xl text-sm focus:ring-2 focus:ring-green-600/20 focus:border-green-600 transition-all dark:text-white outline-none aria-[invalid=true]:border-red-600 aria-[invalid=true]:bg-red-50 dark:aria-[invalid=true]:bg-red-950/20"
                             />
                           </div>
                         </div>
 
                         <div>
-                          <label className="block text-xs font-bold text-slate-700 dark:text-zinc-300 uppercase tracking-wider mb-2">Description courte / Accroche</label>
-                          <textarea
+                          <label htmlFor="pub-shortDescription" className="block text-xs font-bold text-slate-700 dark:text-zinc-300 uppercase tracking-wider mb-2">Description courte / Accroche ({ARTICLE_LANG_LABELS[lang]})</label>
+                          <textarea id="pub-shortDescription"
                             rows={3}
-                            value={formData.shortDescription}
-                            onChange={(e) => setField("shortDescription", e.target.value)}
+                            lang={lang}
+                            aria-invalid={showErrors && lang !== "fr" && missingParts(texts, lang).includes("excerpt")}
+                            value={texts[lang].excerpt}
+                            onChange={(e) => setText("excerpt", e.target.value)}
                             placeholder="Un bref résumé pour les listes..."
-                            className="w-full px-4 py-3 bg-slate-50 dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-xl text-sm focus:ring-2 focus:ring-green-600/20 focus:border-green-600 transition-all dark:text-white outline-none resize-none"
+                            className="w-full px-4 py-3 bg-slate-50 dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-xl text-sm focus:ring-2 focus:ring-green-600/20 focus:border-green-600 transition-all dark:text-white outline-none resize-none aria-[invalid=true]:border-red-600 aria-[invalid=true]:bg-red-50 dark:aria-[invalid=true]:bg-red-950/20"
                           />
                         </div>
                       </div>
@@ -682,7 +718,7 @@ export default function PublicationsClient({ locale, initialData, userRole }: { 
                       
                       <div className="flex-1 flex flex-col">
                         <div className="flex items-center justify-between mb-2">
-                          <label className="block text-xs font-bold text-slate-700 dark:text-zinc-300 uppercase tracking-wider">Contenu complet</label>
+                          <label htmlFor="pub-content" className="block text-xs font-bold text-slate-700 dark:text-zinc-300 uppercase tracking-wider">Contenu complet ({ARTICLE_LANG_LABELS[lang]})</label>
                           <div className="flex bg-slate-100 dark:bg-zinc-800/50 p-1 rounded-lg">
                             <button 
                               onClick={() => setEditorMode("WRITE")}
@@ -735,6 +771,9 @@ export default function PublicationsClient({ locale, initialData, userRole }: { 
                                 <button onClick={(e) => { e.preventDefault(); insertMarkdown("[", "](url)"); }} className="p-1.5 text-slate-500 hover:text-green-700 hover:bg-green-50 dark:hover:bg-zinc-800 dark:hover:text-green-400 rounded transition-colors" title="Lien">
                                   <LinkIcon className="w-4 h-4" />
                                 </button>
+                                <button type="button" onClick={() => insertMarkdown("\n| Colonne 1 | Colonne 2 |\n| --- | --- |\n| ", " |  |\n")} className="p-1.5 text-slate-500 hover:text-green-700 hover:bg-green-50 dark:hover:bg-zinc-800 dark:hover:text-green-400 rounded transition-colors" title="Tableau">
+                                  <TableIcon className="w-4 h-4" />
+                                </button>
                                 <button onClick={(e) => { e.preventDefault(); insertMarkdown("![Description](", ")"); }} className="p-1.5 text-slate-500 hover:text-green-700 hover:bg-green-50 dark:hover:bg-zinc-800 dark:hover:text-green-400 rounded transition-colors" title="Image">
                                   <ImageIcon className="w-4 h-4" />
                                 </button>
@@ -742,17 +781,19 @@ export default function PublicationsClient({ locale, initialData, userRole }: { 
 
                               {/* Textarea */}
                               <textarea 
+                                id="pub-content"
                                 ref={contentRef}
-                                value={formData.content}
-                                onChange={(e) => setField("content", e.target.value)}
+                                lang={lang}
+                                value={texts[lang].content}
+                                onChange={(e) => setText("content", e.target.value)}
                                 placeholder="Rédigez le contenu complet ici en Markdown..." 
                                 className="w-full flex-1 min-h-[300px] px-4 py-3 bg-transparent text-sm dark:text-white outline-none resize-none" 
                               />
                             </>
                           ) : (
                             <div className="w-full flex-1 min-h-[300px] p-6 bg-slate-50/50 dark:bg-zinc-900/50 overflow-y-auto">
-                              {formData.content ? (
-                                <ArticleMarkdown content={formData.content} />
+                              {texts[lang].content ? (
+                                <ArticleMarkdown content={texts[lang].content} />
                               ) : (
                                 <p className="text-slate-400 dark:text-zinc-600 italic">Rien à afficher...</p>
                               )}
@@ -773,8 +814,7 @@ export default function PublicationsClient({ locale, initialData, userRole }: { 
                       
                       <div className="space-y-6">
                         {/* Image Dropzone & Preview */}
-                        <div>
-                          <label className="block text-xs font-bold text-slate-700 dark:text-zinc-300 uppercase tracking-wider mb-2">Image de couverture</label>
+                        <FormSection title="Image de couverture" hint="Affichée dans la liste et en tête de l'article">
                           <input 
                             type="file" 
                             accept="image/*" 
@@ -786,7 +826,7 @@ export default function PublicationsClient({ locale, initialData, userRole }: { 
                           {formData.imageUrl ? (
                             <div className="relative border-2 border-slate-200 dark:border-zinc-800 rounded-2xl overflow-hidden group">
                               <img src={formData.imageUrl} alt="Couverture" className="w-full h-48 object-cover" />
-                              <div className="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 flex items-center justify-center transition-opacity">
+                              <div className="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 focus-within:opacity-100 focus-visible:opacity-100 pointer-coarse:opacity-100 flex items-center justify-center transition-opacity">
                                 <button onClick={() => setField("imageUrl", "")} className="px-4 py-2 bg-red-600 text-white font-bold rounded-lg text-sm hover:bg-red-700">Retirer l'image</button>
                               </div>
                             </div>
@@ -812,11 +852,10 @@ export default function PublicationsClient({ locale, initialData, userRole }: { 
                               <p className="text-xs text-slate-500 mt-1">PNG, JPG, WEBP jusqu'à 5MB</p>
                             </div>
                           )}
-                        </div>
+                        </FormSection>
 
                         {/* PDF Upload & Preview */}
-                        <div>
-                          <label className="block text-xs font-bold text-slate-700 dark:text-zinc-300 uppercase tracking-wider mb-2">Document Joint (Optionnel)</label>
+                        <FormSection title="Document PDF" hint="Facultatif : rapport ou étude à télécharger">
                           <input 
                             type="file" 
                             accept="application/pdf" 
@@ -865,11 +904,35 @@ export default function PublicationsClient({ locale, initialData, userRole }: { 
                               </div>
                             </div>
                           )}
-                        </div>
+                        </FormSection>
 
-                        <div className="pt-4 border-t border-slate-100 dark:border-zinc-800">
-                           <label className="block text-xs font-bold text-slate-700 dark:text-zinc-300 uppercase tracking-wider mb-3">Statut de la publication</label>
-                           <div className="flex gap-4">
+                        <FormSection title="Langues" hint="Les trois langues sont nécessaires pour publier">
+                          <ul className="divide-y divide-slate-200 dark:divide-zinc-800">
+                            {ARTICLE_LANGS.map((l) => {
+                              const ready = missingParts(texts, l).length === 0;
+                              const old = l !== "fr" && outdated.includes(l);
+                              return (
+                                <li key={l} className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 py-3">
+                                  <span className="flex items-center gap-3 text-sm font-bold text-slate-900 dark:text-white">
+                                    {ready ? <CheckCircle2 aria-hidden className="h-5 w-5 shrink-0 text-green-700 dark:text-green-500" /> : <AlertTriangle aria-hidden className="h-5 w-5 shrink-0 text-amber-600 dark:text-amber-400" />}
+                                    {ARTICLE_LANG_LABELS[l]}
+                                    <span className="font-medium text-slate-600 dark:text-zinc-400">
+                                      {!ready ? "à compléter" : old ? "à relire, le texte français a changé" : "prêt"}
+                                    </span>
+                                  </span>
+                                  {(!ready || old) && (
+                                    <button type="button" onClick={() => (ready ? (setLang(l), setFormStep(2)) : completeLang(l))} className="min-h-11 rounded-xl border border-slate-300 px-4 text-sm font-bold text-slate-800 hover:bg-slate-100 dark:border-zinc-700 dark:text-zinc-200 dark:hover:bg-zinc-800">
+                                      {ready ? "Relire" : "Compléter"}
+                                    </button>
+                                  )}
+                                </li>
+                              );
+                            })}
+                          </ul>
+                        </FormSection>
+
+                        <FormSection title="Diffusion" hint="Statut et date affichée">
+                           <div role="radiogroup" aria-label="Statut de la publication" className="flex flex-wrap gap-4">
                              <label className="flex items-center gap-2 cursor-pointer">
                                <input
                                  type="radio"
@@ -893,9 +956,8 @@ export default function PublicationsClient({ locale, initialData, userRole }: { 
                                <span className="text-sm font-medium dark:text-zinc-300">Garder en brouillon</span>
                              </label>
                            </div>
-                        </div>
 
-                        <div className="pt-4 border-t border-slate-100 dark:border-zinc-800">
+                        <div className="mt-5">
                            <label htmlFor="pub-date" className="block text-xs font-bold text-slate-700 dark:text-zinc-300 uppercase tracking-wider mb-3">
                              Date de publication
                            </label>
@@ -907,47 +969,16 @@ export default function PublicationsClient({ locale, initialData, userRole }: { 
                              className="w-full sm:w-auto rounded-xl border border-slate-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 px-4 py-2.5 text-sm text-slate-900 dark:text-zinc-100 focus:border-green-600 focus:outline-none focus:ring-2 focus:ring-green-600/20"
                            />
                            <p className="mt-2 text-xs text-slate-500 dark:text-zinc-500">
-                             Laisser vide pour conserver la date de creation. Cette date est celle affichee sur le site et sert au classement.
+                             Laisser vide pour conserver la date de création. Cette date est celle affichée sur le site et sert au classement.
                            </p>
                         </div>
+                        </FormSection>
 
                       </div>
                     </motion.div>
                   )}
                 </AnimatePresence>
-              </div>
-
-              {/* Footer Actions */}
-              <div className="p-6 border-t border-slate-200 dark:border-zinc-800 bg-slate-50 dark:bg-zinc-900/50 flex items-center justify-between">
-                <button 
-                  onClick={() => formStep > 1 ? setFormStep((s) => (s - 1) as 1 | 2 | 3) : setIsFormOpen(false)}
-                  disabled={isPending}
-                  className="px-6 py-2.5 rounded-xl text-sm font-bold text-slate-600 dark:text-zinc-400 hover:bg-slate-200 dark:hover:bg-zinc-800 transition-colors disabled:opacity-50"
-                >
-                  {formStep === 1 ? "Annuler" : "Précédent"}
-                </button>
-                
-                <button 
-                  onClick={() => {
-                    if (formStep < 3) setFormStep((s) => (s + 1) as 1 | 2 | 3);
-                    else handleSubmit();
-                  }}
-                  disabled={isPending}
-                  className="px-6 py-2.5 rounded-xl text-sm font-bold bg-green-700 hover:bg-green-800 text-white shadow-sm flex items-center gap-2 transition-all active:scale-95 disabled:opacity-60 disabled:pointer-events-none"
-                >
-                  {isPending && formStep === 3 ? (
-                    <><Loader2 className="w-4 h-4 animate-spin" /> Enregistrement...</>
-                  ) : formStep < 3 ? (
-                    <>Suivant <ChevronRight className="w-4 h-4" /></>
-                  ) : (
-                    <><CheckCircle2 className="w-4 h-4" /> Enregistrer</>
-                  )}
-                </button>
-              </div>
-            </motion.div>
-          </>
-        )}
-      </AnimatePresence>
+      </SidePanel>
 
       {/* ─── Delete Confirmation Modal ─── */}
       <AnimatePresence>
@@ -1070,6 +1101,55 @@ export default function PublicationsClient({ locale, initialData, userRole }: { 
         )}
       </AnimatePresence>
 
+    </div>
+  );
+}
+
+/** Une langue à la fois ; le point dit d'un coup d'œil ce qui reste à traduire. */
+function LangTabs({ lang, texts, onLang, onCopyFrench }: {
+  lang: ArticleLang;
+  texts: ArticleTexts;
+  onLang: (lang: ArticleLang) => void;
+  onCopyFrench: () => void;
+}) {
+  const current = texts[lang];
+  const canCopy = lang !== "fr" && !current.content.trim() && !!(texts.fr.title.trim() || texts.fr.content.trim());
+  return (
+    <div className="mb-6">
+      <div role="group" aria-label="Langue du texte" className="flex gap-1 border-b border-slate-200 dark:border-zinc-800">
+        {ARTICLE_LANGS.map((l) => {
+          const ready = missingParts(texts, l).length === 0;
+          return (
+            <button
+              key={l}
+              type="button"
+              aria-pressed={l === lang}
+              onClick={() => onLang(l)}
+              className={cn(
+                "-mb-px flex min-h-11 flex-1 flex-col items-start justify-center border-b-2 px-3 py-2 text-left transition-colors sm:flex-none sm:px-5",
+                l === lang
+                  ? "border-green-800 text-green-900 dark:border-green-500 dark:text-green-300"
+                  : "border-transparent text-slate-600 hover:text-slate-900 dark:text-zinc-400 dark:hover:text-white"
+              )}
+            >
+              <span className="text-sm font-bold">{ARTICLE_LANG_LABELS[l]}</span>
+              <span className={cn("text-xs", ready ? "text-green-800 dark:text-green-400" : "text-amber-700 dark:text-amber-400")}>
+                {ready ? "Prêt" : "À compléter"}
+              </span>
+            </button>
+          );
+        })}
+      </div>
+      {lang !== "fr" && (
+        <div className="mt-3 flex flex-wrap items-center justify-between gap-3 text-sm text-slate-600 dark:text-zinc-400">
+          <p>Collez ici la traduction du titre, de l&apos;accroche et du texte. Le français recopié ne compte pas comme une traduction.</p>
+          {canCopy && (
+            <button type="button" onClick={onCopyFrench} className="min-h-11 rounded-xl border border-slate-300 px-4 font-bold text-slate-800 hover:bg-slate-100 dark:border-zinc-700 dark:text-zinc-200 dark:hover:bg-zinc-800">
+              Partir du texte français
+            </button>
+          )}
+        </div>
+      )}
     </div>
   );
 }

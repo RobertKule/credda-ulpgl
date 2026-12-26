@@ -1,114 +1,44 @@
 "use client";
 
-import React, { useRef } from "react";
-import { Link } from "@/navigation";
-import { useTranslations } from "next-intl";
-import { m as motion, useScroll, useTransform } from "framer-motion";
+import { useRef } from "react";
 import Image from "next/image";
-import { FormattedHTML } from "@/components/ui/FormattedHTML";
+import { m as motion, useScroll, useTransform } from "framer-motion";
+import { useTranslations } from "next-intl";
+import { Link } from "@/navigation";
+import NomVoyageur from "@/components/home/NomVoyageur";
 import ContactSwitch from "@/components/home/ContactSwitch";
+import { RiseTitle, TEXT_LINK } from "@/components/home/motion";
+import { usePrefersReducedMotion } from "@/lib/use-reduced-motion";
 
+/** Appel final : la communauté du CREDDA en plein écran, et une seule action. */
 export default function CtaSection() {
-    const t = useTranslations('HomePage');
-    const containerRef = useRef<HTMLDivElement>(null);
+  const t = useTranslations("HomePage.cta");
+  const reduce = usePrefersReducedMotion();
+  const ref = useRef<HTMLElement>(null);
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
+  const y = useTransform(scrollYProgress, [0, 1], ["-9%", "9%"]);
 
-    const { scrollYProgress } = useScroll({
-        target: containerRef,
-        offset: ["start end", "end start"]
-    });
-
-    const scale = useTransform(scrollYProgress, [0, 0.5, 1], [1.15, 1, 0.95]);
-    const overlayOpacity = useTransform(scrollYProgress, [0, 0.5, 1], [0.65, 0.45, 0.65]);
-
-    return (
-        <section
-            ref={containerRef}
-            className="relative min-h-[80vh] lg:min-h-[85vh] w-full flex items-center justify-center overflow-hidden bg-background py-24"
-        >
-            {/* BACKGROUND IMAGE */}
-            <motion.div style={{ scale }} className="absolute inset-0 z-0">
-                <Image
-                    src="/images/home/cta.jpg"
-                    alt=""
-                    fill
-                    className="object-cover scale-105"
-                    quality={75}
-                />
-
-                {/* CLEAN OVERLAY */}
-                <motion.div
-                    style={{ opacity: overlayOpacity }}
-                    className="absolute inset-0 bg-background/50 dark:bg-background/85"
-                />
-            </motion.div>
-
-            {/* CTA CARD */}
-            <div className="container relative z-10 px-6 flex justify-center">
-                <motion.div
-                    initial={{ opacity: 0, y: 30, scale: 0.97 }}
-                    whileInView={{ opacity: 1, y: 0, scale: 1 }}
-                    viewport={{ once: true }}
-                    transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
-                    className="
-                        max-w-3xl w-full
-                        rounded-md
-                        p-10 md:p-14
-
-                        bg-background
-
-                        border border-border/20
-                        shadow-[0_30px_120px_-40px_rgba(0,0,0,0.35)]
-
-                        flex flex-col items-center text-center
-
-                        transition-all duration-500
-                        hover:border-primary/30
-                        hover:shadow-[0_40px_140px_-50px_rgba(0,0,0,0.45)]
-                    "
-                >
-                    {/* BADGE */}
-                    <motion.p
-                        initial={{ opacity: 0, y: 8 }}
-                        whileInView={{ opacity: 1, y: 0 }}
-                        viewport={{ once: true }}
-                        transition={{ duration: 0.6 }}
-                        className="text-[11px] md:text-xs font-black uppercase tracking-[0.35em] text-primary mb-8"
-                    >
-                        {t('cta.badge') ?? "REJOIGNEZ-NOUS"}
-                    </motion.p>
-
-                    {/* TITLE */}
-                    <FormattedHTML
-                        html={t.raw('cta.title')}
-                        as="h2"
-                        className="
-                            text-3xl md:text-5xl lg:text-6xl
-                            font-serif font-black
-                            text-foreground
-                            leading-[1.1]
-                            tracking-tight
-                            mb-10
-                        "
-                    />
-
-                    {/* INTERRUPTEUR : « Get in touch » */}
-                    <ContactSwitch
-                        label={t('cta.switch.label')}
-                        onLabel={t('cta.switch.on')}
-                        hint={t('cta.switch.hint')}
-                        href="/contact"
-                    />
-
-                    {/* SECONDAIRE */}
-                    <Link
-                        href="/about"
-                        className="mt-7 inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.25em] text-foreground underline-offset-8 transition-colors hover:text-primary hover:underline"
-                    >
-                        {t('cta.about')}
-                        <span aria-hidden>→</span>
-                    </Link>
-                </motion.div>
-            </div>
-        </section>
-    );
+  return (
+    <section ref={ref} className="relative flex min-h-svh flex-col justify-end overflow-hidden bg-[#07150C] text-white">
+      <motion.div style={reduce ? undefined : { y }} className="absolute inset-x-0 -inset-y-[10%]">
+        <Image src="/images/hero/profKenedyWithEtudiant2.jpeg" alt="" fill sizes="(orientation: portrait) 150vw, 100vw" className="object-cover object-[50%_30%]" />
+      </motion.div>
+      <div
+        aria-hidden
+        className="absolute inset-0 bg-[linear-gradient(to_top,rgba(10,42,24,1)_0%,rgba(8,30,17,0.86)_30%,rgba(6,20,12,0.4)_62%,rgba(6,20,12,0.1)_100%)] dark:bg-[linear-gradient(to_top,rgba(5,10,7,1)_0%,rgba(5,12,8,0.86)_30%,rgba(5,12,8,0.4)_62%,rgba(5,12,8,0.15)_100%)]"
+      />
+      <div aria-hidden className="absolute inset-0 isolate">
+        <NomVoyageur className="text-white/15 dark:text-[#4ADE80]/15" />
+      </div>
+      <div className="relative flex flex-col gap-10 px-6 pb-16 pt-[45svh] lg:flex-row lg:items-end lg:justify-between lg:px-12 lg:pb-24">
+        <RiseTitle text={t.markup("title", { span: (c) => c })} className="max-w-[11ch] text-5xl sm:text-6xl lg:text-[8.2vw]" />
+        <div className="w-full max-w-md shrink-0 lg:pb-3">
+          <ContactSwitch label={t("switch.label")} onLabel={t("switch.on")} hint={t("switch.hint")} href="/contact" />
+          <Link href="/about" className={`${TEXT_LINK} mt-6`}>
+            {t("about")}
+          </Link>
+        </div>
+      </div>
+    </section>
+  );
 }

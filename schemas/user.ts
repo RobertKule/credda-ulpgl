@@ -22,5 +22,5 @@ export const updateUserProfileSchema = z.object({
 
 export const updateUserPasswordSchema = z.object({
   currentPassword: z.string().min(1, "Mot de passe actuel requis"),
-  newPassword: z.string().min(6, "Le nouveau mot de passe doit faire au moins 6 caractères"),
+  newPassword: z.string().min(8, "Le nouveau mot de passe doit faire au moins 8 caractères"),
 });

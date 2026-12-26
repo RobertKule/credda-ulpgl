@@ -5,16 +5,18 @@ import { revalidatePath } from "next/cache";
 import { uploadFile } from "@/lib/storage";
 import { optimizeImageBuffer } from "@/lib/optimize-image-server";
 import { Domain, ContentStatus } from "@prisma/client";
+import { z } from "zod";
+import { requireRole, EDITOR_ROLES } from "@/lib/authz";
+import { readUpload } from "@/lib/upload-validation";
+import { ARTICLE_LANGS, publicationBlocker, type ArticleText, type ArticleTexts } from "@/lib/article-translations";
 
 // ─── File Upload ─────────────────────────────────────────────────────────────
 export async function uploadPublicationMedia(formData: FormData): Promise<{ url?: string; error?: string }> {
   try {
-    const file = formData.get("file") as File;
-    if (!file) return { error: "Aucun fichier sélectionné" };
-
-    const buffer = Buffer.from(await file.arrayBuffer());
+    await requireRole(EDITOR_ROLES);
+    const file = await readUpload(formData.get("file"), ["image", "pdf"]);
     // Les images sont redimensionnées (1920 px max) et converties en WebP avant stockage.
-    const img = await optimizeImageBuffer(buffer, file.name, file.type);
+    const img = await optimizeImageBuffer(file.buffer, file.fileName, file.mimeType);
     const url = await uploadFile(img.buffer, img.fileName, img.mimeType, "publications");
     return { url };
   } catch (error: unknown) {
@@ -30,11 +32,34 @@ export interface PublicationFormData {
   shortDescription: string;
   content: string;
   status: ContentStatus;       // "PUBLISHED" | "DRAFT"
-  imageUrl?: string;
-  pdfUrl?: string;
+  imageUrl?: string | null;
+  pdfUrl?: string | null;
   /** Date de publication choisie dans l'administration (AAAA-MM-JJ). */
   publishedAt?: string | null;
+  /** Le français est porté par title, shortDescription et content. */
+  translations: { en: ArticleText; sw: ArticleText };
 }
+
+export type PublicationResult = { success: true; id: string } | { success: false; error: string };
+
+const textSchema = z.object({
+  title: z.string().trim().max(300),
+  excerpt: z.string().max(2000),
+  content: z.string().max(500_000),
+});
+
+const publicationSchema = z.object({
+  title: z.string().trim().min(1, "Titre requis").max(300),
+  type: z.nativeEnum(Domain),
+  categorySlug: z.string().trim().min(1, "Catégorie requise").max(120),
+  shortDescription: z.string().max(2000),
+  content: z.string().max(500_000),
+  status: z.nativeEnum(ContentStatus),
+  imageUrl: z.string().max(2000).regex(/^(https?:\/\/|\/)/).nullish(),
+  pdfUrl: z.string().max(2000).regex(/^(https?:\/\/|\/)/).nullish(),
+  publishedAt: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).nullish(),
+  translations: z.object({ en: textSchema, sw: textSchema }),
+});
 
 // ─── Helpers ─────────────────────────────────────────────────────────────────
 function slugify(text: string): string {
@@ -67,8 +92,25 @@ async function findOrCreateCategory(slug: string, name: string) {
   });
 }
 
+function toTexts(data: PublicationFormData): ArticleTexts {
+  return {
+    fr: { title: data.title, excerpt: data.shortDescription, content: data.content },
+    ...data.translations,
+  };
+}
+
+/** Sans les trois langues, l'article ne peut être enregistré qu'en brouillon. */
+function refusal(data: PublicationFormData): string | null {
+  return data.status === ContentStatus.PUBLISHED ? publicationBlocker(toTexts(data)) : null;
+}
+
 // ─── Create Article ──────────────────────────────────────────────────────────
-export async function createArticleAction(data: PublicationFormData) {
+export async function createArticleAction(input: PublicationFormData): Promise<PublicationResult> {
+  await requireRole(EDITOR_ROLES);
+  const data = publicationSchema.parse(input);
+  const blocked = refusal(data);
+  if (blocked) return { success: false, error: blocked };
+  const texts = toTexts(data);
   const slug = `${slugify(data.title)}-${Date.now()}`;
   const catSlug = slugify(data.categorySlug);
 
@@ -84,29 +126,7 @@ export async function createArticleAction(data: PublicationFormData) {
       categoryId: category.id,
       publishedAt: data.publishedAt ? new Date(data.publishedAt) : null,
       translations: {
-        create: [
-          {
-            language: "fr",
-            title: data.title,
-            content: data.content,
-            excerpt: data.shortDescription,
-            status: data.status,
-          },
-          {
-            language: "en",
-            title: data.title,
-            content: data.content,
-            excerpt: data.shortDescription,
-            status: data.status,
-          },
-          {
-            language: "sw",
-            title: data.title,
-            content: data.content,
-            excerpt: data.shortDescription,
-            status: data.status,
-          },
-        ],
+        create: ARTICLE_LANGS.map((language) => ({ language, ...texts[language], status: data.status })),
       },
     },
   });
@@ -118,8 +138,13 @@ export async function createArticleAction(data: PublicationFormData) {
 // ─── Update Article ──────────────────────────────────────────────────────────
 export async function updateArticleAction(
   id: string,
-  data: PublicationFormData
-) {
+  input: PublicationFormData
+): Promise<PublicationResult> {
+  await requireRole(EDITOR_ROLES);
+  const data = publicationSchema.parse(input);
+  const blocked = refusal(data);
+  if (blocked) return { success: false, error: blocked };
+  const texts = toTexts(data);
   const catSlug = slugify(data.categorySlug);
   const category = await findOrCreateCategory(catSlug, data.categorySlug);
 
@@ -128,41 +153,31 @@ export async function updateArticleAction(
     data: {
       domain: data.type,
       published: data.status === ContentStatus.PUBLISHED,
-      mainImage: data.imageUrl ?? undefined,
-      videoUrl: data.pdfUrl ?? undefined,
+      mainImage: data.imageUrl ?? null,
+      videoUrl: data.pdfUrl ?? null,
       categoryId: category.id,
       // Champ vide : on revient a la date de creation comme date affichee.
       publishedAt: data.publishedAt ? new Date(data.publishedAt) : null,
     },
   });
 
-  // Upsert translations for each locale
-  for (const lang of ["fr", "en", "sw"]) {
+  // Chaque langue garde exactement ce que montre son onglet dans le formulaire.
+  for (const language of ARTICLE_LANGS) {
+    const fields = { ...texts[language], status: data.status };
     await db.articleTranslation.upsert({
-      where: { articleId_language: { articleId: id, language: lang } },
-      create: {
-        articleId: id,
-        language: lang,
-        title: data.title,
-        content: data.content,
-        excerpt: data.shortDescription,
-        status: data.status,
-      },
-      update: {
-        title: data.title,
-        content: data.content,
-        excerpt: data.shortDescription,
-        status: data.status,
-      },
+      where: { articleId_language: { articleId: id, language } },
+      create: { articleId: id, language, ...fields },
+      update: fields,
     });
   }
 
   revalidatePath("/", "layout");
-  return { success: true };
+  return { success: true, id };
 }
 
 // ─── Delete Article ──────────────────────────────────────────────────────────
 export async function deleteArticleAction(id: string) {
+  await requireRole(EDITOR_ROLES);
   await db.article.delete({ where: { id } });
   revalidatePath("/", "layout");
   return { success: true };

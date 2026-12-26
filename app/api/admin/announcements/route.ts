@@ -1,10 +1,11 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/db";
 import { auth } from "@/lib/auth";
+import { hasRole, EDITOR_ROLES } from "@/lib/authz";
 
 export async function GET() {
   const session = await auth();
-  if (!session) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  if (!hasRole(session, EDITOR_ROLES)) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
 
   try {
     const announcements = await prisma.announcement.findMany({
@@ -18,7 +19,7 @@ export async function GET() {
 
 export async function POST(req: Request) {
   const session = await auth();
-  if (!session) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  if (!hasRole(session, EDITOR_ROLES)) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
 
   try {
     const { content, isActive } = await req.json();
@@ -50,7 +51,7 @@ export async function POST(req: Request) {
 
 export async function PATCH(req: Request) {
   const session = await auth();
-  if (!session) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  if (!hasRole(session, EDITOR_ROLES)) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
 
   try {
     const { id, isActive } = await req.json();
@@ -74,7 +75,7 @@ export async function PATCH(req: Request) {
 
 export async function DELETE(req: Request) {
   const session = await auth();
-  if (!session) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  if (!hasRole(session, EDITOR_ROLES)) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
 
   try {
     const { searchParams } = new URL(req.url);

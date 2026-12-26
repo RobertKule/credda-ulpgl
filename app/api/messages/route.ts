@@ -3,11 +3,12 @@ import { NextRequest, NextResponse } from "next/server";
 import { db } from "@/lib/db";
 import { safeQuery } from "@/lib/db-safe";
 import { auth } from "@/lib/auth";
+import { hasRole, ADMIN_ROLES } from "@/lib/authz";
 
 export async function GET(req: NextRequest) {
   try {
     const session = await auth();
-    if (!session) {
+    if (!hasRole(session, ADMIN_ROLES)) {
       return NextResponse.json({ error: "Non autorisé" }, { status: 401 });
     }
 

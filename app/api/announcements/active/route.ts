@@ -4,7 +4,11 @@ import { prisma } from "@/lib/db";
 export async function GET() {
   try {
     const announcements = await prisma.announcement.findMany({
-      where: { isActive: true },
+      where: {
+        isActive: true,
+        status: 'ACTIVE',
+        OR: [{ expiresAt: null }, { expiresAt: { gt: new Date() } }],
+      },
       orderBy: { createdAt: 'desc' },
       take: 5
     });

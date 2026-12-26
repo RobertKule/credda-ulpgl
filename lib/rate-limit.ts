@@ -1,24 +1,31 @@
-// lib/rate-limit.ts
+// Compteurs en mémoire : propres à chaque instance du serveur. C'est un frein
+// contre les abus simples, pas une protection absolue sur un hébergement réparti.
 const cache = new Map<string, { count: number; expires: number }>();
+const MAX_KEYS = 5000;
 
-export async function rateLimit(email: string) {
+export async function rateLimit(key: string, max = 5, windowMs = 15 * 60 * 1000) {
   const now = Date.now();
-  const entry = cache.get(email);
+  const entry = cache.get(key);
 
   if (!entry || now > entry.expires) {
-    // Premier essai ou expiré
-    cache.set(email, { count: 1, expires: now + 1000 * 60 * 15 });
+    if (cache.size >= MAX_KEYS) {
+      for (const [k, v] of cache) if (now > v.expires) cache.delete(k);
+    }
+    cache.set(key, { count: 1, expires: now + windowMs });
     return { success: true };
   }
 
-  if (entry.count >= 5) {
-    return { success: false };
-  }
+  if (entry.count >= max) return { success: false };
 
   entry.count += 1;
   return { success: true };
 }
 
-export function resetRateLimit(email: string) {
-  cache.delete(email);
+export function resetRateLimit(key: string) {
+  cache.delete(key);
+}
+
+/** Adresse du visiteur, telle que transmise par l'hébergeur. */
+export function clientIp(headers: Headers): string {
+  return headers.get("x-forwarded-for")?.split(",")[0].trim() || headers.get("x-real-ip") || "inconnue";
 }
