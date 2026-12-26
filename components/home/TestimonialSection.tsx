@@ -1,7 +1,7 @@
 "use client";
 
 import { useLayoutEffect, useRef, useState } from "react";
-import Image from "next/image";
+import SafeImage from "@/components/ui/SafeImage";
 import { useInView } from "framer-motion";
 import { Pause, Play } from "lucide-react";
 import { useTranslations } from "next-intl";
@@ -114,7 +114,7 @@ export default function TestimonialSection({ testimonials = [] }: { testimonials
       <div aria-hidden className="absolute inset-0 -z-20">
         {list.map((item, i) => (
           <div key={item.name} className={`absolute inset-0 transition-opacity duration-[1400ms] motion-reduce:transition-none ${i === active ? "opacity-100" : "opacity-0"}`}>
-            <Image src={item.image} alt="" fill sizes="96px" className="scale-125 object-cover blur-2xl" />
+            <SafeImage src={item.image} alt="" fill sizes="96px" className="scale-125 object-cover blur-2xl" />
           </div>
         ))}
         <div className="absolute inset-0 bg-[#07150C]/55" />
@@ -130,7 +130,7 @@ export default function TestimonialSection({ testimonials = [] }: { testimonials
             data-temoin="visage"
             className={`absolute inset-0 overflow-hidden ${i === active ? "opacity-100" : "opacity-0"}`}
           >
-            <Image src={item.image} alt="" fill sizes={FACE} className="scale-[1.06] object-cover object-top" />
+            <SafeImage src={item.image} alt="" fill sizes={FACE} className="scale-[1.06] object-cover object-top" />
           </div>
         ))}
       </div>
@@ -140,7 +140,7 @@ export default function TestimonialSection({ testimonials = [] }: { testimonials
       {!reduce &&
         list.map((item) => (
           <div key={item.name} aria-hidden data-temoin="vol" className="temoin-place pointer-events-none absolute origin-top-left overflow-hidden opacity-0">
-            <Image src={item.image} alt="" fill sizes={FACE} className="scale-[1.06] object-cover object-top" />
+            <SafeImage src={item.image} alt="" fill sizes={FACE} className="scale-[1.06] object-cover object-top" />
           </div>
         ))}
 
@@ -203,7 +203,7 @@ export default function TestimonialSection({ testimonials = [] }: { testimonials
                 <span className="absolute inset-0">
                   {/* Les photos sont toutes prêtes : la vignette change de personne sans clignoter. */}
                   {list.map((item, k) => (
-                    <Image key={item.name} src={item.image} alt="" fill sizes="(max-width: 1024px) 45vw, 12vw" className={`scale-[1.06] object-cover object-top transition-transform duration-700 group-hover:scale-[1.13] ${k === i ? "" : "opacity-0"}`} />
+                    <SafeImage key={item.name} src={item.image} alt="" fill sizes="(max-width: 1024px) 45vw, 12vw" className={`scale-[1.06] object-cover object-top transition-transform duration-700 group-hover:scale-[1.13] ${k === i ? "" : "opacity-0"}`} />
                   ))}
                   <span className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/25 to-transparent" />
                   <span className="absolute inset-x-3 bottom-3.5 text-sm font-semibold leading-tight">{list[i].name}</span>
