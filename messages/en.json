@@ -1962,53 +1962,57 @@
     }
   },
   "AnnouncementsPage": {
-    "badge": "Communications",
     "title": "Announcements & Alerts",
-    "subtitle": "Stay informed of CREDDA's latest institutional news.",
-    "empty": "No announcement published yet.",
-    "emptyHint": "Institutional communications will appear here once published.",
-    "active": "Active",
-    "archived": "Archived",
-    "expired": "Ended",
-    "priorityINFO": "Information",
-    "priorityWARNING": "Important",
-    "priorityCRITICAL": "Urgent",
-    "publishedOn": "Published on",
-    "expiresOn": "Until",
-    "hero": {
-      "title": "Every announcement has <em>its date</em>.",
-      "subtitle": "Calls, trainings, notices to researchers: follow the CREDDA calendar and never miss a deadline again.",
-      "cta": "Browse announcements",
-      "live": "{count, plural, =0 {None ongoing} one {# ongoing announcement} other {# ongoing announcements}}",
-      "ended": "{count, plural, =0 {None ended} one {# ended} other {# ended}}",
-      "scroll": "Keep exploring"
-    },
+    "subtitle": "Calls, training courses and notices from CREDDA, sorted by date. The nearest comes first.",
+    "empty": "No announcements at the moment.",
+    "emptyHint": "CREDDA’s calls, training courses and notices will appear here, on their date.",
     "filters": {
       "all": "All",
       "live": "Ongoing",
-      "ended": "Ended"
+      "ended": "Ended",
+      "label": "Filter announcements"
     },
-    "calendar": {
-      "label": "Announcements calendar",
-      "today": "Today",
-      "deadline": "Deadline",
-      "published": "Published",
-      "period": "Validity period"
+    "heading": "Every announcement has its date.",
+    "today": "Today",
+    "weekdays": "M T W T F S S",
+    "emptyPublications": "Read the publications",
+    "emptyContact": "Write to us",
+    "noneLive": "No ongoing announcements.",
+    "noneEnded": "No past announcements.",
+    "untitled": "Announcement of {date}",
+    "more": "Read more",
+    "less": "Show less",
+    "copy": "Copy link",
+    "copied": "Link copied",
+    "level": {
+      "INFO": "Information",
+      "WARNING": "Important",
+      "CRITICAL": "Urgent"
     },
-    "countdown": {
-      "today": "Ends today",
-      "tomorrow": "Ends tomorrow",
-      "in": "Ends in {count} days",
-      "ago": "{count, plural, one {Ended # day ago} other {Ended # days ago}}",
-      "permanent": "No deadline",
+    "date": {
+      "next": "Next date",
+      "until": "Until",
+      "published": "Published on",
+      "ended": "Ended on"
+    },
+    "count": {
+      "today": "It’s today",
+      "tomorrow": "It’s tomorrow",
+      "in": "In {count} days",
+      "still": "{count, plural, one {# day left} other {# days left}}",
+      "ago": "{count, plural, one {# day ago} other {# days ago}}",
+      "none": "No end date",
       "archived": "Archived",
-      "published": "Published today"
+      "last": "Last day"
     },
-    "card": {
-      "readMore": "Read more",
-      "readLess": "Show less",
-      "deadlineOn": "Deadline",
-      "publishedAt": "Published on"
+    "meta": {
+      "published": "published on {date}",
+      "online": "Announcement online until {date}."
+    },
+    "months": {
+      "title": "The next twelve months",
+      "text": "A filled day is the date of an announcement. Tap it to read more.",
+      "textEmpty": "Announcement dates will be marked here."
     }
   },
   "CliniqueRequest": {
@@ -2167,5 +2171,21 @@
     "x": "Share on X",
     "telegram": "Share on Telegram",
     "email": "Share by email"
+  },
+  "AnnouncementBell": {
+    "open": "See announcements",
+    "title": "CREDDA announcements",
+    "count": "{count, plural, one {# current announcement} other {# current announcements}}",
+    "close": "Close",
+    "goTo": "Announcement {number}",
+    "read": "Read on the announcements page",
+    "previous": "Previous",
+    "next": "Next",
+    "done": "Got it",
+    "level": {
+      "INFO": "Information",
+      "WARNING": "Notice",
+      "URGENT": "Urgent"
+    }
   }
 }

@@ -1932,53 +1932,57 @@
     }
   },
   "AnnouncementsPage": {
-    "badge": "Communications",
     "title": "Annonces & Alertes",
-    "subtitle": "Restez informés des dernières actualités institutionnelles du CREDDA.",
-    "empty": "Aucune annonce publiée pour le moment.",
-    "emptyHint": "Les communications institutionnelles apparaîtront ici dès leur publication.",
-    "active": "En cours",
-    "archived": "Archivée",
-    "expired": "Terminée",
-    "priorityINFO": "Information",
-    "priorityWARNING": "Important",
-    "priorityCRITICAL": "Urgent",
-    "publishedOn": "Publiée le",
-    "expiresOn": "Jusqu'au",
-    "hero": {
-      "title": "Chaque annonce a <em>sa date</em>.",
-      "subtitle": "Appels, formations, avis aux chercheurs : suivez le calendrier du CREDDA et ne manquez plus une échéance.",
-      "cta": "Parcourir les annonces",
-      "live": "{count, plural, =0 {Aucune en cours} one {# annonce en cours} other {# annonces en cours}}",
-      "ended": "{count, plural, =0 {Aucune terminée} one {# terminée} other {# terminées}}",
-      "scroll": "Découvrir la suite"
-    },
+    "subtitle": "Appels, formations et avis du CREDDA, classés par date. La plus proche vient en premier.",
+    "empty": "Aucune annonce pour le moment.",
+    "emptyHint": "Les appels, les formations et les avis du CREDDA s’afficheront ici, à leur date.",
     "filters": {
       "all": "Toutes",
       "live": "En cours",
-      "ended": "Terminées"
+      "ended": "Terminées",
+      "label": "Filtrer les annonces"
     },
-    "calendar": {
-      "label": "Calendrier des annonces",
-      "today": "Aujourd'hui",
-      "deadline": "Échéance",
-      "published": "Publication",
-      "period": "Période de validité"
+    "heading": "Chaque annonce a sa date.",
+    "today": "Aujourd’hui",
+    "weekdays": "L M M J V S D",
+    "emptyPublications": "Lire les publications",
+    "emptyContact": "Nous écrire",
+    "noneLive": "Aucune annonce en cours.",
+    "noneEnded": "Aucune annonce terminée.",
+    "untitled": "Annonce du {date}",
+    "more": "Lire la suite",
+    "less": "Réduire",
+    "copy": "Copier le lien",
+    "copied": "Lien copié",
+    "level": {
+      "INFO": "Information",
+      "WARNING": "Important",
+      "CRITICAL": "Urgent"
     },
-    "countdown": {
-      "today": "Se termine aujourd'hui",
-      "tomorrow": "Se termine demain",
-      "in": "Se termine dans {count} jours",
-      "ago": "{count, plural, one {Terminée depuis # jour} other {Terminée depuis # jours}}",
-      "permanent": "Sans date limite",
+    "date": {
+      "next": "Prochaine date",
+      "until": "Jusqu’au",
+      "published": "Publiée le",
+      "ended": "Terminée le"
+    },
+    "count": {
+      "today": "C’est aujourd’hui",
+      "tomorrow": "C’est demain",
+      "in": "Dans {count} jours",
+      "still": "{count, plural, one {Encore # jour} other {Encore # jours}}",
+      "ago": "{count, plural, one {Il y a # jour} other {Il y a # jours}}",
+      "none": "Sans date de fin",
       "archived": "Archivée",
-      "published": "Publiée aujourd'hui"
+      "last": "Dernier jour"
     },
-    "card": {
-      "readMore": "Lire la suite",
-      "readLess": "Réduire",
-      "deadlineOn": "Échéance le",
-      "publishedAt": "Publiée le"
+    "meta": {
+      "published": "publiée le {date}",
+      "online": "Annonce en ligne jusqu’au {date}."
+    },
+    "months": {
+      "title": "Les douze prochains mois",
+      "text": "Un jour plein est la date d’une annonce. Touchez-le pour la lire.",
+      "textEmpty": "Les dates des annonces seront marquées ici."
     }
   },
   "CliniqueRequest": {
@@ -2137,5 +2141,21 @@
     "x": "Partager sur X",
     "telegram": "Partager sur Telegram",
     "email": "Partager par courriel"
+  },
+  "AnnouncementBell": {
+    "open": "Voir les annonces",
+    "title": "Annonces du CREDDA",
+    "count": "{count, plural, one {# annonce en cours} other {# annonces en cours}}",
+    "close": "Fermer",
+    "goTo": "Annonce {number}",
+    "read": "Lire sur la page des annonces",
+    "previous": "Précédente",
+    "next": "Suivante",
+    "done": "Compris",
+    "level": {
+      "INFO": "Information",
+      "WARNING": "Avertissement",
+      "URGENT": "Urgent"
+    }
   }
 }

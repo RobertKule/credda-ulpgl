@@ -1960,53 +1960,57 @@
     }
   },
   "AnnouncementsPage": {
-    "badge": "Mawasiliano",
     "title": "Matangazo na Tahadhari",
-    "subtitle": "Pata habari za hivi punde za kitaasisi za CREDDA.",
-    "empty": "Hakuna tangazo lililochapishwa bado.",
-    "emptyHint": "Mawasiliano ya kitaasisi yataonekana hapa yakishachapishwa.",
-    "active": "Inaendelea",
-    "archived": "Imehifadhiwa",
-    "expired": "Limeisha",
-    "priorityINFO": "Taarifa",
-    "priorityWARNING": "Muhimu",
-    "priorityCRITICAL": "Dharura",
-    "publishedOn": "Ilichapishwa",
-    "expiresOn": "Hadi",
-    "hero": {
-      "title": "Kila tangazo lina <em>tarehe yake</em>.",
-      "subtitle": "Wito, mafunzo, taarifa kwa watafiti: fuata kalenda ya CREDDA ili usikose tena tarehe ya mwisho.",
-      "cta": "Vinjari matangazo",
-      "live": "{count, plural, =0 {Hakuna linaloendelea} one {Tangazo # linaloendelea} other {Matangazo # yanayoendelea}}",
-      "ended": "{count, plural, =0 {Hakuna lililoisha} one {# limeisha} other {# yameisha}}",
-      "scroll": "Endelea kuchunguza"
-    },
+    "subtitle": "Wito, mafunzo na taarifa za CREDDA, kwa mpangilio wa tarehe. Iliyo karibu zaidi huja kwanza.",
+    "empty": "Hakuna tangazo kwa sasa.",
+    "emptyHint": "Wito, mafunzo na taarifa za CREDDA zitaonekana hapa, kwa tarehe zake.",
     "filters": {
       "all": "Yote",
       "live": "Yanayoendelea",
-      "ended": "Yaliyoisha"
+      "ended": "Yaliyoisha",
+      "label": "Chuja matangazo"
     },
-    "calendar": {
-      "label": "Kalenda ya matangazo",
-      "today": "Leo",
-      "deadline": "Tarehe ya mwisho",
-      "published": "Kuchapishwa",
-      "period": "Kipindi cha uhalali"
+    "heading": "Kila tangazo lina tarehe yake.",
+    "today": "Leo",
+    "weekdays": "J3 J4 J5 Al Ij J1 J2",
+    "emptyPublications": "Soma machapisho",
+    "emptyContact": "Tuandikie",
+    "noneLive": "Hakuna tangazo linaloendelea.",
+    "noneEnded": "Hakuna tangazo lililoisha.",
+    "untitled": "Tangazo la {date}",
+    "more": "Soma zaidi",
+    "less": "Punguza",
+    "copy": "Nakili kiungo",
+    "copied": "Kiungo kimenakiliwa",
+    "level": {
+      "INFO": "Taarifa",
+      "WARNING": "Muhimu",
+      "CRITICAL": "Dharura"
     },
-    "countdown": {
-      "today": "Linaisha leo",
-      "tomorrow": "Linaisha kesho",
-      "in": "Linaisha baada ya siku {count}",
-      "ago": "Limeisha siku {count} zilizopita",
-      "permanent": "Halina tarehe ya mwisho",
+    "date": {
+      "next": "Tarehe ijayo",
+      "until": "Hadi",
+      "published": "Limechapishwa",
+      "ended": "Liliisha"
+    },
+    "count": {
+      "today": "Ni leo",
+      "tomorrow": "Ni kesho",
+      "in": "Baada ya siku {count}",
+      "still": "{count, plural, one {Imebaki siku #} other {Zimebaki siku #}}",
+      "ago": "Siku {count} zilizopita",
+      "none": "Halina tarehe ya mwisho",
       "archived": "Limehifadhiwa",
-      "published": "Limechapishwa leo"
+      "last": "Siku ya mwisho"
     },
-    "card": {
-      "readMore": "Soma zaidi",
-      "readLess": "Punguza",
-      "deadlineOn": "Tarehe ya mwisho",
-      "publishedAt": "Limechapishwa tarehe"
+    "meta": {
+      "published": "limechapishwa {date}",
+      "online": "Tangazo litabaki mtandaoni hadi {date}."
+    },
+    "months": {
+      "title": "Miezi kumi na miwili ijayo",
+      "text": "Siku iliyojazwa ni tarehe ya tangazo. Iguse ili ulisome.",
+      "textEmpty": "Tarehe za matangazo zitawekwa hapa."
     }
   },
   "CliniqueRequest": {
@@ -2165,5 +2169,21 @@
     "x": "Shiriki kwa X",
     "telegram": "Shiriki kwa Telegram",
     "email": "Shiriki kwa barua pepe"
+  },
+  "AnnouncementBell": {
+    "open": "Tazama matangazo",
+    "title": "Matangazo ya CREDDA",
+    "count": "{count, plural, one {Tangazo #} other {Matangazo #}}",
+    "close": "Funga",
+    "goTo": "Tangazo {number}",
+    "read": "Soma kwenye ukurasa wa matangazo",
+    "previous": "Lililotangulia",
+    "next": "Linalofuata",
+    "done": "Nimeelewa",
+    "level": {
+      "INFO": "Taarifa",
+      "WARNING": "Tahadhari",
+      "URGENT": "Dharura"
+    }
   }
 }

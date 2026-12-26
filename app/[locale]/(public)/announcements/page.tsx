@@ -1,8 +1,8 @@
-// app/[locale]/announcements/page.tsx
 import type { Metadata } from "next";
 import { sql } from "@/lib/db";
 import { getTranslations } from "next-intl/server";
-import AnnouncementsExperience, { type AnnouncementItem } from "@/components/announcements/AnnouncementsExperience";
+import AnnouncementsView from "@/components/announcements/AnnouncementsView";
+import type { AnnouncementItem } from "@/components/announcements/calendar";
 
 export const dynamic = "force-dynamic";
 
@@ -71,8 +71,6 @@ export default async function AnnouncementsPage({
     return [];
   })) as AnnouncementRow[];
 
-  // Le tri « par échéance » et les états (en cours, sans date limite, terminée)
-  // sont calculés côté client, dans le fuseau du centre.
   const items: AnnouncementItem[] = announcements
     .filter((a) => a.translations?.[0]?.content)
     .map((a) => ({
@@ -85,9 +83,5 @@ export default async function AnnouncementsPage({
       isActive: a.isActive,
     }));
 
-  return (
-    <main className="min-h-screen bg-background">
-      <AnnouncementsExperience items={items} now={new Date().toISOString()} />
-    </main>
-  );
+  return <AnnouncementsView items={items} now={new Date().toISOString()} locale={locale} />;
 }
