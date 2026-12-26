@@ -909,63 +909,49 @@
     }
   },
   "TeamPage": {
-    "header": {
-      "badge": "Baraza la Kiakademia",
-      "title": "Watafiti wetu <span>&</span> Wataalamu.",
-      "description": "Timu ya taaluma mbalimbali iliyojitolea kwa uzalishaji wa maarifa muhimu na ubora wa kisayansi barani Afrika."
-    },
     "empty": {
-      "title": "Saraka inasasishwa",
-      "description": "Saraka ya watafiti wetu kwa sasa inasasishwa. Tafadhali rudi hivi karibuni."
-    },
-    "contact": {
-      "email": "Wasiliana kwa email",
-      "linkedin": "Wasifu wa LinkedIn"
+      "title": "Picha za timu zinakuja hivi karibuni.",
+      "text": "Tunasasisha ukurasa wa timu. Kwa sasa, tuandikie au tupigie simu."
     },
     "detail": {
-      "backToTeam": "Rudi kwenye timu",
-      "contactTitle": "Maelezo ya Mawasiliano",
-      "expertiseTitle": "Maeneo ya Utaalamu",
-      "biographyTitle": "Wasifu na Kazi",
-      "education": "Elimu ya kitaaluma",
-      "researchAxes": "Nyanja za utafiti",
-      "moreTeam": "Ona timu nzima"
-    },
-    "stats": {
-      "members": "{count, plural, one {mwanachama #} other {wanachama #}}"
-    },
-    "hero": {
-      "cta": "Kutana na timu",
-      "prev": "Picha iliyotangulia",
-      "next": "Picha inayofuata",
-      "slides": [
-        {
-          "kicker": "Baraza la kitaaluma",
-          "title": "<span>Watafiti</span> na wataalamu wetu.",
-          "desc": "Timu ya taaluma mbalimbali iliyojitolea kuzalisha maarifa ya kina na ubora wa kisayansi barani Afrika."
-        },
-        {
-          "kicker": "Njia zinazokutana",
-          "title": "Sheria, mazingira, <span>demokrasia</span>.",
-          "desc": "Wanasheria, watafiti na watendaji waliokusanyika kwa ajenda moja: kutumikia haki na maendeleo endelevu."
-        },
-        {
-          "kicker": "Uwandani",
-          "title": "Timu <span>iliyo karibu</span> na jamii.",
-          "desc": "Kuanzia chuo cha ULPGL hadi jamii za mitaa, kila mmoja analeta utaalamu wake kwenye utafiti na kliniki ya kisheria."
-        }
-      ]
+      "back": "Timu nzima",
+      "write": "Mwandikie",
+      "writeWhatsapp": "Mwandikie kwenye WhatsApp",
+      "opensWhatsapp": "Hufungua mazungumzo",
+      "viaCentre": "Kupitia fomu ya CREDDA",
+      "about": "Utambulisho",
+      "career": "Elimu na kazi",
+      "research": "Nyanja za utafiti",
+      "fields": "Maeneo ya utaalamu",
+      "noText": "Maelezo ya mtu huyu bado hayajawekwa mtandaoni.",
+      "others": "Nyuso nyingine",
+      "all": "Ona timu nzima"
     },
     "search": {
       "label": "Tafuta kwenye timu",
-      "placeholder": "Tafuta jina, wadhifa…",
+      "placeholder": "Jina au wadhifa",
       "clear": "Futa utafutaji",
-      "results": "{count, plural, =0 {Hakuna matokeo} one {Mwanachama #} other {Wanachama #}}",
-      "none": "Hakuna mwanachama anayelingana na “{query}”."
+      "results": "{count, plural, =0 {Hakuna matokeo} one {Mtu #} other {Watu #}}",
+      "none": "Hakuna mtu anayelingana na “{query}”."
     },
-    "card": {
-      "view": "Tazama wasifu",
-      "featured": "Mashuhuri"
+    "title": "Timu ya CREDDA",
+    "intro": "Chagua jina ili kumfahamu mtu huyo, historia yake na jinsi ya kumwandikia.",
+    "links": {
+      "email": "Barua pepe",
+      "website": "Tovuti"
+    },
+    "secretariat": {
+      "title": "Hujui umwandikie nani?",
+      "text": "Iandikie ofisi ya CREDDA mjini Goma na utueleze ombi lako linahusu nini.",
+      "form": "Fomu ya mawasiliano"
+    },
+    "photos": {
+      "groupAlt": "Kundi kubwa la vijana wenye tabasamu wamekusanyika chini ya miti pamoja na CREDDA",
+      "dialogueAlt": "Watu sita wameketi kwenye benchi la mbao chini ya miti wakati wa mdahalo wa vyuo vikuu wa CREDDA"
+    },
+    "meta": {
+      "notFound": "Mtu hajapatikana | CREDDA",
+      "description": "{name}, mwanachama wa timu ya CREDDA mjini Goma: wadhifa, historia, utaalamu na mawasiliano."
     }
   },
   "SearchPage": {

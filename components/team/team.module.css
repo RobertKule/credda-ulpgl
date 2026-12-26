@@ -1,0 +1,64 @@
+/* Le mur : chaque portrait a la taille du mur, réduit à sa case. */
+.tile {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  transform-origin: 0 0;
+  transform: translate(var(--x), var(--y)) scale(var(--s));
+  transition: transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.tile[data-state="open"] {
+  z-index: 20;
+}
+/* Celui qui se referme passe encore au-dessus de ses voisins. */
+.tile[data-state="closing"] {
+  z-index: 10;
+}
+.face {
+  position: absolute;
+  inset: 0;
+  transition: opacity 0.35s ease;
+}
+.tile[data-dim="1"] .face {
+  opacity: 0.38;
+}
+.tile[data-dim="2"] .face {
+  opacity: 0.1;
+}
+
+/* À l'arrivée, le premier visage occupe le mur, puis rejoint sa place. */
+@keyframes settle {
+  from {
+    transform: none;
+    z-index: 20;
+  }
+  to {
+    z-index: 20;
+  }
+}
+.first {
+  animation: settle 1.3s cubic-bezier(0.65, 0, 0.35, 1) 0.45s backwards;
+}
+
+.name {
+  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1), color 0.25s ease;
+}
+
+/* Biographies : le texte courant, plus soutenu que dans les articles. */
+.text :global(.article-body) {
+  font-weight: 400;
+}
+.text :global(.article-body) :is(p, ul, ol) {
+  color: color-mix(in srgb, var(--foreground) 82%, transparent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tile,
+  .face,
+  .name {
+    transition: none;
+  }
+  .first {
+    animation: none;
+  }
+}

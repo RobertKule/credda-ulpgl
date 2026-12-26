@@ -666,63 +666,49 @@
     }
   },
   "TeamPage": {
-    "header": {
-      "badge": "Conseil Académique",
-      "title": "Nos <span>Chercheurs</span> & Experts.",
-      "description": "Une équipe pluridisciplinaire engagée pour la production de savoir critique et l'excellence scientifique en Afrique."
-    },
     "empty": {
-      "title": "Annuaire en cours de mise à jour",
-      "description": "L'annuaire de nos chercheurs est actuellement en cours d'actualisation. Veuillez revenir bientôt."
-    },
-    "contact": {
-      "email": "Contacter par email",
-      "linkedin": "Profil LinkedIn"
+      "title": "Les portraits arrivent bientôt.",
+      "text": "Nous mettons à jour la présentation de l’équipe. En attendant, écrivez-nous ou appelez-nous."
     },
     "detail": {
-      "backToTeam": "Retour à l'équipe",
-      "contactTitle": "Coordonnées de Contact",
-      "expertiseTitle": "Domaines d'Expertise",
-      "biographyTitle": "Biographie & Parcours",
-      "education": "Formation académique",
-      "researchAxes": "Axes de recherche",
-      "moreTeam": "Voir toute l'équipe"
-    },
-    "stats": {
-      "members": "{count, plural, one {# membre} other {# membres}}"
-    },
-    "hero": {
-      "cta": "Rencontrer l'équipe",
-      "prev": "Image précédente",
-      "next": "Image suivante",
-      "slides": [
-        {
-          "kicker": "Le conseil académique",
-          "title": "Nos <span>chercheurs</span> & experts.",
-          "desc": "Une équipe pluridisciplinaire engagée pour la production de savoir critique et l'excellence scientifique en Afrique."
-        },
-        {
-          "kicker": "Des parcours croisés",
-          "title": "Droit, environnement, <span>démocratie</span>.",
-          "desc": "Juristes, chercheurs et praticiens réunis autour d'un même agenda : servir la justice et le développement durable."
-        },
-        {
-          "kicker": "Sur le terrain",
-          "title": "Une équipe <span>au plus près</span> des communautés.",
-          "desc": "Du campus de l'ULPGL aux communautés locales, chacun apporte son expertise à la recherche et à la clinique juridique."
-        }
-      ]
+      "back": "Toute l’équipe",
+      "write": "Lui écrire",
+      "writeWhatsapp": "Lui écrire sur WhatsApp",
+      "opensWhatsapp": "Ouvre une conversation",
+      "viaCentre": "Par le formulaire du CREDDA",
+      "about": "Présentation",
+      "career": "Parcours",
+      "research": "Axes de recherche",
+      "fields": "Domaines",
+      "noText": "La présentation de cette personne n’est pas encore en ligne.",
+      "others": "Les autres visages",
+      "all": "Voir toute l’équipe"
     },
     "search": {
-      "label": "Rechercher dans l'équipe",
-      "placeholder": "Rechercher un nom, une fonction…",
+      "label": "Rechercher dans l’équipe",
+      "placeholder": "Un nom, une fonction",
       "clear": "Effacer la recherche",
-      "results": "{count, plural, =0 {Aucun résultat} one {# membre} other {# membres}}",
-      "none": "Aucun membre ne correspond à « {query} »."
+      "results": "{count, plural, =0 {Aucun résultat} one {# personne} other {# personnes}}",
+      "none": "Personne ne correspond à « {query} »."
     },
-    "card": {
-      "view": "Voir le profil",
-      "featured": "À la une"
+    "title": "L’équipe du CREDDA",
+    "intro": "Choisissez un nom pour découvrir la personne, son parcours et comment lui écrire.",
+    "links": {
+      "email": "E-mail",
+      "website": "Site web"
+    },
+    "secretariat": {
+      "title": "Vous ne savez pas à qui écrire ?",
+      "text": "Écrivez au secrétariat du CREDDA, à Goma, et dites-nous le sujet de votre demande.",
+      "form": "Formulaire de contact"
+    },
+    "photos": {
+      "groupAlt": "Grand groupe de jeunes gens souriants, réunis sous les arbres autour du CREDDA",
+      "dialogueAlt": "Six personnes assises sur un banc de bois, sous les arbres, pendant le Dialogue interuniversitaire du CREDDA"
+    },
+    "meta": {
+      "notFound": "Personne introuvable | CREDDA",
+      "description": "{name}, membre de l’équipe du CREDDA à Goma : fonction, parcours, domaines et contact."
     }
   },
   "SearchPage": {

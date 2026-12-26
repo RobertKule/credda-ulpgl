@@ -43,7 +43,8 @@ export default function SafeImage({
       src={current}
       unoptimized={bypass || rest.unoptimized}
       onError={(e) => {
-        setStage((v) => (v < 2 ? v + 1 : v));
+        // Une image distante ne passe pas par l'optimiseur : redemander la même adresse ne sert à rien.
+        setStage((v) => (remote ? 2 : Math.min(v + 1, 2)));
         rest.onError?.(e);
       }}
     />

@@ -911,63 +911,49 @@
     }
   },
   "TeamPage": {
-    "header": {
-      "badge": "Academic Council",
-      "title": "Our <span>Researchers</span> & Experts.",
-      "description": "An interdisciplinary team committed to the production of critical knowledge and scientific excellence in Africa."
-    },
     "empty": {
-      "title": "Directory being updated",
-      "description": "Our researcher directory is currently being updated. Please return soon."
-    },
-    "contact": {
-      "email": "Contact by email",
-      "linkedin": "LinkedIn profile"
+      "title": "The portraits are coming soon.",
+      "text": "We are updating the team page. In the meantime, write to us or give us a call."
     },
     "detail": {
-      "backToTeam": "Back to Team",
-      "contactTitle": "Contact Coordinates",
-      "expertiseTitle": "Expertise Fields",
-      "biographyTitle": "Biography & Career",
-      "education": "Academic background",
-      "researchAxes": "Research areas",
-      "moreTeam": "See the whole team"
-    },
-    "stats": {
-      "members": "{count, plural, one {# member} other {# members}}"
-    },
-    "hero": {
-      "cta": "Meet the team",
-      "prev": "Previous image",
-      "next": "Next image",
-      "slides": [
-        {
-          "kicker": "The academic council",
-          "title": "Our <span>researchers</span> & experts.",
-          "desc": "A multidisciplinary team committed to producing critical knowledge and scientific excellence in Africa."
-        },
-        {
-          "kicker": "Crossing paths",
-          "title": "Law, environment, <span>democracy</span>.",
-          "desc": "Lawyers, researchers and practitioners united around one agenda: serving justice and sustainable development."
-        },
-        {
-          "kicker": "In the field",
-          "title": "A team <span>close to</span> communities.",
-          "desc": "From the ULPGL campus to local communities, everyone brings their expertise to research and the legal clinic."
-        }
-      ]
+      "back": "The whole team",
+      "write": "Write to them",
+      "writeWhatsapp": "Write on WhatsApp",
+      "opensWhatsapp": "Opens a conversation",
+      "viaCentre": "Through the CREDDA contact form",
+      "about": "About",
+      "career": "Background",
+      "research": "Research areas",
+      "fields": "Fields",
+      "noText": "This person’s profile is not online yet.",
+      "others": "The other faces",
+      "all": "See the whole team"
     },
     "search": {
       "label": "Search the team",
-      "placeholder": "Search a name, a role…",
+      "placeholder": "A name, a role",
       "clear": "Clear search",
-      "results": "{count, plural, =0 {No results} one {# member} other {# members}}",
-      "none": "No member matches “{query}”."
+      "results": "{count, plural, =0 {No results} one {# person} other {# people}}",
+      "none": "No one matches “{query}”."
     },
-    "card": {
-      "view": "View profile",
-      "featured": "Featured"
+    "title": "The CREDDA team",
+    "intro": "Choose a name to meet the person, see their background and find out how to write to them.",
+    "links": {
+      "email": "Email",
+      "website": "Website"
+    },
+    "secretariat": {
+      "title": "Not sure who to write to?",
+      "text": "Write to the CREDDA office in Goma and tell us what your request is about.",
+      "form": "Contact form"
+    },
+    "photos": {
+      "groupAlt": "A large group of smiling young people gathered under the trees with CREDDA",
+      "dialogueAlt": "Six people sitting on a wooden bench under the trees during CREDDA’s inter-university dialogue"
+    },
+    "meta": {
+      "notFound": "Person not found | CREDDA",
+      "description": "{name}, member of the CREDDA team in Goma: role, background, fields and contact."
     }
   },
   "SearchPage": {
