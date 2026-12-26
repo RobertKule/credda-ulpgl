@@ -957,157 +957,101 @@
     "label": "Neno, mada au jina"
   },
   "ContactPage": {
-    "header": {
-      "badge": "CREDDA · Mawasiliano ya Taasisi",
-      "title": "Wacha Tuanze <span>Mazungumzo</span>.",
-      "description": "CREDDA iko wazi kwa ushirikiano wa kitaaluma, mashauriano ya kisheria, ushirikiano wa kisayansi na mabadilishano ya taasisi. Tufanye majadiliano juu ya miradi yako."
-    },
-    "info": {
-      "title": "Taarifa za Haraka",
-      "items": {
-        "address": {
-          "title": "Anwani",
-          "value": "Campus Salomon, Avenue de la Corniche, Himbi, Goma"
-        },
-        "phone": {
-          "title": "Simu",
-          "value": "+243824174956"
-        },
-        "email": {
-          "title": "Barua pepe Rasmi",
-          "value": "creddaulpgl2006@gmail.com"
-        },
-        "hours": {
-          "title": "Saa za Kazi",
-          "value": "Jumatatu - Ijumaa: 08:30 - 16:30"
-        }
-      }
-    },
     "form": {
-      "title": "Fomu ya Mawasiliano",
-      "secure": "PROTOKALI SALAMA",
-      "fields": {
-        "name": {
-          "label": "Jina Kamili",
-          "placeholder": "Pr. / Dr. / Jina"
-        },
-        "email": {
-          "label": "Barua pepe ya Taasisi",
-          "placeholder": "anwani@taasisi.org"
-        },
-        "subject": {
-          "label": "Mada",
-          "placeholder": "Mfano: Pendekezo la ushirikiano"
-        },
-        "requestType": {
-          "label": "Aina ya Ombi",
-          "placeholder": "Chagua...",
-          "options": {
-            "collaboration": "Ushirikiano",
-            "research": "Utafiti",
-            "clinic": "Kliniki ya Kisheria",
-            "publication": "Uchapishaji",
-            "event": "Tukio",
-            "other": "Nyingine"
-          }
-        },
-        "message": {
-          "label": "Maelezo ya Ombi Lako",
-          "placeholder": "Eleza uhitaji wako..."
-        }
+      "submit": "Tuma barua",
+      "submitting": "Inatumwa…",
+      "to": "Kwa timu ya CREDDA",
+      "type": "Zungushia mada ya barua yako",
+      "types": {
+        "collaboration": "Ushirikiano",
+        "research": "Utafiti",
+        "publication": "Uchapishaji",
+        "event": "Tukio",
+        "clinic": "Ombi la kisheria",
+        "other": "Nyingine"
       },
-      "submit": "Tuma kwa CREDDA",
-      "submitting": "Inatuma...",
-      "success": {
-        "title": "Ujumbe Umetumwa.",
-        "description": "Ombi lako limewasilishwa. Tutajibu haraka iwezekanavyo.",
-        "button": "Ujumbe mpya"
-      }
+      "clinic": {
+        "title": "Ombi la kisheria hupitia Kliniki.",
+        "desc": "Kliniki ya Sheria ina fomu yake. Itumie kueleza hali yako, kisha timu itaipitia.",
+        "button": "Fungua fomu ya Kliniki"
+      },
+      "subject": "Kuhusu",
+      "subjectHint": "Mfano: pendekezo la ushirikiano",
+      "greeting": "Kwa timu ya CREDDA,",
+      "message": "Ujumbe wako",
+      "name": "Jina lako, kama sahihi",
+      "email": "Barua pepe yako, ili tukujibu",
+      "consent": "Taarifa hizi ni sahihi na ninakubali CREDDA inijibu."
     },
     "faq": {
-      "title": "Maswali <span>Yanayoulizwa Sana</span>",
-      "description": "Majibu ya maombi tunayopokea mara kwa mara.",
+      "title": "Kabla ya kuandika",
       "items": [
         {
-          "question": "Kituo kinashughulikia maombi ya aina gani?",
-          "answer": "Ushirikiano, miradi ya utafiti, mapendekezo ya uchapishaji, mialiko ya matukio na ombi lingine lolote la kitaasisi. Unachagua aina katika hatua ya kwanza ya fomu."
+          "question": "Ninaweza kuwauliza nini?",
+          "answer": "Ushirikiano, mradi wa utafiti, uchapishaji, mwaliko wa tukio, au swali lingine lolote kwa kituo."
         },
         {
-          "question": "Ninawezaje kuwasiliana na Kliniki ya Sheria?",
-          "answer": "Maombi ya kisheria yana fomu yake, kwenye ukurasa wa Kliniki ya Sheria. Imebuniwa kueleza hali na kuipitiwa na timu kabla ya msaada wowote."
+          "question": "Na ombi la kisheria?",
+          "answer": "Hupitia fomu ya Kliniki ya Sheria. Unaeleza hali yako na timu huipitia kabla ya msaada wowote.",
+          "link": "Nenda kwenye fomu ya Kliniki"
         },
         {
-          "question": "Jibu hutolewa baada ya muda gani?",
-          "answer": "Kila ujumbe hupelekwa kwa timu ya kituo, ambayo hujibu haraka iwezekanavyo wakati wa saa za kazi."
+          "question": "Nitajibiwa lini?",
+          "answer": "Haraka iwezekanavyo, wakati wa saa za kazi. Kila ujumbe hupelekwa kwa timu ya kituo."
         },
         {
-          "question": "Ninawezaje kupendekeza ushirikiano wa kitaaluma?",
-          "answer": "Chagua “Ushirikiano” kama aina ya ombi, kisha eleza taasisi yako, ushirikiano unaopendekezwa na matokeo yanayotarajiwa."
+          "question": "Ninawezaje kupendekeza ushirikiano?",
+          "answer": "Zungushia “Ushirikiano”, kisha tueleze taasisi yako, unachopendekeza na matokeo unayotarajia."
         }
       ]
     },
     "map": {
       "title": "Tupate",
-      "description": "Kituo chetu kiko mjini Goma, kwenye Campus Salomon ya ULPGL, kando ya Ziwa Kivu."
-    },
-    "cta": {
-      "title": "Wacha tujenge utafiti ambao utabadilisha <span>jamii</span>.",
-      "button": "Andikia CREDDA"
-    },
-    "hero": {
-      "cta": "Andikia CREDDA",
-      "ctaSecondary": "Tupate",
-      "prev": "Picha iliyotangulia",
-      "next": "Picha inayofuata",
-      "slides": [
-        {
-          "kicker": "Mawasiliano rasmi",
-          "title": "Wacha tuanze <span>mazungumzo</span>.",
-          "desc": "CREDDA iko wazi kwa ushirikiano wa kitaaluma, ushirikiano wa kisayansi na mabadilishano ya kitaasisi. Tujadili miradi yenu."
-        },
-        {
-          "kicker": "Kutoka ofisini hadi uwandani",
-          "title": "Timu <span>inayosikiliza</span>, kutoka Goma hadi Bonde la Kongo.",
-          "desc": "Washirika, watafiti, wanafunzi, jamii: tuandikieni, tunajibu wakati wa saa za kazi."
-        }
-      ]
-    },
-    "wizard": {
-      "subtitle": "Hatua chache rahisi za kutuandikia.",
-      "tabs": [
-        "Aina ya ombi",
-        "Mawasiliano",
-        "Ujumbe",
-        "Uhakiki",
-        "Uthibitisho"
+      "description": "Kituo kiko Goma, kwenye Campus Salomon ya ULPGL, kando ya Ziwa Kivu.",
+      "lines": [
+        "Campus Salomon",
+        "Avenue de la Corniche",
+        "Himbi, Goma"
       ],
-      "typeTitle": "Ombi lako linahusu nini?",
-      "typeHint": "Chagua kategoria inayofaa zaidi.",
-      "clinic": {
-        "title": "Ombi la kisheria?",
-        "desc": "Kliniki ya Sheria ina fomu yake, iliyobuniwa kueleza hali na kuipitiwa na timu.",
-        "button": "Fungua fomu ya Kliniki"
-      },
-      "contactTitle": "Taarifa zako za mawasiliano",
-      "messageTitle": "Ujumbe wako",
-      "continue": "Endelea",
-      "back": "Rudi",
-      "send": "Tuma kwa CREDDA",
-      "review": {
-        "title": "Hakiki ujumbe wako",
-        "subtitle": "Pitia taarifa kabla ya kutuma. Unaweza kurudi nyuma kuzirekebisha.",
-        "confirm": "Nathibitisha kuwa taarifa hizi ni sahihi na ninakubali kuwasiliana tena na CREDDA.",
-        "name": "Jina",
-        "email": "Barua pepe",
-        "type": "Aina",
-        "subject": "Mada",
-        "message": "Ujumbe"
-      },
-      "done": {
-        "title": "Ujumbe umepokelewa",
-        "description": "Ujumbe wako umehifadhiwa na kupelekwa kwa timu ya CREDDA. Tutakujibu kwa barua pepe wakati wa saa za kazi.",
-        "button": "Ujumbe mpya"
-      }
+      "code": "Andika msimbo huu kwenye Google Maps: unakuleta kwenye kituo.",
+      "show": "Onyesha ramani",
+      "route": "Njia kwenye Google Maps",
+      "frame": "Ramani: CREDDA mjini Goma"
+    },
+    "title": "Tuandikie.",
+    "intro": "Washirika, watafiti, wanafunzi, jamii: barua yako inafika kwa timu ya CREDDA, mjini Goma. Tunajibu kwa barua pepe, wakati wa saa za kazi.",
+    "photoAlt": "Chumba cha mikutano cha CREDDA: kuta za kijani, meza za bluu na kadi za majina ya washiriki, mbele ya dirisha lililo wazi",
+    "direct": {
+      "title": "Wasiliana nasi moja kwa moja",
+      "email": "Barua pepe",
+      "phone": "Simu",
+      "address": "Anwani",
+      "hours": "Saa za kazi",
+      "hoursValue": "Jumatatu hadi Ijumaa, 08:30 hadi 16:30",
+      "copyEmail": "Nakili anwani ya barua pepe",
+      "copyPhone": "Nakili namba ya simu",
+      "copyAddress": "Nakili anwani",
+      "copy": "Nakili",
+      "copied": "Imenakiliwa"
+    },
+    "errors": {
+      "type": "Chagua mada ya barua yako.",
+      "subject": "Andika barua yako inahusu nini.",
+      "message": "Andika angalau herufi 10.",
+      "name": "Andika jina lako (angalau herufi 2).",
+      "email": "Hakikisha anwani ya barua pepe: jina@mfano.org.",
+      "consent": "Weka alama hapa ili tuweze kukujibu.",
+      "limited": "Umetuma ujumbe mwingi mno. Jaribu tena baada ya dakika 15.",
+      "failed": "Barua haijatumwa. Maandishi yako bado yapo: jaribu tena.",
+      "network": "Hakuna mtandao. Maandishi yako bado yapo: jaribu tena baada ya muda mfupi.",
+      "fallback": "Au andika kwa"
+    },
+    "sent": {
+      "title": "Barua yako imetumwa.",
+      "desc": "Timu ya CREDDA imeipokea. Tutakujibu kwa barua pepe, wakati wa saa za kazi.",
+      "copy": "Ulichotuma",
+      "replyTo": "Jibu litumwe kwa",
+      "again": "Andika barua nyingine"
     }
   },
   "RequestAccessPage": {

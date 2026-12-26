@@ -714,157 +714,101 @@
     "label": "Un mot, un sujet ou un nom"
   },
   "ContactPage": {
-    "header": {
-      "badge": "CREDDA · Contact Institutionnel",
-      "title": "Entrons en <span>Conversation</span>.",
-      "description": "Le CREDDA est ouvert aux partenariats académiques, consultations juridiques, collaborations scientifiques et échanges institutionnels. Discutons de vos projets."
-    },
-    "info": {
-      "title": "Informations Rapides",
-      "items": {
-        "address": {
-          "title": "Adresse",
-          "value": "Campus Salomon, Avenue de la Corniche, Himbi, Goma"
-        },
-        "phone": {
-          "title": "Téléphone",
-          "value": "+243824174956"
-        },
-        "email": {
-          "title": "Email Officiel",
-          "value": "creddaulpgl2006@gmail.com"
-        },
-        "hours": {
-          "title": "Heures d'Ouverture",
-          "value": "Lun - Ven : 08:30 - 16:30"
-        }
-      }
-    },
     "form": {
-      "title": "Formulaire de Contact",
-      "secure": "PROTOCOLE SÉCURISÉ",
-      "fields": {
-        "name": {
-          "label": "Nom Complet",
-          "placeholder": "Pr. / Dr. / Nom"
-        },
-        "email": {
-          "label": "Email Institutionnel",
-          "placeholder": "adresse@institution.org"
-        },
-        "subject": {
-          "label": "Objet du Contact",
-          "placeholder": "Ex: Proposition de partenariat"
-        },
-        "requestType": {
-          "label": "Type de demande",
-          "placeholder": "Sélectionnez...",
-          "options": {
-            "collaboration": "Collaboration",
-            "research": "Recherche",
-            "clinic": "Clinique Juridique",
-            "publication": "Publication",
-            "event": "Événement",
-            "other": "Autre"
-          }
-        },
-        "message": {
-          "label": "Détails de votre Requête",
-          "placeholder": "Expliquez-nous votre besoin..."
-        }
+      "submit": "Envoyer la lettre",
+      "submitting": "Envoi en cours…",
+      "to": "À l’équipe du CREDDA",
+      "type": "Entourez le sujet de votre lettre",
+      "types": {
+        "collaboration": "Collaboration",
+        "research": "Recherche",
+        "publication": "Publication",
+        "event": "Événement",
+        "clinic": "Demande juridique",
+        "other": "Autre"
       },
-      "submit": "Envoyer au CREDDA",
-      "submitting": "Envoi en cours...",
-      "success": {
-        "title": "Message Envoyé.",
-        "description": "Votre requête a été transmise. Nous vous répondrons dans les plus brefs délais.",
-        "button": "Nouveau message"
-      }
+      "clinic": {
+        "title": "Une demande juridique passe par la Clinique.",
+        "desc": "La Clinique juridique a son propre formulaire. Il sert à décrire une situation, que l’équipe examine ensuite.",
+        "button": "Ouvrir le formulaire de la Clinique"
+      },
+      "subject": "Objet",
+      "subjectHint": "Ex. : proposition de partenariat",
+      "greeting": "Madame, Monsieur,",
+      "message": "Votre message",
+      "name": "Votre nom, en signature",
+      "email": "Votre e-mail, pour la réponse",
+      "consent": "Ces informations sont exactes et j’accepte que le CREDDA me réponde."
     },
     "faq": {
-      "title": "Les Questions <span>Fréquentes</span>",
-      "description": "Un aperçu des réponses aux demandes qui nous parviennent le plus souvent.",
+      "title": "Avant d’écrire",
       "items": [
         {
-          "question": "Quels types de demandes le centre traite-t-il ?",
-          "answer": "Les collaborations, les projets de recherche, les propositions de publication, les invitations à des événements et toute autre demande institutionnelle. Vous choisissez le type à la première étape du formulaire."
+          "question": "Que peut-on vous demander ?",
+          "answer": "Une collaboration, un projet de recherche, une publication, une invitation à un événement, ou toute autre question adressée au centre."
         },
         {
-          "question": "Comment saisir la Clinique Juridique ?",
-          "answer": "Les demandes juridiques ont leur propre formulaire, sur la page Clinique juridique. Il est conçu pour décrire une situation et la faire examiner par l'équipe avant toute prise en charge."
+          "question": "Et pour une demande juridique ?",
+          "answer": "Elle passe par le formulaire de la Clinique juridique. Vous y décrivez la situation et l’équipe l’examine avant toute prise en charge.",
+          "link": "Aller au formulaire de la Clinique"
         },
         {
-          "question": "Dans quel délai une réponse est-elle apportée ?",
-          "answer": "Chaque message est transmis à l'équipe du centre, qui y répond dans les plus brefs délais pendant les heures d'ouverture."
+          "question": "Quand aurai-je une réponse ?",
+          "answer": "Dès que possible, pendant les heures d’ouverture. Chaque message est transmis à l’équipe du centre."
         },
         {
-          "question": "Comment proposer un partenariat académique ?",
-          "answer": "Choisissez « Collaboration » comme type de demande, puis précisez votre institution, l'objet du partenariat envisagé et les résultats attendus."
+          "question": "Comment proposer un partenariat ?",
+          "answer": "Entourez « Collaboration », puis dites-nous quelle est votre institution, ce que vous proposez et les résultats que vous attendez."
         }
       ]
     },
     "map": {
-      "title": "Nous Trouver",
-      "description": "Notre centre est situé au cœur de la ville de Goma, sur le Campus Salomon de l'ULPGL, au bord du Lac Kivu."
-    },
-    "cta": {
-      "title": "Construisons une recherche qui transforme la <span>société</span>.",
-      "button": "Écrire au CREDDA"
-    },
-    "hero": {
-      "cta": "Écrire au CREDDA",
-      "ctaSecondary": "Nous trouver",
-      "prev": "Image précédente",
-      "next": "Image suivante",
-      "slides": [
-        {
-          "kicker": "Contact institutionnel",
-          "title": "Entrons en <span>conversation</span>.",
-          "desc": "Le CREDDA est ouvert aux partenariats académiques, collaborations scientifiques et échanges institutionnels. Discutons de vos projets."
-        },
-        {
-          "kicker": "Du bureau au terrain",
-          "title": "Une équipe <span>à l'écoute</span>, de Goma au Bassin du Congo.",
-          "desc": "Partenaires, chercheurs, étudiants, communautés : écrivez-nous, nous vous répondons pendant les heures d'ouverture."
-        }
-      ]
-    },
-    "wizard": {
-      "subtitle": "Quelques étapes simples pour nous écrire.",
-      "tabs": [
-        "Type de demande",
-        "Coordonnées",
-        "Message",
-        "Vérification",
-        "Confirmation"
+      "title": "Nous trouver",
+      "description": "Le centre est à Goma, sur le Campus Salomon de l’ULPGL, au bord du lac Kivu.",
+      "lines": [
+        "Campus Salomon",
+        "Avenue de la Corniche",
+        "Himbi, Goma"
       ],
-      "typeTitle": "Quel est l'objet de votre demande ?",
-      "typeHint": "Choisissez la catégorie qui correspond le mieux.",
-      "clinic": {
-        "title": "Une demande juridique ?",
-        "desc": "La Clinique Juridique dispose de son propre formulaire, pensé pour décrire une situation et la faire examiner par l'équipe.",
-        "button": "Ouvrir le formulaire de la Clinique"
-      },
-      "contactTitle": "Vos coordonnées",
-      "messageTitle": "Votre message",
-      "continue": "Continuer",
-      "back": "Retour",
-      "send": "Envoyer au CREDDA",
-      "review": {
-        "title": "Vérifiez votre message",
-        "subtitle": "Relisez les informations avant l'envoi. Vous pouvez revenir en arrière pour les corriger.",
-        "confirm": "Je confirme que ces informations sont exactes et j'accepte d'être recontacté(e) par le CREDDA.",
-        "name": "Nom",
-        "email": "Email",
-        "type": "Type",
-        "subject": "Objet",
-        "message": "Message"
-      },
-      "done": {
-        "title": "Message bien reçu",
-        "description": "Votre message a été enregistré et transmis à l'équipe du CREDDA. Nous vous répondrons par email pendant les heures d'ouverture.",
-        "button": "Nouveau message"
-      }
+      "code": "Tapez ce code dans Google Maps : il mène au centre.",
+      "show": "Afficher la carte",
+      "route": "Itinéraire dans Google Maps",
+      "frame": "Carte : le CREDDA à Goma"
+    },
+    "title": "Écrivez-nous.",
+    "intro": "Partenaires, chercheurs, étudiants, communautés : votre lettre arrive à l’équipe du CREDDA, à Goma. Nous répondons par e-mail, pendant les heures d’ouverture.",
+    "photoAlt": "Salle de séance du CREDDA : murs verts, tables bleues en U et chevalets portant le nom des participants, devant une fenêtre ouverte",
+    "direct": {
+      "title": "Nous joindre directement",
+      "email": "E-mail",
+      "phone": "Téléphone",
+      "address": "Adresse",
+      "hours": "Heures d’ouverture",
+      "hoursValue": "Du lundi au vendredi, de 8 h 30 à 16 h 30",
+      "copyEmail": "Copier l’adresse e-mail",
+      "copyPhone": "Copier le numéro",
+      "copyAddress": "Copier l’adresse",
+      "copy": "Copier",
+      "copied": "Copié"
+    },
+    "errors": {
+      "type": "Choisissez le sujet de votre lettre.",
+      "subject": "Indiquez l’objet de votre lettre.",
+      "message": "Écrivez au moins 10 caractères.",
+      "name": "Indiquez votre nom (2 lettres au moins).",
+      "email": "Vérifiez l’adresse e-mail : nom@exemple.org.",
+      "consent": "Cochez cette case pour que nous puissions vous répondre.",
+      "limited": "Vous avez envoyé trop de messages. Réessayez dans 15 minutes.",
+      "failed": "La lettre n’est pas partie. Votre texte est toujours là : réessayez.",
+      "network": "Pas de connexion. Votre texte est toujours là : réessayez dans un instant.",
+      "fallback": "Ou écrivez à"
+    },
+    "sent": {
+      "title": "Votre lettre est partie.",
+      "desc": "L’équipe du CREDDA l’a bien reçue. Nous vous répondrons par e-mail, pendant les heures d’ouverture.",
+      "copy": "Ce que vous avez envoyé",
+      "replyTo": "Réponse à",
+      "again": "Écrire une autre lettre"
     }
   },
   "RequestAccessPage": {

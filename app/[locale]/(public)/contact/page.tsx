@@ -1,188 +1,137 @@
+import Image from "next/image";
 import { getTranslations } from "next-intl/server";
-import { Mail, Phone, MapPin, Clock, ArrowUpRight } from "lucide-react";
-import React from "react";
-import ContactHero from "@/components/contact/ContactHero";
-import ContactWizard from "@/components/contact/ContactWizard";
-import ContactFaq, { FaqItem } from "@/components/contact/ContactFaq";
-import { ScrollReveal } from "@/components/shared/ScrollReveal";
-import WaveDivider from "@/components/shared/WaveDivider";
+import ContactLetter from "@/components/contact/ContactLetter";
+import CopyButton from "@/components/contact/CopyButton";
+import MapOnDemand from "@/components/contact/MapOnDemand";
+import { Link } from "@/navigation";
 
-/* Carte : point exact du centre, donné sous forme de code plus Google.
-   Google le résout lui-même, ce qui évite toute coordonnée approximative. */
-const MAP_QUERY = "85RJ+8X Goma, République démocratique du Congo";
+/* Coordonnées réelles du centre. */
+const EMAIL = "creddaulpgl2006@gmail.com";
+const PHONE = "+243 824 174 956";
+/* Point exact du centre, donné sous forme de code plus Google : Google le résout
+   lui-même, ce qui évite toute coordonnée approximative. */
+const PLUS_CODE = "85RJ+8X";
+const MAP_QUERY = encodeURIComponent(`${PLUS_CODE} Goma, République démocratique du Congo`);
 
-/** Met en valeur le mot placé entre <span> dans les traductions. */
-function accentuate(raw: string, extra = "") {
-  return raw.replace(
-    "<span>",
-    `<span class="text-primary italic font-normal ${extra}">`
-  );
+const TITLE = "font-serif font-semibold leading-[1.02] tracking-[-0.03em] text-balance";
+const DIRECT_LINK =
+  "font-serif text-lg leading-snug underline decoration-white/40 decoration-1 underline-offset-[6px] transition-colors wrap-anywhere hover:decoration-white focus:outline-none focus-visible:ring-2 focus-visible:ring-white sm:text-[1.375rem]";
+
+interface FaqItem {
+  question: string;
+  answer: string;
+  link?: string;
 }
 
 export default async function ContactPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "ContactPage" });
+  const lines = t.raw("map.lines") as string[];
+  const address = lines.join(", ");
+  const faq = t.raw("faq.items") as FaqItem[];
+  const copy = { label: t("direct.copy"), done: t("direct.copied") };
 
-  // Coordonnées réelles du centre : affichées une seule fois, dans la bande ci-dessous.
-  const phone = t("info.items.phone.value");
-  const email = t("info.items.email.value");
-  const faqItems = t.raw("faq.items") as FaqItem[];
-
+  // Le gabarit public fournit déjà l’élément <main>.
   return (
-    <main className="min-h-screen bg-background selection:bg-primary selection:text-primary-foreground">
-      {/* ── 1. HERO : deux images fixes, message qui change ── */}
-      <ContactHero />
+    <div className="bg-background">
+      {/* ── La lettre, posée sur la table du centre ── */}
+      <section className="relative z-10 bg-[#052E16] text-white dark:bg-[#03160A]">
+        <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:grid-rows-[auto_auto_1fr]">
+          <div className="px-5 pb-9 pt-12 sm:px-8 lg:pb-12 lg:pl-12 lg:pr-10 lg:pt-16">
+            <h1 className={`${TITLE} whitespace-nowrap text-[clamp(3rem,5.3vw,6.5rem)]`}>{t("title")}</h1>
+            <p className="mt-5 max-w-md text-lg leading-relaxed text-white/85">{t("intro")}</p>
+          </div>
 
-      {/* ── 2. COORDONNÉES : une seule fois, chaque canal à un clic ── */}
-      <section className="relative z-10 -mt-12 px-5 sm:px-6 lg:-mt-16">
-        <div className="container mx-auto max-w-6xl">
-          <ScrollReveal>
-            <div className="grid grid-cols-1 gap-3 rounded-3xl border border-border/50 bg-card p-3 shadow-xl shadow-black/10 sm:grid-cols-2 lg:grid-cols-4">
-              <ContactChannel
-                icon={<MapPin size={18} />}
-                label={t("info.items.address.title")}
-                value={t("info.items.address.value")}
-                href="#carte"
-              />
-              <ContactChannel
-                icon={<Phone size={18} />}
-                label={t("info.items.phone.title")}
-                value={phone}
-                href={`tel:${phone.replace(/\s/g, "")}`}
-              />
-              <ContactChannel
-                icon={<Mail size={18} />}
-                label={t("info.items.email.title")}
-                value={email}
-                href={`mailto:${email}`}
-              />
-              <ContactChannel
-                icon={<Clock size={18} />}
-                label={t("info.items.hours.title")}
-                value={t("info.items.hours.value")}
-              />
+          {/* La photo glisse sous la feuille ; le bandeau incrusté en bas du cliché reste hors cadre */}
+          <div className="relative aspect-[16/10] overflow-hidden lg:-mr-28 lg:aspect-[16/10]">
+            <div className="absolute inset-x-0 top-0 h-[118%]">
+              <Image src="/images/hero/seanceCredda.jpg" alt={t("photoAlt")} fill preload sizes="(min-width: 1024px) 52vw, 106vw" className="object-cover" />
             </div>
-          </ScrollReveal>
+          </div>
+
+          <div id="demande" className="relative -mt-14 scroll-mt-24 px-3 sm:px-8 lg:col-start-2 lg:row-span-3 lg:row-start-1 lg:-mb-28 lg:mt-14 lg:max-w-[900px] lg:pl-0 lg:pr-12">
+            <ContactLetter address={address} email={EMAIL} />
+          </div>
+
+          <div className="px-5 pb-14 pt-14 sm:px-8 lg:pb-14 lg:pl-12 lg:pr-14 lg:pt-10">
+            <h2 className="font-sans text-base font-semibold text-[#86EFAC]">{t("direct.title")}</h2>
+            <dl className="mt-3 divide-y divide-white/20 border-t border-white/20">
+              <Direct label={t("direct.email")} action={<CopyButton value={EMAIL} name={t("direct.copyEmail")} {...copy} />}>
+                <a href={`mailto:${EMAIL}`} className={DIRECT_LINK}>{EMAIL}</a>
+              </Direct>
+              <Direct label={t("direct.phone")} action={<CopyButton value={PHONE.replace(/\s/g, "")} name={t("direct.copyPhone")} {...copy} />}>
+                <a href={`tel:${PHONE.replace(/\s/g, "")}`} className={DIRECT_LINK}>{PHONE}</a>
+              </Direct>
+              <Direct label={t("direct.address")}>
+                <a href="#carte" className={DIRECT_LINK}>{address}</a>
+              </Direct>
+              <Direct label={t("direct.hours")}>
+                <span className="font-serif text-lg leading-snug sm:text-[1.375rem]">{t("direct.hoursValue")}</span>
+              </Direct>
+            </dl>
+          </div>
         </div>
       </section>
 
-      {/* ── 3. FORMULAIRE EN ÉTAPES ── */}
-      <section id="demande" className="scroll-mt-24 px-5 py-20 sm:px-6 lg:py-28">
-        <div className="container mx-auto max-w-3xl">
-          <h2 className="text-3xl font-serif font-bold text-foreground md:text-4xl">{t("form.title")}</h2>
-          <p className="mb-10 mt-3 font-light leading-relaxed text-muted-foreground">{t("wizard.subtitle")}</p>
-          <ContactWizard />
-        </div>
+      {/* ── Les réponses, toutes ouvertes : quatre questions se lisent d'un regard ── */}
+      <section id="questions" className="scroll-mt-20 px-5 pb-20 pt-20 sm:px-8 lg:px-12 lg:pb-32 lg:pt-52">
+        <h2 className={`${TITLE} text-4xl lg:text-6xl`}>{t("faq.title")}</h2>
+        <dl className="mt-10 border-b border-foreground/20 lg:mt-14">
+          {faq.map(({ question, answer, link }) => (
+            <div key={question} className="grid gap-x-12 gap-y-2 border-t border-foreground/20 py-7 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:py-8">
+              <dt className="font-serif text-xl font-semibold leading-snug lg:text-2xl">{question}</dt>
+              <dd className="max-w-2xl text-base leading-relaxed text-foreground/85 lg:text-lg">
+                {answer}
+                {link && (
+                  <>
+                    {" "}
+                    <Link href="/clinique#demande" className="font-semibold text-primary underline decoration-current/40 underline-offset-4 hover:decoration-current focus:outline-none focus-visible:ring-2 focus-visible:ring-current dark:text-[#86EFAC]">
+                      {link}
+                    </Link>
+                  </>
+                )}
+              </dd>
+            </div>
+          ))}
+        </dl>
       </section>
 
-      {/* ── 4. QUESTIONS FRÉQUENTES : section teintée entre deux vagues ── */}
-      <section
-        id="questions"
-        className="relative bg-gradient-to-b from-primary/[0.06] via-muted/40 to-primary/[0.06] px-5 py-28 shadow-[inset_0_28px_36px_-28px_rgba(0,0,0,0.12),inset_0_-28px_36px_-28px_rgba(0,0,0,0.12)] sm:px-6 lg:py-36"
-      >
-        <WaveDivider position="top" />
-        <WaveDivider position="bottom" />
-        <div
-          className="pointer-events-none absolute inset-0 opacity-[0.35] [background-image:radial-gradient(var(--color-primary,#166534)_1px,transparent_1px)] [background-size:22px_22px] [mask-image:linear-gradient(to_bottom,transparent,black_25%,black_75%,transparent)]"
-          aria-hidden
+      {/* ── Nous trouver : l'adresse d'abord, la carte si on la demande ── */}
+      <section id="carte" className="grid scroll-mt-20 grid-cols-1 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
+        <div className="px-5 pb-12 sm:px-8 lg:pb-16 lg:pl-12 lg:pr-10">
+          <h2 className="font-sans text-base font-semibold text-primary dark:text-[#86EFAC]">{t("map.title")}</h2>
+          <address className={`${TITLE} mt-4 text-[clamp(1.9rem,3.4vw,3.9rem)] not-italic`}>
+            {lines.map((line) => (
+              <span key={line} className="block">{line}</span>
+            ))}
+          </address>
+          <p className="mt-6 max-w-md text-lg leading-relaxed text-foreground/85">{t("map.description")}</p>
+          <div className="mt-7 flex flex-wrap items-center gap-x-7 gap-y-4">
+            <CopyButton value={address} name={t("direct.copyAddress")} {...copy} />
+            <a href={`https://www.google.com/maps/dir/?api=1&destination=${MAP_QUERY}`} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center text-base font-semibold underline decoration-foreground/50 underline-offset-[6px] transition-colors hover:decoration-foreground focus:outline-none focus-visible:ring-2 focus-visible:ring-current">
+              {t("map.route")}
+            </a>
+          </div>
+        </div>
+        <MapOnDemand
+          src={`https://maps.google.com/maps?q=${MAP_QUERY}&t=h&z=18&hl=${locale}&output=embed`}
+          title={t("map.frame")}
+          code={PLUS_CODE}
+          note={t("map.code")}
+          show={t("map.show")}
         />
-
-        <div className="container relative mx-auto max-w-4xl">
-          <ScrollReveal className="mb-12 flex flex-col items-center space-y-4 text-center lg:mb-16">
-            <h2
-              className="text-3xl font-serif font-bold leading-[1.12] tracking-tight text-foreground md:text-5xl"
-              dangerouslySetInnerHTML={{ __html: accentuate(t.raw("faq.title") as string, "block") }}
-            />
-            <p className="max-w-xl text-sm font-light leading-relaxed text-muted-foreground md:text-base">
-              {t("faq.description")}
-            </p>
-          </ScrollReveal>
-
-          <ScrollReveal delay={0.1}>
-            <ContactFaq items={faqItems} />
-          </ScrollReveal>
-        </div>
       </section>
-
-      {/* ── 5. NOUS TROUVER : l'adresse est déjà dans la bande des coordonnées ── */}
-      <section className="bg-background pt-16 lg:pt-24" id="carte">
-        <div className="container mx-auto mb-10 flex max-w-3xl flex-col items-center gap-4 px-6 text-center lg:mb-14">
-          <h2 className="text-3xl font-serif font-bold leading-[1.12] tracking-tight text-foreground md:text-5xl">
-            {t("map.title")}
-          </h2>
-          <p className="text-sm font-light leading-relaxed text-muted-foreground md:text-base">
-            {t("map.description")}
-          </p>
-        </div>
-
-        {/* Vue satellite pleine largeur, centrée sur le centre de recherche */}
-        <div className="h-[380px] w-full border-t border-border/50 bg-muted/40 md:h-[520px] lg:h-[600px]">
-          <iframe
-            title={t("map.title")}
-            src={`https://maps.google.com/maps?q=${encodeURIComponent(MAP_QUERY)}&t=h&z=18&hl=${locale}&output=embed`}
-            width="100%"
-            height="100%"
-            style={{ border: 0 }}
-            allowFullScreen
-            loading="lazy"
-            referrerPolicy="no-referrer-when-downgrade"
-            className="h-full w-full"
-          />
-        </div>
-      </section>
-    </main>
+    </div>
   );
 }
 
-/** Ligne de coordonnée : cliquable lorsqu'un canal direct existe. */
-function ContactChannel({
-  icon,
-  label,
-  value,
-  href,
-}: {
-  icon: React.ReactNode;
-  label: string;
-  value: string;
-  href?: string;
-}) {
-  const content = (
-    <>
-      <span className="shrink-0 w-11 h-11 rounded-xl bg-muted/60 dark:bg-muted/20 border border-border/50 flex items-center justify-center text-primary group-hover/chip:bg-primary group-hover/chip:text-primary-foreground group-hover/chip:border-primary transition-colors duration-300">
-        {icon}
-      </span>
-      <span className="min-w-0 flex-1 text-left">
-        <span className="block text-[9px] font-black uppercase tracking-[0.2em] text-muted-foreground/60">
-          {label}
-        </span>
-        <span className="block text-sm font-medium text-foreground leading-snug break-words">
-          {value}
-        </span>
-      </span>
-      {href && (
-        <ArrowUpRight
-          size={16}
-          className="shrink-0 text-muted-foreground/40 group-hover/chip:text-primary group-hover/chip:translate-x-0.5 group-hover/chip:-translate-y-0.5 transition-all duration-300"
-          aria-hidden
-        />
-      )}
-    </>
-  );
-
-  const shell =
-    "group/chip flex items-center gap-4 w-full p-3 pr-4 rounded-2xl bg-background/50 dark:bg-muted/10 border border-border/40 transition-colors duration-300";
-
-  if (!href) {
-    return <div className={shell}>{content}</div>;
-  }
-
+/** Un moyen de joindre le centre : libellé, valeur cliquable, copie. */
+function Direct({ label, action, children }: { label: string; action?: React.ReactNode; children: React.ReactNode }) {
   return (
-    <a
-      href={href}
-      aria-label={`${label} : ${value}`}
-      className={`${shell} hover:border-primary/40 hover:bg-primary/5 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background`}
-    >
-      {content}
-    </a>
+    <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-5 py-5">
+      <dt className="text-[15px] text-white/80">{label}</dt>
+      <dd className="col-start-1 mt-1">{children}</dd>
+      {action && <dd className="col-start-2 row-span-2 row-start-1">{action}</dd>}
+    </div>
   );
 }

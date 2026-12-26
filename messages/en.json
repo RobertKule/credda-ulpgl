@@ -959,157 +959,101 @@
     "label": "A word, a subject or a name"
   },
   "ContactPage": {
-    "header": {
-      "badge": "CREDDA · Institutional Contact",
-      "title": "Let's Start a <span>Conversation</span>.",
-      "description": "CREDDA is open to academic partnerships, legal consultations, scientific collaborations, and institutional exchanges. Let's discuss your projects."
-    },
-    "info": {
-      "title": "Quick Information",
-      "items": {
-        "address": {
-          "title": "Address",
-          "value": "Salomon Campus, Avenue de la Corniche, Himbi, Goma"
-        },
-        "phone": {
-          "title": "Phone",
-          "value": "+243824174956"
-        },
-        "email": {
-          "title": "Official Email",
-          "value": "creddaulpgl2006@gmail.com"
-        },
-        "hours": {
-          "title": "Opening Hours",
-          "value": "Mon - Fri: 08:30 - 16:30"
-        }
-      }
-    },
     "form": {
-      "title": "Contact Form",
-      "secure": "SECURE PROTOCOL",
-      "fields": {
-        "name": {
-          "label": "Full Name",
-          "placeholder": "Pr. / Dr. / Name"
-        },
-        "email": {
-          "label": "Institutional Email",
-          "placeholder": "address@institution.org"
-        },
-        "subject": {
-          "label": "Subject",
-          "placeholder": "Ex: Partnership Proposal"
-        },
-        "requestType": {
-          "label": "Request Type",
-          "placeholder": "Select...",
-          "options": {
-            "collaboration": "Collaboration",
-            "research": "Research",
-            "clinic": "Legal Clinic",
-            "publication": "Publication",
-            "event": "Event",
-            "other": "Other"
-          }
-        },
-        "message": {
-          "label": "Details of your Request",
-          "placeholder": "Explain your need..."
-        }
+      "submit": "Send the letter",
+      "submitting": "Sending…",
+      "to": "To the CREDDA team",
+      "type": "Circle the subject of your letter",
+      "types": {
+        "collaboration": "Collaboration",
+        "research": "Research",
+        "publication": "Publication",
+        "event": "Event",
+        "clinic": "Legal request",
+        "other": "Other"
       },
-      "submit": "Send to CREDDA",
-      "submitting": "Sending...",
-      "success": {
-        "title": "Message Sent.",
-        "description": "Your request has been transmitted. We will respond as soon as possible.",
-        "button": "New message"
-      }
+      "clinic": {
+        "title": "Legal requests go through the Clinic.",
+        "desc": "The Legal Clinic has its own form. Use it to describe a situation, which the team then reviews.",
+        "button": "Open the Clinic form"
+      },
+      "subject": "Subject",
+      "subjectHint": "For example: partnership proposal",
+      "greeting": "Dear CREDDA team,",
+      "message": "Your message",
+      "name": "Your name, as a signature",
+      "email": "Your email, for our reply",
+      "consent": "This information is accurate and I agree that CREDDA may reply to me."
     },
     "faq": {
-      "title": "Frequently Asked <span>Questions</span>",
-      "description": "A closer look at the requests we receive most often.",
+      "title": "Before you write",
       "items": [
         {
-          "question": "What kinds of requests does the centre handle?",
-          "answer": "Collaborations, research projects, publication proposals, event invitations and any other institutional request. You choose the type in the first step of the form."
+          "question": "What can I ask you?",
+          "answer": "A collaboration, a research project, a publication, an invitation to an event, or any other question for the centre."
         },
         {
-          "question": "How do I contact the Legal Clinic?",
-          "answer": "Legal requests have their own form, on the Legal Clinic page. It is designed to describe a situation and have it reviewed by the team before any case is taken on."
+          "question": "What about a legal request?",
+          "answer": "It goes through the Legal Clinic form. You describe the situation there and the team reviews it before taking on any case.",
+          "link": "Go to the Clinic form"
         },
         {
-          "question": "How long does it take to get a reply?",
-          "answer": "Every message is passed on to the centre's team, who reply as soon as possible during opening hours."
+          "question": "When will I get a reply?",
+          "answer": "As soon as possible, during opening hours. Every message is passed on to the centre’s team."
         },
         {
-          "question": "How do I propose an academic partnership?",
-          "answer": "Choose “Collaboration” as the request type, then describe your institution, the proposed partnership and the expected results."
+          "question": "How do I propose a partnership?",
+          "answer": "Circle “Collaboration”, then tell us about your institution, what you propose and the results you expect."
         }
       ]
     },
     "map": {
-      "title": "Find Us",
-      "description": "Our center is located in the heart of Goma, on the Salomon Campus of ULPGL, by Lake Kivu."
-    },
-    "cta": {
-      "title": "Let's build research that transforms <span>society</span>.",
-      "button": "Write to CREDDA"
-    },
-    "hero": {
-      "cta": "Write to CREDDA",
-      "ctaSecondary": "Find us",
-      "prev": "Previous image",
-      "next": "Next image",
-      "slides": [
-        {
-          "kicker": "Institutional contact",
-          "title": "Let's start a <span>conversation</span>.",
-          "desc": "CREDDA is open to academic partnerships, scientific collaborations and institutional exchanges. Let's talk about your projects."
-        },
-        {
-          "kicker": "From the office to the field",
-          "title": "A team <span>that listens</span>, from Goma to the Congo Basin.",
-          "desc": "Partners, researchers, students, communities: write to us, we reply during opening hours."
-        }
-      ]
-    },
-    "wizard": {
-      "subtitle": "A few simple steps to write to us.",
-      "tabs": [
-        "Request type",
-        "Contact",
-        "Message",
-        "Review",
-        "Confirmation"
+      "title": "Find us",
+      "description": "The centre is in Goma, on ULPGL’s Salomon Campus, by Lake Kivu.",
+      "lines": [
+        "Salomon Campus",
+        "Avenue de la Corniche",
+        "Himbi, Goma"
       ],
-      "typeTitle": "What is your request about?",
-      "typeHint": "Choose the category that fits best.",
-      "clinic": {
-        "title": "A legal matter?",
-        "desc": "The Legal Clinic has its own form, designed to describe a situation and have it reviewed by the team.",
-        "button": "Open the Clinic form"
-      },
-      "contactTitle": "Your contact details",
-      "messageTitle": "Your message",
-      "continue": "Continue",
-      "back": "Back",
-      "send": "Send to CREDDA",
-      "review": {
-        "title": "Review your message",
-        "subtitle": "Check the information before sending. You can go back to correct it.",
-        "confirm": "I confirm that this information is accurate and I agree to be contacted again by CREDDA.",
-        "name": "Name",
-        "email": "Email",
-        "type": "Type",
-        "subject": "Subject",
-        "message": "Message"
-      },
-      "done": {
-        "title": "Message received",
-        "description": "Your message has been recorded and passed on to the CREDDA team. We will reply by email during opening hours.",
-        "button": "New message"
-      }
+      "code": "Type this code into Google Maps: it leads to the centre.",
+      "show": "Show the map",
+      "route": "Directions in Google Maps",
+      "frame": "Map: CREDDA in Goma"
+    },
+    "title": "Write to us.",
+    "intro": "Partners, researchers, students, communities: your letter reaches the CREDDA team in Goma. We reply by email, during opening hours.",
+    "photoAlt": "CREDDA meeting room: green walls, blue tables in a U shape and name cards for the participants, in front of an open window",
+    "direct": {
+      "title": "Reach us directly",
+      "email": "Email",
+      "phone": "Phone",
+      "address": "Address",
+      "hours": "Opening hours",
+      "hoursValue": "Monday to Friday, 8:30 am to 4:30 pm",
+      "copyEmail": "Copy the email address",
+      "copyPhone": "Copy the phone number",
+      "copyAddress": "Copy the address",
+      "copy": "Copy",
+      "copied": "Copied"
+    },
+    "errors": {
+      "type": "Choose the subject of your letter.",
+      "subject": "Tell us what your letter is about.",
+      "message": "Write at least 10 characters.",
+      "name": "Enter your name (at least 2 letters).",
+      "email": "Check the email address: name@example.org.",
+      "consent": "Tick this box so that we can reply to you.",
+      "limited": "You have sent too many messages. Try again in 15 minutes.",
+      "failed": "The letter was not sent. Your text is still here: please try again.",
+      "network": "No connection. Your text is still here: try again in a moment.",
+      "fallback": "Or write to"
+    },
+    "sent": {
+      "title": "Your letter is on its way.",
+      "desc": "The CREDDA team has received it. We will reply by email, during opening hours.",
+      "copy": "What you sent",
+      "replyTo": "Reply to",
+      "again": "Write another letter"
     }
   },
   "RequestAccessPage": {
