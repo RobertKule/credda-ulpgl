@@ -427,19 +427,21 @@
 /* ── Accueil, témoignages : le visage fondu dans le décor, la bulle qui parle ── */
 /* La bulle et le visage ont chacun leur place : --cote est réglé pour qu'ils ne se couvrent jamais. */
 #testimonials { --cote: min(100vw, 52svh); }
-.temoin-visage {
-  top: 6rem; left: 50%; width: var(--cote); height: var(--cote); transform: translateX(-50%);
+.temoin-place { top: 6rem; left: calc(50% - var(--cote) / 2); width: var(--cote); height: var(--cote); }
+.temoin-fondu {
   -webkit-mask: linear-gradient(to bottom, transparent, #000 14%, #000 78%, transparent) intersect, linear-gradient(to right, transparent, #000 10%, #000 90%, transparent);
   mask: linear-gradient(to bottom, transparent, #000 14%, #000 78%, transparent) intersect, linear-gradient(to right, transparent, #000 10%, #000 90%, transparent);
 }
 .temoin-suite { margin-top: calc(var(--cote) * 0.84); }
-.temoin-bulle { transform-origin: 72% 0; transition: opacity 0.5s, transform 0.8s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.5s; }
+/* La bulle se referme vite ; la suivante s'ouvre quand la personne est arrivée. */
+.temoin-bulle { transform-origin: 72% 0; transition: opacity 0.3s, scale 0.45s cubic-bezier(0.7, 0, 0.84, 0), visibility 0.45s; }
+.temoin-bulle[aria-hidden="false"] { transition: opacity 0.4s 0.8s, scale 0.8s 0.8s cubic-bezier(0.16, 1, 0.3, 1), visibility 0s 0.8s; }
 .temoin-bulle::after { content: ""; position: absolute; top: -21px; left: 62%; width: 34px; height: 23px; background: inherit; clip-path: polygon(0 100%, 100% 100%, 88% 0); }
 .temoin-mot { animation: hero-fade 0.45s ease both; }
 @media (min-width: 1024px) {
   #testimonials { --cote: min(max(100svh, 44rem), 64vw); }
-  .temoin-visage {
-    top: auto; bottom: 0; left: auto; right: 5vw; transform: none;
+  .temoin-place { top: auto; bottom: 0; left: auto; right: 5vw; }
+  .temoin-fondu {
     -webkit-mask: linear-gradient(to bottom, transparent, #000 7%) intersect, linear-gradient(to right, transparent, #000 20%, #000 80%, transparent);
     mask: linear-gradient(to bottom, transparent, #000 7%) intersect, linear-gradient(to right, transparent, #000 20%, #000 80%, transparent);
   }
@@ -447,7 +449,7 @@
   .temoin-bulle { transform-origin: 100% 60%; }
   .temoin-bulle::after { top: 56%; left: calc(100% - 2px); width: 44px; height: 40px; clip-path: polygon(0 0, 0 100%, 100% 12%); }
 }
-@media (prefers-reduced-motion: reduce) { .temoin-bulle { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .temoin-bulle, .temoin-bulle[aria-hidden="false"] { transition: none; } }
 
 /* ── Accueil, 4 piliers : textes qui se lèvent et photos qui dérivent ── */
 
