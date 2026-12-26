@@ -1,51 +1,30 @@
-// app/api/user/security/route.ts
 import { NextResponse } from "next/server";
+import { z } from "zod";
 import { auth } from "@/lib/auth";
-import { db } from "@/lib/db";
-import bcrypt from "bcryptjs";
-import { updateUserPasswordSchema } from "@/schemas/user";
+import { logger } from "@/lib/logger";
+import { changePassword } from "@/lib/password-change";
+
+const schema = z.object({ currentPassword: z.string().min(1).max(200), newPassword: z.string().min(8).max(200) });
+
+/** Les réponses sont des codes : SecurityForm les traduit dans la langue de la page. */
+const fail = (code: "session" | "password" | "wrong" | "limited" | "server", status: number) =>
+  NextResponse.json({ code }, { status });
 
 export async function PATCH(req: Request) {
   try {
     const session = await auth();
+    if (!session?.user?.id) return fail("session", 401);
 
-    if (!session || !session.user) {
-      return NextResponse.json({ message: "Unauthorized" }, { status: 401 });
-    }
+    const parsed = schema.safeParse(await req.json().catch(() => null));
+    if (!parsed.success) return fail("password", 400);
 
-    const body = await req.json();
-    const { currentPassword, newPassword } = updateUserPasswordSchema.parse(body);
-
-    const user = await db.user.findUnique({
-      where: { email: session.user.email as string },
-    });
-
-    if (!user || !user.password) {
-      return NextResponse.json({ message: "User not found" }, { status: 404 });
-    }
-
-    const isPasswordValid = await bcrypt.compare(currentPassword, user.password);
-
-    if (!isPasswordValid) {
-      return NextResponse.json(
-        { message: "Mot de passe actuel incorrect" },
-        { status: 400 }
-      );
-    }
-
-    const hashedNewPassword = await bcrypt.hash(newPassword, 12);
-
-    await db.user.update({
-      where: { email: session.user.email as string },
-      data: { password: hashedNewPassword },
-    });
-
-    return NextResponse.json({ message: "Password updated successfully" });
-  } catch (error) {
-    console.error("Security update error:", error);
-    return NextResponse.json(
-      { message: "Une erreur interne est survenue." },
-      { status: 500 }
-    );
+    const result = await changePassword(session.user.id, parsed.data.currentPassword, parsed.data.newPassword);
+    if (result === "missing") return fail("session", 401);
+    if (result === "limited") return fail("limited", 429);
+    if (result === "wrong") return fail("wrong", 400);
+    return NextResponse.json({ code: "ok" });
+  } catch (err) {
+    logger.error({ err }, "Changement de mot de passe impossible");
+    return fail("server", 500);
   }
 }

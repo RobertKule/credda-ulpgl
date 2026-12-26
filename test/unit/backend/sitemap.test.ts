@@ -23,6 +23,6 @@ describe('Plan du site', () => {
   it('garde les pages fixes si la base ne répond pas', async () => {
     articles.mockRejectedValue(new Error('x'));
     members.mockRejectedValue(new Error('x'));
-    expect(await sitemap()).toHaveLength(33);
+    expect(await sitemap()).toHaveLength(30);
   });
 });

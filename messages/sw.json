@@ -157,9 +157,21 @@
           "label": "Wanufaika waliosaidiwa"
         }
       ],
-      "chapters": ["Maarifa ya Afrika", "Ubora", "Ubunifu", "Maendeleo", "Haki"],
+      "chapters": [
+        "Maarifa ya Afrika",
+        "Ubora",
+        "Ubunifu",
+        "Maendeleo",
+        "Haki"
+      ],
       "chapters_label": "Ahadi zetu",
-      "slides_alt": ["Timu ya CREDDA ikichunguza ramani kati ya miti", "Wanafunzi na viongozi wa CREDDA wakiwa msituni", "Upandaji miti kwenye eneo la ikolojia la CREDDA", "Timu ya CREDDA ikiwa kazini msituni", "Washiriki wakiwa wameketi nje wakati wa kikao cha kazi"],
+      "slides_alt": [
+        "Timu ya CREDDA ikichunguza ramani kati ya miti",
+        "Wanafunzi na viongozi wa CREDDA wakiwa msituni",
+        "Upandaji miti kwenye eneo la ikolojia la CREDDA",
+        "Timu ya CREDDA ikiwa kazini msituni",
+        "Washiriki wakiwa wameketi nje wakati wa kikao cha kazi"
+      ],
       "slide_alt": "Picha ya CREDDA, mwonekano {index} kati ya {total}",
       "prev_slide": "Picha iliyotangulia",
       "next_slide": "Picha inayofuata",
@@ -1756,22 +1768,29 @@
     "error": "Erreur lors de la mise à jour du profil."
   },
   "SecurityPage": {
-    "title": "Sécurité",
-    "subtitle": "Protégez votre compte en changeant votre mot de passe.",
+    "title": "Badilisha nenosiri",
+    "account": "Akaunti: <b>{email}</b>",
     "fields": {
-      "current": "Mot de passe actuel",
-      "new": "Nouveau mot de passe",
-      "confirm": "Confirmer le nouveau mot de passe"
+      "current": "Nenosiri la sasa",
+      "new": "Nenosiri jipya",
+      "confirm": "Nenosiri jipya tena"
     },
-    "actions": {
-      "update": "Mettre à jour le mot de passe",
-      "updating": "Mise à jour..."
-    },
-    "success": "Mot de passe modifié avec succès !",
-    "error": "Erreur lors du changement de mot de passe.",
+    "hint": "Angalau herufi 8.",
+    "submit": "Hifadhi",
+    "saving": "Inahifadhi…",
+    "done_title": "Imekamilika",
+    "done": "Nenosiri lako jipya limehifadhiwa. Litumie utakapoingia tena.",
+    "dashboard": "Nenda kwenye nafasi yangu",
+    "forgotten": "Umesahau la sasa?",
+    "forgotten_link": "Pata kiungo",
     "errors": {
-      "wrongCurrent": "Le mot de passe actuel est incorrect",
-      "dontMatch": "Les nouveaux mots de passe ne correspondent pas"
+      "wrong": "Nenosiri la sasa si sahihi.",
+      "mismatch": "Manenosiri mapya mawili hayafanani.",
+      "password": "Chagua nenosiri lenye angalau herufi 8.",
+      "limited": "Umejaribu mara nyingi mno. Jaribu tena baada ya dakika 15.",
+      "session": "Hujaingia tena. Ingia upya, kisha ujaribu tena.",
+      "connection": "Tovuti haijibu. Kagua intaneti yako kisha ujaribu tena.",
+      "server": "Kuna tatizo upande wetu. Jaribu tena baada ya muda mfupi."
     }
   },
   "LegalPage": {

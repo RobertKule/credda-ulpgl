@@ -14,7 +14,6 @@ const ROUTES = [
   "/contact",
   "/legal",
   "/privacy",
-  "/security",
 ];
 
 /** Une entrée par langue, chacune indiquant ses équivalents. */

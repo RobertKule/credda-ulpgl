@@ -26,7 +26,7 @@ export default function MainLayoutWrapper({
   const pathname = useNextPathname();
   const isAdmin = pathname?.includes("/admin") || pathname?.split('/').includes("admin");
   const isHome = pathname === '/' || /^\/[a-z]{2}$/.test(pathname || '');
-  const isAuthPage = /\/(login|request-access|reset-password)$/.test(pathname || "");
+  const isAuthPage = /\/(login|request-access|reset-password|security)$/.test(pathname || "");
 
   if (isAdmin) {
     return <>{children}</>;

@@ -159,9 +159,21 @@
           "label": "Assisted Beneficiaries"
         }
       ],
-      "chapters": ["African knowledge", "Excellence", "Innovation", "Development", "Justice"],
+      "chapters": [
+        "African knowledge",
+        "Excellence",
+        "Innovation",
+        "Development",
+        "Justice"
+      ],
       "chapters_label": "Our commitments",
-      "slides_alt": ["A CREDDA team studying maps among the trees", "Students and CREDDA staff gathered in the forest", "Planting at CREDDA's ecological site", "CREDDA team in field gear in the forest", "Participants seated outdoors during a working session"],
+      "slides_alt": [
+        "A CREDDA team studying maps among the trees",
+        "Students and CREDDA staff gathered in the forest",
+        "Planting at CREDDA's ecological site",
+        "CREDDA team in field gear in the forest",
+        "Participants seated outdoors during a working session"
+      ],
       "slide_alt": "CREDDA photograph, view {index} of {total}",
       "prev_slide": "Previous image",
       "next_slide": "Next image",
@@ -1267,22 +1279,29 @@
     "error": "Error updating profile."
   },
   "SecurityPage": {
-    "title": "Security",
-    "subtitle": "Protect your account by changing your password.",
+    "title": "Change password",
+    "account": "Account: <b>{email}</b>",
     "fields": {
-      "current": "Current Password",
-      "new": "New Password",
-      "confirm": "Confirm New Password"
+      "current": "Current password",
+      "new": "New password",
+      "confirm": "New password again"
     },
-    "actions": {
-      "update": "Update Password",
-      "updating": "Updating..."
-    },
-    "success": "Password changed successfully!",
-    "error": "Error changing password.",
+    "hint": "At least 8 characters.",
+    "submit": "Save",
+    "saving": "Saving…",
+    "done_title": "All done",
+    "done": "Your new password is saved. Use it the next time you log in.",
+    "dashboard": "Go to my workspace",
+    "forgotten": "Forgot the current one?",
+    "forgotten_link": "Get a link",
     "errors": {
-      "wrongCurrent": "Current password is incorrect",
-      "dontMatch": "New passwords do not match"
+      "wrong": "The current password is not correct.",
+      "mismatch": "The two new passwords are different.",
+      "password": "Choose a password of at least 8 characters.",
+      "limited": "Too many attempts. Try again in 15 minutes.",
+      "session": "You are no longer logged in. Log in again, then retry.",
+      "connection": "The site is not responding. Check your internet connection and try again.",
+      "server": "Something went wrong on our side. Try again in a moment."
     }
   },
   "Footer": {

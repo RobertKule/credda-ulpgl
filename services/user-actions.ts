@@ -9,6 +9,7 @@ import { createUserSchema, updateUserProfileSchema, updateUserPasswordSchema, us
 import { SafeUser, Role, AccountStatus } from "@/types/user";
 import { auth } from "@/lib/auth";
 import bcrypt from "bcryptjs";
+import { changePassword } from "@/lib/password-change";
 import { uploadFile } from "@/lib/storage";
 import { requireSelf, requireRole } from "@/lib/authz";
 import { readUpload } from "@/lib/upload-validation";
@@ -130,17 +131,10 @@ export async function updateUserPassword(id: string, rawData: unknown): Promise<
   return withSafeAction("updateUserPassword", async () => {
     await requireSelf(id);
     const { currentPassword, newPassword } = updateUserPasswordSchema.parse(rawData);
-    const user = await db.user.findUnique({ where: { id } });
-    if (!user) throw new Error("Utilisateur non trouvé");
-
-    const isMatch = await bcrypt.compare(currentPassword, user.password);
-    if (!isMatch) throw new Error("Mot de passe actuel incorrect");
-
-    const hashedPassword = await bcrypt.hash(newPassword, 10);
-    await db.user.update({
-      where: { id },
-      data: { password: hashedPassword }
-    });
+    const result = await changePassword(id, currentPassword, newPassword);
+    if (result === "missing") throw new Error("Utilisateur non trouvé");
+    if (result === "wrong") throw new Error("Mot de passe actuel incorrect");
+    if (result === "limited") throw new Error("Trop d'essais. Réessayez dans 15 minutes.");
   }, "Erreur lors de la mise à jour du mot de passe");
 }
 
