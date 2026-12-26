@@ -544,41 +544,22 @@
   },
   "ClinicalPage": {
     "header": {
-      "badge": "Clinique & Terrain",
-      "title": "La Justice par <span>l'Action Scientifique</span>.",
-      "description": "La Clinique Juridique et Environnementale du CREDDA accompagne les communautés dans la défense de leurs droits et la préservation de la biodiversité."
+      "description": "La Clinique juridique et environnementale du CREDDA accompagne les communautés dans la défense de leurs droits et la préservation de la biodiversité."
     },
     "values": [
       {
-        "title": "Aide Juridique",
-        "desc": "Médiation et assistance aux vulnérables."
+        "title": "Aide juridique",
+        "desc": "Médiation et assistance aux personnes vulnérables."
       },
       {
-        "title": "Justice Environnementale",
-        "desc": "Protection des écosystèmes du Bassin du Congo."
+        "title": "Justice environnementale",
+        "desc": "Protection des écosystèmes du bassin du Congo."
       },
       {
-        "title": "Expertise de Terrain",
+        "title": "Expertise de terrain",
         "desc": "Présence active dans les zones de conflits fonciers."
       }
-    ],
-    "article": {
-      "badge": "Action Clinique",
-      "readMore": "Voir le rapport clinique",
-      "noExcerpt": "Aucun résumé disponible",
-      "noTitle": "Titre non disponible"
-    },
-    "empty": {
-      "title": "Archives cliniques en cours de mise à jour",
-      "description": "Nos équipes de terrain finalisent les rapports d'intervention. Veuillez revenir bientôt pour consulter nos dernières actions juridiques.",
-      "button": "Retour à l'accueil"
-    },
-    "cta": {
-      "title": "Besoin d'aide juridique ou foncière ?",
-      "description": "Le CREDDA met son expertise au service des communautés locales. Nos experts reçoivent vos demandes chaque semaine.",
-      "button1": "Soumettre un cas clinique",
-      "button2": "Contact d'urgence"
-    }
+    ]
   },
   "ClinicalDetailPage": {
     "back": "Retour aux actions cliniques",
@@ -2058,75 +2039,65 @@
   },
   "CliniqueRequest": {
     "hero": {
-      "cta": "Soumettre une demande",
-      "ctaSecondary": "Comment ça marche",
-      "slides": [
+      "cta": "Écrire à la clinique",
+      "ctaSecondary": "Voir les étapes",
+      "tab": "Clinique juridique et environnementale",
+      "cover": "Clinique juridique",
+      "title": "Un conflit de terre, une forêt abîmée, un droit refusé ? Écrivez-nous.",
+      "alt": "Quatre personnes debout en forêt lisent une grande carte en papier.",
+      "facts": [
         {
-          "kicker": "Clinique & Terrain",
-          "title": "La justice par <span>l'action scientifique</span>.",
-          "desc": "La Clinique Juridique et Environnementale du CREDDA accompagne les communautés dans la défense de leurs droits et la préservation de la biodiversité."
+          "k": "Pour qui",
+          "v": "Les personnes et les communautés qui ont besoin d’aide pour défendre leurs droits."
         },
         {
-          "kicker": "Accès à la justice",
-          "title": "Des droits <span>défendus</span>, des communautés accompagnées.",
-          "desc": "Conseil, médiation et assistance juridique pour les personnes et les communautés qui en ont le plus besoin."
+          "k": "Pour quoi",
+          "v": "La terre, l’environnement, les droits d’une communauté ou un conseil juridique."
         },
         {
-          "kicker": "Justice environnementale",
-          "title": "Protéger la <span>forêt</span>, défendre celles et ceux qui la protègent.",
-          "desc": "Nous accompagnons les communautés du Bassin du Congo face aux atteintes à l'environnement et aux conflits fonciers."
+          "k": "Comment",
+          "v": "Vous écrivez ici, sans créer de compte. L’équipe lit et vous répond par e-mail."
         }
-      ],
-      "prev": "Image précédente",
-      "next": "Image suivante"
+      ]
     },
     "values": {
-      "title": "Nos domaines d'action",
-      "hint": "Survolez ou touchez un domaine pour le découvrir."
+      "title": "Nos domaines d’action"
     },
-    "stepLabel": "Étape {n}",
     "wizard": {
       "tabs": [
-        "Avant d'envoyer",
-        "Coordonnées",
-        "Situation",
-        "Vérification",
-        "Confirmation"
+        "Le problème",
+        "Votre récit",
+        "Vos coordonnées",
+        "Relecture"
       ],
       "continue": "Continuer",
-      "understood": "J'ai compris, continuer",
       "back": "Retour",
       "edit": "Modifier",
-      "contactTitle": "Vos coordonnées",
-      "situationTitle": "Votre situation",
+      "contactTitle": "Comment vous joindre ?",
       "review": {
-        "title": "Vérifiez votre demande",
-        "subtitle": "Relisez les informations avant l'envoi. Vous pouvez revenir en arrière pour les corriger.",
-        "confirm": "Je confirme que ces informations sont exactes et j'accepte que l'équipe de la clinique me contacte.",
-        "notProvided": "Non renseigné",
-        "name": "Nom",
-        "email": "Email",
-        "phone": "Téléphone",
-        "location": "Lieu",
-        "type": "Nature",
-        "description": "Situation"
+        "title": "Relisez votre lettre",
+        "subtitle": "Tout est juste ? Vous pouvez encore modifier chaque partie.",
+        "confirm": "Je confirme que ces informations sont exactes et j’accepte que l’équipe de la clinique me contacte.",
+        "back": "Revenir à la relecture"
       },
       "done": {
         "title": "Demande bien reçue",
-        "description": "Votre demande a été enregistrée et transmise à l'équipe de la clinique. Elle sera examinée avant toute prise en charge, et nous vous répondrons par email.",
+        "description": "Votre demande a été enregistrée et transmise à l’équipe de la clinique. Elle sera examinée avant toute prise en charge, et nous vous répondrons par e-mail.",
         "button": "Envoyer une autre demande"
-      }
+      },
+      "progress": "Question {n} sur {total}",
+      "progressReview": "Dernière étape"
     },
     "steps": {
-      "title": "Comment ça marche",
+      "title": "Ce que devient votre demande",
       "items": [
         {
           "title": "Vous nous écrivez",
-          "desc": "Décrivez votre situation avec le formulaire ci-dessous. Aucun compte n'est nécessaire."
+          "desc": "Quelques questions simples, sur cette page. Aucun compte n’est nécessaire."
         },
         {
-          "title": "L'équipe examine",
-          "desc": "Un membre de la clinique lit votre demande et vérifie qu'elle relève de notre mission. Rien n'est ouvert automatiquement."
+          "title": "L’équipe examine",
+          "desc": "Un membre de la clinique lit votre demande et vérifie qu’elle relève de notre mission. Rien n’est ouvert automatiquement."
         },
         {
           "title": "Nous vous répondons",
@@ -2135,62 +2106,80 @@
       ]
     },
     "form": {
-      "title": "Soumettre une demande",
-      "subtitle": "Une réponse vous est adressée après examen par l'équipe de la clinique.",
+      "title": "Racontez-nous ce qui se passe",
+      "subtitle": "Répondez aux questions : votre lettre s’écrit toute seule. Vous la relisez avant de l’envoyer.",
       "fields": {
         "name": {
-          "label": "Nom complet",
-          "placeholder": "Votre nom"
+          "label": "Votre nom complet"
         },
         "email": {
-          "label": "Email",
-          "placeholder": "vous@exemple.com"
+          "label": "Votre e-mail",
+          "placeholder": "vous@exemple.com",
+          "hint": "C’est là que nous vous répondrons."
         },
         "phone": {
-          "label": "Téléphone (facultatif)",
-          "placeholder": "+243..."
+          "label": "Votre téléphone (facultatif)",
+          "placeholder": "+243…"
         },
         "location": {
-          "label": "Lieu concerné",
+          "label": "Où cela se passe-t-il ?",
           "placeholder": "Village, territoire ou quartier"
         },
         "problemType": {
-          "label": "Nature du problème",
-          "placeholder": "Sélectionnez...",
+          "label": "De quoi s’agit-il ?",
           "options": {
             "land": "Conflit foncier",
-            "environment": "Atteinte à l'environnement",
-            "community": "Droits d'une communauté",
+            "environment": "Atteinte à l’environnement",
+            "community": "Droits d’une communauté",
             "advice": "Conseil juridique",
             "other": "Autre"
           }
         },
         "description": {
-          "label": "Votre situation",
-          "placeholder": "Que s'est-il passé ? Quand ? Qui est concerné ?"
+          "label": "Que s’est-il passé ?",
+          "hint": "Dites quand c’est arrivé et qui est concerné. Quelques phrases suffisent.",
+          "left": "Il reste {n} caractères."
         }
       },
       "submit": "Envoyer ma demande",
-      "submitting": "Envoi...",
-      "selectType": "Veuillez sélectionner la nature du problème.",
-      "errorGeneric": "Une erreur est survenue. Veuillez réessayer.",
-      "errorNetwork": "Erreur réseau. Veuillez réessayer.",
-      "success": {
-        "title": "Demande reçue",
-        "description": "Merci. L'équipe de la clinique va examiner votre demande et vous répondra par email.",
-        "button": "Envoyer une autre demande"
-      }
+      "submitting": "Envoi…",
+      "selectType": "Choisissez une réponse dans la liste.",
+      "errorGeneric": "L’envoi n’a pas marché. Votre lettre est toujours là : réessayez dans un instant.",
+      "errorNetwork": "La connexion a été coupée. Votre lettre est toujours là : réessayez quand le réseau revient.",
+      "errors": {
+        "location": "Indiquez le lieu concerné.",
+        "description": "Écrivez au moins une phrase (20 caractères).",
+        "name": "Écrivez votre nom (2 lettres au moins).",
+        "email": "Vérifiez l’adresse e-mail, par exemple vous@exemple.com.",
+        "confirm": "Cochez cette case pour envoyer votre demande."
+      },
+      "errorLimit": "Trop de messages envoyés depuis cette connexion. Votre lettre est toujours là : réessayez dans 15 minutes, sans fermer la page."
     },
     "notice": {
-      "title": "Avant d'envoyer",
+      "title": "Avant d’écrire",
       "items": [
-        "Votre demande est lue par l'équipe avant toute prise en charge.",
-        "N'envoyez pas de documents sensibles par ce formulaire.",
+        "Votre demande est lue par l’équipe avant toute prise en charge.",
+        "N’envoyez pas de documents sensibles par ce formulaire.",
         "En cas de danger immédiat, contactez les autorités locales."
       ]
     },
     "recent": {
-      "title": "Actions cliniques récentes"
+      "title": "Actions cliniques récentes",
+      "read": "Lire"
+    },
+    "letter": {
+      "label": "Votre lettre",
+      "to": "À l’équipe de la Clinique juridique du CREDDA",
+      "subject": "Objet : <v>le problème</v>",
+      "place": "Lieu : <v>l’endroit concerné</v>",
+      "hello": "Bonjour,",
+      "me": "Je m’appelle <v>votre nom</v>.",
+      "story": "Ici, votre situation, avec vos mots.",
+      "reply": "Vous pouvez me répondre à <v>votre e-mail</v>.",
+      "phone": "Mon téléphone : <v>numéro</v>.",
+      "editProblem": "Modifier le problème et le lieu",
+      "editStory": "Modifier le récit",
+      "editContact": "Modifier les coordonnées"
     }
   },
   "Share": {

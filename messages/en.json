@@ -789,41 +789,22 @@
   },
   "ClinicalPage": {
     "header": {
-      "badge": "Clinic & Field",
-      "title": "Justice through <span>Scientific Action</span>.",
-      "description": "CREDDA's Legal and Environmental Clinic supports communities in defending their rights and preserving biodiversity."
+      "description": "CREDDA’s Legal and Environmental Clinic supports communities in defending their rights and preserving biodiversity."
     },
     "values": [
       {
-        "title": "Legal Aid",
-        "desc": "Mediation and assistance to the vulnerable."
+        "title": "Legal aid",
+        "desc": "Mediation and assistance for vulnerable people."
       },
       {
-        "title": "Environmental Justice",
+        "title": "Environmental justice",
         "desc": "Protection of Congo Basin ecosystems."
       },
       {
-        "title": "Field Expertise",
+        "title": "Field expertise",
         "desc": "Active presence in land conflict zones."
       }
-    ],
-    "article": {
-      "badge": "Clinical Action",
-      "readMore": "See clinical report",
-      "noExcerpt": "No abstract available",
-      "noTitle": "Title not available"
-    },
-    "empty": {
-      "title": "Clinical archives being updated",
-      "description": "Our field teams are finalizing intervention reports. Please return soon to view our latest legal actions.",
-      "button": "Back to Home"
-    },
-    "cta": {
-      "title": "Need legal or land help?",
-      "description": "CREDDA puts its expertise at the service of local communities. Our experts receive your requests every week.",
-      "button1": "Submit a clinical case",
-      "button2": "Emergency contact"
-    }
+    ]
   },
   "ClinicalDetailPage": {
     "back": "Back to clinical actions",
@@ -2088,71 +2069,61 @@
   },
   "CliniqueRequest": {
     "hero": {
-      "cta": "Submit a request",
-      "ctaSecondary": "How it works",
-      "slides": [
+      "cta": "Write to the clinic",
+      "ctaSecondary": "See the steps",
+      "tab": "Legal and Environmental Clinic",
+      "cover": "Legal Clinic",
+      "title": "A land dispute, a damaged forest, a right denied? Write to us.",
+      "alt": "Four people standing in a forest read a large paper map.",
+      "facts": [
         {
-          "kicker": "Clinic & Field",
-          "title": "Justice through <span>scientific action</span>.",
-          "desc": "The CREDDA Legal and Environmental Clinic supports communities in defending their rights and preserving biodiversity."
+          "k": "Who for",
+          "v": "People and communities who need help defending their rights."
         },
         {
-          "kicker": "Access to justice",
-          "title": "Rights <span>defended</span>, communities supported.",
-          "desc": "Advice, mediation and legal assistance for the people and communities who need it most."
+          "k": "What for",
+          "v": "Land, the environment, a community’s rights or legal advice."
         },
         {
-          "kicker": "Environmental justice",
-          "title": "Protecting the <span>forest</span>, standing with those who protect it.",
-          "desc": "We support communities across the Congo Basin facing environmental harm and land conflicts."
+          "k": "How",
+          "v": "You write here, without creating an account. The team reads it and replies by email."
         }
-      ],
-      "prev": "Previous image",
-      "next": "Next image"
+      ]
     },
     "values": {
-      "title": "Our areas of action",
-      "hint": "Hover over or tap an area to discover it."
+      "title": "Our areas of action"
     },
-    "stepLabel": "Step {n}",
     "wizard": {
       "tabs": [
-        "Before you send",
-        "Contact",
-        "Situation",
-        "Review",
-        "Confirmation"
+        "The problem",
+        "Your account",
+        "Your contact details",
+        "Final check"
       ],
       "continue": "Continue",
-      "understood": "I understand, continue",
       "back": "Back",
       "edit": "Edit",
-      "contactTitle": "Your contact details",
-      "situationTitle": "Your situation",
+      "contactTitle": "How can we reach you?",
       "review": {
-        "title": "Review your request",
-        "subtitle": "Check the information before sending. You can go back to correct it.",
+        "title": "Read your letter through",
+        "subtitle": "Is everything right? You can still change each part.",
         "confirm": "I confirm that this information is accurate and I agree to be contacted by the clinic team.",
-        "notProvided": "Not provided",
-        "name": "Name",
-        "email": "Email",
-        "phone": "Phone",
-        "location": "Place",
-        "type": "Nature",
-        "description": "Situation"
+        "back": "Back to the final check"
       },
       "done": {
         "title": "Request received",
         "description": "Your request has been recorded and passed on to the clinic team. It will be reviewed before any case is taken on, and we will reply by email.",
         "button": "Send another request"
-      }
+      },
+      "progress": "Question {n} of {total}",
+      "progressReview": "Last step"
     },
     "steps": {
-      "title": "How it works",
+      "title": "What happens to your request",
       "items": [
         {
           "title": "You write to us",
-          "desc": "Describe your situation using the form below. No account is needed."
+          "desc": "A few simple questions, on this page. No account is needed."
         },
         {
           "title": "The team reviews",
@@ -2165,28 +2136,27 @@
       ]
     },
     "form": {
-      "title": "Submit a request",
-      "subtitle": "You will receive a reply once the clinic team has reviewed your request.",
+      "title": "Tell us what is happening",
+      "subtitle": "Answer the questions and your letter writes itself. You read it through before sending it.",
       "fields": {
         "name": {
-          "label": "Full name",
-          "placeholder": "Your name"
+          "label": "Your full name"
         },
         "email": {
-          "label": "Email",
-          "placeholder": "you@example.com"
+          "label": "Your email",
+          "placeholder": "you@example.com",
+          "hint": "This is where we will reply."
         },
         "phone": {
-          "label": "Phone (optional)",
-          "placeholder": "+243..."
+          "label": "Your phone (optional)",
+          "placeholder": "+243…"
         },
         "location": {
-          "label": "Place concerned",
+          "label": "Where is it happening?",
           "placeholder": "Village, territory or neighbourhood"
         },
         "problemType": {
-          "label": "Nature of the problem",
-          "placeholder": "Select...",
+          "label": "What is it about?",
           "options": {
             "land": "Land dispute",
             "environment": "Environmental harm",
@@ -2196,23 +2166,27 @@
           }
         },
         "description": {
-          "label": "Your situation",
-          "placeholder": "What happened? When? Who is affected?"
+          "label": "What happened?",
+          "hint": "Say when it happened and who is affected. A few sentences are enough.",
+          "left": "{n} characters left."
         }
       },
       "submit": "Send my request",
-      "submitting": "Sending...",
-      "selectType": "Please select the nature of the problem.",
-      "errorGeneric": "Something went wrong. Please try again.",
-      "errorNetwork": "Network error. Please try again.",
-      "success": {
-        "title": "Request received",
-        "description": "Thank you. The clinic team will review your request and reply by email.",
-        "button": "Send another request"
-      }
+      "submitting": "Sending…",
+      "selectType": "Choose an answer from the list.",
+      "errorGeneric": "Sending did not work. Your letter is still here: try again in a moment.",
+      "errorNetwork": "The connection dropped. Your letter is still here: try again when the network is back.",
+      "errors": {
+        "location": "Tell us the place concerned.",
+        "description": "Write at least one sentence (20 characters).",
+        "name": "Write your name (at least 2 letters).",
+        "email": "Check the email address, for example you@example.com.",
+        "confirm": "Tick this box to send your request."
+      },
+      "errorLimit": "Too many messages sent from this connection. Your letter is still here: try again in 15 minutes, without closing the page."
     },
     "notice": {
-      "title": "Before you send",
+      "title": "Before you write",
       "items": [
         "Your request is read by the team before any case is taken on.",
         "Do not send sensitive documents through this form.",
@@ -2220,7 +2194,22 @@
       ]
     },
     "recent": {
-      "title": "Recent clinic actions"
+      "title": "Recent clinic actions",
+      "read": "Read"
+    },
+    "letter": {
+      "label": "Your letter",
+      "to": "To the team of the CREDDA Legal Clinic",
+      "subject": "Subject: <v>the problem</v>",
+      "place": "Place: <v>where it is happening</v>",
+      "hello": "Hello,",
+      "me": "My name is <v>your name</v>.",
+      "story": "Your situation goes here, in your own words.",
+      "reply": "You can reply to me at <v>your email</v>.",
+      "phone": "My phone: <v>number</v>.",
+      "editProblem": "Edit the problem and the place",
+      "editStory": "Edit your account",
+      "editContact": "Edit your contact details"
     }
   },
   "Share": {

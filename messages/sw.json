@@ -787,41 +787,22 @@
   },
   "ClinicalPage": {
     "header": {
-      "badge": "Kliniki & Nyanjani",
-      "title": "Haki kupitia <span>Hatua za Kisayansi</span>.",
       "description": "Kliniki ya Sheria na Mazingira ya CREDDA inaandamana na jamii katika utetezi wa haki zao na uhifadhi wa bioanuwai."
     },
     "values": [
       {
-        "title": "Msaada wa Kisheria",
+        "title": "Msaada wa kisheria",
         "desc": "Upatanishi na msaada kwa walio hatarini."
       },
       {
-        "title": "Haki ya Mazingira",
+        "title": "Haki ya mazingira",
         "desc": "Ulinzi wa mifumo ya ikolojia ya Bonde la Kongo."
       },
       {
-        "title": "Utaalamu wa Nyanjani",
+        "title": "Utaalamu wa nyanjani",
         "desc": "Uwepo wa dhati katika maeneo ya migogoro ya ardhi."
       }
-    ],
-    "article": {
-      "badge": "Hatua ya Kliniki",
-      "readMore": "Angalia ripoti ya kliniki",
-      "noExcerpt": "Hakuna muhtasari unaopatikana",
-      "noTitle": "Kichwa hakipatikani"
-    },
-    "empty": {
-      "title": "Kumbukumbu za kliniki zinasasishwa",
-      "description": "Timu zetu za nyanjani zinakamilisha ripoti za uingiliaji kati. Tafadhali rudi hivi karibuni ili kushauriana na hatua zetu za hivi karibuni za kisheria.",
-      "button": "Rudi nyumbani"
-    },
-    "cta": {
-      "title": "Unahitaji msaada wa kisheria au ardhi?",
-      "description": "CREDDA inaweka utaalamu wake kwa huduma ya jamii za mitaa. Wataalamu wetu wanapokea maombi yako kila wiki.",
-      "button1": "Wasilisha kesi ya kliniki",
-      "button2": "Mawasiliano ya dharura"
-    }
+    ]
   },
   "ClinicalDetailPage": {
     "back": "Rudi kwenye hatua za kliniki",
@@ -2086,71 +2067,61 @@
   },
   "CliniqueRequest": {
     "hero": {
-      "cta": "Wasilisha ombi",
-      "ctaSecondary": "Jinsi inavyofanya kazi",
-      "slides": [
+      "cta": "Andikia kliniki",
+      "ctaSecondary": "Tazama hatua",
+      "tab": "Kliniki ya Sheria na Mazingira",
+      "cover": "Kliniki ya Sheria",
+      "title": "Mgogoro wa ardhi, msitu ulioharibiwa, haki iliyokataliwa? Tuandikie.",
+      "alt": "Watu wanne wamesimama msituni wakisoma ramani kubwa ya karatasi.",
+      "facts": [
         {
-          "kicker": "Kliniki na Uwandani",
-          "title": "Haki kupitia <span>hatua za kisayansi</span>.",
-          "desc": "Kliniki ya Sheria na Mazingira ya CREDDA inasaidia jamii kutetea haki zao na kulinda bioanuwai."
+          "k": "Kwa nani",
+          "v": "Watu na jamii wanaohitaji msaada kutetea haki zao."
         },
         {
-          "kicker": "Upatikanaji wa haki",
-          "title": "Haki <span>zinatetewa</span>, jamii zinasaidiwa.",
-          "desc": "Ushauri, usuluhishi na msaada wa kisheria kwa watu na jamii wanaouhitaji zaidi."
+          "k": "Kwa jambo gani",
+          "v": "Ardhi, mazingira, haki za jamii au ushauri wa kisheria."
         },
         {
-          "kicker": "Haki ya mazingira",
-          "title": "Kulinda <span>msitu</span>, kusimama na wanaoulinda.",
-          "desc": "Tunasaidia jamii za Bonde la Kongo zinazokabiliwa na uharibifu wa mazingira na migogoro ya ardhi."
+          "k": "Jinsi gani",
+          "v": "Unaandika hapa, bila kufungua akaunti. Timu inasoma na kukujibu kwa barua pepe."
         }
-      ],
-      "prev": "Picha iliyotangulia",
-      "next": "Picha inayofuata"
+      ]
     },
     "values": {
-      "title": "Maeneo yetu ya kazi",
-      "hint": "Gusa au elea juu ya eneo ili kulijua."
+      "title": "Maeneo yetu ya kazi"
     },
-    "stepLabel": "Hatua ya {n}",
     "wizard": {
       "tabs": [
-        "Kabla ya kutuma",
-        "Mawasiliano",
-        "Hali",
-        "Uhakiki",
-        "Uthibitisho"
+        "Tatizo",
+        "Maelezo yako",
+        "Mawasiliano yako",
+        "Uhakiki"
       ],
       "continue": "Endelea",
-      "understood": "Nimeelewa, endelea",
       "back": "Rudi",
       "edit": "Badilisha",
-      "contactTitle": "Taarifa zako za mawasiliano",
-      "situationTitle": "Hali yako",
+      "contactTitle": "Tuwasiliane nawe vipi?",
       "review": {
-        "title": "Hakiki ombi lako",
-        "subtitle": "Pitia taarifa kabla ya kutuma. Unaweza kurudi nyuma kuzirekebisha.",
-        "confirm": "Nathibitisha kuwa taarifa hizi ni sahihi na ninakubali kuwasiliana nami na timu ya kliniki.",
-        "notProvided": "Haijajazwa",
-        "name": "Jina",
-        "email": "Barua pepe",
-        "phone": "Simu",
-        "location": "Mahali",
-        "type": "Aina",
-        "description": "Hali"
+        "title": "Soma tena barua yako",
+        "subtitle": "Kila kitu ni sahihi? Bado unaweza kubadilisha kila sehemu.",
+        "confirm": "Nathibitisha kuwa taarifa hizi ni sahihi na ninakubali timu ya kliniki iwasiliane nami.",
+        "back": "Rudi kwenye uhakiki"
       },
       "done": {
         "title": "Ombi limepokelewa",
         "description": "Ombi lako limehifadhiwa na kupelekwa kwa timu ya kliniki. Litapitiwa kabla ya msaada wowote, na tutakujibu kwa barua pepe.",
         "button": "Tuma ombi lingine"
-      }
+      },
+      "progress": "Swali la {n} kati ya {total}",
+      "progressReview": "Hatua ya mwisho"
     },
     "steps": {
-      "title": "Jinsi inavyofanya kazi",
+      "title": "Safari ya ombi lako",
       "items": [
         {
-          "title": "Mnatuandikia",
-          "desc": "Eleza hali yako kwa fomu iliyo hapa chini. Huhitaji akaunti."
+          "title": "Unatuandikia",
+          "desc": "Maswali machache rahisi, kwenye ukurasa huu. Huhitaji akaunti."
         },
         {
           "title": "Timu inapitia",
@@ -2163,28 +2134,27 @@
       ]
     },
     "form": {
-      "title": "Wasilisha ombi",
-      "subtitle": "Utajibiwa baada ya timu ya kliniki kupitia ombi lako.",
+      "title": "Tueleze kinachotokea",
+      "subtitle": "Jibu maswali, na barua yako itajiandika yenyewe. Utaisoma kabla ya kuituma.",
       "fields": {
         "name": {
-          "label": "Jina kamili",
-          "placeholder": "Jina lako"
+          "label": "Jina lako kamili"
         },
         "email": {
-          "label": "Barua pepe",
-          "placeholder": "wewe@mfano.com"
+          "label": "Barua pepe yako",
+          "placeholder": "wewe@mfano.com",
+          "hint": "Tutakujibu kwenye anwani hii."
         },
         "phone": {
-          "label": "Simu (si lazima)",
-          "placeholder": "+243..."
+          "label": "Simu yako (si lazima)",
+          "placeholder": "+243…"
         },
         "location": {
-          "label": "Mahali panapohusika",
+          "label": "Inatokea wapi?",
           "placeholder": "Kijiji, eneo au mtaa"
         },
         "problemType": {
-          "label": "Aina ya tatizo",
-          "placeholder": "Chagua...",
+          "label": "Ni tatizo gani?",
           "options": {
             "land": "Mgogoro wa ardhi",
             "environment": "Uharibifu wa mazingira",
@@ -2194,31 +2164,50 @@
           }
         },
         "description": {
-          "label": "Hali yako",
-          "placeholder": "Nini kilitokea? Lini? Nani anahusika?"
+          "label": "Nini kilitokea?",
+          "hint": "Sema ilitokea lini na nani anahusika. Sentensi chache zinatosha.",
+          "left": "Zimebaki herufi {n}."
         }
       },
       "submit": "Tuma ombi langu",
-      "submitting": "Inatuma...",
-      "selectType": "Tafadhali chagua aina ya tatizo.",
-      "errorGeneric": "Hitilafu imetokea. Tafadhali jaribu tena.",
-      "errorNetwork": "Hitilafu ya mtandao. Tafadhali jaribu tena.",
-      "success": {
-        "title": "Ombi limepokelewa",
-        "description": "Asante. Timu ya kliniki itapitia ombi lako na kukujibu kwa barua pepe.",
-        "button": "Tuma ombi lingine"
-      }
+      "submitting": "Inatuma…",
+      "selectType": "Chagua jibu moja kwenye orodha.",
+      "errorGeneric": "Haikuweza kutumwa. Barua yako bado ipo hapa: jaribu tena baada ya muda mfupi.",
+      "errorNetwork": "Mtandao umekatika. Barua yako bado ipo hapa: jaribu tena mtandao ukirudi.",
+      "errors": {
+        "location": "Andika mahali panapohusika.",
+        "description": "Andika angalau sentensi moja (herufi 20).",
+        "name": "Andika jina lako (angalau herufi 2).",
+        "email": "Hakiki anwani ya barua pepe, kwa mfano wewe@mfano.com.",
+        "confirm": "Weka alama hapa ili kutuma ombi lako."
+      },
+      "errorLimit": "Ujumbe mwingi umetumwa kutoka mtandao huu. Barua yako bado ipo hapa: jaribu tena baada ya dakika 15, bila kufunga ukurasa."
     },
     "notice": {
-      "title": "Kabla ya kutuma",
+      "title": "Kabla ya kuandika",
       "items": [
         "Ombi lako husomwa na timu kabla ya msaada wowote.",
         "Usitume nyaraka nyeti kupitia fomu hii.",
-        "Ukiwa hatarini mara moja, wasiliana na mamlaka za mtaa."
+        "Ukiwa hatarini sasa hivi, wasiliana na mamlaka za eneo lako."
       ]
     },
     "recent": {
-      "title": "Shughuli za hivi karibuni za kliniki"
+      "title": "Shughuli za hivi karibuni za kliniki",
+      "read": "Soma"
+    },
+    "letter": {
+      "label": "Barua yako",
+      "to": "Kwa timu ya Kliniki ya Sheria ya CREDDA",
+      "subject": "Kuhusu: <v>tatizo</v>",
+      "place": "Mahali: <v>panapohusika</v>",
+      "hello": "Habari,",
+      "me": "Jina langu ni <v>jina lako</v>.",
+      "story": "Hapa, hali yako kwa maneno yako mwenyewe.",
+      "reply": "Mnaweza kunijibu kwa <v>barua pepe yako</v>.",
+      "phone": "Simu yangu: <v>namba</v>.",
+      "editProblem": "Badilisha tatizo na mahali",
+      "editStory": "Badilisha maelezo",
+      "editContact": "Badilisha mawasiliano"
     }
   },
   "Share": {
