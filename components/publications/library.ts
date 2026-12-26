@@ -83,7 +83,7 @@ export function categoriesOf(docs: LibraryDoc[]): Option[] {
     if (known) known.count++;
     else found.set(d.categoryKey, { value: d.categoryKey, label: d.category, count: 1 });
   }
-  return [...found.values()].sort((a, b) => a.value.localeCompare(b.value));
+  return [...found.values()].sort((a, b) => a.label.localeCompare(b.label));
 }
 
 export function yearsOf(docs: LibraryDoc[]): Option[] {

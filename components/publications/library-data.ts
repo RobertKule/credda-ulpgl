@@ -14,6 +14,7 @@ interface RawArticle {
   excerpt: string | null;
   content: string | null;
   categoryName: string | null;
+  categorySlug: string | null;
 }
 
 const GOMA = "Africa/Lubumbashi";
@@ -21,7 +22,8 @@ const GOMA = "Africa/Lubumbashi";
 export async function getLibrary(locale: string): Promise<LibraryDoc[]> {
   const rows = (await sql`
     SELECT a.id, a."mainImage", a."videoUrl", a."createdAt", a."publishedAt", t.title, t.excerpt, t.content,
-      (SELECT ct.name FROM "CategoryTranslation" ct WHERE ct."categoryId" = a."categoryId" AND ct.language = ${locale} LIMIT 1) as "categoryName"
+      (SELECT ct.name FROM "CategoryTranslation" ct WHERE ct."categoryId" = a."categoryId" AND ct.language = ${locale} LIMIT 1) as "categoryName",
+      (SELECT c.slug FROM "Category" c WHERE c.id = a."categoryId") as "categorySlug"
     FROM "Article" a
     JOIN "ArticleTranslation" t ON t."articleId" = a.id AND t.language = ${locale} AND t.status::text = 'PUBLISHED'
     ORDER BY COALESCE(a."publishedAt", a."createdAt") DESC
@@ -48,7 +50,8 @@ export async function getLibrary(locale: string): Promise<LibraryDoc[]> {
       // L'administration enregistre le PDF joint dans `videoUrl`.
       pdf: /\.pdf($|[?#])/i.test(a.videoUrl ?? ""),
       category,
-      categoryKey: keyOf(category),
+      // Le même dans les trois langues : changer de langue garde le filtre.
+      categoryKey: category ? a.categorySlug || keyOf(category) : "",
       year: year(date),
       month: month(date),
       day: day(date),
