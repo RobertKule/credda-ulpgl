@@ -1,35 +1,28 @@
-"use client";
-
-import { m as motion } from "framer-motion";
-import { ArrowRight, Users } from "lucide-react";
-import { useTranslations } from "next-intl";
+import Image from "next/image";
+import { ArrowRight } from "lucide-react";
+import { getTranslations } from "next-intl/server";
 import { Link } from "@/navigation";
-import AboutQuestion from "@/components/about/AboutQuestion";
+import { LINK, PAD, TITLE, Way } from "@/components/about/Way";
 
-/** Question 4 : qui est derrière le centre. La réponse mène à la page équipe. */
-export default function AboutTeamQuestion() {
-  const q = useTranslations("AboutPage.q");
+/** Étape 4 : la route passe derrière la photo ; la réponse complète est sur la page équipe. */
+export default async function AboutTeamQuestion() {
+  const t = await getTranslations("AboutPage.q.team");
+  const alt = await getTranslations("AboutPage.alt");
   return (
-    <section id="equipe" className="scroll-mt-24 px-6 pb-24 pt-8 lg:pb-32">
-      <div className="container mx-auto max-w-4xl">
-        <AboutQuestion n={4} question={q("team.question")} answer={q("team.answer")} className="mb-10">
-          <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.7, delay: 0.9, ease: [0.16, 1, 0.3, 1] }}
-            className="mt-9"
-          >
-            <Link
-              href="/team"
-              className="group inline-flex items-center gap-3 rounded-full bg-primary px-7 py-4 text-xs font-bold uppercase tracking-widest text-primary-foreground shadow-lg shadow-primary/25 transition hover:-translate-y-0.5 hover:brightness-110 focus:outline-none focus-visible:ring-4 focus-visible:ring-primary/40"
-            >
-              <Users size={16} aria-hidden />
-              {q("team.button")}
-              <ArrowRight size={16} className="transition-transform group-hover:translate-x-1" />
-            </Link>
-          </motion.div>
-        </AboutQuestion>
+    <section id="equipe" className={`relative scroll-mt-20 py-20 lg:py-36 ${PAD}`}>
+      <div className="relative flex flex-col-reverse gap-12 lg:grid lg:grid-cols-12 lg:gap-0">
+        <div className="lg:col-span-5 lg:self-center lg:pl-16 lg:pr-4 xl:pl-24 xl:pr-10">
+          <h2 className={`${TITLE} text-5xl leading-[0.98] lg:text-[clamp(3.2rem,5.2vw,4.75rem)]`}>{t("question")}</h2>
+          <p className="mt-6 max-w-[30ch] text-lg leading-relaxed lg:text-xl">{t("answer")}</p>
+          <Link href="/team" className={`${LINK} mt-8 text-primary dark:text-[#86EFAC]`}>
+            {t("button")}
+            <ArrowRight aria-hidden className="h-5 w-5 transition-transform group-hover:translate-x-1" />
+          </Link>
+        </div>
+        <div className="relative -mr-5 aspect-[4/3] overflow-hidden sm:-mr-8 lg:col-span-7 lg:-mr-12">
+          <Image src="/images/foret.jpeg" alt={alt("team")} fill sizes="(min-width:1024px) 58vw, 90vw" className="object-cover" />
+        </div>
+        <Way className="left-[72%] top-[88%] hidden lg:block" />
       </div>
     </section>
   );

@@ -496,59 +496,19 @@
   },
   "AboutPage": {
     "hero": {
-      "badge": "FOUNDED IN 2008 • ACADEMIC EXCELLENCE",
-      "title": "Thinking the <italic>Law</italic>, Building the Future.",
-      "subtitle": "CREDDA is the epicenter of legal research in the DRC, merging scientific rigor with social engagement.",
-      "breadcrumb": "Institution > About",
-      "display": "About us",
-      "cta": "Discover the centre",
-      "ctaSecondary": "Our expertise",
-      "prev": "Previous image",
-      "next": "Next image",
-      "slides": [
-        {
-          "kicker": "About · Founded in 2008",
-          "title": "Thinking <span>Law</span>, Building the Future.",
-          "desc": "CREDDA is the epicentre of legal research in the DRC, combining scientific rigour with social commitment."
-        },
-        {
-          "kicker": "Our origins",
-          "title": "A story written by <span>research</span> and action.",
-          "desc": "From Goma, the centre supports universities, institutions and civil society with reliable data collected in the field."
-        }
-      ]
-    },
-    "story": {
-      "badge": "Our Genesis",
-      "title": "A History Written by Research and Action.",
-      "p1": "Launched in 2008 at the Free University of the Great Lakes Countries in Goma, CREDDA has built a research agenda that keeps meeting its partners' needs. Universities, international organisations, civil society organisations, youth and women's networks, courts and tribunals, and democracy-support institutions all rely on its support to sharpen their working strategies.",
-      "p2": "The centre runs projects covering study and data collection, analysis and processing, as well as design, delivery, monitoring and evaluation. It also organises seminars and conferences, professional training and youth mentoring, in a regional context marked by armed conflict, population movements, health crises and institutional fragility.",
-      "p3": "CREDDA has thus become a bridge between the population and public and private institutions, providing reliable, verifiable data that informs public policy and international partners' programmes, for the benefit of displaced people, people living with disabilities and disadvantaged communities — always within strict professional, ethical and deontological standards.",
-      "image_label": "Legacy & Excellence",
-      "highlights": {
-        "title": "Our Impact in Numbers",
-        "items": [
-          "Internationally certified scientific production",
-          "Free legal aid for the vulnerable",
-          "Democracy observatory in the Great Lakes",
-          "Unique expertise in land and environment"
-        ]
-      }
+      "start": "Goma, 2008"
     },
     "mission": {
-      "badge": "Our expertise",
-      "title": "Five areas of work.",
-      "desc": "Sound theory must be grounded in practice from the field. CREDDA stands out for its flexibility and its ability to adapt to volatile contexts such as those of the Great Lakes region.",
       "items": [
         {
           "id": "data",
-          "title": "Data collection and opinion surveys",
-          "desc": "Data collected with public and private institutions, used by companies, non-governmental organisations, United Nations agencies, universities and state bodies."
+          "title": "Collecting data",
+          "desc": "Surveys and opinion polls, run with public and private institutions. Companies, NGOs, United Nations agencies, universities and state bodies use them."
         },
         {
           "id": "analysis",
-          "title": "Data analysis and processing",
-          "desc": "A qualified multidisciplinary team equipped for qualitative and quantitative analysis, mapping and reporting.",
+          "title": "Analysing it",
+          "desc": "A team from several disciplines studies figures and testimonies, draws maps and reports the results.",
           "tools": [
             "KoboCollect",
             "ODK Collect",
@@ -566,21 +526,21 @@
         },
         {
           "id": "projects",
-          "title": "Project management and administration",
-          "desc": "From technical and financial design through monitoring and evaluation — baseline study, midterm assessment, endline study — to feasibility studies, environmental and social impact studies and support for public consultations."
+          "title": "Running projects",
+          "desc": "From the technical and financial proposal to monitoring and evaluation: baseline, midterm and endline studies. Also feasibility studies, environmental and social impact studies and support for public consultations."
         },
         {
           "id": "network",
-          "title": "Partnership, networking and conferences",
-          "desc": "A network supporting seminars, conferences, community and policy dialogues, institutional diagnostics and meetings with figures from many sectors of society."
+          "title": "Bringing people together",
+          "desc": "Seminars, conferences, community and policy dialogues, institutional diagnostics and meetings with figures from many sectors."
         },
         {
           "id": "youth",
-          "title": "Youth mentoring",
-          "desc": "The Young Leaders Nursery programme, PEJELE, prepares the next generation through a school of responsible citizenship and mentoring by role models."
+          "title": "Training the next generation",
+          "desc": "The Young Leaders Nursery programme, PEJELE, is a school of responsible citizenship, where role models mentor young people."
         }
       ],
-      "themes_title": "Themes covered",
+      "themes_title": "The subjects we study",
       "themes": [
         "Peace and security",
         "Justice",
@@ -596,26 +556,9 @@
         "Good governance",
         "Access to basic social services"
       ],
-      "cards": {
-        "research": {
-          "title": "Armed conflicts & natural resources",
-          "desc": "At the heart of the African Great Lakes, the illicit exploitation of natural resources finances and perpetuates devastating armed conflicts. CREDDA conducts empirical research to analyze these complex dynamics, document resulting human rights violations, and propose transparent governance frameworks promoting traceability and equity, to break the cycle of violence linked to conflict minerals."
-        },
-        "innovation": {
-          "title": "Justice, environment & climate",
-          "desc": "Faced with the climate emergency and the alarming degradation of the Congo Basin ecosystems, CREDDA positions itself as a legal shield. Through our Environmental Law Clinic, we defend the fundamental rights of local communities and indigenous peoples, while rigorously advocating for a just ecological transition and accountability for environmental crimes."
-        },
-        "impact": {
-          "title": "Peace, security & governance",
-          "desc": "Regional stability depends on solid democratic institutions and guaranteed human security. Our researchers deconstruct the roots of political and institutional instability. We work to strengthen the rule of law, promote participatory governance, and peacefully resolve disputes, thereby laying the groundwork for lasting peace and inclusive development in the region."
-        }
-      },
-      "idleTitle": "Five skills, one standard of rigour.",
-      "hint": "Hover or tap a domain to bring it to the centre and read its description."
+      "tools_title": "Our tools:"
     },
     "history": {
-      "badge": "Our journey",
-      "title": "A record of rigour and commitment.",
       "timeline": [
         {
           "year": "2008",
@@ -665,81 +608,27 @@
         {
           "year": "2026",
           "title": "Partnership with Makoki International Hub",
-          "desc": "First edition of the intensive courses on African human and peoples' rights law, organised with Makoki International Hub in Goma: twelve working sessions and seven experts, from October to December."
+          "desc": "First edition of the intensive courses on African human and peoples’ rights law, organised with Makoki International Hub in Goma: twelve working sessions and seven experts, from October to December."
         }
       ]
-    },
-    "values": {
-      "badge": "Our Values",
-      "title": "The principles guiding our actions.",
-      "items": {
-        "excellence": {
-          "title": "Excellence",
-          "desc": "Scientific rigor as an absolute standard."
-        },
-        "ethics": {
-          "title": "Ethics",
-          "desc": "Total integrity in all our research."
-        },
-        "independence": {
-          "title": "Independence",
-          "desc": "Academic freedom at the service of truth."
-        },
-        "impact": {
-          "title": "Impact",
-          "desc": "Useable science for social transformation."
-        },
-        "vision": {
-          "title": "African Vision",
-          "desc": "Holding high the continent's intelligence."
-        }
-      }
-    },
-    "impact": {
-      "title": "Key Figures",
-      "stats": [
-        {
-          "id": "partners",
-          "label": "Global Partners"
-        },
-        {
-          "id": "articles",
-          "label": "Articles & Analyses"
-        },
-        {
-          "id": "cases",
-          "label": "Clinical Cases Handled"
-        },
-        {
-          "id": "researchers",
-          "label": "Researchers & Experts"
-        }
-      ]
-    },
-    "vision": {
-      "title": "Flying the flag of African research.",
-      "text": "Together we will fly the flag of research high across the African continent. CREDDA works to make data produced in Africa a resource for the decisions that shape Africa: better-informed public policy, better-targeted programmes, and a young generation prepared to take over."
     },
     "cde": {
-      "badge": "Environmental Law Clinic",
-      "title": "4 Strategic Axes",
-      "subtitle": "Affiliated with CREDDA-ULPGL, the CDE deploys its expertise through four axes for lasting environmental justice.",
       "axes": [
         {
-          "title": "Environmental Rights",
-          "desc": "Defense and promotion of fundamental rights related to the environment for local communities and indigenous peoples."
+          "title": "Environmental rights",
+          "desc": "Defending and explaining the environmental rights of local communities and indigenous peoples."
         },
         {
-          "title": "Climate and Environmental Justice",
-          "desc": "Strategic litigation and advocacy for equity in the face of climate change impacts in the DRC."
+          "title": "Climate justice",
+          "desc": "Going to court and speaking up for fairness in the face of climate change impacts in the DRC."
         },
         {
-          "title": "Land Rights and Access to Natural Resources",
-          "desc": "Legal assistance for land security and protection of equitable access to natural resources."
+          "title": "Land and natural resources",
+          "desc": "Helping to secure land and protecting fair access to natural resources."
         },
         {
-          "title": "Fighting Pollution and Environmental Degradation",
-          "desc": "Legal actions and awareness campaigns against industrial, mining and agricultural pollution threatening ecosystems."
+          "title": "Pollution and degradation",
+          "desc": "Legal action and awareness campaigns against the industrial, mining and farming pollution that threatens ecosystems."
         }
       ],
       "footer": {
@@ -747,10 +636,6 @@
         "text": "Describe it in a few steps. The Clinic team reviews it before taking anything on and gets back to you.",
         "button": "Submit a clinical case"
       }
-    },
-    "cta": {
-      "title": "Join a new generation of researchers and changemakers.",
-      "button": "Become a Partner"
     },
     "references": {
       "badge": "They have commissioned our studies",
@@ -780,88 +665,52 @@
         "American Jewish World Service"
       ]
     },
-    "statement": {
-      "badge": "The centre",
-      "button": "Our expertise"
-    },
-    "marquee": "Together we will fly the flag of research high across the African continent.",
     "pillars": {
       "items": [
         {
-          "label": "Origins",
-          "title": "Launched in 2008 at ULPGL-Goma.",
-          "desc": "A research agenda built with its partners: universities, international organisations, civil society, youth and women's networks, courts and tribunals."
+          "title": "A centre born in a university.",
+          "desc": "CREDDA was launched in 2008 at ULPGL, in Goma. It builds its research programme with its partners: universities, international organisations, civil society, youth and women’s networks, courts and tribunals."
         },
         {
-          "label": "Method",
-          "title": "Reliable data, collected in the field.",
-          "desc": "Collection, analysis and processing, project design and monitoring and evaluation, in settings marked by conflict, displacement and institutional fragility."
+          "title": "Data gathered in the field.",
+          "desc": "Our teams collect, analyse and check. They work where there is conflict, where people are displaced and where institutions are fragile."
         },
         {
-          "label": "Role",
           "title": "A bridge between people and institutions.",
-          "desc": "Verifiable data informing public policy and partners' programmes, for the benefit of displaced people, people living with disabilities and disadvantaged communities."
+          "desc": "This data informs public policy and partners’ programmes. It first serves displaced people, people living with disabilities and disadvantaged communities."
         }
-      ],
-      "badge": "The centre",
-      "title": "Three landmarks to understand <span>CREDDA</span>."
+      ]
     },
     "journey": {
       "title": "Our journey in motion.",
-      "scroll": "Scroll to explore",
-      "hint": "Hover over a year to pause the animation and read what happened.",
       "play": "Resume animation",
-      "pause": "Pause animation",
-      "year": "Year"
-    },
-    "reach": {
-      "title": "Research rooted in the Great Lakes.",
-      "desc": "Studies carried out in North Kivu, South Kivu, Ituri and beyond, for national and international institutions."
-    },
-    "teamPreview": {
-      "badge": "Leadership and team",
-      "title": "The people behind the centre.",
-      "cardText": "Researchers, lawyers and practitioners: discover everyone's profile, background and areas of work.",
-      "button": "See the whole team"
-    },
-    "insights": {
-      "badge": "Recent work",
-      "title": "The publications that inform our decisions.",
-      "button": "See all publications",
-      "readMore": "Read more"
-    },
-    "faq": {
-      "badge": "Frequently asked questions",
-      "title": "Questions? We have answers."
+      "pause": "Pause animation"
     },
     "film": {
-      "badge": "CREDDA on film",
-      "title": "CREDDA presentation video"
+      "title": "CREDDA presentation video",
+      "watch": "Watch the film"
     },
-    "next": "Next section",
     "q": {
-      "label": "Question",
-      "answerLabel": "In short",
       "who": {
         "question": "Who is CREDDA?",
-        "answer": "The Centre for Research on Democracy and Development in Africa: a centre launched in 2008 at the Free University of the Great Lakes Countries (ULPGL), in Goma."
+        "answer": "The Centre for Research on Democracy and Development in Africa, at the Free University of the Great Lakes Countries (ULPGL), in Goma."
       },
       "what": {
         "question": "What do they do?",
-        "answer": "Five trades serving decision-making: collecting data, analysing it, designing and monitoring projects, networking, training the next generation."
+        "answer": "Five trades, to help people decide on facts."
       },
       "since": {
         "question": "Since when?",
-        "answer": "Since 2008. Here is the road travelled, year after year."
+        "answer": "Since 2008. Follow the road, year after year."
       },
       "team": {
         "question": "Who is behind it?",
-        "answer": "Researchers, lawyers and practitioners, gathered in Goma around one agenda.",
+        "answer": "Researchers, lawyers and practitioners, gathered in Goma.",
         "button": "Meet the team"
       },
       "clinic": {
         "question": "And the legal clinic?",
-        "answer": "The Environmental Law Clinic: a service of the centre that defends community rights along four axes."
+        "answer": "The Environmental Law Clinic is a service of the centre. It defends the rights of communities on four fronts."
       },
       "film": {
         "question": "And in pictures?",
@@ -873,6 +722,13 @@
         "contact": "Write to us",
         "publications": "Read our publications"
       }
+    },
+    "alt": {
+      "hero": "Working session around a U-shaped table in the CREDDA room in Goma",
+      "youth": "Group selfie: a large number of smiling young people outdoors",
+      "makoki": "Participants in the intensive courses, in the CREDDA room",
+      "team": "Four people studying a document surrounded by vegetation",
+      "clinic": "Six participants sitting on a bench under the trees"
     }
   },
   "ResearchPage": {
