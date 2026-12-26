@@ -66,7 +66,7 @@ export default function HomeClient({
 
   return (
     <div className="relative min-h-screen text-foreground transition-colors duration-500 selection:bg-primary selection:text-primary-foreground">
-      <main className="relative z-10 w-full overflow-x-clip">
+      <div className="relative z-10 w-full overflow-x-clip">
 
         {/* 1. HERO + PARTENAIRES (Accroche + Confiance) */}
         <section className="relative z-20">
@@ -126,7 +126,7 @@ export default function HomeClient({
         {/* 10. CTA FINAL */}
         <CtaSection />
 
-      </main>
+      </div>
 
       {/* L'animation du bandeau partenaires est definie dans PartnerSection,
           ou le decalage correspond a la liste reellement triplee. */}
