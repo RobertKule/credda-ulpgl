@@ -424,7 +424,19 @@
   .hero-word[data-state="intro"] > span, .hero-word[data-state="in"] > span { transform: none; }
 }
 
-/* ── Accueil, 4 piliers : textes en oblique et photos qui dérivent ── */
+/* ── Accueil, témoignages : le visage fondu dans le décor, la bulle qui parle ── */
+.temoin-visage { -webkit-mask-image: linear-gradient(to bottom, transparent, #000 16%, #000 62%, transparent); mask-image: linear-gradient(to bottom, transparent, #000 16%, #000 62%, transparent); }
+.temoin-bulle { transform-origin: 72% 0; transition: opacity 0.5s, transform 0.8s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.5s; }
+.temoin-bulle::after { content: ""; position: absolute; top: -21px; left: 62%; width: 34px; height: 23px; background: inherit; clip-path: polygon(0 100%, 100% 100%, 88% 0); }
+.temoin-mot { animation: hero-fade 0.45s ease both; }
+@media (min-width: 1024px) {
+  .temoin-visage { -webkit-mask-image: linear-gradient(to right, transparent, #000 26%, #000 74%, transparent); mask-image: linear-gradient(to right, transparent, #000 26%, #000 74%, transparent); }
+  .temoin-bulle { transform-origin: 100% 60%; }
+  .temoin-bulle::after { top: 56%; left: calc(100% - 2px); width: 44px; height: 40px; clip-path: polygon(0 0, 0 100%, 100% 12%); }
+}
+@media (prefers-reduced-motion: reduce) { .temoin-bulle { transition: none; } }
+
+/* ── Accueil, 4 piliers : textes qui se lèvent et photos qui dérivent ── */
 
 .pilier-word { display: inline-block; overflow: hidden; vertical-align: bottom; margin: -0.12em 0.24em -0.2em 0; padding: 0.12em 0 0.2em; }
 .pilier-word > span { display: inline-block; transform-origin: left bottom; transform: translateY(120%) rotate(9deg); transition: transform 0.3s cubic-bezier(0.7, 0, 0.84, 0); }

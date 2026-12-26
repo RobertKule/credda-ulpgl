@@ -5,6 +5,7 @@ import dynamic from "next/dynamic";
 import { useTranslations } from "next-intl";
 
 import HeroSkeleton from "@/components/home/HeroSkeleton";
+import NomVoyageur from "@/components/home/NomVoyageur";
 const PartnerSection = dynamic(() => import("@/components/home/PartnerSection"));
 const CreddaIdentityScene = dynamic(() => import("@/components/home/CreddaIdentityScene"));
 const StatsSection = dynamic(() => import("@/components/home/StatsSection"));
@@ -119,7 +120,8 @@ export default function HomeClient({
         </div>
 
         {/* 9. FAQ */}
-        <section id="faq" className="relative z-20 bg-background px-6 py-24 lg:px-12 lg:py-36">
+        <section id="faq" className="relative isolate z-20 bg-background px-6 py-24 lg:px-12 lg:py-36">
+          <NomVoyageur className="text-[#166534]/10 dark:text-[#22804A]/30" />
           <FAQSection />
         </section>
 

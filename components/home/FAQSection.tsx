@@ -22,7 +22,7 @@ export default function FAQSection() {
     <div className="grid gap-x-16 gap-y-12 lg:grid-cols-12">
       <div className="lg:sticky lg:top-32 lg:col-span-4 lg:self-start">
         <RiseTitle text={t("title")} className="text-4xl text-foreground lg:text-6xl" />
-        <p className="mt-8 max-w-[34ch] text-base leading-relaxed text-muted-foreground">
+        <p className="mt-8 max-w-[34ch] text-base leading-relaxed text-foreground/80">
           {t("more.title")} {t("more.text")}
         </p>
         <Link href="/contact" className={`${TEXT_LINK} mt-3 text-foreground`}>
@@ -65,7 +65,7 @@ export default function FAQSection() {
                     transition={{ duration: 0.5, ease: EASE }}
                     className="overflow-hidden"
                   >
-                    <p className="max-w-[62ch] pb-8 text-base leading-relaxed text-muted-foreground lg:pb-10 lg:text-lg">{faq.a}</p>
+                    <p className="max-w-[62ch] pb-8 text-base leading-relaxed text-foreground/80 lg:pb-10 lg:text-lg">{faq.a}</p>
                   </motion.div>
                 )}
               </AnimatePresence>

@@ -2,16 +2,19 @@
 
 import { useTranslations } from "next-intl";
 import { Link } from "@/navigation";
+import NomVoyageur, { NOM, NOM_FINAL, useTrajet } from "@/components/home/NomVoyageur";
 
 const LINK = "text-white/80 underline-offset-4 transition-colors hover:text-white hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-white";
 
 export default function Footer() {
   const t = useTranslations("Footer");
+  const voyage = useTrajet() !== null;
   const expertise = t.raw("expertise.items") as string[];
   const resources = t.raw("resources.items") as { label: string; href: string }[];
 
   return (
-    <footer className="relative overflow-hidden bg-[#0A2A18] px-6 pt-20 transition-colors duration-500 dark:bg-[#050A07] text-white lg:px-12 lg:pt-28">
+    <footer className="relative isolate overflow-hidden bg-[#0A2A18] px-6 pt-20 transition-colors duration-500 dark:bg-[#050A07] text-white lg:px-12 lg:pt-28">
+      <NomVoyageur final className="text-white dark:text-[#1D6B40]" />
       <div className="grid gap-x-12 gap-y-14 md:grid-cols-2 lg:grid-cols-12">
         <div className="lg:col-span-5">
           <p className="max-w-[30ch] font-serif text-2xl font-medium leading-snug lg:text-3xl">{t("identity.description")}</p>
@@ -67,8 +70,9 @@ export default function Footer() {
       </div>
 
       {/* Le nom, d'un bord à l'autre. La marge basse laisse la place au bandeau d'annonces. */}
-      <p aria-hidden className="mt-6 select-none whitespace-nowrap pb-12 text-center font-serif text-[22.4vw] font-semibold leading-[0.86] tracking-[-0.045em] text-white dark:text-[#1D6B40]">
-        CREDDA
+      <p aria-hidden className="-mx-6 mt-6 pb-12 text-white dark:text-[#1D6B40] lg:-mx-12">
+        {/* Sur l'accueil, la copie en voyage vient se poser ici. */}
+        <span id={NOM_FINAL} className={`${NOM} ${voyage ? "opacity-0" : ""}`}>CREDDA</span>
       </p>
     </footer>
   );
