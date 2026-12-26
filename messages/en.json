@@ -878,47 +878,36 @@
     }
   },
   "PublicationDetailPage": {
-    "back": "Back to library",
-    "badge": {
-      "research": "RESEARCH PAPER",
-      "clinical": "CLINICAL PAPER"
-    },
-    "actions": {
-      "download": "Download PDF",
-      "cite": "Cite"
-    },
-    "metadata": {
-      "publication": "Published in {year}",
-      "openAccess": "Open Access",
-      "authors": "Main Researcher",
-      "affiliation": "Affiliation"
-    },
-    "abstract": "Abstract",
-    "tags": {
-      "democracy": "#Democracy",
-      "drc": "#DRC",
-      "governance": "#Governance"
-    },
-    "recommendations": {
-      "title": "Recommended Reading",
-      "subtitle": "Similar Publications",
-      "cta": "Explore library",
-      "read": "Consult"
-    },
+    "back": "All publications",
     "citation": {
-      "title": "Bibliographic Reference",
-      "copy": "Copy reference",
-      "copied": "Copied!",
-      "format": "{authors} ({year}). « {title} ». CREDDA-ULPGL Scientific Repository."
+      "title": "Cite this article",
+      "copy": "Copy the reference",
+      "copied": "Reference copied",
+      "format": "CREDDA-ULPGL, “{title}”, {date}. {url}"
     },
-    "notFound": {
-      "title": "Publication not found",
-      "description": "The publication you are looking for does not exist or has been moved."
+    "meta": {
+      "label": "About this article",
+      "date": "Date",
+      "category": "Section",
+      "domain": "Field",
+      "reading": "Reading time",
+      "minutes": "{time} min",
+      "RESEARCH": "Research",
+      "CLINICAL": "Legal clinic"
     },
-    "hub": {
-      "title": "CREDDA Research Hub",
-      "description": "This publication is part of the permanent collection of the ULPGL Interdisciplinary Research Center.",
-      "link": "More info"
+    "toc": "Contents",
+    "document": {
+      "title": "A PDF document comes with this article",
+      "download": "Download the PDF"
+    },
+    "missing": {
+      "title": "Article available in another language",
+      "text": "This article is not published in English yet. You can read it here:"
+    },
+    "empty": "The text of this article is not online yet.",
+    "next": {
+      "title": "Read next",
+      "all": "See all publications"
     }
   },
   "TeamPage": {
@@ -1546,25 +1535,24 @@
   },
   "PrivacyPage": {
     "header": {
-      "badge": "Data Protection",
-      "title": "Privacy <span>Policy</span>",
+      "title": "Privacy policy",
       "description": "CREDDA-ULPGL is committed to protecting your personal information in accordance with ethical and academic standards."
     },
     "sections": [
       {
-        "title": "Data Collected",
+        "title": "Data collected",
         "content": "We collect data provided via our forms (contact, registration, clinical tracking): name, email, phone, and institutional affiliation."
       },
       {
-        "title": "Processing Purposes",
+        "title": "Processing purposes",
         "content": "Your data is used for tracking legal clinic cases, distributing our publications, and managing our researcher network."
       },
       {
-        "title": "Security & Retention",
+        "title": "Security and retention",
         "content": "Data is encrypted and stored on secure servers. Access is strictly restricted to the scientific secretariat."
       },
       {
-        "title": "Your Rights",
+        "title": "Your rights",
         "content": "You have the right to access, rectify and delete your data upon request to privacy@credda-ulpgl.org."
       }
     ],
@@ -1576,13 +1564,12 @@
   },
   "LegalPage": {
     "header": {
-      "badge": "Official Information",
-      "title": "Legal <span>Mentions</span>",
+      "title": "Legal notice",
       "description": "Legal information regarding the institution and site terms of use."
     },
     "sections": [
       {
-        "title": "Site Publisher",
+        "title": "Site publisher",
         "content": "Center for Research on Democracy and Development in Africa (CREDDA-ULPGL), an academic institution of the Free University of the Great Lakes Countries (ULPGL-Goma)."
       },
       {
@@ -1594,7 +1581,7 @@
         "content": "Salomon Campus, Avenue de la Corniche, Q. Himbi, Goma, North Kivu, Democratic Republic of the Congo."
       },
       {
-        "title": "Intellectual Property",
+        "title": "Intellectual property",
         "content": "All reports, articles and multimedia content are the exclusive property of CREDDA-ULPGL, unless otherwise stated. Any reproduction is subject to prior authorization."
       }
     ]

@@ -876,47 +876,36 @@
     }
   },
   "PublicationDetailPage": {
-    "back": "Rudi kwenye maktaba",
-    "badge": {
-      "research": "RESEARCH PAPER",
-      "clinical": "CLINICAL PAPER"
-    },
-    "actions": {
-      "download": "Pakua PDF",
-      "cite": "Nukuu"
-    },
-    "metadata": {
-      "publication": "Ilichapishwa mnamo {year}",
-      "openAccess": "Open Access",
-      "authors": "Mtafiti Mkuu",
-      "affiliation": "Ushirika"
-    },
-    "abstract": "Muhtasari",
-    "tags": {
-      "democracy": "#Demokrasia",
-      "drc": "#RDC",
-      "governance": "#Utawala"
-    },
-    "recommendations": {
-      "title": "Masomo Yanayopendekezwa",
-      "subtitle": "Machapisho Yanayofanana",
-      "cta": "Gundua maktaba",
-      "read": "Consult"
-    },
+    "back": "Machapisho yote",
     "citation": {
-      "title": "Rejea ya Bibliografia",
+      "title": "Nukuu makala hii",
       "copy": "Nakili rejea",
-      "copied": "Imenakiliwa!",
-      "format": "{authors} ({year}). « {title} ». CREDDA-ULPGL Scientific Repository."
+      "copied": "Rejea imenakiliwa",
+      "format": "CREDDA-ULPGL, “{title}”, {date}. {url}"
     },
-    "notFound": {
-      "title": "Chapisho halijapatikana",
-      "description": "Chapisho unayotafuta haipo au imehamishwa."
+    "meta": {
+      "label": "Kuhusu makala hii",
+      "date": "Tarehe",
+      "category": "Sehemu",
+      "domain": "Nyanja",
+      "reading": "Muda wa kusoma",
+      "minutes": "dakika {time}",
+      "RESEARCH": "Utafiti",
+      "CLINICAL": "Kliniki ya kisheria"
     },
-    "hub": {
-      "title": "Kituo cha Utafiti cha CREDDA",
-      "description": "Chapisho hili ni sehemu ya mkusanyiko wa kudumu wa kituo cha utafiti cha taaluma mbalimbali cha ULPGL.",
-      "link": "Maelezo zaidi"
+    "toc": "Yaliyomo",
+    "document": {
+      "title": "Makala hii ina hati ya PDF",
+      "download": "Pakua PDF"
+    },
+    "missing": {
+      "title": "Makala inapatikana kwa lugha nyingine",
+      "text": "Makala hii bado haijachapishwa kwa Kiswahili. Unaweza kuisoma hapa:"
+    },
+    "empty": "Maandishi ya makala hii bado hayajawekwa mtandaoni.",
+    "next": {
+      "title": "Soma pia",
+      "all": "Tazama machapisho yote"
     }
   },
   "TeamPage": {
@@ -1617,25 +1606,24 @@
   },
   "PrivacyPage": {
     "header": {
-      "badge": "Ulinzi wa Data",
-      "title": "Sera ya <span>Faragha</span>",
+      "title": "Sera ya faragha",
       "description": "CREDDA-ULPGL imejitolea kulinda habari yako ya kibinafsi kulingana na viwango vya maadili na kiakademia."
     },
     "sections": [
       {
-        "title": "Data Inayokusanywa",
+        "title": "Data inayokusanywa",
         "content": "Tunakusanya data iliyotolewa kupitia fomu zetu (mawasiliano, usajili, ufuatiliaji wa kliniki): jina, email, simu, na uhusiano wa kitaasisi."
       },
       {
-        "title": "Madhumuni ya Uchakataji",
+        "title": "Madhumuni ya uchakataji",
         "content": "Data yako inatumiwa kwa kufuatilia kesi za kliniki ya kisheria, kusambaza machapisho yetu, na kusimamia mtandao wetu wa watafiti."
       },
       {
-        "title": "Usalama na Uhifadhi",
+        "title": "Usalama na uhifadhi",
         "content": "Data imesimbwa na kuhifadhiwa kwenye seva salama. Ufikiaji umezuiwa madhubuti kwa sekretarieti ya kisayansi."
       },
       {
-        "title": "Haki Zako",
+        "title": "Haki zako",
         "content": "Una haki ya kupata, kurekebisha na kufuta data yako kwa ombi rahisi kwa privacy@credda-ulpgl.org."
       }
     ],
@@ -1883,26 +1871,25 @@
   },
   "LegalPage": {
     "header": {
-      "badge": "Informations Officielles",
-      "title": "Mentions <span>Légales</span>",
-      "description": "Informations juridiques relatives à l'institution et aux conditions d'utilisation du site."
+      "title": "Taarifa za kisheria",
+      "description": "Taarifa za kisheria kuhusu taasisi na masharti ya matumizi ya tovuti."
     },
     "sections": [
       {
-        "title": "Éditeur du Site",
-        "content": "Centre de Recherche sur la Démocratie et le Développement en Afrique (CREDDA-ULPGL), une institution académique de l'Université Libre des Pays des Grands Lacs (ULPGL-Goma)."
+        "title": "Mchapishaji wa tovuti",
+        "content": "Kituo cha Utafiti kuhusu Demokrasia na Maendeleo Barani Afrika (CREDDA-ULPGL), taasisi ya kitaaluma ya Université Libre des Pays des Grands Lacs (ULPGL-Goma)."
       },
       {
-        "title": "Direction",
-        "content": "Directeur de la Publication : Prof. Dr. Kennedy Kihangi Bindu, Directeur du CREDDA."
+        "title": "Uongozi",
+        "content": "Mkurugenzi wa uchapishaji: Prof. Dr. Kennedy Kihangi Bindu, Mkurugenzi wa CREDDA."
       },
       {
-        "title": "Siège Social",
-        "content": "Campus Salomon, Avenue de la Corniche, Q. Himbi, Goma, Nord-Kivu, République Démocratique du Congo."
+        "title": "Makao makuu",
+        "content": "Campus Salomon, Avenue de la Corniche, Q. Himbi, Goma, Kivu Kaskazini, Jamhuri ya Kidemokrasia ya Kongo."
       },
       {
-        "title": "Propriété Intellectuelle",
-        "content": "Tous les rapports, articles et contenus multimédias sont la propriété exclusive du CREDDA-ULPGL, sauf mention contraire. Toute reproduction est soumise à autorisation préalable."
+        "title": "Haki miliki",
+        "content": "Ripoti, makala na maudhui yote ya medianuwai ni mali ya CREDDA-ULPGL pekee, isipokuwa pale inapoelezwa vinginevyo. Unakili wowote unahitaji idhini ya awali."
       }
     ]
   },

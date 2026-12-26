@@ -1,0 +1,890 @@
+/* LA LECTURE : une marge, un axe, une colonne. La photo, le chapeau et le texte
+   partent du même axe ; ce qui a besoin de place déborde vers la droite. */
+
+.page {
+  --encre: var(--foreground);
+  --doux: #4b5b52;
+  --lien: #166534;
+  --filet: rgb(4 17 8 / 0.16);
+  --bord: 1.25rem;
+  --colonne: 38rem;
+  --large: 100%;
+  position: relative;
+  background: var(--background);
+  color: var(--encre);
+}
+:global(.dark) .page {
+  --doux: #a9b8ac;
+  --lien: #86efac;
+  --filet: rgb(241 245 241 / 0.2);
+}
+.page a:focus-visible,
+.page button:focus-visible,
+.page summary:focus-visible,
+.defile:focus-visible {
+  outline: 2px solid var(--lien);
+  outline-offset: 4px;
+}
+
+/* ── Ouverture ── */
+.ouverture {
+  padding: 1.75rem var(--bord) 2rem;
+}
+.retour,
+.tout {
+  display: inline-block;
+  padding-block: 0.35rem;
+  font-size: 1rem;
+  text-decoration: underline;
+  text-decoration-color: var(--filet);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.4em;
+  transition: text-decoration-color 0.2s;
+}
+.retour:hover,
+.tout:hover {
+  text-decoration-color: currentColor;
+}
+.titre {
+  margin-top: 1.5rem;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  line-height: 1.08;
+  text-wrap: balance;
+  overflow-wrap: break-word;
+  font-size: clamp(2.35rem, 6.6vw, 6.25rem);
+}
+.titre[data-longueur="moyen"] {
+  font-size: clamp(2rem, 4.9vw, 5rem);
+}
+.titre[data-longueur="long"] {
+  font-size: clamp(1.75rem, 3.9vw, 4rem);
+}
+
+.planchette {
+  display: flex;
+  flex-direction: column-reverse;
+}
+.photo {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: var(--muted);
+  animation: ouvrir 1.1s cubic-bezier(0.65, 0, 0.2, 1) both;
+}
+.photo img,
+.suivantPhoto img {
+  object-fit: cover;
+}
+/* La photo s'ouvre depuis l'axe, comme une page que l'on déplie. */
+@keyframes ouvrir {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+.reperesArticle {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem 1.5rem;
+  padding: 1.5rem var(--bord) 0;
+}
+.reperesArticle dt {
+  font-size: 0.875rem;
+  color: var(--doux);
+}
+.reperesArticle dd {
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+/* ── Marge et colonne ── */
+.grille {
+  padding: 2.5rem var(--bord) 0;
+}
+.marge {
+  display: none;
+}
+.chapeau {
+  max-width: 46rem;
+  font-family: var(--font-serif);
+  font-size: clamp(1.3rem, 2.1vw, 1.75rem);
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+.sommaire p,
+.pliant summary {
+  font-size: 1rem;
+  font-weight: 600;
+}
+.sommaire ol,
+.pliant ol {
+  margin-top: 0.75rem;
+}
+.sommaire a,
+.pliant a {
+  display: block;
+  padding-block: 0.4rem;
+  font-size: 0.9375rem;
+  line-height: 1.4;
+  color: var(--doux);
+  transition: color 0.2s;
+}
+.sommaire li[data-niveau="3"],
+.pliant li[data-niveau="3"] {
+  padding-left: 1rem;
+}
+.sommaire a {
+  position: relative;
+  padding-left: 1.125rem;
+}
+.sommaire a::before {
+  content: "";
+  position: absolute;
+  inset: 0.4rem auto 0.4rem 0;
+  width: 2px;
+  background: var(--lien);
+  transform: scaleY(0);
+  transform-origin: top;
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.sommaire a:hover,
+.sommaire a[aria-current],
+.pliant a:hover {
+  color: var(--encre);
+}
+.sommaire a[aria-current]::before {
+  transform: none;
+}
+.pliant {
+  margin-top: 2rem;
+  border-block: 1px solid var(--filet);
+}
+.pliant summary {
+  padding-block: 0.9rem;
+  cursor: pointer;
+}
+.pliant ol {
+  margin: 0 0 1rem;
+}
+.pliant a {
+  padding-block: 0.6rem;
+  font-size: 1rem;
+}
+
+.avancement {
+  position: fixed;
+  z-index: 20;
+  inset: 0 auto 0 0;
+  width: 4px;
+  background: var(--lien);
+  transform: scaleY(0);
+  transform-origin: top;
+  pointer-events: none;
+}
+
+/* ── Document joint ── */
+.document {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  max-width: var(--colonne);
+  margin-top: 2.25rem;
+  padding-block: 1.25rem;
+  border-block: 1px solid var(--filet);
+}
+.document > span:last-child {
+  display: grid;
+  gap: 0.25rem;
+}
+.document strong {
+  font-family: var(--font-serif);
+  font-size: 1.375rem;
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--lien);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.25em;
+}
+/* Une feuille au coin coupé. */
+.feuille {
+  flex: none;
+  display: grid;
+  place-items: end center;
+  width: 3.5rem;
+  height: 4.5rem;
+  padding-bottom: 0.6rem;
+  background: #166534;
+  color: #fff;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  clip-path: polygon(0 0, calc(100% - 1rem) 0, 100% 1rem, 100% 100%, 0 100%);
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.document:hover .feuille {
+  transform: translateY(-4px);
+}
+
+/* ── Le texte ── */
+.article {
+  margin-top: 2.5rem;
+  font-size: 1.0625rem;
+  line-height: 1.75;
+  overflow-wrap: break-word;
+}
+.article > * {
+  max-width: var(--colonne);
+}
+.article p,
+.article ul,
+.article ol,
+.article pre {
+  margin-bottom: 1.35em;
+}
+.article p {
+  text-wrap: pretty;
+}
+.article h2,
+.article h3,
+.article h4,
+.article h5,
+.article h6 {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  text-wrap: balance;
+  scroll-margin-top: 7rem;
+}
+.article h2 {
+  margin: 2.6em 0 0.7em;
+  font-size: clamp(1.625rem, 2.5vw, 2.125rem);
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+}
+.article h3 {
+  margin: 2.2em 0 0.6em;
+  font-size: 1.375rem;
+  line-height: 1.3;
+}
+.article h4,
+.article h5,
+.article h6 {
+  margin: 2em 0 0.5em;
+  font-size: 1.125rem;
+  line-height: 1.4;
+}
+.article > :first-child,
+.article h2 + h3,
+.article h3 + h4 {
+  margin-top: 0;
+}
+.article p.intertitre {
+  margin: 1.75em 0 0.6em;
+  font-family: var(--font-serif);
+  font-size: 1.1875rem;
+  line-height: 1.4;
+}
+.article p.intertitre strong {
+  font-weight: 600;
+}
+.article a {
+  color: var(--lien);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+  overflow-wrap: anywhere;
+}
+.article a:hover {
+  text-decoration-thickness: 2px;
+}
+.article strong,
+.article b {
+  font-weight: 600;
+}
+.article ul,
+.article ol {
+  padding-left: 1.5rem;
+}
+.article ul {
+  list-style: disc;
+}
+.article ol {
+  list-style: decimal;
+}
+.article li {
+  padding-left: 0.35rem;
+  margin-bottom: 0.5em;
+  line-height: 1.6;
+}
+.article li::marker {
+  color: var(--lien);
+}
+.article li > ul,
+.article li > ol {
+  margin: 0.5em 0 0;
+}
+.article hr {
+  width: 4rem;
+  margin: 3rem 0;
+  border: 0;
+  border-top: 1px solid var(--encre);
+}
+.article code {
+  font-size: 0.9em;
+}
+.article pre {
+  overflow-x: auto;
+  padding: 1rem 1.25rem;
+  background: var(--muted);
+}
+.article p.lettrine::first-letter {
+  float: left;
+  margin: 0.06em 0.09em 0 0;
+  font-family: var(--font-serif);
+  font-size: 4.1em;
+  font-weight: 600;
+  line-height: 0.78;
+  color: var(--lien);
+}
+
+/* Citations : hors de la colonne, sans cadre. */
+.article blockquote {
+  max-width: 50rem;
+  margin: 3.25rem 0;
+  font-family: var(--font-serif);
+  line-height: 1.35;
+  text-wrap: pretty;
+}
+.article blockquote::before {
+  content: "";
+  display: block;
+  width: 4rem;
+  height: 3px;
+  margin-bottom: 1.25rem;
+  background: var(--lien);
+}
+.article .citation {
+  font-size: clamp(1.5rem, 2.7vw, 2.25rem);
+  letter-spacing: -0.01em;
+}
+.article .citationLongue {
+  font-size: clamp(1.25rem, 1.9vw, 1.5rem);
+  line-height: 1.5;
+}
+.article blockquote p {
+  margin: 0;
+}
+.article blockquote strong,
+.article blockquote em {
+  font-weight: inherit;
+  font-style: normal;
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .article blockquote::before {
+      transform-origin: left;
+      animation: tracer linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 30%;
+    }
+  }
+}
+@keyframes tracer {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+.article .encadre {
+  max-width: calc(var(--colonne) + 3rem);
+  margin: 2.5rem 0;
+  padding-block: 1.5rem 0.25rem;
+  border-top: 3px solid var(--lien);
+  border-bottom: 1px solid var(--filet);
+}
+.article .encadre > :first-child {
+  margin-top: 0;
+}
+.article .encadre p.intertitre {
+  font-weight: 600;
+  font-size: 1.375rem;
+}
+.article .note {
+  margin: 2rem 0;
+  font-size: 0.9375rem;
+  color: var(--doux);
+}
+
+/* Images et planches */
+.article figure {
+  max-width: 100%;
+  margin: 2.75rem 0;
+}
+.article figure:not(:has(img)) {
+  display: none;
+}
+.article img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  max-height: 85vh;
+}
+.article figure img {
+  min-width: min(100%, var(--colonne));
+}
+.article .planche {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+  gap: 1rem;
+  max-width: 100%;
+  margin: 2.75rem 0;
+}
+.article .planche figure {
+  margin: 0;
+}
+.article .planche img {
+  min-width: 100%;
+}
+
+/* Tableaux */
+.article .defile {
+  max-width: 100%;
+  margin: 2.25rem 0;
+  overflow-x: auto;
+}
+.article table {
+  min-width: min(100%, var(--colonne));
+  border-collapse: collapse;
+  font-size: 1rem;
+  line-height: 1.5;
+  border-top: 2px solid var(--encre);
+}
+.article th,
+.article td {
+  min-width: 8rem;
+  padding: 0.8rem 1.75rem 0.8rem 0;
+  border-bottom: 1px solid var(--filet);
+  text-align: left;
+  vertical-align: top;
+}
+.article th {
+  font-weight: 600;
+}
+.article .fiche th {
+  width: 11rem;
+}
+.article .chiffres,
+.article .reperes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 10.5rem), 1fr));
+  gap: 1.75rem 2rem;
+  max-width: 58rem;
+  margin: 2.5rem 0;
+}
+.article .chiffres {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 8.5rem), 1fr));
+  column-gap: 1.5rem;
+}
+.article .chiffres > div,
+.article .reperes > div {
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--encre);
+}
+.article .chiffres dt {
+  font-family: var(--font-serif);
+  font-size: clamp(2rem, 3.6vw, 3.25rem);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: var(--lien);
+}
+.article .chiffres dd {
+  margin-top: 0.5rem;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+.article .reperes dt {
+  font-size: 0.9375rem;
+  color: var(--doux);
+}
+.article .reperes dd {
+  font-family: var(--font-serif);
+  font-size: 1.1875rem;
+  line-height: 1.4;
+}
+
+/* ── Citer, partager ── */
+.pied {
+  margin-top: 4rem;
+  padding-inline: var(--bord);
+}
+.pied section {
+  padding-block: 1.75rem;
+  border-top: 1px solid var(--filet);
+}
+.pied h2 {
+  margin-bottom: 0.75rem;
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+.pied p {
+  max-width: var(--colonne);
+  margin-bottom: 0.75rem;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+.pied ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.75rem;
+}
+.pied :is(a, button) {
+  display: inline-block;
+  line-height: 1.5;
+  padding-block: 0.6rem;
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--lien);
+  cursor: pointer;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.3em;
+}
+.pied :is(a, button):hover {
+  text-decoration-thickness: 2px;
+}
+
+/* ── À lire ensuite : l'ouverture de l'article suivant ── */
+.suite {
+  margin-top: 4rem;
+  padding: 0 var(--bord) 5rem;
+}
+.suite h2 {
+  padding-top: 1.25rem;
+  border-top: 3px solid var(--encre);
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+.suivant {
+  display: block;
+  margin-top: 2rem;
+}
+.suivantTitre {
+  display: block;
+  font-family: var(--font-serif);
+  font-size: clamp(1.75rem, 4vw, 3.5rem);
+  font-weight: 600;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+  text-decoration: underline transparent 2px;
+  text-underline-offset: 0.12em;
+  transition: text-decoration-color 0.3s;
+}
+.suivant:hover .suivantTitre {
+  text-decoration-color: var(--lien);
+}
+.suivantPhoto {
+  position: relative;
+  display: block;
+  aspect-ratio: 16 / 9;
+  margin: 1.75rem calc(var(--bord) * -1) 0;
+  overflow: hidden;
+  background: var(--muted);
+}
+.suivantPhoto img {
+  transition: transform 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.suivant:hover .suivantPhoto img {
+  transform: scale(1.03);
+}
+.suite ul {
+  margin-block: 2.5rem 1.5rem;
+}
+.suite li {
+  border-bottom: 1px solid var(--filet);
+}
+.suite li:first-child {
+  border-top: 1px solid var(--filet);
+}
+.suite li a {
+  display: grid;
+  gap: 0.35rem;
+  padding-block: 1.25rem;
+}
+.suite li span:first-child {
+  font-family: var(--font-serif);
+  font-size: 1.1875rem;
+  line-height: 1.35;
+  transition: color 0.2s;
+}
+.suite li a:hover span:first-child {
+  color: var(--lien);
+}
+.suite li span:last-child {
+  font-size: 0.9375rem;
+  color: var(--doux);
+}
+
+/* ── Textes de référence ── */
+.reference {
+  padding-bottom: 6rem;
+}
+.reference .grille {
+  padding-top: 0;
+  padding-bottom: 2.5rem;
+}
+.reference .article {
+  margin: 0 var(--bord);
+  padding-block: 2rem;
+  border-top: 1px solid var(--filet);
+}
+.reference .article h2 {
+  max-width: none;
+  margin: 0 0 0.75rem;
+  font-size: 1.5rem;
+}
+.reference .article p:last-child {
+  margin-bottom: 0;
+}
+.article a.bouton {
+  display: inline-block;
+  padding: 0.85rem 1.5rem;
+  background: #166534;
+  color: #fff;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 0.2s;
+}
+.article a.bouton:hover {
+  background: #052e16;
+}
+:global(.dark) .article a.bouton:hover {
+  background: #1a7a3b;
+}
+
+/* ── Ordinateur : la marge apparaît ── */
+@media (min-width: 1024px) {
+  .page {
+    --bord: 3rem;
+    --marge: clamp(13rem, 19vw, 20rem);
+    --gouttiere: clamp(2.5rem, 4vw, 4.5rem);
+  }
+  .ouverture {
+    padding: 2rem var(--bord) 3rem;
+  }
+  .titre {
+    max-width: 22ch;
+  }
+  .titre[data-longueur="moyen"] {
+    max-width: 26ch;
+  }
+  .titre[data-longueur="long"] {
+    max-width: 32ch;
+  }
+  .planchette,
+  .grille,
+  .pied section,
+  .suite,
+  .suivant,
+  .reference .article {
+    display: grid;
+    grid-template-columns: var(--marge) minmax(0, 1fr);
+    column-gap: var(--gouttiere);
+  }
+  .planchette {
+    padding-left: var(--bord);
+  }
+  .photo {
+    aspect-ratio: auto;
+    height: min(78vh, 52vw);
+  }
+  .reperesArticle {
+    grid-template-columns: 1fr;
+    align-content: end;
+    gap: 0;
+    padding: 0;
+  }
+  .reperesArticle > div {
+    padding-block: 0.8rem;
+    border-top: 1px solid var(--filet);
+  }
+  .reperesArticle > div:last-child {
+    padding-bottom: 0;
+  }
+  .planchette > :only-child,
+  .grille > :only-child {
+    grid-column: 2;
+  }
+  .grille {
+    padding-top: 3.5rem;
+  }
+  .marge {
+    display: block;
+    position: sticky;
+    top: 7rem;
+    align-self: start;
+    max-height: calc(100vh - 11rem);
+    overflow-y: auto;
+  }
+  .pliant {
+    display: none;
+  }
+  .article {
+    margin-top: 3rem;
+    font-size: 1.125rem;
+  }
+  .pied {
+    margin-top: 6rem;
+  }
+  .suite {
+    margin-top: 6rem;
+    padding-bottom: 7rem;
+  }
+  .suite > * {
+    grid-column: 2;
+  }
+  .suite > h2,
+  .suite > .suivant {
+    grid-column: 1 / -1;
+  }
+  .suivantTitre {
+    grid-column: 1 / -1;
+    max-width: 28ch;
+  }
+  .suivantPhoto {
+    grid-column: 2;
+    aspect-ratio: auto;
+    height: min(46vh, 30rem);
+    margin: 2.5rem calc(var(--bord) * -1) 0 0;
+  }
+  .suite li a {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: baseline;
+    gap: 2.5rem;
+  }
+  .reference .article {
+    margin-top: 0;
+    padding-block: 2.5rem;
+  }
+  .reference .article h2 {
+    margin: 0;
+    font-size: 1.375rem;
+    line-height: 1.35;
+  }
+}
+
+/* ── Impression : l'article seul, en noir sur blanc ── */
+@media print {
+  @page {
+    margin: 18mm 16mm;
+  }
+  :global(body):has(.page) > :global(*):not(:has(.page)),
+  :global(body):has(.page) :global(header:not(article header)),
+  :global(body):has(.page) :global(footer),
+  :global(body):has(.page) :global([class*="z-[120]"]) {
+    display: none !important;
+  }
+  :global(body):has(.page) :global(#contenu-principal) {
+    margin: 0 !important;
+  }
+  .page {
+    --encre: #000;
+    --doux: #333;
+    --lien: #000;
+    --filet: #999;
+    --bord: 0rem;
+    background: #fff;
+  }
+  .avancement,
+  .retour,
+  .marge,
+  .pliant,
+  .document,
+  .partage,
+  .suite,
+  .bouton,
+  .pied button {
+    display: none !important;
+  }
+  .ouverture {
+    padding: 0 0 6mm;
+  }
+  .titre,
+  .titre[data-longueur] {
+    max-width: none;
+    margin: 0;
+    font-size: 26pt;
+  }
+  .planchette,
+  .grille {
+    display: block;
+    padding: 0;
+  }
+  .photo {
+    aspect-ratio: auto;
+    height: 80mm;
+    animation: none;
+  }
+  .reperesArticle {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2mm 8mm;
+    margin-block: 4mm;
+  }
+  .reperesArticle > div {
+    padding: 0;
+    border: 0;
+  }
+  .chapeau {
+    max-width: none;
+    margin-top: 6mm;
+    font-size: 13pt;
+  }
+  .article {
+    margin-top: 6mm;
+    font-size: 11pt;
+    line-height: 1.5;
+  }
+  .article > * {
+    max-width: none;
+  }
+  .article h2,
+  .article h3,
+  .article h4,
+  .article .intertitre {
+    break-after: avoid;
+  }
+  .article h2 {
+    margin-top: 1.4em;
+    font-size: 16pt;
+  }
+  .article h3 {
+    font-size: 13pt;
+  }
+  .article :is(blockquote, figure, table, .encadre, .chiffres, .reperes) {
+    margin-block: 6mm;
+    break-inside: avoid;
+  }
+  .article blockquote::before {
+    animation: none;
+  }
+  .article .citation,
+  .article .citationLongue {
+    font-size: 14pt;
+  }
+  .article .chiffres dt {
+    font-size: 20pt;
+  }
+  /* Sur papier, un lien n'a de valeur que si l'on peut lire son adresse. */
+  .article a[href^="http"]::after {
+    content: " (" attr(href) ")";
+    font-size: 0.8em;
+  }
+  .page .pied {
+    display: block !important;
+    margin-top: 8mm;
+  }
+}

@@ -633,47 +633,36 @@
     }
   },
   "PublicationDetailPage": {
-    "back": "Retour à la bibliothèque",
-    "badge": {
-      "research": "RESEARCH PAPER",
-      "clinical": "CLINICAL PAPER"
-    },
-    "actions": {
-      "download": "Télécharger le PDF",
-      "cite": "Citer"
-    },
-    "metadata": {
-      "publication": "Publié en {year}",
-      "openAccess": "Open Access",
-      "authors": "Chercheur Principal",
-      "affiliation": "Affiliation"
-    },
-    "abstract": "Résumé",
-    "tags": {
-      "democracy": "#Démocratie",
-      "drc": "#RDC",
-      "governance": "#Gouvernance"
-    },
-    "recommendations": {
-      "title": "Lectures Recommandées",
-      "subtitle": "Publications Similaires",
-      "cta": "Explorer la bibliothèque",
-      "read": "Consulter"
-    },
+    "back": "Toutes les publications",
     "citation": {
-      "title": "Référence Bibliographique",
+      "title": "Citer cet article",
       "copy": "Copier la référence",
-      "copied": "Copié !",
-      "format": "{authors} ({year}). « {title} ». CREDDA-ULPGL Scientific Repository."
+      "copied": "Référence copiée",
+      "format": "CREDDA-ULPGL, « {title} », {date}. {url}"
     },
-    "notFound": {
-      "title": "Publication non trouvée",
-      "description": "La publication que vous recherchez n'existe pas ou a été déplacée."
+    "meta": {
+      "label": "À propos de cet article",
+      "date": "Date",
+      "category": "Rubrique",
+      "domain": "Domaine",
+      "reading": "Lecture",
+      "minutes": "{time} min",
+      "RESEARCH": "Recherche",
+      "CLINICAL": "Clinique juridique"
     },
-    "hub": {
-      "title": "CREDDA Research Hub",
-      "description": "Cette publication fait partie de la collection permanente du centre de recherche interdisciplinaire de l'ULPGL.",
-      "link": "Plus d'infos"
+    "toc": "Sommaire",
+    "document": {
+      "title": "Un document PDF accompagne cet article",
+      "download": "Télécharger le PDF"
+    },
+    "missing": {
+      "title": "Article à lire dans une autre langue",
+      "text": "Cet article n’est pas encore publié en français. Vous pouvez le lire ici :"
+    },
+    "empty": "Le texte de cet article n’est pas encore en ligne.",
+    "next": {
+      "title": "À lire ensuite",
+      "all": "Voir toutes les publications"
     }
   },
   "TeamPage": {
@@ -1301,55 +1290,53 @@
   },
   "PrivacyPage": {
     "header": {
-      "badge": "Protection des données",
-      "title": "Politique de <span>Confidentialité</span>",
-      "description": "Le CREDDA-ULPGL s'engage à protéger vos informations personnelles conformément aux standards éthiques et académiques."
+      "title": "Politique de confidentialité",
+      "description": "Le CREDDA-ULPGL s’engage à protéger vos informations personnelles conformément aux standards éthiques et académiques."
     },
     "sections": [
       {
-        "title": "Données Collectées",
+        "title": "Données collectées",
         "content": "Nous collectons les données fournies via nos formulaires (contact, inscription, suivi clinique) : nom, email, téléphone, et affiliation institutionnelle."
       },
       {
-        "title": "Finalités du Traitement",
+        "title": "Finalités du traitement",
         "content": "Vos données sont utilisées pour le suivi des cas de la clinique juridique, la diffusion de nos publications et la gestion de notre réseau de chercheurs."
       },
       {
-        "title": "Sécurité & Conservation",
-        "content": "Les données sont cryptées et stockées sur des serveurs sécurisés. L'accès est strictement restreint au secrétariat scientifique."
+        "title": "Sécurité et conservation",
+        "content": "Les données sont cryptées et stockées sur des serveurs sécurisés. L’accès est strictement restreint au secrétariat scientifique."
       },
       {
-        "title": "Vos Droits",
-        "content": "Vous disposez d'un droit d'accès, de rectification et d'effacement de vos données sur simple demande à privacy@credda-ulpgl.org."
+        "title": "Vos droits",
+        "content": "Vous disposez d’un droit d’accès, de rectification et d’effacement de vos données sur simple demande à privacy@credda-ulpgl.org."
       }
     ],
     "footer": {
-      "title": "Besoin de plus d'informations ?",
-      "description": "Pour toute question concernant notre politique de confidentialité ou pour exercer vos droits, n'hésitez pas à nous contacter.",
+      "title": "Besoin de plus d’informations ?",
+      "description": "Pour toute question concernant notre politique de confidentialité ou pour exercer vos droits, n’hésitez pas à nous contacter.",
       "cta": "Écrire au secrétariat"
     }
   },
   "LegalPage": {
     "header": {
-      "badge": "Informations Officielles",
-      "title": "Mentions <span>Légales</span>",
-      "description": "Informations juridiques relatives à l'institution et aux conditions d'utilisation du site."
+      "title": "Mentions légales",
+      "description": "Informations juridiques relatives à l’institution et aux conditions d’utilisation du site."
     },
     "sections": [
       {
-        "title": "Éditeur du Site",
-        "content": "Centre de Recherche sur la Démocratie et le Développement en Afrique (CREDDA-ULPGL), une institution académique de l'Université Libre des Pays des Grands Lacs (ULPGL-Goma)."
+        "title": "Éditeur du site",
+        "content": "Centre de Recherche sur la Démocratie et le Développement en Afrique (CREDDA-ULPGL), une institution académique de l’Université Libre des Pays des Grands Lacs (ULPGL-Goma)."
       },
       {
         "title": "Direction",
-        "content": "Directeur de la Publication : Prof. Dr. Kennedy Kihangi Bindu, Directeur du CREDDA."
+        "content": "Directeur de la publication : Prof. Dr. Kennedy Kihangi Bindu, Directeur du CREDDA."
       },
       {
-        "title": "Siège Social",
+        "title": "Siège social",
         "content": "Campus Salomon, Avenue de la Corniche, Q. Himbi, Goma, Nord-Kivu, République Démocratique du Congo."
       },
       {
-        "title": "Propriété Intellectuelle",
+        "title": "Propriété intellectuelle",
         "content": "Tous les rapports, articles et contenus multimédias sont la propriété exclusive du CREDDA-ULPGL, sauf mention contraire. Toute reproduction est soumise à autorisation préalable."
       }
     ]

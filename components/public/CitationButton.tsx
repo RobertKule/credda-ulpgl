@@ -1,33 +1,26 @@
-// components/public/CitationButton.tsx
 "use client";
 
 import { useState } from "react";
-import { FileText, Check } from "lucide-react";
+import { useTranslations } from "next-intl";
 
-interface CitationButtonProps {
-  citation: string;
-}
-
-export default function CitationButton({ citation }: CitationButtonProps) {
+/** Référence de l'article, à sélectionner ou à copier d'un geste. */
+export default function CitationButton({ citation }: { citation: string }) {
+  const t = useTranslations("PublicationDetailPage.citation");
   const [copied, setCopied] = useState(false);
 
-  const handleCopy = () => {
-    navigator.clipboard.writeText(citation);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
+  const handleCopy = async () => {
+    try {
+      await navigator.clipboard.writeText(citation);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      /* presse-papiers indisponible : la référence reste sélectionnable à côté */
+    }
   };
 
   return (
-    <button
-      onClick={handleCopy}
-      className="absolute top-2 right-2 p-2 bg-white hover:bg-slate-100 rounded-md transition-colors"
-      aria-label="Copier la citation"
-    >
-      {copied ? (
-        <Check size={14} className="text-emerald-600" />
-      ) : (
-        <FileText size={14} className="text-slate-400 hover:text-slate-600" />
-      )}
+    <button type="button" onClick={handleCopy}>
+      <span aria-live="polite">{copied ? t("copied") : t("copy")}</span>
     </button>
   );
 }
