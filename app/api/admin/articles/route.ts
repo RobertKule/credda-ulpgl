@@ -4,6 +4,7 @@ import { Domain } from "@prisma/client";
 import { auth } from "@/lib/auth";
 import { hasRole, EDITOR_ROLES } from "@/lib/authz";
 import { db } from "@/lib/db";
+import { publicationBlocker, readTexts } from "@/lib/article-translations";
 
 export async function GET() {
   const session = await auth();
@@ -37,6 +38,9 @@ export async function POST(req: Request) {
         { status: 400 }
       );
     }
+
+    const blocked = (published ?? true) ? publicationBlocker(readTexts(translations)) : null;
+    if (blocked) return NextResponse.json({ error: blocked }, { status: 422 });
 
     const existing = await db.article.findUnique({ where: { slug } });
     if (existing) {

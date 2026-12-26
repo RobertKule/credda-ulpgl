@@ -107,6 +107,18 @@
 .marge {
   display: none;
 }
+.langue {
+  max-width: 46rem;
+  margin-bottom: 1.5rem;
+  font-size: 0.9375rem;
+  line-height: 1.55;
+  opacity: 0.85;
+}
+.langue a {
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
 .chapeau {
   max-width: 46rem;
   font-family: var(--font-serif);

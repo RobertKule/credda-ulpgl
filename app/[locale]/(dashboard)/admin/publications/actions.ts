@@ -8,6 +8,7 @@ import { Domain, ContentStatus } from "@prisma/client";
 import { z } from "zod";
 import { requireRole, EDITOR_ROLES } from "@/lib/authz";
 import { readUpload } from "@/lib/upload-validation";
+import { ARTICLE_LANGS, publicationBlocker, type ArticleText, type ArticleTexts } from "@/lib/article-translations";
 
 // ─── File Upload ─────────────────────────────────────────────────────────────
 export async function uploadPublicationMedia(formData: FormData): Promise<{ url?: string; error?: string }> {
@@ -35,7 +36,17 @@ export interface PublicationFormData {
   pdfUrl?: string | null;
   /** Date de publication choisie dans l'administration (AAAA-MM-JJ). */
   publishedAt?: string | null;
+  /** Le français est porté par title, shortDescription et content. */
+  translations: { en: ArticleText; sw: ArticleText };
 }
+
+export type PublicationResult = { success: true; id: string } | { success: false; error: string };
+
+const textSchema = z.object({
+  title: z.string().trim().max(300),
+  excerpt: z.string().max(2000),
+  content: z.string().max(500_000),
+});
 
 const publicationSchema = z.object({
   title: z.string().trim().min(1, "Titre requis").max(300),
@@ -47,6 +58,7 @@ const publicationSchema = z.object({
   imageUrl: z.string().max(2000).regex(/^(https?:\/\/|\/)/).nullish(),
   pdfUrl: z.string().max(2000).regex(/^(https?:\/\/|\/)/).nullish(),
   publishedAt: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).nullish(),
+  translations: z.object({ en: textSchema, sw: textSchema }),
 });
 
 // ─── Helpers ─────────────────────────────────────────────────────────────────
@@ -80,10 +92,25 @@ async function findOrCreateCategory(slug: string, name: string) {
   });
 }
 
+function toTexts(data: PublicationFormData): ArticleTexts {
+  return {
+    fr: { title: data.title, excerpt: data.shortDescription, content: data.content },
+    ...data.translations,
+  };
+}
+
+/** Sans les trois langues, l'article ne peut être enregistré qu'en brouillon. */
+function refusal(data: PublicationFormData): string | null {
+  return data.status === ContentStatus.PUBLISHED ? publicationBlocker(toTexts(data)) : null;
+}
+
 // ─── Create Article ──────────────────────────────────────────────────────────
-export async function createArticleAction(input: PublicationFormData) {
+export async function createArticleAction(input: PublicationFormData): Promise<PublicationResult> {
   await requireRole(EDITOR_ROLES);
   const data = publicationSchema.parse(input);
+  const blocked = refusal(data);
+  if (blocked) return { success: false, error: blocked };
+  const texts = toTexts(data);
   const slug = `${slugify(data.title)}-${Date.now()}`;
   const catSlug = slugify(data.categorySlug);
 
@@ -99,29 +126,7 @@ export async function createArticleAction(input: PublicationFormData) {
       categoryId: category.id,
       publishedAt: data.publishedAt ? new Date(data.publishedAt) : null,
       translations: {
-        create: [
-          {
-            language: "fr",
-            title: data.title,
-            content: data.content,
-            excerpt: data.shortDescription,
-            status: data.status,
-          },
-          {
-            language: "en",
-            title: data.title,
-            content: data.content,
-            excerpt: data.shortDescription,
-            status: data.status,
-          },
-          {
-            language: "sw",
-            title: data.title,
-            content: data.content,
-            excerpt: data.shortDescription,
-            status: data.status,
-          },
-        ],
+        create: ARTICLE_LANGS.map((language) => ({ language, ...texts[language], status: data.status })),
       },
     },
   });
@@ -134,9 +139,12 @@ export async function createArticleAction(input: PublicationFormData) {
 export async function updateArticleAction(
   id: string,
   input: PublicationFormData
-) {
+): Promise<PublicationResult> {
   await requireRole(EDITOR_ROLES);
   const data = publicationSchema.parse(input);
+  const blocked = refusal(data);
+  if (blocked) return { success: false, error: blocked };
+  const texts = toTexts(data);
   const catSlug = slugify(data.categorySlug);
   const category = await findOrCreateCategory(catSlug, data.categorySlug);
 
@@ -153,38 +161,18 @@ export async function updateArticleAction(
     },
   });
 
-  // Le formulaire porte sur le français. L'anglais et le swahili ne suivent que
-  // s'ils étaient une simple copie du français : une vraie traduction est gardée.
-  const previous = await db.articleTranslation.findMany({ where: { articleId: id } });
-  const oldFr = previous.find((t) => t.language === "fr");
-
-  for (const lang of ["fr", "en", "sw"]) {
-    const current = previous.find((t) => t.language === lang);
-    const isTranslated =
-      lang !== "fr" && !!current && !!oldFr && (current.title !== oldFr.title || current.content !== oldFr.content);
+  // Chaque langue garde exactement ce que montre son onglet dans le formulaire.
+  for (const language of ARTICLE_LANGS) {
+    const fields = { ...texts[language], status: data.status };
     await db.articleTranslation.upsert({
-      where: { articleId_language: { articleId: id, language: lang } },
-      create: {
-        articleId: id,
-        language: lang,
-        title: data.title,
-        content: data.content,
-        excerpt: data.shortDescription,
-        status: data.status,
-      },
-      update: isTranslated
-        ? { status: data.status }
-        : {
-            title: data.title,
-            content: data.content,
-            excerpt: data.shortDescription,
-            status: data.status,
-          },
+      where: { articleId_language: { articleId: id, language } },
+      create: { articleId: id, language, ...fields },
+      update: fields,
     });
   }
 
   revalidatePath("/", "layout");
-  return { success: true };
+  return { success: true, id };
 }
 
 // ─── Delete Article ──────────────────────────────────────────────────────────

@@ -13,6 +13,7 @@ import { composerArticle } from "@/components/lecture/composer";
 import LecteurPdf from "@/components/lecture/LecteurPdf";
 import styles from "@/components/lecture/lecture.module.css";
 import { Link } from "@/navigation";
+import { isFrenchCopy } from "@/lib/article-translations";
 import { getReadingTime } from "@/lib/reading-time";
 import { getRequestSiteUrl, absoluteUrl, FALLBACK_OG_IMAGE } from "@/lib/site-url";
 
@@ -94,6 +95,7 @@ type PublicationSqlResult = ArticleWithTranslations & {
   category_translations: CategoryTranslation[];
   medias: Media[];
   versions: { language: string; title: string }[] | null;
+  french: { title: string; content: string; excerpt: string | null } | null;
 };
 
 const LANGUES: Record<string, string> = { fr: "Français", en: "English", sw: "Kiswahili" };
@@ -119,7 +121,9 @@ export default async function PublicationDetailPage({
         (SELECT json_agg(ct) FROM "CategoryTranslation" ct WHERE ct."categoryId" = a."categoryId" AND ct.language = ${locale}) as category_translations,
         (SELECT json_agg(m) FROM "Media" m WHERE m."articleId" = a.id AND m.type::text = 'DOCUMENT') as medias,
         (SELECT json_agg(json_build_object('language', v.language, 'title', v.title)) FROM "ArticleTranslation" v
-          WHERE v."articleId" = a.id AND v.status::text = 'PUBLISHED') as versions
+          WHERE v."articleId" = a.id AND v.status::text = 'PUBLISHED') as versions,
+        (SELECT json_build_object('title', f.title, 'content', f.content, 'excerpt', f.excerpt) FROM "ArticleTranslation" f
+          WHERE f."articleId" = a.id AND f.language = 'fr') as french
       FROM "Article" a
       WHERE (a.slug = ${slug} OR a.id = ${slug})
         AND EXISTS (SELECT 1 FROM "ArticleTranslation" s WHERE s."articleId" = a.id AND s.status::text = 'PUBLISHED')
@@ -141,6 +145,8 @@ export default async function PublicationDetailPage({
 
   const content = article.translations?.[0];
   const title = content?.title || t("missing.title");
+  // En anglais et en kiswahili : dire que c'est une traduction, ou que le texte est resté en français.
+  const inFrench = locale !== "fr" && isFrenchCopy(content, article.french);
   const others = content ? [] : (article.versions ?? []).filter((v) => v.language !== locale && LANGUES[v.language]);
   const categoryName = article.category_translations?.[0]?.name;
   const editorialDate = (article as { publishedAt?: string | Date | null }).publishedAt ?? article.createdAt;
@@ -175,7 +181,7 @@ export default async function PublicationDetailPage({
     image: absoluteUrl(article.mainImage, siteUrl) || undefined,
     datePublished: editorialDate ? new Date(editorialDate).toISOString() : undefined,
     dateModified: article.updatedAt ? new Date(article.updatedAt).toISOString() : undefined,
-    inLanguage: locale,
+    inLanguage: inFrench ? "fr" : locale,
     mainEntityOfPage: canonicalUrl,
     publisher: { "@type": "Organization", name: "CREDDA-ULPGL", url: siteUrl },
   };
@@ -242,7 +248,17 @@ export default async function PublicationDetailPage({
           )}
 
           <div className={styles.colonne}>
-            {content?.excerpt && <p className={styles.chapeau}>{content.excerpt}</p>}
+            {locale !== "fr" && content && (
+              <p className={styles.langue}>
+                {t(inFrench ? "translation.french" : "translation.automatic")}{" "}
+                {!inFrench && (
+                  <Link href={`/publications/${article.slug || slug}`} locale="fr" hrefLang="fr">
+                    {t("translation.original")}
+                  </Link>
+                )}
+              </p>
+            )}
+            {content?.excerpt && <p lang={inFrench ? "fr" : undefined} className={styles.chapeau}>{content.excerpt}</p>}
 
             {pdfFile &&
               (/\.pdf($|[?#])/i.test(pdfFile) ? (
@@ -256,7 +272,7 @@ export default async function PublicationDetailPage({
             {sommaire.length > 0 && <SommairePliant entrees={sommaire} titre={t("toc")} />}
 
             {corps ? (
-              <div id="texte-article" className={styles.article}>
+              <div id="texte-article" lang={inFrench ? "fr" : undefined} className={styles.article}>
                 {corps}
               </div>
             ) : (

@@ -656,6 +656,11 @@
     "next": {
       "title": "À lire ensuite",
       "all": "Voir toutes les publications"
+    },
+    "translation": {
+      "automatic": "Traduction automatique, le texte français fait foi.",
+      "original": "Lire le texte français",
+      "french": "Cet article n’est pas encore traduit : le texte est en français."
     }
   },
   "TeamPage": {

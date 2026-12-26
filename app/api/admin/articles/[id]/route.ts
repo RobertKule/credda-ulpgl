@@ -4,6 +4,7 @@ import { Domain } from "@prisma/client";
 import { auth } from "@/lib/auth";
 import { hasRole, EDITOR_ROLES } from "@/lib/authz";
 import { db } from "@/lib/db";
+import { publicationBlocker, readTexts } from "@/lib/article-translations";
 
 type Props = { params: Promise<{ id: string }> };
 
@@ -39,6 +40,9 @@ export async function PUT(req: Request, { params }: Props) {
     const { id } = await params;
     const body = await req.json();
     const { slug, domain, categoryId, translations, mainImage, videoUrl, published } = body;
+
+    const blocked = published !== false ? publicationBlocker(readTexts(translations ?? [])) : null;
+    if (blocked) return NextResponse.json({ error: blocked }, { status: 422 });
 
     const article = await db.article.update({
       where: { id },

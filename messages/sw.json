@@ -899,6 +899,11 @@
     "next": {
       "title": "Soma pia",
       "all": "Tazama machapisho yote"
+    },
+    "translation": {
+      "automatic": "Tafsiri ya kiotomatiki. Maandishi ya Kifaransa ndiyo yenye mamlaka.",
+      "original": "Soma maandishi ya Kifaransa",
+      "french": "Makala hii bado haijatafsiriwa: maandishi yako kwa Kifaransa."
     }
   },
   "TeamPage": {

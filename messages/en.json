@@ -901,6 +901,11 @@
     "next": {
       "title": "Read next",
       "all": "See all publications"
+    },
+    "translation": {
+      "automatic": "Automatic translation. The French text is authoritative.",
+      "original": "Read the French text",
+      "french": "This article has not been translated yet: the text is in French."
     }
   },
   "TeamPage": {
