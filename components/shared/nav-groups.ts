@@ -30,7 +30,7 @@ export const NAV_GROUPS: NavGroup[] = [
     match: ["/publications", "/search"],
     links: [
       { id: "search", href: "/search" },
-      { id: "fields", href: "/about#expertises" },
+      { id: "fields", href: "/publications#domaines" },
       { id: "authors", href: "/team" },
     ],
   },

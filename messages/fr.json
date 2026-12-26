@@ -593,87 +593,43 @@
     }
   },
   "PublicationsPage": {
-    "header": {
-      "badge": "Open Archive",
-      "title": "Bibliothèque <span>Numérique</span>",
-      "description": "Publications scientifiques, rapports cliniques et études de cas en libre accès",
-      "stats": {
-        "publications": "Publications",
-        "years": "Années",
-        "researchers": "Chercheurs",
-        "downloads": "Téléchargements"
-      }
-    },
     "filters": {
-      "all": "Tous",
-      "domain": {
-        "research": "Recherche",
-        "clinical": "Clinique"
-      },
-      "reset": "Réinitialiser les filtres",
-      "results": "{count} publication trouvée | {count} publications trouvées",
-      "filteredBy": {
-        "year": "année {year}",
-        "domain": " • {domain}"
-      }
+      "category": "Catégorie",
+      "allCategories": "Toutes les catégories",
+      "year": "Année",
+      "allYears": "Toutes"
     },
-    "article": {
-      "badge": {
-        "research": "Recherche",
-        "clinical": "Clinique"
-      },
-      "authors": "Chercheur Principal",
-      "affiliation": "CREDDA - ULPGL Hub",
-      "readingTime": "Lecture : {time} min",
-      "views": "{count} vues",
-      "doi": "DOI: {doi}",
-      "pdf": "PDF",
-      "details": "Détails",
-      "noDescription": "Description non disponible",
-      "noTitle": "Titre non disponible"
-    },
-    "empty": {
-      "title": "Aucune publication trouvée",
-      "description": {
-        "yearDomain": "Aucune publication de {domain} pour l'année {year}",
-        "year": "Aucune publication disponible pour l'année {year}",
-        "domain": "Aucune publication de {domain} disponible",
-        "default": "Aucune publication disponible pour le moment"
-      },
-      "button1": "Voir tout",
-      "button2": "Proposer un document"
-    },
-    "badge": "Archive ouverte",
-    "title": "Bibliothèque Numérique",
-    "subtitle": "Accédez aux recherches, rapports cliniques et publications scientifiques du CREDDA.",
-    "explorer": {
-      "featured": "À la une",
-      "allTitle": "Tout le fonds documentaire",
-      "count": "{count, plural, =0 {Aucun document} one {# document} other {# documents}}",
-      "searchLabel": "Rechercher une publication",
-      "searchPlaceholder": "Rechercher un titre, un thème, une catégorie…",
+    "title": "Bibliothèque",
+    "search": {
+      "label": "Chercher dans les publications",
+      "placeholder": "Titre, sujet, nom…",
       "clear": "Effacer la recherche",
-      "latest": "Les plus récentes",
-      "readMore": "Lire la publication",
-      "pause": "Interrompre le défilement",
-      "play": "Reprendre le défilement"
+      "submit": "Chercher",
+      "go": "Chercher"
     },
-    "hero": {
-      "cta": "Parcourir la bibliothèque",
-      "prev": "Image précédente",
-      "next": "Image suivante",
-      "slides": [
-        {
-          "kicker": "Archive ouverte",
-          "title": "Bibliothèque <span>numérique</span>",
-          "desc": "Publications scientifiques, rapports cliniques et études de cas du CREDDA, en libre accès."
-        },
-        {
-          "kicker": "Du terrain à la page",
-          "title": "Des recherches <span>nées du terrain</span>, ouvertes à tous.",
-          "desc": "Retrouvez les analyses, les actions cliniques et les actualités du centre, classées et à portée de recherche."
-        }
-      ]
+    "count": {
+      "total": "{count, plural, =0 {Aucun document} one {# document} other {# documents}}",
+      "matching": "{count, plural, =0 {Aucun résultat} one {# résultat} other {# résultats}} pour « {query} »",
+      "reset": "Tout afficher"
+    },
+    "none": {
+      "title": "Rien ne correspond à cette recherche.",
+      "hint": "Essayez un seul mot, ou retirez un filtre.",
+      "contact": "Demander un document au centre",
+      "try": "Des sujets que nous avons publiés :"
+    },
+    "register": {
+      "title": "Tous les documents",
+      "results": "Résultats",
+      "minutes": "{count} min de lecture"
+    },
+    "book": {
+      "title": "Dernières parutions",
+      "cover": "Les dernières parutions du centre, à feuilleter.",
+      "caption": "Nos {count} dernières parutions",
+      "previous": "Page précédente",
+      "next": "Page suivante",
+      "read": "Lire ce document"
     }
   },
   "PublicationDetailPage": {
@@ -781,23 +737,25 @@
     }
   },
   "SearchPage": {
-    "header": {
-      "badge": "Moteur de recherche",
-      "title": "Résultats pour : <span>\"{query}\"</span>",
-      "results": "Nous avons trouvé {count} correspondances dans la base de données du CREDDA."
-    },
     "sections": {
-      "articles": "Travaux et Analyses",
-      "publications": "Publications PDF",
-      "members": "Membres de l'Équipe"
+      "articles": "Documents",
+      "publications": "Fichiers PDF",
+      "members": "Équipe"
     },
-    "empty": {
-      "title": "Aucun résultat trouvé",
-      "description": "Vérifiez l'orthographe ou essayez avec des termes plus génériques."
+    "meta": {
+      "title": "Recherche | CREDDA-ULPGL",
+      "description": "Cherchez dans les publications et l’équipe du CREDDA."
     },
-    "highlight": {
-      "authors": "Auteurs : "
-    }
+    "title": "Que cherchez-vous ?",
+    "scope": "La recherche couvre les documents publiés et les membres de l’équipe.",
+    "newTab": "(PDF, nouvel onglet)",
+    "index": {
+      "title": "Index des sujets",
+      "text": "Vous ne savez pas par où commencer ? Choisissez un sujet : le nombre indique combien de documents en parlent.",
+      "all": "{count, plural, one {Voir le document} other {Voir les # documents}}",
+      "documents": "{count, plural, one {document} other {documents}}"
+    },
+    "label": "Un mot, un sujet ou un nom"
   },
   "ContactPage": {
     "header": {

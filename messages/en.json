@@ -982,87 +982,43 @@
     }
   },
   "PublicationsPage": {
-    "header": {
-      "badge": "Open Archive",
-      "title": "Digital <span>Library</span>",
-      "description": "Scientific publications, clinical reports and case studies in open access",
-      "stats": {
-        "publications": "Publications",
-        "years": "Years",
-        "researchers": "Researchers",
-        "downloads": "Downloads"
-      }
-    },
     "filters": {
-      "all": "All",
-      "domain": {
-        "research": "Research",
-        "clinical": "Clinic"
-      },
-      "reset": "Reset filters",
-      "results": "{count} publication found | {count} publications found",
-      "filteredBy": {
-        "year": "year {year}",
-        "domain": " • {domain}"
-      }
+      "category": "Category",
+      "allCategories": "All categories",
+      "year": "Year",
+      "allYears": "All"
     },
-    "article": {
-      "badge": {
-        "research": "Research",
-        "clinical": "Clinic"
-      },
-      "authors": "Main Researcher",
-      "affiliation": "CREDDA - ULPGL Hub",
-      "readingTime": "Reading: {time} min",
-      "views": "{count} views",
-      "doi": "DOI: {doi}",
-      "pdf": "PDF",
-      "details": "Details",
-      "noDescription": "Description not available",
-      "noTitle": "Title not available"
+    "title": "Library",
+    "search": {
+      "label": "Search the publications",
+      "placeholder": "Title, subject, name…",
+      "clear": "Clear the search",
+      "submit": "Search",
+      "go": "Search"
     },
-    "empty": {
-      "title": "No publications found",
-      "description": {
-        "yearDomain": "No {domain} publications for year {year}",
-        "year": "No publications available for year {year}",
-        "domain": "No {domain} publications available",
-        "default": "No publications available for now"
-      },
-      "button1": "See all",
-      "button2": "Propose a document"
+    "count": {
+      "total": "{count, plural, =0 {No documents} one {# document} other {# documents}}",
+      "matching": "{count, plural, =0 {No results} one {# result} other {# results}} for “{query}”",
+      "reset": "Show everything"
     },
-    "badge": "Open Archive",
-    "title": "Digital Library",
-    "subtitle": "Browse CREDDA's research, clinical reports and scientific publications.",
-    "explorer": {
-      "featured": "Featured",
-      "allTitle": "The full collection",
-      "count": "{count, plural, =0 {No document} one {# document} other {# documents}}",
-      "searchLabel": "Search a publication",
-      "searchPlaceholder": "Search a title, a topic, a category…",
-      "clear": "Clear search",
-      "latest": "Latest",
-      "readMore": "Read the publication",
-      "pause": "Pause the carousel",
-      "play": "Resume the carousel"
+    "none": {
+      "title": "Nothing matches this search.",
+      "hint": "Try a single word, or remove a filter.",
+      "contact": "Ask the centre for a document",
+      "try": "Subjects we have published on:"
     },
-    "hero": {
-      "cta": "Browse the library",
-      "prev": "Previous image",
-      "next": "Next image",
-      "slides": [
-        {
-          "kicker": "Open archive",
-          "title": "Digital <span>library</span>",
-          "desc": "CREDDA's scientific publications, clinical reports and case studies, in open access."
-        },
-        {
-          "kicker": "From the field to the page",
-          "title": "Research <span>born in the field</span>, open to everyone.",
-          "desc": "Find the centre's analyses, clinical actions and news, organised and searchable."
-        }
-      ]
+    "register": {
+      "title": "All documents",
+      "results": "Results",
+      "minutes": "{count} min read"
+    },
+    "book": {
+      "title": "Latest publications",
+      "cover": "The centre’s latest publications, page by page.",
+      "caption": "Our {count} latest publications",
+      "previous": "Previous page",
+      "next": "Next page",
+      "read": "Read this document"
     }
   },
   "PublicationDetailPage": {
@@ -1170,23 +1126,25 @@
     }
   },
   "SearchPage": {
-    "header": {
-      "badge": "Search engine",
-      "title": "Results for: <span>\"{query}\"</span>",
-      "results": "We found {count} matches in the CREDDA database."
-    },
     "sections": {
-      "articles": "Work and Analysis",
-      "publications": "PDF Publications",
-      "members": "Team Members"
+      "articles": "Documents",
+      "publications": "PDF files",
+      "members": "Team"
     },
-    "empty": {
-      "title": "No results found",
-      "description": "Check the spelling or try more generic terms."
+    "meta": {
+      "title": "Search | CREDDA-ULPGL",
+      "description": "Search CREDDA’s publications and team."
     },
-    "highlight": {
-      "authors": "Authors: "
-    }
+    "title": "What are you looking for?",
+    "scope": "The search covers published documents and team members.",
+    "newTab": "(PDF, new tab)",
+    "index": {
+      "title": "Subject index",
+      "text": "Not sure where to start? Pick a subject: the number shows how many documents mention it.",
+      "all": "{count, plural, one {See the document} other {See all # documents}}",
+      "documents": "{count, plural, one {document} other {documents}}"
+    },
+    "label": "A word, a subject or a name"
   },
   "ContactPage": {
     "header": {

@@ -980,87 +980,43 @@
     }
   },
   "PublicationsPage": {
-    "header": {
-      "badge": "Open Archive",
-      "title": "Maktaba ya <span>Kidijitali</span>",
-      "description": "Machapisho ya kisayansi, ripoti za kliniki na utafiti wa kesi katika ufikiaji huru",
-      "stats": {
-        "publications": "Machapisho",
-        "years": "Miaka",
-        "researchers": "Watafiti",
-        "downloads": "Upakuaji"
-      }
-    },
     "filters": {
-      "all": "Yote",
-      "domain": {
-        "research": "Utafiti",
-        "clinical": "Kliniki"
-      },
-      "reset": "Weka upya vichujio",
-      "results": "chapisho {count} limepatikana | machapisho {count} yamepatikana",
-      "filteredBy": {
-        "year": "mwaka {year}",
-        "domain": " • {domain}"
-      }
+      "category": "Kundi",
+      "allCategories": "Makundi yote",
+      "year": "Mwaka",
+      "allYears": "Yote"
     },
-    "article": {
-      "badge": {
-        "research": "Utafiti",
-        "clinical": "Kliniki"
-      },
-      "authors": "Mtafiti Mkuu",
-      "affiliation": "CREDDA - ULPGL Hub",
-      "readingTime": "Kusoma: dkk {time}",
-      "views": "mitazamo {count}",
-      "doi": "DOI: {doi}",
-      "pdf": "PDF",
-      "details": "Maelezo",
-      "noDescription": "Maelezo hayapatikani",
-      "noTitle": "Kichwa hakipatikani"
-    },
-    "empty": {
-      "title": "Hakuna chapisho lililopatikana",
-      "description": {
-        "yearDomain": "Hakuna chapisho la {domain} kwa mwaka {year}",
-        "year": "Hakuna chapisho linalopatikana kwa mwaka {year}",
-        "domain": "Hakuna chapisho la {domain} linalopatikana",
-        "default": "Hakuna chapisho linalopatikana kwa sasa"
-      },
-      "button1": "Ona yote",
-      "button2": "Pendekeza nyaraka"
-    },
-    "badge": "Hifadhi Huria",
-    "title": "Maktaba ya Kidijitali",
-    "subtitle": "Pata tafiti, ripoti za kliniki na machapisho ya kisayansi ya CREDDA.",
-    "explorer": {
-      "featured": "Zilizoangaziwa",
-      "allTitle": "Mkusanyiko kamili",
-      "count": "{count, plural, =0 {Hakuna nyaraka} one {nyaraka #} other {nyaraka #}}",
-      "searchLabel": "Tafuta chapisho",
-      "searchPlaceholder": "Tafuta kichwa, mada au kundi…",
+    "title": "Maktaba",
+    "search": {
+      "label": "Tafuta katika machapisho",
+      "placeholder": "Kichwa, mada, jina…",
       "clear": "Futa utafutaji",
-      "latest": "Za hivi karibuni",
-      "readMore": "Soma chapisho",
-      "pause": "Simamisha mzunguko",
-      "play": "Endelea na mzunguko"
+      "submit": "Tafuta",
+      "go": "Tafuta"
     },
-    "hero": {
-      "cta": "Vinjari maktaba",
-      "prev": "Picha iliyotangulia",
-      "next": "Picha inayofuata",
-      "slides": [
-        {
-          "kicker": "Hifadhi huria",
-          "title": "Maktaba <span>ya kidijitali</span>",
-          "desc": "Machapisho ya kisayansi, ripoti za kikliniki na tafiti za visa za CREDDA, kwa ufikiaji huru."
-        },
-        {
-          "kicker": "Kutoka uwandani hadi ukurasani",
-          "title": "Utafiti <span>uliozaliwa uwandani</span>, wazi kwa wote.",
-          "desc": "Pata uchambuzi, vitendo vya kikliniki na habari za kituo, zimepangwa na zinatafutika."
-        }
-      ]
+    "count": {
+      "total": "{count, plural, =0 {Hakuna hati} one {Hati #} other {Hati #}}",
+      "matching": "{count, plural, =0 {Hakuna matokeo} one {Tokeo #} other {Matokeo #}} ya “{query}”",
+      "reset": "Onyesha zote"
+    },
+    "none": {
+      "title": "Hakuna kinacholingana na utafutaji huu.",
+      "hint": "Jaribu neno moja tu, au ondoa kichujio.",
+      "contact": "Omba hati kwa kituo",
+      "try": "Mada tulizochapisha:"
+    },
+    "register": {
+      "title": "Hati zote",
+      "results": "Matokeo",
+      "minutes": "Dakika {count} za kusoma"
+    },
+    "book": {
+      "title": "Machapisho mapya",
+      "cover": "Machapisho mapya ya kituo, ukurasa kwa ukurasa.",
+      "caption": "Machapisho yetu {count} ya hivi karibuni",
+      "previous": "Ukurasa uliotangulia",
+      "next": "Ukurasa unaofuata",
+      "read": "Soma hati hii"
     }
   },
   "PublicationDetailPage": {
@@ -1168,23 +1124,25 @@
     }
   },
   "SearchPage": {
-    "header": {
-      "badge": "Injini ya utafuta",
-      "title": "Matokeo ya : <span>\"{query}\"</span>",
-      "results": "Tumepata mechi {count} katika hifadhidata ya CREDDA."
-    },
     "sections": {
-      "articles": "Kazi na Uchambuzi",
-      "publications": "Machapisho ya PDF",
-      "members": "Wajumbe wa Timu"
+      "articles": "Hati",
+      "publications": "Faili za PDF",
+      "members": "Timu"
     },
-    "empty": {
-      "title": "Hakuna matokeo yaliyopatikana",
-      "description": "Angalia tahajia au jaribu kwa maneno ya jumla zaidi."
+    "meta": {
+      "title": "Tafuta | CREDDA-ULPGL",
+      "description": "Tafuta katika machapisho na timu ya CREDDA."
     },
-    "highlight": {
-      "authors": "Waandishi : "
-    }
+    "title": "Unatafuta nini?",
+    "scope": "Utafutaji unahusu hati zilizochapishwa na wanachama wa timu.",
+    "newTab": "(PDF, kichupo kipya)",
+    "index": {
+      "title": "Orodha ya mada",
+      "text": "Hujui pa kuanzia? Chagua mada: nambari inaonyesha ni hati ngapi zinazoizungumzia.",
+      "all": "{count, plural, one {Ona hati} other {Ona hati zote #}}",
+      "documents": "{count, plural, one {hati} other {hati}}"
+    },
+    "label": "Neno, mada au jina"
   },
   "ContactPage": {
     "header": {
